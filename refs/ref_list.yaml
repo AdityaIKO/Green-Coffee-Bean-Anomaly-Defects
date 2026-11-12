@@ -1,0 +1,35 @@
+# Coffee defect papers
+- {key: gope2025aims, doi: 10.3934/agrfood.2025050}
+- {key: gope2024scirep, doi: 10.1038/s41598-024-78598-7}
+- {key: muchtar2025access, doi: 10.1109/access.2025.3561189}
+- {key: febriana2022usk, query: "USK-COFFEE Dataset: A Multi-class Green Arabica Coffee Bean Dataset for Deep Learning Febriana Muchtar"}
+- {key: jiao2025swinhssam, query: "Swin-HSSAM green coffee bean grading Swin transformer PLOS One 2025"}
+- {key: betancourt2026ingenius, query: "Swin Transformer V2 classification Loja coffee Ingenius Betancourt Cumbicus"}
+- {key: arwatchananukul2024sat, doi: 10.1016/j.atech.2024.100680}
+- {key: chang2021applsci, query: "Deep learning model for the inspection of coffee bean defects Chang Huang Applied Sciences 2021"}
+- {key: ji2024jfpp, query: "Coffee green bean defect detection based on an improved YOLOv8 Ji Xu Yan Journal of Food Processing and Preservation"}
+- {key: ardian2026ilkom, query: "Modified VGG16 Slim-CNN Arabica coffee bean defect classification ILKOM"}
+- {key: syaputra2025jaic, query: "ViT-B16 EfficientNet-B0 USK-Coffee green coffee bean classification Syaputra Rahardi"}
+- {key: oncu2025preprint, query: "Deep learning framework for coffee quality assessment YOLOv8n Oncu"}
+- {key: ijeti2024roasted, query: "Domain adaptation for roasted coffee bean quality inspection"}
+- {key: cho_sensmat, query: "lightweight vision transformer coffee bean inspection class-aware unsupervised domain adaptation Sensors and Materials"}
+- {key: mdpi2026dualsided, doi: 10.3390/agriculture16161796}
+- {key: amadea2024acm, query: "Amadea defects specialty grade green arabica coffee object detection"}
+- {key: hong2026crfs, doi: 10.1016/j.crfs.2026.101461, note: "Calls 5-fold CV inside each public dataset 'cross-dataset'; not train-A-test-B"}
+- {key: siamese2025lwt, query: "Siamese networks for few-shot coffee bean defect detection"}
+- {key: deepcofenet2026, query: "Deep-CofeNet Deep Learning Based Dual Attention MobileNet Classification of Coffee Bean Defects"}
+# Dataset-shift precedent
+- {key: zech2018plosmed, doi: 10.1371/journal.pmed.1002683}
+- {key: ferentinos2018compag, doi: 10.1016/j.compag.2018.01.009}
+- {key: ahmad2023access, doi: 10.1109/ACCESS.2023.3240100}
+- {key: salman2025fpls, doi: 10.3389/fpls.2025.1522985}
+- {key: gulrajani2020domainbed, arxiv: "2007.01434"}
+- {key: koh2021wilds, arxiv: "2012.07421"}
+# Methods
+- {key: oquab2023dinov2, arxiv: "2304.07193"}
+- {key: guo2017calibration, arxiv: "1706.04599"}
+- {key: angelopoulos2021gentle, arxiv: "2107.07511"}
+- {key: tibshirani2019covshift, arxiv: "1904.06019"}
+- {key: shen2025conformalseg, arxiv: "2504.17721"}
+- {key: benito2026dinov2drift, arxiv: "2508.07514"}
+- {key: agsmultirumex2026, arxiv: "2604.25316"}

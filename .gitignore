@@ -1,0 +1,40 @@
+# private and tool folders
+_private/
+.claude/
+CLAUDE*.md
+AGENTS.md
+.env
+.env.*
+!.env.example
+
+# data, caches, envs
+data/
+.cache/
+.venv/
+release/
+*.ckpt
+*.pt
+*.pth
+*.safetensors
+
+# planning documents
+*Research Plan*.pdf
+
+# macOS / exFAT sidecar files
+._*
+.DS_Store
+.Spotlight-V100
+.Trashes
+
+# python / latex junk
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk
+paper/*.synctex.gz
