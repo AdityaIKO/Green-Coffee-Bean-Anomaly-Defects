@@ -1,0 +1,41 @@
+# Factor tests and extra checks (brief section 5.4 plus checks added at G3).
+# Each entry lists what changes; everything else follows the main protocol.
+
+resolution:
+  purpose: Separate low resolution (WS beans ~39 px) from domain.
+  transform: src/prep/degrade.py:degrade  # bean shrunk to target_px, then bicubic back to 224
+  arms:
+    - name: test_degraded
+      desc: Models trained on full-resolution sources, tested on each non-WS target degraded to 39 px.
+      target_px: 39
+    - name: test_degraded_sweep
+      desc: Same, bean size 27, 39, 56 px (WS p10, median, p90).
+      target_px: [27, 39, 56]
+    - name: train_degraded_to_ws
+      desc: Sources degraded (RandomDegrade 27-56 px) at training time, tested on WS.
+  read_out: "Drop explained by resolution = F1(full target) - F1(degraded target); compare with the drop to WS."
+
+background:
+  purpose: Shortcut learning on backgrounds (Gope backgrounds are digitally black).
+  arms:
+    - name: bean_masked
+      desc: Background replaced by mid-grey in every dataset using the segmentation mask.
+    - name: background_only
+      desc: Bean region replaced by its mean colour; model sees only background. Above-chance cross-dataset accuracy means shortcut.
+
+colour:
+  purpose: Camera and light differences.
+  arms:
+    - name: gray_world
+      desc: Gray-world colour constancy plus per-image brightness normalisation, train and test.
+
+gope_single_label:
+  purpose: Check the priority rule. Re-run the fine-grained Gope test on beans with one original label only.
+  split_file: splits/gope_single_label.csv
+  report: supplement
+  note: "2,502 of 5,295 Gope beans are single-label; test subset is small for broken (25), peaberry (18), normal (19)."
+
+gradcam:
+  purpose: Where each backbone looks, in-dataset and cross-dataset.
+  backbones: all
+  samples_per_cell: 8

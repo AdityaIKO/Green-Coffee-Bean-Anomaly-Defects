@@ -95,11 +95,26 @@ def job_usk(p):
     sp, lab = p.parent.parent.name, p.parent.name
     fine = map_label("usk_coffee", lab)
     h = str(imagehash.phash(img))
-    out = img.resize((SIZE, SIZE), Image.BICUBIC)  # already a tight single-bean crop
+    # published frames are loose (bean ~0.61 of the side); re-frame like every other dataset
+    box, note = largest_object_box(img)
+    out = square_crop(img, box, border_colour(np.asarray(img)))
     cid = f"usk_{sp}_{lab}_{p.stem}"
     return [save(out, "usk_coffee", cid, dict(source_image=f"{sp}/{lab}/{p.name}", published_split=sp, orig_label=lab,
-                                              fine=fine, binary=FINE[fine]["binary"], box_w=img.width, box_h=img.height,
-                                              note=""), h)]
+                                              fine=fine, binary=FINE[fine]["binary"], box_w=box[2] - box[0],
+                                              box_h=box[3] - box[1], note=note), h)]
+
+
+def largest_object_box(img):
+    a = np.asarray(img)
+    m = fg_mask(a)
+    lab, n = ndimage.label(m)
+    if n:
+        sizes = ndimage.sum(m, lab, range(1, n + 1))
+        ys, xs = np.where(lab == int(np.argmax(sizes)) + 1)
+        box = (xs.min(), ys.min(), xs.max() + 1, ys.max() + 1)
+        if (box[2] - box[0]) * (box[3] - box[1]) >= 0.01 * img.width * img.height:
+            return box, ""
+    return (0, 0, img.width, img.height), "segmentation failed; whole image"
 
 
 def job_gcb(row):
@@ -174,7 +189,7 @@ def job_boxes(args):
         if bx <= 2 or by <= 2 or bx + bw >= img.width - 2 or by + bh >= img.height - 2:
             continue  # bean cut off by the photo edge
         out = square_crop(img, (bx, by, bx + bw, by + bh), fill)
-        cid = f"{ds}_{re.sub(r'[^A-Za-z0-9]+', '_', src)[:60]}_{i}"
+        cid = f"{ds}_{re.sub(r'[^A-Za-z0-9]+', '_', src)[:120]}_{i}"
         rows.append(save(out, ds, cid, dict(source_image=src, published_split=split, orig_label=name, fine=fine,
                                             binary=FINE[fine]["binary"], box_w=round(bw), box_h=round(bh), note=""), h))
     return rows
@@ -247,7 +262,9 @@ def build(ds):
                 for s, (_, sp, p, an) in sorted(best.items())]
         return job_boxes, jobs
     if ds == "himawan_sni":
-        jobs = [("himawan_sni", "himawan_sni", p, sp, source_name(p.name), an) for sp, p, an in coco_items("himawan_sni")]
+        # camera file names repeat across shooting sessions (81 names, all different photos),
+        # so the full exported name identifies a photo here; this set is not augmented
+        jobs = [("himawan_sni", "himawan_sni", p, sp, p.stem, an) for sp, p, an in coco_items("himawan_sni")]
         return job_boxes, jobs
     if ds == "j4ckdev_colombia":
         return job_j4ck, sorted(p for p in (RAW / "j4ckdev_colombia").glob("*.jpg") if visible(p))
@@ -262,6 +279,9 @@ def main(names):
         with ProcessPoolExecutor(max_workers=4) as ex:
             for r in ex.map(fn, jobs, chunksize=8):
                 rows += r
+        ids = [r["crop_id"] for r in rows]
+        if len(ids) != len(set(ids)):
+            raise SystemExit(f"{ds}: {len(ids) - len(set(ids))} repeated crop ids; files would overwrite each other")
         with (OUT / f"index_{ds}.csv").open("w", newline="") as f:
             w = csv.DictWriter(f, fieldnames=FIELDS)
             w.writeheader()

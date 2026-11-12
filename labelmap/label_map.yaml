@@ -1,15 +1,18 @@
 # Shared label map for green coffee bean datasets.
 # fine: shared fine-grained class. binary: 0 = normal (incl. peaberry), 1 = defect.
 # A bean with several defect labels takes the one with the highest priority (lowest number).
+# This follows SNI 01-2907-2008 Table 7 note: a bean with several defects is valued once, at its
+# largest defect weight. sni_weight here is the weight used for a PREDICTED fine class; true SNI
+# values per bean come from its original labels (sni_truth below).
 
 fine_classes:
   normal:      {binary: 0, priority: 9, sni_weight: 0}
   peaberry:    {binary: 0, priority: 8, sni_weight: 0}
-  black:       {binary: 1, priority: 1, sni_weight: 1.0}   # SNI full black = 1, partial black = 1/2 (see sni_map)
-  cherry:      {binary: 1, priority: 2, sni_weight: 1.0}   # SNI kopi gelondong (coffee cherry / dry cherry)
-  sour_brown:  {binary: 1, priority: 3, sni_weight: 0.25}  # SNI biji coklat (brown bean)
-  broken:      {binary: 1, priority: 4, sni_weight: 0.0}   # see sni_map: broken alone has no single SNI weight here
-  other_defect: {binary: 1, priority: 5, sni_weight: null}
+  black:       {binary: 1, priority: 1, sni_weight: 1.0}   # biji hitam 1 (sensitivity: 1/2, biji hitam sebagian)
+  cherry:      {binary: 1, priority: 2, sni_weight: 1.0}   # kopi gelondong 1
+  sour_brown:  {binary: 1, priority: 3, sni_weight: 0.25}  # biji coklat 1/4
+  broken:      {binary: 1, priority: 4, sni_weight: 0.2}   # biji pecah 1/5
+  other_defect: {binary: 1, priority: 5, sni_weight: source_mean}  # mean sni_truth of other_defect beans in the training set
   defect_unspecified: {binary: 1, priority: 6, sni_weight: null}  # lumped "defect"; binary task only
 
 datasets:
@@ -63,14 +66,71 @@ datasets:
 # Held out for RQ4 only (never used for training): amadea_specialty, amadea_premium,
 # amadea_exchange, amadea_below, amadea_off.
 
-# SNI 01-2907-2008 weights used for batch defect values (to be checked against the standard text).
-# Shared fine classes cannot tell full from partial black, so black uses weight 1 (upper bound)
-# and a sensitivity run uses 1/2.
-sni_map:
-  black: 1.0
-  cherry: 1.0
-  sour_brown: 0.25
-  broken: 0.0          # only broken black (1/2) is weighted in the table we use; plain broken is not
-  other_defect: 0.0    # not weighted in the five-row table; flagged as a limitation
-  normal: 0.0
-  peaberry: 0.0
+# SNI 01-2907-2008, Table 7 "Penentuan besarnya nilai cacat biji kopi" (checked 2026-11-12 against
+# refs/standards/sni_2907_2008_cctcid.pdf p.6 and refs/standards/upnjatim_bab2.pdf Tabel 4; identical).
+sni_table_7:
+  biji_hitam: 1               # full black
+  biji_hitam_sebagian: 0.5    # partial black
+  biji_hitam_pecah: 0.5       # broken black (def. 3.4: black bean <= 3/4, or broken partial black)
+  kopi_gelondong: 1           # dried cherry
+  biji_coklat: 0.25           # brown bean (def. 3.6: a broken brown bean is valued as biji pecah)
+  kulit_kopi_besar: 1         # husk, large
+  kulit_kopi_sedang: 0.5      # husk, medium
+  kulit_kopi_kecil: 0.2       # husk, small
+  biji_berkulit_tanduk: 0.5   # bean in parchment
+  kulit_tanduk_besar: 0.5
+  kulit_tanduk_sedang: 0.2
+  kulit_tanduk_kecil: 0.1
+  biji_pecah: 0.2             # broken
+  biji_muda: 0.2              # immature
+  biji_berlubang_satu: 0.1    # one insect hole
+  biji_berlubang_lebih_satu: 0.2  # more than one hole
+  biji_bertutul: 0.1          # spotted
+  ranting_tanah_batu_besar: 5
+  ranting_tanah_batu_sedang: 2
+  ranting_tanah_batu_kecil: 1
+# Note under Table 7: value counted on a 300 g sample; a bean with several defects takes the largest weight.
+
+# True SNI value per bean, from its ORIGINAL label(s). Multi-label beans: apply the combination rules,
+# then the largest weight. Labels with no Table 7 row get 0 and are listed as a limitation.
+sni_truth:
+  gope:
+    single: {black: 1, sour: 0.25, fade: 0, broken: 0.2, good: 0, peaberry: 0}
+    combos:                      # definitions 3.4 and 3.6 override the largest-weight note
+      black+broken: 0.5          # biji hitam pecah
+      sour+broken: 0.2           # broken brown bean valued as biji pecah
+    fade_note: "fade has no Table 7 row; weight 0 (sensitivity: 1/4 as biji coklat)"
+  gcb_sca:
+    Full Black: 1
+    Partial Black: 0.5
+    Full Sour: 0.25
+    Partial Sour: 0.25
+    Fade: 0
+    Broken: 0.2
+    Cut: 0.2
+    Dry Cherry: 1
+    Immature: 0.2               # biji muda
+    Parchment: 0.5              # biji berkulit tanduk
+    Husk: 0.5                   # kulit kopi; size not given, medium assumed (range 1/5 to 1)
+    Slight Insect Damage: 0.1   # biji berlubang satu
+    Severe Insect Damange: 0.2  # biji berlubang lebih dari satu
+    Fungus Damange: 0         # no row (closest: biji bertutul 1/10, sensitivity)
+    Floater: 0
+    Shell: 0
+    Withered: 0
+  j4ckdev_colombia:
+    Negros: 1
+    MarronAVinagre: 0.25
+    PMordidoCortado: 0.2
+    CerezaSeca: 1
+    Inmaduro: 0.2
+    Pergamino: 0.5
+    BrocadoLeve: 0.1
+    BrocadoSevero: 0.2
+    DXHongo: 0
+    Concha: 0
+    Normales: 0
+  himawan_sni: {kopi-gelondong: 1, biji cokelat: 0.25}
+
+# Grade thresholds (SNI 01-2907-2008 Table 2, per 300 g): Mutu 1 <= 11; 2: 12-25; 3: 26-44;
+# 4a: 45-60; 4b: 61-80 (Robusta only); 5: 81-150; 6: 151-225.

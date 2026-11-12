@@ -68,6 +68,15 @@ def main():
         c = Counter(split)
         report.append((ds, len(rows), len(set(groups)), c["train"], c["val"], c["test"]))
 
+        if ds == "gope":
+            # supplement check: beans that carry exactly one original defect label
+            with (OUT / "gope_single_label.csv").open("w", newline="") as fh:
+                w = csv.writer(fh)
+                w.writerow(["crop_id", "group", "fine", "binary", "split"])
+                for r, g, s in zip(rows, groups, split):
+                    if "|" not in r["orig_label"]:
+                        w.writerow([r["crop_id"], g, r["fine"], r["binary"], s])
+
         if ds == "usk_coffee":
             twins = set()
             for p in pairs:

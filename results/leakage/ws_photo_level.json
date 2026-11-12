@@ -1,0 +1,13 @@
+{
+ "ws_source_photos": 406,
+ "ws_photos_in_multiple_splits": 44,
+ "ws_crops_from_photos_in_train_and_test": 1060,
+ "by_split_pattern": {
+  "train": 13271,
+  "valid": 1437,
+  "test": 1511,
+  "test|train|valid": 93,
+  "train|valid": 944,
+  "test|train": 967
+ }
+}

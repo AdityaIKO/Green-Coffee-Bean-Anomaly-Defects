@@ -1,0 +1,52 @@
+% DRAFT, written 2026-11-12 at G3. Numbers from results/leakage/summary.csv, pairs.csv and
+% thresholds.csv (rule in results/leakage/params.txt).
+% check_numbers.py must cover every number here before submission.
+
+\subsection{Leakage in the published splits}
+\label{sec:results-leakage}
+
+We audited all 37,766 bean crops for near-duplicates before training.
+A pair counted as a duplicate only when its perceptual hashes were close and its greyscale and
+high-pass correlations, taken over the eight rotations and flips, were both high
+(Section~\ref{sec:methods-leakage}).
+Hashes alone were not enough.
+On USK-Coffee they flagged thousands of pairs of different beans, because single beans on a plain
+background look alike at low resolution.
+
+Two public splits leak.
+In the Gope set, 22 of the 555 published test beans (4.0\%) have a duplicate in the training split.
+% summary.csv: gope test_crops_with_train_twin=22, published_test_crops=555, pct=3.96
+In WS green\_beans the leak is larger and happens at the photo level.
+The published export places 44 of its 406 source photos (10.8\%) in more than one split.
+These photos hold 1,060 bean crops that appear in both the training and the test split.
+% results/leakage/ws_photo_level.json: ws_photos_in_multiple_splits=44 of 406;
+% ws_crops_from_photos_in_train_and_test=1060 (test|train 967 + test|train|valid 93)
+On top of this, 16 of the 1,511 remaining published test beans (1.1\%) have a near-duplicate in
+training.
+% summary.csv: ws test_crops_with_train_twin=16, published_test_crops=1511, pct=1.06
+The Himawan set shows a smaller leak (8 of 459 test beans, 1.7\%).
+USK-Coffee leaks very little (3 of 1,600 test beans, 0.19\%), and the Thai SCA set and the Colombian
+set show none.
+% summary.csv: usk_coffee test_crops_with_train_twin=3, published_test_crops=1600, pct=0.19
+USK-Coffee does contain beans photographed twice (37 to 65 pairs, by threshold), but almost all
+sit inside the training split.
+% thresholds.csv: usk_coffee texture_ge_0.9=37, texture_ge_0.85=65
+No duplicate crossed from one dataset to another.
+
+Duplicates also expose label noise.
+In Gope, 28 of 230 duplicate pairs carry different labels.
+Most mix sour or brown with broken (11 pairs) or with black (9 pairs).
+Eight pairs link the two Gope projects: the same bean is labelled sour in the defect project and
+normal (2) or peaberry (6) in the normal-bean project.
+Two of the 28 are visually identical images (hash distance 0) with different labels.
+In WS green\_beans, 37 of 167 duplicate pairs disagree on whether the bean is normal or defective,
+and 13 of these sit on opposite sides of the published split.
+% pairs.csv: kind=within-dataset, fine_a != fine_b; exact=1; split_a != split_b
+
+These findings matter for the accuracies reported on these sets.
+A test bean with a twin in training rewards memorisation, and a twin with a different label caps
+the accuracy any model can reach.
+We therefore rebuilt every split so that all beans from one photo, and every duplicate cluster,
+fall on one side only (Section~\ref{sec:methods-splits}).
+For USK-Coffee we also report the published split and a cleaned version of it, so our in-dataset
+numbers can be compared with earlier work.

@@ -311,7 +311,6 @@ usk_test_defect_1908,test/defect/1908.jpg,defect_unspecified,1,test
 usk_test_defect_1909,test/defect/1909.jpg,defect_unspecified,1,test
 usk_test_defect_1910,test/defect/1910.jpg,defect_unspecified,1,test
 usk_test_defect_1911,test/defect/1911.jpg,defect_unspecified,1,test
-usk_test_defect_1912,test/defect/1912.jpg,defect_unspecified,1,test
 usk_test_defect_1913,test/defect/1913.jpg,defect_unspecified,1,test
 usk_test_defect_1914,test/defect/1914.jpg,defect_unspecified,1,test
 usk_test_defect_1915,test/defect/1915.jpg,defect_unspecified,1,test
@@ -1351,7 +1350,6 @@ usk_test_premium_1749,test/premium/1749.jpg,normal,0,test
 usk_test_premium_1750,test/premium/1750.jpg,normal,0,test
 usk_test_premium_1751,test/premium/1751.jpg,normal,0,test
 usk_test_premium_1752,test/premium/1752.jpg,normal,0,test
-usk_test_premium_1753,test/premium/1753.jpg,normal,0,test
 usk_test_premium_1754,test/premium/1754.jpg,normal,0,test
 usk_test_premium_1755,test/premium/1755.jpg,normal,0,test
 usk_test_premium_1756,test/premium/1756.jpg,normal,0,test
@@ -1373,7 +1371,6 @@ usk_test_premium_1771,test/premium/1771.jpg,normal,0,test
 usk_test_premium_1772,test/premium/1772.jpg,normal,0,test
 usk_test_premium_1773,test/premium/1773.jpg,normal,0,test
 usk_test_premium_1774,test/premium/1774.jpg,normal,0,test
-usk_test_premium_1775,test/premium/1775.jpg,normal,0,test
 usk_test_premium_1776,test/premium/1776.jpg,normal,0,test
 usk_test_premium_1777,test/premium/1777.jpg,normal,0,test
 usk_test_premium_1778,test/premium/1778.jpg,normal,0,test
@@ -6491,7 +6488,6 @@ usk_val_defect_1353,val/defect/1353.jpg,defect_unspecified,1,val
 usk_val_defect_1354,val/defect/1354.jpg,defect_unspecified,1,val
 usk_val_defect_1355,val/defect/1355.jpg,defect_unspecified,1,val
 usk_val_defect_1356,val/defect/1356.jpg,defect_unspecified,1,val
-usk_val_defect_1357,val/defect/1357.jpg,defect_unspecified,1,val
 usk_val_defect_1358,val/defect/1358.jpg,defect_unspecified,1,val
 usk_val_defect_1359,val/defect/1359.jpg,defect_unspecified,1,val
 usk_val_defect_136,val/defect/136.jpg,defect_unspecified,1,val
