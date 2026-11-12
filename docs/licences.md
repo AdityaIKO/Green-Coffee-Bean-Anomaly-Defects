@@ -15,7 +15,7 @@ For every dataset we release only code, split files and the label map unless thi
 | himawan_sni | Roboflow Universe, nur-muhammad-himawan/arabica-green-coffee-bean-defect v4 | CC BY 4.0 | Roboflow project metadata | Split files only | Indonesian labels (kopi gelondong, biji cokelat). |
 | j4ckdev_colombia | GitHub J4ckDev/GreenCoffeeBeansDataset (commit dbf38e4) | CC BY-NC-SA 4.0 | LICENSE file and README in the repository | No | Non-commercial, share-alike. Fine for academic experiments. Do not redistribute images in a package under a different licence. |
 | cor_jesu_quality | Roboflow Universe, cor-jesu-college/green-coffee-bean-quality | CC BY 4.0 | Roboflow metadata | Not downloaded | Excluded: every version is tiled, augmented and grayscale. No raw version. |
-| gope_bangladesh | Gope et al. 2025, AIMS Agric. Food | No data statement | Article page | Not used | Skipped by Faiz's decision on 2026-11-12. No email to be sent. |
+| gope_bangladesh | Gope et al. 2025, AIMS Agric. Food | No data statement | Article page | Not used | Skipped by Aditya's decision on 2026-11-12. No email to be sent. |
 
 Uploader-asserted licences on Roboflow are recorded as stated. Where we know the original author is
 different from the uploader (gcb_sca), the original source's terms take priority.

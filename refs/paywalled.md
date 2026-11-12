@@ -1,6 +1,6 @@
 # Paywalled or not-open references
 
-Faiz to fetch through the UGM library. Checked with OpenAlex on 2026-11-12.
+Aditya to fetch through the UGM library. Checked with OpenAlex on 2026-11-12.
 
 | Key | DOI | Title |
 | --- | --- | --- |
