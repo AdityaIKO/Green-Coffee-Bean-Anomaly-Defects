@@ -1,0 +1,7 @@
+dataset,crops,dup_pairs,exact_dup_pairs,crops_in_dup_pairs,dup_pairs_across_published_splits,train_test_dup_pairs,test_crops_with_train_twin,published_test_crops,pct_test_with_train_twin,dup_pairs_with_label_conflict,source_photos_linked,linked_photos_across_splits,cross_dataset_dup_pairs
+gcb_sca,966,4,1,8,0,0,0,98,0.0,0,4,0,0
+gope,5295,230,10,460,67,22,22,555,3.96,28,230,67,0
+himawan_sni,4700,29,0,58,19,8,8,459,1.74,0,10,5,0
+j4ckdev_colombia,582,0,0,0,0,0,0,0,,0,0,0,0
+usk_coffee,8000,3,1,6,1,1,1,1600,0.06,0,3,1,0
+ws_green_beans,18223,167,0,308,55,16,16,1511,1.06,37,51,16,0

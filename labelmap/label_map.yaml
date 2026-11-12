@@ -1,0 +1,76 @@
+# Shared label map for green coffee bean datasets.
+# fine: shared fine-grained class. binary: 0 = normal (incl. peaberry), 1 = defect.
+# A bean with several defect labels takes the one with the highest priority (lowest number).
+
+fine_classes:
+  normal:      {binary: 0, priority: 9, sni_weight: 0}
+  peaberry:    {binary: 0, priority: 8, sni_weight: 0}
+  black:       {binary: 1, priority: 1, sni_weight: 1.0}   # SNI full black = 1, partial black = 1/2 (see sni_map)
+  cherry:      {binary: 1, priority: 2, sni_weight: 1.0}   # SNI kopi gelondong (coffee cherry / dry cherry)
+  sour_brown:  {binary: 1, priority: 3, sni_weight: 0.25}  # SNI biji coklat (brown bean)
+  broken:      {binary: 1, priority: 4, sni_weight: 0.0}   # see sni_map: broken alone has no single SNI weight here
+  other_defect: {binary: 1, priority: 5, sni_weight: null}
+  defect_unspecified: {binary: 1, priority: 6, sni_weight: null}  # lumped "defect"; binary task only
+
+datasets:
+  usk_coffee:
+    tasks: [binary]
+    map: {premium: normal, longberry: normal, peaberry: peaberry, defect: defect_unspecified}
+  gope:   # gope_coffeebean v11 + gope_gpbean v3
+    tasks: [binary, fine]
+    map: {good: normal, peaberry: peaberry, black: black, sour: sour_brown, fade: sour_brown, broken: broken}
+  gcb_sca:
+    tasks: [fine]          # no normal class
+    map:
+      Full Black: black
+      Partial Black: black
+      Full Sour: sour_brown
+      Partial Sour: sour_brown
+      Fade: sour_brown
+      Broken: broken
+      Cut: broken
+      Dry Cherry: cherry
+      Floater: other_defect
+      Fungus Damange: other_defect
+      Husk: other_defect
+      Immature: other_defect
+      Parchment: other_defect
+      Shell: other_defect
+      Severe Insect Damange: other_defect
+      Slight Insect Damage: other_defect
+      Withered: other_defect
+  ws_green_beans:
+    tasks: [binary]
+    map: {Arabica_Specialty: normal, Robusta_Specialty: normal, Defect: defect_unspecified}
+  j4ckdev_colombia:
+    tasks: [binary, fine]
+    map:
+      Normales: normal
+      Negros: black
+      MarronAVinagre: sour_brown
+      PMordidoCortado: broken
+      CerezaSeca: cherry
+      BrocadoLeve: other_defect
+      BrocadoSevero: other_defect
+      Concha: other_defect
+      DXHongo: other_defect
+      Inmaduro: other_defect
+      Pergamino: other_defect
+  himawan_sni:
+    tasks: [fine]          # defect classes only
+    map: {kopi-gelondong: cherry, biji cokelat: sour_brown}
+
+# Held out for RQ4 only (never used for training): amadea_specialty, amadea_premium,
+# amadea_exchange, amadea_below, amadea_off.
+
+# SNI 01-2907-2008 weights used for batch defect values (to be checked against the standard text).
+# Shared fine classes cannot tell full from partial black, so black uses weight 1 (upper bound)
+# and a sensitivity run uses 1/2.
+sni_map:
+  black: 1.0
+  cherry: 1.0
+  sour_brown: 0.25
+  broken: 0.0          # only broken black (1/2) is weighted in the table we use; plain broken is not
+  other_defect: 0.0    # not weighted in the five-row table; flagged as a limitation
+  normal: 0.0
+  peaberry: 0.0

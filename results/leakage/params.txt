@@ -1,0 +1,4 @@
+candidate_phash_max=8
+shape_corr_min=0.9
+texture_corr_min=0.85
+verify=pearson on 64x64 grey and on its high-pass (sigma 2), best of 8 rotations/flips
