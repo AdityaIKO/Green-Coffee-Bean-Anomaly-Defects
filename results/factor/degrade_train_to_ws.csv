@@ -1,0 +1,9 @@
+,,in,in,to_ws,to_ws
+variant,,degrade_train,none,degrade_train,none
+backbone,source,,,,
+dinov2_b14,gope,93.4,95.3,50.0,50.0
+dinov2_b14,j4ckdev_colombia,97.3,97.3,50.0,59.8
+dinov2_b14,usk_coffee,96.4,94.0,63.4,59.1
+resnet50,gope,82.0,93.6,51.5,46.7
+resnet50,j4ckdev_colombia,82.1,96.4,59.4,52.0
+resnet50,usk_coffee,93.2,96.1,56.1,50.6

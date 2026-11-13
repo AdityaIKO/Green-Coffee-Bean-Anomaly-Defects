@@ -1,0 +1,59 @@
+[{"stream_name":"stdout","time":22.660821981,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":25.141286996,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":33.371485832,"data":"loaded gcb_sca: 966 crops, 0.15 GB\n"}
+,{"stream_name":"stdout","time":75.369823206,"data":"loaded gope: 5295 crops, 0.80 GB\n"}
+,{"stream_name":"stdout","time":113.012739408,"data":"loaded himawan_sni: 4700 crops, 0.71 GB\n"}
+,{"stream_name":"stdout","time":117.404549111,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":117.404670568,"data":"data in RAM after 92 s\n"}
+,{"stream_name":"stderr","time":118.132799074,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":125.802715317,"data":"/kaggle/src/script.py:274: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":125.802761085,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":143.154586076,"data":"fine__gope__dinov2_s14__s1 ep1 loss 0.952 val F1 0.2434 (23 s)\n"}
+,{"stream_name":"stdout","time":160.421540664,"data":"fine__gope__dinov2_s14__s1 ep2 loss 0.569 val F1 0.5414 (40 s)\n"}
+,{"stream_name":"stdout","time":178.25110207,"data":"fine__gope__dinov2_s14__s1 ep3 loss 1.093 val F1 0.4826 (58 s)\n"}
+,{"stream_name":"stdout","time":196.901568581,"data":"fine__gope__dinov2_s14__s1 ep4 loss 0.531 val F1 0.4986 (77 s)\n"}
+,{"stream_name":"stdout","time":216.718200137,"data":"fine__gope__dinov2_s14__s1 ep5 loss 1.290 val F1 0.4570 (97 s)\n"}
+,{"stream_name":"stdout","time":229.016321644,"data":"done fine__gope__dinov2_s14__s1 {\"gope\": [0.5579, 0.6735], \"gcb_sca\": [0.4627, 0.5556], \"himawan_sni\": [0.9185, 0.8494], \"j4ckdev_colombia\": [0.134, 0.1939]}\n"}
+,{"stream_name":"stdout","time":233.492761668,"data":"fine__gcb_sca__dinov2_s14__s1 ep1 loss 1.259 val F1 0.3964 (4 s)\n"}
+,{"stream_name":"stdout","time":237.316539634,"data":"fine__gcb_sca__dinov2_s14__s1 ep2 loss 0.652 val F1 0.6204 (8 s)\n"}
+,{"stream_name":"stdout","time":241.090906616,"data":"fine__gcb_sca__dinov2_s14__s1 ep3 loss 0.830 val F1 0.5791 (12 s)\n"}
+,{"stream_name":"stdout","time":244.795642968,"data":"fine__gcb_sca__dinov2_s14__s1 ep4 loss 0.611 val F1 0.6543 (15 s)\n"}
+,{"stream_name":"stdout","time":248.474774099,"data":"fine__gcb_sca__dinov2_s14__s1 ep5 loss 0.554 val F1 0.7153 (19 s)\n"}
+,{"stream_name":"stdout","time":252.117764405,"data":"fine__gcb_sca__dinov2_s14__s1 ep6 loss 0.379 val F1 0.7134 (23 s)\n"}
+,{"stream_name":"stdout","time":255.732777061,"data":"fine__gcb_sca__dinov2_s14__s1 ep7 loss 0.441 val F1 0.6875 (26 s)\n"}
+,{"stream_name":"stdout","time":259.333118107,"data":"fine__gcb_sca__dinov2_s14__s1 ep8 loss 0.251 val F1 0.7609 (30 s)\n"}
+,{"stream_name":"stdout","time":262.913407164,"data":"fine__gcb_sca__dinov2_s14__s1 ep9 loss 0.312 val F1 0.7337 (33 s)\n"}
+,{"stream_name":"stdout","time":266.461020474,"data":"fine__gcb_sca__dinov2_s14__s1 ep10 loss 0.287 val F1 0.7668 (37 s)\n"}
+,{"stream_name":"stdout","time":270.010867687,"data":"fine__gcb_sca__dinov2_s14__s1 ep11 loss 0.118 val F1 0.7663 (40 s)\n"}
+,{"stream_name":"stdout","time":273.556028673,"data":"fine__gcb_sca__dinov2_s14__s1 ep12 loss 0.128 val F1 0.7908 (44 s)\n"}
+,{"stream_name":"stdout","time":277.103364499,"data":"fine__gcb_sca__dinov2_s14__s1 ep13 loss 0.167 val F1 0.8124 (48 s)\n"}
+,{"stream_name":"stdout","time":280.643128728,"data":"fine__gcb_sca__dinov2_s14__s1 ep14 loss 0.175 val F1 0.8079 (51 s)\n"}
+,{"stream_name":"stdout","time":284.188633023,"data":"fine__gcb_sca__dinov2_s14__s1 ep15 loss 0.061 val F1 0.8143 (55 s)\n"}
+,{"stream_name":"stdout","time":301.877950662,"data":"done fine__gcb_sca__dinov2_s14__s1 {\"gope\": [0.1816, 0.1442], \"gcb_sca\": [0.857, 0.8772], \"himawan_sni\": [0.041, 0.0211], \"j4ckdev_colombia\": [0.3647, 0.4223]}\n"}
+,{"stream_name":"stdout","time":320.358351606,"data":"fine__himawan_sni__dinov2_s14__s1 ep1 loss 0.213 val F1 0.9687 (18 s)\n"}
+,{"stream_name":"stdout","time":338.109840015,"data":"fine__himawan_sni__dinov2_s14__s1 ep2 loss 0.000 val F1 0.9806 (36 s)\n"}
+,{"stream_name":"stdout","time":355.797932791,"data":"fine__himawan_sni__dinov2_s14__s1 ep3 loss 0.033 val F1 0.9612 (53 s)\n"}
+,{"stream_name":"stdout","time":373.146354297,"data":"fine__himawan_sni__dinov2_s14__s1 ep4 loss 0.092 val F1 0.9717 (71 s)\n"}
+,{"stream_name":"stdout","time":390.453053097,"data":"fine__himawan_sni__dinov2_s14__s1 ep5 loss 0.027 val F1 0.9657 (88 s)\n"}
+,{"stream_name":"stdout","time":402.766863555,"data":"done fine__himawan_sni__dinov2_s14__s1 {\"gope\": [0.9871, 0.9745], \"gcb_sca\": [0.8732, 0.8333], \"himawan_sni\": [0.9778, 0.9778], \"j4ckdev_colombia\": [0.4848, 0.6806]}\n"}
+,{"stream_name":"stdout","time":405.403228629,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep1 loss 2.049 val F1 0.1600 (2 s)\n"}
+,{"stream_name":"stdout","time":407.475266036,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep2 loss 1.413 val F1 0.3930 (4 s)\n"}
+,{"stream_name":"stdout","time":409.549271599,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep3 loss 1.244 val F1 0.4555 (6 s)\n"}
+,{"stream_name":"stdout","time":411.613957435,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep4 loss 0.729 val F1 0.6968 (8 s)\n"}
+,{"stream_name":"stdout","time":413.696290926,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep5 loss 0.879 val F1 0.5755 (10 s)\n"}
+,{"stream_name":"stdout","time":415.753533246,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep6 loss 0.740 val F1 0.7738 (12 s)\n"}
+,{"stream_name":"stdout","time":417.807662318,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep7 loss 0.492 val F1 0.6916 (15 s)\n"}
+,{"stream_name":"stdout","time":419.873197567,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep8 loss 0.737 val F1 0.7903 (17 s)\n"}
+,{"stream_name":"stdout","time":421.933950881,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep9 loss 0.353 val F1 0.7964 (19 s)\n"}
+,{"stream_name":"stdout","time":424.002393171,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep10 loss 0.661 val F1 0.6842 (21 s)\n"}
+,{"stream_name":"stdout","time":426.052353442,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep11 loss 0.266 val F1 0.7512 (23 s)\n"}
+,{"stream_name":"stdout","time":428.099277812,"data":"fine__j4ckdev_colombia__dinov2_s14__s1 ep12 loss 0.357 val F1 0.7798 (25 s)\n"}
+,{"stream_name":"stdout","time":445.576173773,"data":"done fine__j4ckdev_colombia__dinov2_s14__s1 {\"gope\": [0.054, 0.1875], \"gcb_sca\": [0.1572, 0.299], \"himawan_sni\": [0.0013, 0.0006], \"j4ckdev_colombia\": [0.7713, 0.8881]}\n"}
+,{"stream_name":"stdout","time":445.592189816,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":454.34768592,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":454.347724175,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":454.670322814,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":454.670365205,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":455.630368743,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":456.918248068,"data":"[NbConvertApp] Writing 376090 bytes to __results__.html\n"}
+]

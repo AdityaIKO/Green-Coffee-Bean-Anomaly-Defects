@@ -1,0 +1,94 @@
+{
+ "run": "binary__gope__resnet50__s1__degrade_test",
+ "backbone": "resnet50",
+ "source": "gope",
+ "task": "binary",
+ "seed": 1,
+ "variant": "degrade_test",
+ "eval": {
+  "usk_coffee@clean": {
+   "role": "cross_all",
+   "level": "clean",
+   "n": 8000,
+   "bal_acc": 0.5197,
+   "macro_f1": 0.2539
+  },
+  "usk_coffee@56": {
+   "role": "cross_all",
+   "level": 56,
+   "n": 8000,
+   "bal_acc": 0.5,
+   "macro_f1": 0.2
+  },
+  "usk_coffee@39": {
+   "role": "cross_all",
+   "level": 39,
+   "n": 8000,
+   "bal_acc": 0.5,
+   "macro_f1": 0.2
+  },
+  "usk_coffee@27": {
+   "role": "cross_all",
+   "level": 27,
+   "n": 8000,
+   "bal_acc": 0.5,
+   "macro_f1": 0.2
+  },
+  "gope@clean": {
+   "role": "in_dataset_test",
+   "level": "clean",
+   "n": 758,
+   "bal_acc": 0.9362,
+   "macro_f1": 0.8866
+  },
+  "gope@56": {
+   "role": "in_dataset_test",
+   "level": 56,
+   "n": 758,
+   "bal_acc": 0.782,
+   "macro_f1": 0.6702
+  },
+  "gope@39": {
+   "role": "in_dataset_test",
+   "level": 39,
+   "n": 758,
+   "bal_acc": 0.6254,
+   "macro_f1": 0.5901
+  },
+  "gope@27": {
+   "role": "in_dataset_test",
+   "level": 27,
+   "n": 758,
+   "bal_acc": 0.5121,
+   "macro_f1": 0.5109
+  },
+  "j4ckdev_colombia@clean": {
+   "role": "cross_all",
+   "level": "clean",
+   "n": 582,
+   "bal_acc": 0.578,
+   "macro_f1": 0.5689
+  },
+  "j4ckdev_colombia@56": {
+   "role": "cross_all",
+   "level": 56,
+   "n": 582,
+   "bal_acc": 0.4011,
+   "macro_f1": 0.3984
+  },
+  "j4ckdev_colombia@39": {
+   "role": "cross_all",
+   "level": 39,
+   "n": 582,
+   "bal_acc": 0.3925,
+   "macro_f1": 0.3722
+  },
+  "j4ckdev_colombia@27": {
+   "role": "cross_all",
+   "level": 27,
+   "n": 582,
+   "bal_acc": 0.4223,
+   "macro_f1": 0.3843
+  }
+ }
+}

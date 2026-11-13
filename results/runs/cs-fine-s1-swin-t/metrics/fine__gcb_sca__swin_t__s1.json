@@ -1,0 +1,137 @@
+{
+ "run": "fine__gcb_sca__swin_t__s1",
+ "backbone": "swin_t",
+ "task": "fine",
+ "source": "gcb_sca",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "black",
+  "cherry",
+  "sour_brown",
+  "broken",
+  "other_defect"
+ ],
+ "epochs_run": 14,
+ "best_val_macro_f1": 0.8093,
+ "train_s": 64,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.6678,
+   "loss": 0.9166
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.7279,
+   "loss": 0.6426
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.6556,
+   "loss": 0.5369
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.7393,
+   "loss": 0.4403
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7591,
+   "loss": 0.5578
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7828,
+   "loss": 0.356
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.7534,
+   "loss": 0.1101
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7816,
+   "loss": 0.1807
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.7834,
+   "loss": 0.1533
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.804,
+   "loss": 0.0621
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.8093,
+   "loss": 0.0316
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.778,
+   "loss": 0.0792
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.8003,
+   "loss": 0.1326
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.7851,
+   "loss": 0.0886
+  }
+ ],
+ "lr": 0.0001,
+ "timm_id": "swin_tiny_patch4_window7_224.ms_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 5043,
+   "macro_f1": 0.3515,
+   "bal_acc": 0.3188,
+   "acc": 0.3337,
+   "test_split": {
+    "n": 721,
+    "macro_f1": 0.3332,
+    "bal_acc": 0.3088
+   }
+  },
+  "gcb_sca": {
+   "role": "in_dataset_test",
+   "n": 139,
+   "macro_f1": 0.8888,
+   "bal_acc": 0.9047,
+   "acc": 0.8849
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 4700,
+   "macro_f1": 0.2253,
+   "bal_acc": 0.1406,
+   "acc": 0.1406,
+   "test_split": {
+    "n": 677,
+    "macro_f1": 0.2219,
+    "bal_acc": 0.139
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 387,
+   "macro_f1": 0.3527,
+   "bal_acc": 0.3279,
+   "acc": 0.5142,
+   "test_split": {
+    "n": 56,
+    "macro_f1": 0.3145,
+    "bal_acc": 0.3162
+   }
+  }
+ }
+}
