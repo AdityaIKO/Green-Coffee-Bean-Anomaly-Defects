@@ -1,0 +1,26 @@
+[
+ {
+  "backbone": "resnet50",
+  "task": "binary",
+  "source": "usk_coffee",
+  "seed": 3
+ },
+ {
+  "backbone": "resnet50",
+  "task": "binary",
+  "source": "gope",
+  "seed": 3
+ },
+ {
+  "backbone": "resnet50",
+  "task": "binary",
+  "source": "ws_green_beans",
+  "seed": 3
+ },
+ {
+  "backbone": "resnet50",
+  "task": "binary",
+  "source": "j4ckdev_colombia",
+  "seed": 3
+ }
+]

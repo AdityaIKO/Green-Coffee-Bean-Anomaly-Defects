@@ -1,0 +1,4 @@
+cs-bin-fp32-s2-resnet50
+cs-bin-fp32-s3-resnet50
+cs-bin-fp32-s3-efficientnet-b0
+END

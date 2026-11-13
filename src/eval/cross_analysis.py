@@ -73,7 +73,8 @@ def best_threshold(y, s):
 def load_preds():
     runs = {}
     files = sorted(glob.glob(str(ROOT / "results/runs/*/preds/binary__*.csv.gz")),
-                   key=lambda p: "cs-repredict" in p)  # fp32 re-predictions load last and replace fp16 ones
+                   key=lambda p: 2 if "cs-bin-fp32" in p else 1 if "cs-repredict" in p else 0)
+    # load order: original runs, then fp32 re-predictions, then CNN retrains with fp32 validation (replace both)
     for p in files:
         if "smoke" in p:
             continue
