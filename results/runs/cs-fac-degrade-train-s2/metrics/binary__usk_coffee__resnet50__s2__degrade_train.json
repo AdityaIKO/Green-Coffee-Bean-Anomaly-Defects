@@ -1,0 +1,124 @@
+{
+ "run": "binary__usk_coffee__resnet50__s2__degrade_train",
+ "backbone": "resnet50",
+ "task": "binary",
+ "source": "usk_coffee",
+ "seed": 2,
+ "variant": "degrade_train",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.923,
+ "train_s": 257,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.5598,
+   "loss": 0.2365
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8804,
+   "loss": 0.1973
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.912,
+   "loss": 0.0686
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.916,
+   "loss": 0.0967
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9202,
+   "loss": 0.2676
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8623,
+   "loss": 0.0611
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9213,
+   "loss": 0.1388
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9082,
+   "loss": 0.0614
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.923,
+   "loss": 0.111
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8832,
+   "loss": 0.0754
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9101,
+   "loss": 0.028
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.908,
+   "loss": 0.0596
+  }
+ ],
+ "lr": 0.0002,
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9227,
+   "bal_acc": 0.9153,
+   "acc": 0.9431
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.0908,
+   "bal_acc": 0.5227,
+   "acc": 0.0908,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.0883,
+    "bal_acc": 0.5208
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.536,
+   "bal_acc": 0.5842,
+   "acc": 0.5563,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.4584,
+    "bal_acc": 0.5325
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.823,
+   "bal_acc": 0.8657,
+   "acc": 0.8282,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8041,
+    "bal_acc": 0.8482
+   }
+  }
+ }
+}
