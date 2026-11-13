@@ -3,7 +3,13 @@
 The training kernels predicted under fp16 autocast; for some CNN runs activations overflowed on
 unfamiliar target images and gave NaN logits. Same rows as the original prediction files (source test
 split, every crop of every other binary dataset); same preprocessing; no augmentation; fp32 throughout.
+
+Validation check (author question: could NaN have changed best-checkpoint selection?): for each checkpoint,
+the source val split is predicted in fp16 autocast exactly as during training (torch argmax, NaN rows -> 0)
+and in fp32. Writes val_check.csv: NaN rows in fp16, val macro F1 fp16 / fp32, and the val macro F1
+stored in the run's metrics JSON when that checkpoint was selected.
 """
+import json
 import csv
 import glob
 import gzip
@@ -43,6 +49,19 @@ for ds in BINARY:
                 "split": np.array([r["split"] for r in rows]), "y": np.array([int(r["binary"]) for r in rows])}
 print("data loaded", flush=True)
 os.makedirs("/kaggle/working/preds", exist_ok=True)
+
+
+def macro_f1(y, p):
+    f = []
+    for c in (0, 1):
+        if (y == c).sum() == 0:
+            continue
+        tp = ((p == c) & (y == c)).sum(); fp = ((p == c) & (y != c)).sum(); fn = ((p != c) & (y == c)).sum()
+        f.append(2 * tp / max(2 * tp + fp + fn, 1))
+    return float(np.mean(f))
+
+
+vrows = []
 for ck in ckpts:
     name = os.path.basename(ck)[:-3]
     _, src, bb, _ = name.split("__")
@@ -52,6 +71,27 @@ for ck in ckpts:
     mean = torch.tensor(m.pretrained_cfg["mean"], device=dev).view(1, 3, 1, 1)
     std = torch.tensor(m.pretrained_cfg["std"], device=dev).view(1, 3, 1, 1)
     t0, bad = time.time(), 0
+    # validation check: fp16 autocast (as in training) vs fp32, on the source val split
+    D = DATA[src]
+    va = np.where(D["split"] == "val")[0]
+    p16, p32, nan16 = [], [], 0
+    with torch.no_grad():
+        for i in range(0, len(va), 256):
+            x = D["X"][va[i:i + 256]].to(dev).float().div_(255)
+            x = ((x - mean) / std).contiguous(memory_format=torch.channels_last)
+            with torch.autocast("cuda", dtype=torch.float16):
+                l16 = m(x).float()
+            nan16 += int((~torch.isfinite(l16)).any(1).sum())
+            p16.append(l16.argmax(1).cpu())
+            p32.append(m(x).float().argmax(1).cpu())
+    yv = D["y"][va]
+    mj = glob.glob(f"/kaggle/input/**/metrics/{name}.json", recursive=True)
+    stored = json.load(open(mj[0]))["best_val_macro_f1"] if mj else None
+    vrows.append({"run": name, "n_val": len(va), "val_nan_rows_fp16": nan16,
+                  "val_macro_f1_fp16": round(macro_f1(yv, torch.cat(p16).numpy()), 4),
+                  "val_macro_f1_fp32": round(macro_f1(yv, torch.cat(p32).numpy()), 4),
+                  "stored_best_val_macro_f1": stored})
+    print("val check", vrows[-1], flush=True)
     with gzip.open(f"/kaggle/working/preds/{name}.csv.gz", "wt", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["crop_id", "dataset", "split", "y", "logit_0", "logit_1"])
@@ -68,4 +108,8 @@ for ck in ckpts:
             for i, row in zip(idx, lg):
                 w.writerow([D["ids"][i], ds, D["split"][i], int(D["y"][i]), f"{row[0]:.4f}", f"{row[1]:.4f}"])
     print(name, f"{time.time() - t0:.0f} s, non-finite rows: {bad}", flush=True)
+with open("/kaggle/working/preds/val_check.csv", "w", newline="") as f:
+    w = csv.DictWriter(f, fieldnames=list(vrows[0]))
+    w.writeheader()
+    w.writerows(vrows)
 print("ALL DONE", flush=True)

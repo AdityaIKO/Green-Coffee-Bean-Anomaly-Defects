@@ -1,0 +1,4 @@
+backbone,project_auroc_cv,n,n_gpbean
+dinov2_s14,0.9873,5279,244
+dinov2_b14,0.9839,5279,244
+clip_b16,0.9772,5279,244

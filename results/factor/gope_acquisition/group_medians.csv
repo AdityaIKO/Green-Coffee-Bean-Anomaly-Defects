@@ -1,0 +1,7 @@
+group,brightness,saturation,r,g,b,sharpness_laplace_var,noise_hp_mad,box_px,aspect,jpeg_q
+gope_coffeebean,120.71,78.99,146.07,122.84,94.28,49.49,1.01,416.0,1.04,75.0
+gope_gpbean,125.17,64.31,142.3,128.41,105.33,29.8,0.74,384.0,1.06,75.0
+j4ckdev_colombia_defect,70.65,89.69,83.41,74.51,53.19,36.59,0.82,149.0,1.19,
+j4ckdev_colombia_normal,71.26,70.29,80.48,74.82,58.58,6.39,0.43,136.0,1.03,
+usk_coffee_defect,116.56,121.55,149.29,122.53,77.68,131.28,2.08,148.0,0.73,
+usk_coffee_normal,116.78,108.65,143.17,123.4,83.64,128.9,2.0,160.0,0.66,
