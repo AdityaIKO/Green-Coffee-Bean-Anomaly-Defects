@@ -1,0 +1,5 @@
+fetch:cs-fac-bgonly-rest
+cs-fac-degrade-train
+cs-fine-s1-swin-t
+cs-fine-s1-dinov2-s14
+END

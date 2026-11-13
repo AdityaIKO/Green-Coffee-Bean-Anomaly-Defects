@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":21.245510784,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":23.714033614999998,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":24.583580268,"data":"loaded gope: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":25.310846871,"data":"loaded j4ckdev_colombia: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":26.058892932,"data":"loaded usk_coffee: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":26.809736661,"data":"loaded ws_green_beans: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":26.809779664,"data":"data in RAM after 3 s\n"}
+,{"stream_name":"stderr","time":27.56937546,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":36.082068906,"data":"/kaggle/src/script.py:274: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":36.082113036,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":36.520353527,"data":"binary__gope__dinov2_s14__s1__degrade_train ep1 loss 0.986 val F1 0.6207 (6 s)\n"}
+,{"stream_name":"stdout","time":37.806645192,"data":"done binary__gope__dinov2_s14__s1__degrade_train {\"usk_coffee\": [0.3596, 0.4131], \"gope\": [0.5287, 0.3594], \"ws_green_beans\": [0.4972, 0.4986], \"j4ckdev_colombia\": [0.3109, 0.4923]}\n"}
+,{"stream_name":"stdout","time":37.820666267,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":46.087254809,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":46.087286582,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":46.379403107,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":46.379432097,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":47.21337714,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":48.467310553,"data":"[NbConvertApp] Writing 374662 bytes to __results__.html\n"}
+]

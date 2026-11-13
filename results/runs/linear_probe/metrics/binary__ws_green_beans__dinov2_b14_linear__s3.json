@@ -1,0 +1,58 @@
+{
+ "run": "binary__ws_green_beans__dinov2_b14_linear__s3",
+ "backbone": "dinov2_b14_linear",
+ "task": "binary",
+ "source": "ws_green_beans",
+ "seed": 3,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "best_val_macro_f1": 0.7793,
+ "C": 1.0,
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.3514,
+   "bal_acc": 0.5453,
+   "acc": 0.3581,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.3345,
+    "bal_acc": 0.5383
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.5717,
+   "bal_acc": 0.7765,
+   "acc": 0.797,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.5854,
+    "bal_acc": 0.817
+   }
+  },
+  "ws_green_beans": {
+   "role": "in_dataset_test",
+   "n": 2606,
+   "macro_f1": 0.7481,
+   "bal_acc": 0.7434,
+   "acc": 0.8058
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.4712,
+   "bal_acc": 0.5268,
+   "acc": 0.6735,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.5206,
+    "bal_acc": 0.5536
+   }
+  }
+ }
+}

@@ -1,0 +1,98 @@
+{
+ "run": "binary__j4ckdev_colombia__dinov2_s14__s3",
+ "backbone": "dinov2_s14",
+ "task": "binary",
+ "source": "j4ckdev_colombia",
+ "seed": 3,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 7,
+ "best_val_macro_f1": 0.9735,
+ "train_s": 13,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9343,
+   "loss": 0.2787
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8726,
+   "loss": 0.2406
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9478,
+   "loss": 0.1893
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9735,
+   "loss": 0.1976
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9606,
+   "loss": 0.1047
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9606,
+   "loss": 0.1011
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9735,
+   "loss": 0.0415
+  }
+ ],
+ "lr": 5e-05,
+ "timm_id": "vit_small_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.2553,
+   "bal_acc": 0.5206,
+   "acc": 0.2871,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.2377,
+    "bal_acc": 0.5087
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.4878,
+   "bal_acc": 0.5,
+   "acc": 0.9524,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.4875,
+    "bal_acc": 0.5
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.3888,
+   "bal_acc": 0.5561,
+   "acc": 0.3942,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.3687,
+    "bal_acc": 0.5397
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.9867,
+   "bal_acc": 0.9911,
+   "acc": 0.9881
+  }
+ }
+}

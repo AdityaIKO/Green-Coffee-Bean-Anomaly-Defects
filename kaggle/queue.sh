@@ -13,5 +13,5 @@ while true; do
   [[ "$line" == \#* ]] && continue
   if [[ $DEADLINE -gt 0 && $(date +%s) -gt $DEADLINE ]]; then echo "$(date +%H:%M) past push deadline, skipping $line"; continue; fi
   echo "=== $(date +%H:%M) $line"
-  bash kaggle/run_kernel.sh "$line"
+  if [[ "$line" == fetch:* ]]; then bash kaggle/fetch_kernel.sh "${line#fetch:}"; else bash kaggle/run_kernel.sh "$line"; fi
 done

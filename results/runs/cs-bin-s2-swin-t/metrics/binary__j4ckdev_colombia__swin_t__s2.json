@@ -1,0 +1,123 @@
+{
+ "run": "binary__j4ckdev_colombia__swin_t__s2",
+ "backbone": "swin_t",
+ "task": "binary",
+ "source": "j4ckdev_colombia",
+ "seed": 2,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.9866,
+ "train_s": 30,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9205,
+   "loss": 0.1572
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8505,
+   "loss": 0.0575
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8987,
+   "loss": 0.359
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9478,
+   "loss": 0.0429
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9478,
+   "loss": 0.0916
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9592,
+   "loss": 0.1466
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9332,
+   "loss": 0.0078
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9606,
+   "loss": 0.0125
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9866,
+   "loss": 0.0023
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9735,
+   "loss": 0.0035
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9735,
+   "loss": 0.0089
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9866,
+   "loss": 0.0013
+  }
+ ],
+ "lr": 0.0001,
+ "timm_id": "swin_tiny_patch4_window7_224.ms_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.4509,
+   "bal_acc": 0.6269,
+   "acc": 0.4516,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.4463,
+    "bal_acc": 0.6223
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.617,
+   "bal_acc": 0.5802,
+   "acc": 0.9543,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.6098,
+    "bal_acc": 0.5769
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.4012,
+   "bal_acc": 0.5678,
+   "acc": 0.406,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.3789,
+    "bal_acc": 0.5499
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.9865,
+   "bal_acc": 0.9821,
+   "acc": 0.9881
+  }
+ }
+}

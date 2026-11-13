@@ -1,0 +1,7 @@
+fetch:cs-fac-masked-rest
+cs-repredict-cnn
+cs-fac-degrade-test
+cs-fine-s1-dinov2-b14
+cs-fine-s1-resnet50
+cs-fine-s1-efficientnet-b0
+END

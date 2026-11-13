@@ -1,0 +1,139 @@
+{
+ "run": "binary__gope__resnet50__s1__bgonly",
+ "backbone": "resnet50",
+ "task": "binary",
+ "source": "gope",
+ "seed": 1,
+ "variant": "bgonly",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 15,
+ "best_val_macro_f1": 0.6292,
+ "train_s": 208,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.5427,
+   "loss": 0.7727
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.5714,
+   "loss": 0.4501
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.5295,
+   "loss": 0.3452
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.5745,
+   "loss": 0.4786
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.577,
+   "loss": 0.5013
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.5135,
+   "loss": 0.3906
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.5884,
+   "loss": 0.2733
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.5668,
+   "loss": 0.4595
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.6114,
+   "loss": 0.2957
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.6012,
+   "loss": 0.2729
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.583,
+   "loss": 0.4358
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.6292,
+   "loss": 0.4257
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.6166,
+   "loss": 0.3208
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.6142,
+   "loss": 0.3816
+  },
+  {
+   "epoch": 15,
+   "val_macro_f1": 0.6103,
+   "loss": 0.4033
+  }
+ ],
+ "lr": 0.0002,
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.2,
+   "bal_acc": 0.5,
+   "acc": 0.25,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.1996,
+    "bal_acc": 0.5
+   }
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.6248,
+   "bal_acc": 0.8177,
+   "acc": 0.8483
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.2229,
+   "bal_acc": 0.5014,
+   "acc": 0.2751,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.2204,
+    "bal_acc": 0.5021
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.3994,
+   "bal_acc": 0.5,
+   "acc": 0.6649,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.4,
+    "bal_acc": 0.5
+   }
+  }
+ }
+}

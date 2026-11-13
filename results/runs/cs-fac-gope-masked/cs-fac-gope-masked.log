@@ -1,0 +1,41 @@
+[{"stream_name":"stdout","time":20.545704328,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":23.357062545,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":67.63533342,"data":"loaded gope: 5295 crops, 0.80 GB\n"}
+,{"stream_name":"stdout","time":72.622732097,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":138.327411804,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":259.981132669,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":259.981323833,"data":"data in RAM after 237 s\n"}
+,{"stream_name":"stdout","time":436.712332856,"data":"masked applied to all crops in 177 s\n"}
+,{"stream_name":"stderr","time":437.30924361,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":462.135604498,"data":"binary__gope__resnet50__s1__masked ep1 loss 0.112 val F1 0.7530 (23 s)\n"}
+,{"stream_name":"stdout","time":475.07017381000003,"data":"binary__gope__resnet50__s1__masked ep2 loss 0.055 val F1 0.8475 (36 s)\n"}
+,{"stream_name":"stdout","time":488.16407906,"data":"binary__gope__resnet50__s1__masked ep3 loss 0.076 val F1 0.7079 (49 s)\n"}
+,{"stream_name":"stdout","time":501.407869157,"data":"binary__gope__resnet50__s1__masked ep4 loss 0.066 val F1 0.8318 (62 s)\n"}
+,{"stream_name":"stdout","time":514.921138218,"data":"binary__gope__resnet50__s1__masked ep5 loss 0.134 val F1 0.7886 (76 s)\n"}
+,{"stream_name":"stdout","time":555.109899458,"data":"done binary__gope__resnet50__s1__masked {\"usk_coffee\": [0.2249, 0.5102], \"gope\": [0.8224, 0.9016], \"ws_green_beans\": [0.2267, 0.5048], \"j4ckdev_colombia\": [0.5972, 0.5984]}\n"}
+,{"stream_name":"stderr","time":559.922819723,"data":"/kaggle/src/script.py:274: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":559.922882215,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":613.89553808,"data":"binary__gope__dinov2_b14__s1__masked ep1 loss 0.059 val F1 0.8109 (55 s)\n"}
+,{"stream_name":"stdout","time":667.194849128,"data":"binary__gope__dinov2_b14__s1__masked ep2 loss 0.044 val F1 0.7946 (108 s)\n"}
+,{"stream_name":"stdout","time":719.583788634,"data":"binary__gope__dinov2_b14__s1__masked ep3 loss 0.086 val F1 0.8552 (160 s)\n"}
+,{"stream_name":"stdout","time":770.971584706,"data":"binary__gope__dinov2_b14__s1__masked ep4 loss 0.163 val F1 0.8566 (212 s)\n"}
+,{"stream_name":"stdout","time":822.149168778,"data":"binary__gope__dinov2_b14__s1__masked ep5 loss 0.154 val F1 0.8000 (263 s)\n"}
+,{"stream_name":"stdout","time":873.132171487,"data":"binary__gope__dinov2_b14__s1__masked ep6 loss 0.206 val F1 0.7602 (314 s)\n"}
+,{"stream_name":"stdout","time":924.050448148,"data":"binary__gope__dinov2_b14__s1__masked ep7 loss 0.025 val F1 0.8673 (365 s)\n"}
+,{"stream_name":"stdout","time":974.874388812,"data":"binary__gope__dinov2_b14__s1__masked ep8 loss 0.068 val F1 0.8940 (416 s)\n"}
+,{"stream_name":"stdout","time":1025.496232389,"data":"binary__gope__dinov2_b14__s1__masked ep9 loss 0.027 val F1 0.9022 (466 s)\n"}
+,{"stream_name":"stdout","time":1075.806483109,"data":"binary__gope__dinov2_b14__s1__masked ep10 loss 0.004 val F1 0.8944 (517 s)\n"}
+,{"stream_name":"stdout","time":1126.12534631,"data":"binary__gope__dinov2_b14__s1__masked ep11 loss 0.156 val F1 0.9283 (567 s)\n"}
+,{"stream_name":"stdout","time":1175.655227186,"data":"binary__gope__dinov2_b14__s1__masked ep12 loss 0.024 val F1 0.8843 (616 s)\n"}
+,{"stream_name":"stdout","time":1225.203071358,"data":"binary__gope__dinov2_b14__s1__masked ep13 loss 0.003 val F1 0.9324 (666 s)\n"}
+,{"stream_name":"stdout","time":1274.520945312,"data":"binary__gope__dinov2_b14__s1__masked ep14 loss 0.040 val F1 0.9340 (715 s)\n"}
+,{"stream_name":"stdout","time":1323.891012792,"data":"binary__gope__dinov2_b14__s1__masked ep15 loss 0.022 val F1 0.9340 (765 s)\n"}
+,{"stream_name":"stdout","time":1440.850749834,"data":"done binary__gope__dinov2_b14__s1__masked {\"usk_coffee\": [0.2744, 0.5349], \"gope\": [0.9105, 0.9896], \"ws_green_beans\": [0.2127, 0.5002], \"j4ckdev_colombia\": [0.534, 0.5627]}\n"}
+,{"stream_name":"stdout","time":1440.889387717,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":1449.982394721,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1449.982442574,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1450.272512596,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1450.272550565,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1451.132412739,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1452.26183258,"data":"[NbConvertApp] Writing 375128 bytes to __results__.html\n"}
+]

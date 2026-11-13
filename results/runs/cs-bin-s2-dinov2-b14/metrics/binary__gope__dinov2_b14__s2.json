@@ -1,0 +1,138 @@
+{
+ "run": "binary__gope__dinov2_b14__s2",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "gope",
+ "seed": 2,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 15,
+ "best_val_macro_f1": 0.9432,
+ "train_s": 696,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.7874,
+   "loss": 0.2263
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.7992,
+   "loss": 0.1018
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8744,
+   "loss": 0.1789
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.5614,
+   "loss": 0.3114
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.8767,
+   "loss": 0.102
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8866,
+   "loss": 0.1641
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.8554,
+   "loss": 0.1219
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7765,
+   "loss": 0.0463
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.8992,
+   "loss": 0.189
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8891,
+   "loss": 0.0056
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9132,
+   "loss": 0.0408
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.929,
+   "loss": 0.0162
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9307,
+   "loss": 0.025
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.9432,
+   "loss": 0.0216
+  },
+  {
+   "epoch": 15,
+   "val_macro_f1": 0.9432,
+   "loss": 0.0169
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.2117,
+   "bal_acc": 0.5052,
+   "acc": 0.2579,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.2112,
+    "bal_acc": 0.5052
+   }
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.8992,
+   "bal_acc": 0.9504,
+   "acc": 0.9789
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.2125,
+   "bal_acc": 0.5001,
+   "acc": 0.2695,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.2117,
+    "bal_acc": 0.5
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.4102,
+   "bal_acc": 0.4974,
+   "acc": 0.6564,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.3913,
+    "bal_acc": 0.4821
+   }
+  }
+ }
+}

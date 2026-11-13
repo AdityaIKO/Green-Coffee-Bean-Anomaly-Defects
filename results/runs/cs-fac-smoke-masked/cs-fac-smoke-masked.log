@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":21.053812712,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":23.554994055999998,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":25.690250499,"data":"loaded gope: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":27.882754268,"data":"loaded j4ckdev_colombia: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":29.890937523,"data":"loaded usk_coffee: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":31.845849689,"data":"loaded ws_green_beans: 224 crops, 0.03 GB\n"}
+,{"stream_name":"stdout","time":31.845894999,"data":"data in RAM after 8 s\n"}
+,{"stream_name":"stdout","time":37.98006017,"data":"masked applied to all crops in 6 s\n"}
+,{"stream_name":"stderr","time":38.637100518,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":49.943498574,"data":"binary__gope__resnet50__s1__masked ep1 loss 0.512 val F1 1.0000 (8 s)\n"}
+,{"stream_name":"stdout","time":52.872376379,"data":"done binary__gope__resnet50__s1__masked {\"usk_coffee\": [0.4827, 0.5], \"gope\": [1.0, 1.0], \"ws_green_beans\": [0.145, 0.5], \"j4ckdev_colombia\": [0.4667, 0.5]}\n"}
+,{"stream_name":"stdout","time":52.893613625,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":61.363308543,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":61.363337864,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":61.649474904,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":61.649501477,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":62.468526225,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":63.622794067,"data":"[NbConvertApp] Writing 374653 bytes to __results__.html\n"}
+]
