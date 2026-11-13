@@ -1,0 +1,104 @@
+{
+ "run": "fine__himawan_sni__dinov2_s14__s2",
+ "backbone": "dinov2_s14",
+ "task": "fine",
+ "source": "himawan_sni",
+ "seed": 2,
+ "variant": "none",
+ "classes": [
+  "cherry",
+  "sour_brown"
+ ],
+ "epochs_run": 8,
+ "best_val_macro_f1": 0.9762,
+ "train_s": 131,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9462,
+   "loss": 0.0221
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9687,
+   "loss": 0.0186
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9627,
+   "loss": 0.089
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9732,
+   "loss": 0.0218
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9762,
+   "loss": 0.003
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9717,
+   "loss": 0.0164
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9717,
+   "loss": 0.0139
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9717,
+   "loss": 0.0114
+  }
+ ],
+ "lr": 5e-05,
+ "timm_id": "vit_small_patch14_dinov2.lvd142m",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 3766,
+   "macro_f1": 0.9794,
+   "bal_acc": 0.9596,
+   "acc": 0.9596,
+   "test_split": {
+    "n": 538,
+    "macro_f1": 0.9791,
+    "bal_acc": 0.9591
+   }
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 213,
+   "macro_f1": 0.9205,
+   "bal_acc": 0.895,
+   "acc": 0.9437,
+   "test_split": {
+    "n": 31,
+    "macro_f1": 0.956,
+    "bal_acc": 0.9375
+   }
+  },
+  "himawan_sni": {
+   "role": "in_dataset_test",
+   "n": 677,
+   "macro_f1": 0.9823,
+   "bal_acc": 0.9823,
+   "acc": 0.9823
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 45,
+   "macro_f1": 0.3056,
+   "bal_acc": 0.5694,
+   "acc": 0.3111,
+   "test_split": {
+    "n": 6,
+    "macro_f1": 0.3333,
+    "bal_acc": 0.6
+   }
+  }
+ }
+}
