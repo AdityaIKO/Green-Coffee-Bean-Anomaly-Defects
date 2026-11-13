@@ -1,0 +1,138 @@
+{
+ "run": "fine__j4ckdev_colombia__swin_t__s2",
+ "backbone": "swin_t",
+ "task": "fine",
+ "source": "j4ckdev_colombia",
+ "seed": 2,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "black",
+  "cherry",
+  "sour_brown",
+  "broken",
+  "other_defect"
+ ],
+ "epochs_run": 14,
+ "best_val_macro_f1": 0.9277,
+ "train_s": 39,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.5815,
+   "loss": 0.7754
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.7309,
+   "loss": 0.7782
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.6602,
+   "loss": 1.8509
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.5209,
+   "loss": 0.5869
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7941,
+   "loss": 1.2034
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8868,
+   "loss": 0.1545
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.7769,
+   "loss": 0.3169
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9009,
+   "loss": 0.1214
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.8724,
+   "loss": 0.2141
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8891,
+   "loss": 0.1056
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9277,
+   "loss": 0.0989
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9193,
+   "loss": 0.0152
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9193,
+   "loss": 0.0672
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.9193,
+   "loss": 0.0674
+  }
+ ],
+ "lr": 0.0001,
+ "timm_id": "swin_tiny_patch4_window7_224.ms_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 5175,
+   "macro_f1": 0.1611,
+   "bal_acc": 0.1915,
+   "acc": 0.1281,
+   "test_split": {
+    "n": 740,
+    "macro_f1": 0.1482,
+    "bal_acc": 0.1666
+   }
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 966,
+   "macro_f1": 0.364,
+   "bal_acc": 0.405,
+   "acc": 0.4979,
+   "test_split": {
+    "n": 139,
+    "macro_f1": 0.459,
+    "bal_acc": 0.5271
+   }
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 4700,
+   "macro_f1": 0.4084,
+   "bal_acc": 0.2743,
+   "acc": 0.2743,
+   "test_split": {
+    "n": 677,
+    "macro_f1": 0.3809,
+    "bal_acc": 0.2527
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.9446,
+   "bal_acc": 0.9778,
+   "acc": 0.9524
+  }
+ }
+}
