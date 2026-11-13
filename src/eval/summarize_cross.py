@@ -19,7 +19,7 @@ ORDER = ["resnet50", "efficientnet_b0", "swin_t", "dinov2_s14", "dinov2_b14",
 
 
 def main(task, seed=None):
-    runs = [json.load(open(p)) for p in ROOT.glob("results/runs/*/metrics/*.json") if "smoke" not in p.parts[-3]]
+    runs = [json.load(open(p)) for p in ROOT.glob("results/runs/*/metrics/*.json") if "smoke" not in p.parts[-3] and not p.name.startswith("._")]
     runs = [r for r in runs if r["task"] == task and (seed is None or r["seed"] == int(seed))]
     out = ROOT / "results/cross"
     out.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,61 @@
+{
+ "run": "fine__gope__clip_b16_linear__s1",
+ "backbone": "clip_b16_linear",
+ "task": "fine",
+ "source": "gope",
+ "seed": 1,
+ "classes": [
+  "normal",
+  "peaberry",
+  "black",
+  "sour_brown",
+  "broken"
+ ],
+ "best_val_macro_f1": 0.6889,
+ "C": 1000.0,
+ "eval": {
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.6818,
+   "bal_acc": 0.7468,
+   "acc": 0.8668
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 393,
+   "macro_f1": 0.3614,
+   "bal_acc": 0.3999,
+   "acc": 0.3868,
+   "test_split": {
+    "n": 57,
+    "macro_f1": 0.3986,
+    "bal_acc": 0.4406
+   }
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 2350,
+   "macro_f1": 0.9148,
+   "bal_acc": 0.843,
+   "acc": 0.843,
+   "test_split": {
+    "n": 339,
+    "macro_f1": 0.9423,
+    "bal_acc": 0.8909
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 367,
+   "macro_f1": 0.3018,
+   "bal_acc": 0.2643,
+   "acc": 0.2507,
+   "test_split": {
+    "n": 53,
+    "macro_f1": 0.3631,
+    "bal_acc": 0.3214
+   }
+  }
+ }
+}

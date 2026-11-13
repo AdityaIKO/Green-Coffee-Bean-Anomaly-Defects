@@ -39,6 +39,30 @@ dinov2_b14: balanced accuracy (%), rows = train, columns = test (diagonal = in-d
 | GCB | 24.3 | 40.7 | 85.5 | 14.6 |
 | Himawan | 92.9 | 61.6 | 89.5 | 98.3 |
 
+dinov2_s14_linear: balanced accuracy (%), rows = train, columns = test (diagonal = in-dataset test split)
+| train \ test | Gope | j4ck | GCB | Himawan |
+| --- | --- | --- | --- | --- |
+| Gope | 81.6 | 31.5 | 48.4 | 69.7 |
+| j4ck | 30.6 | 89.9 | 44.6 | 10.8 |
+| GCB | 33.5 | 37.9 | 80.9 | 14.1 |
+| Himawan | 37.6 | 50.0 | 66.7 | 98.2 |
+
+dinov2_b14_linear: balanced accuracy (%), rows = train, columns = test (diagonal = in-dataset test split)
+| train \ test | Gope | j4ck | GCB | Himawan |
+| --- | --- | --- | --- | --- |
+| Gope | 77.1 | 27.8 | 54.7 | 17.2 |
+| j4ck | 30.8 | 95.0 | 39.8 | 1.0 |
+| GCB | 43.0 | 47.4 | 79.3 | 45.5 |
+| Himawan | 27.4 | 62.5 | 86.5 | 97.9 |
+
+clip_b16_linear: balanced accuracy (%), rows = train, columns = test (diagonal = in-dataset test split)
+| train \ test | Gope | j4ck | GCB | Himawan |
+| --- | --- | --- | --- | --- |
+| Gope | 74.7 | 26.4 | 40.0 | 84.3 |
+| j4ck | 29.7 | 86.6 | 37.3 | 7.5 |
+| GCB | 11.4 | 42.7 | 79.9 | 27.3 |
+| Himawan | 98.8 | 84.7 | 92.6 | 97.6 |
+
 Mean over sources: in-dataset vs cross-dataset (%)
 | Backbone | In-dataset bal. acc | Cross bal. acc | Drop (points) | In-dataset macro F1 | Cross macro F1 | Drop (points) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -47,3 +71,6 @@ Mean over sources: in-dataset vs cross-dataset (%)
 | swin_t | 87.8 | 53.3 | 34.4 | 84.9 | 53.2 | 31.7 |
 | dinov2_s14 | 80.8 | 37.7 | 43.1 | 75.1 | 34.8 | 40.2 |
 | dinov2_b14 | 83.1 | 44.7 | 38.5 | 78.0 | 43.6 | 34.4 |
+| dinov2_s14_linear | 87.7 | 39.6 | 48.0 | 83.6 | 36.5 | 47.1 |
+| dinov2_b14_linear | 87.3 | 40.3 | 47.1 | 85.4 | 36.5 | 48.9 |
+| clip_b16_linear | 84.7 | 48.6 | 36.1 | 82.4 | 47.9 | 34.5 |

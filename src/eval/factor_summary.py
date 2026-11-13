@@ -21,7 +21,7 @@ BBS = ["resnet50", "dinov2_b14"]
 
 def metrics(pattern):
     for p in sorted(glob.glob(str(ROOT / "results/runs" / pattern / "metrics/*.json"))):
-        if "smoke" in p:
+        if "smoke" in p or pathlib.Path(p).name.startswith("._"):
             continue
         yield json.load(open(p))
 
