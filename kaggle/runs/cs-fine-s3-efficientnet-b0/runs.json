@@ -1,0 +1,26 @@
+[
+ {
+  "backbone": "efficientnet_b0",
+  "task": "fine",
+  "source": "gope",
+  "seed": 3
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "fine",
+  "source": "gcb_sca",
+  "seed": 3
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "fine",
+  "source": "himawan_sni",
+  "seed": 3
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "fine",
+  "source": "j4ckdev_colombia",
+  "seed": 3
+ }
+]

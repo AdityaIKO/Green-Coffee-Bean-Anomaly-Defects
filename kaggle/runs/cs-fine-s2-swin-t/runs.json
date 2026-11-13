@@ -1,0 +1,26 @@
+[
+ {
+  "backbone": "swin_t",
+  "task": "fine",
+  "source": "gope",
+  "seed": 2
+ },
+ {
+  "backbone": "swin_t",
+  "task": "fine",
+  "source": "gcb_sca",
+  "seed": 2
+ },
+ {
+  "backbone": "swin_t",
+  "task": "fine",
+  "source": "himawan_sni",
+  "seed": 2
+ },
+ {
+  "backbone": "swin_t",
+  "task": "fine",
+  "source": "j4ckdev_colombia",
+  "seed": 2
+ }
+]
