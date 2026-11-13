@@ -1,0 +1,15 @@
+[{"stream_name":"stdout","time":191.690654251,"data":"37766 crops in RAM in 148 s\n"}
+,{"stream_name":"stderr","time":191.844801964,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":196.554899442,"data":"/usr/local/lib/python3.13/dist-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).\n"}
+,{"stream_name":"stderr","time":196.554944911,"data":"  warnings.warn(\n"}
+,{"stream_name":"stdout","time":256.67036763,"data":"dinov2_s14: (37766, 384) in 53 s\n"}
+,{"stream_name":"stdout","time":417.708718718,"data":"dinov2_b14: (37766, 768) in 161 s\n"}
+,{"stream_name":"stdout","time":538.689157103,"data":"clip_b16: (37766, 512) in 121 s\n"}
+,{"stream_name":"stdout","time":538.990119291,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":547.868606779,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":547.868636118,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":548.129202948,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":548.129233843,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":548.931013201,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":549.999045262,"data":"[NbConvertApp] Writing 292338 bytes to __results__.html\n"}
+]

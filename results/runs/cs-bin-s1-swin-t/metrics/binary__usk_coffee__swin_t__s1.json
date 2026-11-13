@@ -1,0 +1,128 @@
+{
+ "run": "binary__usk_coffee__swin_t__s1",
+ "backbone": "swin_t",
+ "task": "binary",
+ "source": "usk_coffee",
+ "seed": 1,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 13,
+ "best_val_macro_f1": 0.963,
+ "train_s": 486,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8909,
+   "loss": 0.0802
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8775,
+   "loss": 0.2069
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8908,
+   "loss": 0.4699
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9347,
+   "loss": 0.1483
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.8667,
+   "loss": 0.1538
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9512,
+   "loss": 0.0113
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9593,
+   "loss": 0.0045
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9608,
+   "loss": 0.0081
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9599,
+   "loss": 0.0135
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.963,
+   "loss": 0.0049
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9613,
+   "loss": 0.1319
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9627,
+   "loss": 0.0048
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9624,
+   "loss": 0.0049
+  }
+ ],
+ "lr": 0.0001,
+ "timm_id": "swin_tiny_patch4_window7_224.ms_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9607,
+   "bal_acc": 0.9661,
+   "acc": 0.9703
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.6329,
+   "bal_acc": 0.9021,
+   "acc": 0.8351,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.6254,
+    "bal_acc": 0.9064
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.4278,
+   "bal_acc": 0.5247,
+   "acc": 0.4285,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.4717,
+    "bal_acc": 0.5433
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.8793,
+   "bal_acc": 0.9134,
+   "acc": 0.8849,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8871,
+    "bal_acc": 0.9196
+   }
+  }
+ }
+}

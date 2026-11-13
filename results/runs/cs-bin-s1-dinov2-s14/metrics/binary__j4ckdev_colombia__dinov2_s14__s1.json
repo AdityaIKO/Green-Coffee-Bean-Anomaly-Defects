@@ -1,0 +1,123 @@
+{
+ "run": "binary__j4ckdev_colombia__dinov2_s14__s1",
+ "backbone": "dinov2_s14",
+ "task": "binary",
+ "source": "j4ckdev_colombia",
+ "seed": 1,
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.9735,
+ "train_s": 25,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.5874,
+   "loss": 0.1665
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9009,
+   "loss": 0.1525
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.916,
+   "loss": 0.1359
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9352,
+   "loss": 0.0686
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9461,
+   "loss": 0.0853
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9478,
+   "loss": 0.0138
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9731,
+   "loss": 0.078
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9599,
+   "loss": 0.0756
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9735,
+   "loss": 0.0046
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9307,
+   "loss": 0.028
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9352,
+   "loss": 0.0037
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9606,
+   "loss": 0.057
+  }
+ ],
+ "lr": 5e-05,
+ "timm_id": "vit_small_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.3407,
+   "bal_acc": 0.5538,
+   "acc": 0.3515,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.3348,
+    "bal_acc": 0.5559
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.4878,
+   "bal_acc": 0.5,
+   "acc": 0.9524,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.4875,
+    "bal_acc": 0.5
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.3089,
+   "bal_acc": 0.4996,
+   "acc": 0.3244,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.2808,
+    "bal_acc": 0.4909
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.9464,
+   "bal_acc": 0.9464,
+   "acc": 0.9524
+  }
+ }
+}
