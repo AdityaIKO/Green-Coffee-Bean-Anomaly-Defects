@@ -1,0 +1,127 @@
+{
+ "run": "fine__gcb_sca__efficientnet_b0__s2",
+ "backbone": "efficientnet_b0",
+ "task": "fine",
+ "source": "gcb_sca",
+ "seed": 2,
+ "variant": "none",
+ "classes": [
+  "black",
+  "cherry",
+  "sour_brown",
+  "broken",
+  "other_defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.8261,
+ "train_s": 24,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.5474,
+   "loss": 1.4445
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.6571,
+   "loss": 1.0076
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.7459,
+   "loss": 0.7633
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.7665,
+   "loss": 1.0561
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7378,
+   "loss": 0.3487
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7875,
+   "loss": 0.5553
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.7793,
+   "loss": 0.3194
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7719,
+   "loss": 0.4893
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.8261,
+   "loss": 0.1185
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8184,
+   "loss": 0.1497
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.7903,
+   "loss": 0.0412
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.7957,
+   "loss": 0.1354
+  }
+ ],
+ "lr": 0.0003,
+ "timm_id": "efficientnet_b0.ra_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 5043,
+   "macro_f1": 0.1266,
+   "bal_acc": 0.2127,
+   "acc": 0.1483,
+   "test_split": {
+    "n": 721,
+    "macro_f1": 0.1089,
+    "bal_acc": 0.1906
+   }
+  },
+  "gcb_sca": {
+   "role": "in_dataset_test",
+   "n": 139,
+   "macro_f1": 0.847,
+   "bal_acc": 0.8678,
+   "acc": 0.8417
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 4700,
+   "macro_f1": 0.1711,
+   "bal_acc": 0.1034,
+   "acc": 0.1034,
+   "test_split": {
+    "n": 677,
+    "macro_f1": 0.165,
+    "bal_acc": 0.0991
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 387,
+   "macro_f1": 0.2219,
+   "bal_acc": 0.284,
+   "acc": 0.4832,
+   "test_split": {
+    "n": 56,
+    "macro_f1": 0.2133,
+    "bal_acc": 0.24
+   }
+  }
+ }
+}
