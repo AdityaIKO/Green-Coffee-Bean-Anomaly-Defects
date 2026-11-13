@@ -1,0 +1,127 @@
+{
+ "run": "fine__gope__resnet50__s1",
+ "backbone": "resnet50",
+ "task": "fine",
+ "source": "gope",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "peaberry",
+  "black",
+  "sour_brown",
+  "broken"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.6989,
+ "train_s": 171,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.3124,
+   "loss": 0.7858
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.5876,
+   "loss": 0.5481
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.5629,
+   "loss": 0.6373
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.6275,
+   "loss": 0.2895
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.5468,
+   "loss": 0.3647
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.6491,
+   "loss": 0.578
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.6457,
+   "loss": 0.4752
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.6755,
+   "loss": 0.1711
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.6989,
+   "loss": 0.4501
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.6444,
+   "loss": 0.1138
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.6947,
+   "loss": 0.4491
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.686,
+   "loss": 0.2738
+  }
+ ],
+ "lr": 0.0002,
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.6724,
+   "bal_acc": 0.8225,
+   "acc": 0.8391
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 393,
+   "macro_f1": 0.287,
+   "bal_acc": 0.3816,
+   "acc": 0.4427,
+   "test_split": {
+    "n": 57,
+    "macro_f1": 0.275,
+    "bal_acc": 0.3778
+   }
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 2350,
+   "macro_f1": 0.9504,
+   "bal_acc": 0.9055,
+   "acc": 0.9055,
+   "test_split": {
+    "n": 339,
+    "macro_f1": 0.9472,
+    "bal_acc": 0.8997
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 367,
+   "macro_f1": 0.3898,
+   "bal_acc": 0.3518,
+   "acc": 0.436,
+   "test_split": {
+    "n": 53,
+    "macro_f1": 0.4508,
+    "bal_acc": 0.4095
+   }
+  }
+ }
+}

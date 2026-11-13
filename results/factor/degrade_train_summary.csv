@@ -1,0 +1,13 @@
+backbone,source,variant,n_seeds,in_mean,to_ws_mean,to_ws_sd
+dinov2_b14,gope,degrade_train,1,0.9345,0.5,
+dinov2_b14,gope,none,3,0.9323,0.5,0.0001
+dinov2_b14,j4ckdev_colombia,degrade_train,1,0.9732,0.5001,
+dinov2_b14,j4ckdev_colombia,none,3,0.9672,0.5708,0.0532
+dinov2_b14,usk_coffee,degrade_train,1,0.9644,0.6336,
+dinov2_b14,usk_coffee,none,3,0.9503,0.5813,0.0105
+resnet50,gope,degrade_train,1,0.8205,0.5149,
+resnet50,gope,none,3,0.9192,0.4926,0.0226
+resnet50,j4ckdev_colombia,degrade_train,1,0.8214,0.5935,
+resnet50,j4ckdev_colombia,none,3,0.9345,0.5111,0.0098
+resnet50,usk_coffee,degrade_train,1,0.9323,0.5606,
+resnet50,usk_coffee,none,3,0.9599,0.5138,0.0215
