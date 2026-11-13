@@ -24,7 +24,8 @@ from PIL import Image
 
 RUNS = __RUNS__          # list of {"backbone", "task", "source", "seed"}
 SMOKE = __SMOKE__        # True: few steps, small subsets (pipeline check)
-VARIANT = __VARIANT__    # "none" | "masked" | "bgonly" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+VARIANT = __VARIANT__    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+BORDER_FRAC = 0.07       # border-only: keep the outer 7% frame (16 px); bean never enters it (0-1% of crops)
 
 # ---- inlined from src/prep/bean_mask.py ----
 __BEAN_MASK__
@@ -83,6 +84,12 @@ for ds in needed:
                 "fine": np.array([FINE.index(r["fine"]) if r["fine"] in FINE else -1 for r in rows])}
     print(f"loaded {ds}: {len(rows)} crops, {X.nbytes / 1e9:.2f} GB", flush=True)
 print(f"data in RAM after {time.time() - t0:.0f} s", flush=True)
+
+if VARIANT == "border":  # silhouette-free background test: everything inside the outer frame is mid-grey
+    w = round(SIZE * BORDER_FRAC)
+    for ds in needed:
+        DATA[ds]["X"][:, :, w:SIZE - w, w:SIZE - w] = 128
+    print(f"border-only applied (frame {w} px)", flush=True)
 
 if VARIANT in ("masked", "bgonly"):
     from multiprocessing import Pool

@@ -1,0 +1,22 @@
+{
+  "id": "adityawahyuwijanarko/cs-fac-degrade-test-s3",
+  "title": "cs-fac-degrade-test-s3",
+  "code_file": "cs-fac-degrade-test-s3.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "adityawahyuwijanarko/cs-bin-s3-resnet50",
+    "adityawahyuwijanarko/cs-bin-s3-efficientnet-b0",
+    "adityawahyuwijanarko/cs-bin-s3-swin-t",
+    "adityawahyuwijanarko/cs-bin-s3-dinov2-s14",
+    "adityawahyuwijanarko/cs-bin-s3-dinov2-b14"
+  ]
+}

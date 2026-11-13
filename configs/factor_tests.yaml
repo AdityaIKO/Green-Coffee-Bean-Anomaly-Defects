@@ -29,8 +29,15 @@ background:
         Changed from "mean bean colour" on 2026-11-13: mean colour would leak defect colour (black beans).
         Above-chance accuracy means the background (or shape) carries the label.
       kernels: [cs-fac-gope-bgonly, cs-fac-bgonly-rest]
+    - name: border_only
+      desc: >-
+        Silhouette-free background test (added 2026-11-13). Only the outer 7% frame (16 px) is kept; the
+        centre is mid-grey. The bean enters a 7% frame in 0-1% of crops (10%: 96-100%; 15%: all, so 15% would leak shape).
+        Call it a background shortcut only if this model stays well above chance.
+      sources: [usk_coffee, gope, j4ckdev_colombia]
+      kernels: [cs-fac-border-s1, cs-fac-border-s2, cs-fac-border-s3]
   backbones: [resnet50, dinov2_b14]
-  seeds: [1]
+  seeds: [1, 2, 3]
   mask_note: Masks are clean for USK, Gope, j4ckdev; WS masks can merge touching neighbours.
 
 colour:

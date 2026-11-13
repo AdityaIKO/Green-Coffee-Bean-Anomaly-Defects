@@ -1,0 +1,6 @@
+cs-fac-border-s1
+cs-fac-masked-s2
+cs-fac-bgonly-s3
+cs-fac-degrade-train-s2
+cs-fac-degrade-test-s2
+END
