@@ -1,0 +1,14 @@
+[
+ {
+  "backbone": "resnet50",
+  "task": "binary",
+  "source": "gope",
+  "seed": 1
+ },
+ {
+  "backbone": "dinov2_b14",
+  "task": "binary",
+  "source": "gope",
+  "seed": 1
+ }
+]

@@ -1,0 +1,242 @@
+"""Training kernel template: fine-tune one backbone on each source, test on every target.
+
+src/train/make_kernel.py fills in RUNS and SMOKE and writes one Kaggle kernel per batch.
+For each run: train on the source train split, early-stop on source val macro F1, then save
+logits for the source test split and for every crop of every other dataset in the same task.
+All crops are decoded once into RAM at the start (no per-step disk reads); augmentation runs on
+the GPU. Hyperparameters are fixed in advance per backbone and never tuned on a target.
+"""
+import csv
+import glob
+import gzip
+import json
+import math
+import os
+import random
+import time
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+import torch
+import torch.nn.functional as F
+import timm
+from PIL import Image
+
+RUNS = [{"backbone": "swin_t", "task": "binary", "source": "usk_coffee", "seed": 2}, {"backbone": "swin_t", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "swin_t", "task": "binary", "source": "ws_green_beans", "seed": 2}, {"backbone": "swin_t", "task": "binary", "source": "j4ckdev_colombia", "seed": 2}]          # list of {"backbone", "task", "source", "seed"}
+SMOKE = False        # True: few steps, small subsets (pipeline check)
+
+TASKS = {"binary": ["usk_coffee", "gope", "ws_green_beans", "j4ckdev_colombia"],
+         "fine": ["gope", "gcb_sca", "himawan_sni", "j4ckdev_colombia"]}
+FINE = ["normal", "peaberry", "black", "cherry", "sour_brown", "broken", "other_defect"]
+BACKBONES = {  # timm id, base lr (head lr = 10x)
+    "resnet50": ("resnet50.a1_in1k", 2e-4),
+    "efficientnet_b0": ("efficientnet_b0.ra_in1k", 3e-4),
+    "swin_t": ("swin_tiny_patch4_window7_224.ms_in1k", 1e-4),
+    "dinov2_s14": ("vit_small_patch14_dinov2.lvd142m", 5e-5),
+    "dinov2_b14": ("vit_base_patch14_dinov2.lvd142m", 2e-5),
+}
+BS, EPOCHS, PATIENCE, WD, SIZE = 32, 15, 3, 0.05, 224
+OUT = "/kaggle/working"
+dev = "cuda"
+
+print("torch", torch.__version__, "timm", timm.__version__, "cuda:", torch.cuda.is_available(), flush=True)
+if not torch.cuda.is_available():
+    raise SystemExit("No GPU attached; stopping before any work.")
+torch.backends.cudnn.benchmark = True
+
+# ---------- data: everything into RAM ----------
+root = os.path.dirname(sorted(glob.glob("/kaggle/input/**/gope.csv", recursive=True))[0])
+jpgs = {os.path.splitext(os.path.basename(p))[0]: p
+        for p in glob.glob("/kaggle/input/**/*.jpg", recursive=True) if not os.path.basename(p).startswith("._")}
+print("dataset root", root, "| jpgs", len(jpgs), flush=True)
+
+needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})
+DATA = {}
+
+
+def load(p):
+    im = Image.open(p).convert("RGB")
+    if im.size != (SIZE, SIZE):
+        im = im.resize((SIZE, SIZE), Image.BICUBIC)
+    return np.asarray(im, dtype=np.uint8)
+
+
+t0 = time.time()
+for ds in needed:
+    rows = list(csv.DictReader(open(os.path.join(root, f"{ds}.csv"))))
+    if SMOKE:
+        rows = ([r for r in rows if r["split"] == "train"][:120] + [r for r in rows if r["split"] == "val"][:40]
+                + [r for r in rows if r["split"] == "test"][:64])
+    missing = [r["crop_id"] for r in rows if r["crop_id"] not in jpgs]
+    if missing:
+        raise SystemExit(f"{ds}: {len(missing)} crops missing from the Kaggle dataset, e.g. {missing[:3]}")
+    with ThreadPoolExecutor(8) as ex:
+        X = np.stack(list(ex.map(lambda r: load(jpgs[r["crop_id"]]), rows)))
+    DATA[ds] = {"X": torch.from_numpy(X).permute(0, 3, 1, 2).contiguous(),  # uint8 NCHW, CPU RAM
+                "ids": [r["crop_id"] for r in rows], "split": np.array([r["split"] for r in rows]),
+                "binary": np.array([int(r["binary"]) for r in rows]),
+                "fine": np.array([FINE.index(r["fine"]) if r["fine"] in FINE else -1 for r in rows])}
+    print(f"loaded {ds}: {len(rows)} crops, {X.nbytes / 1e9:.2f} GB", flush=True)
+print(f"data in RAM after {time.time() - t0:.0f} s", flush=True)
+
+
+def labels(ds, task):
+    return DATA[ds]["binary"] if task == "binary" else DATA[ds]["fine"]
+
+
+# ---------- GPU augmentation ----------
+def augment(x):
+    """x: float [0,1] NCHW on GPU. Random rotation (any angle), scale, shift, flip; mild brightness/contrast.
+    Crops are square-padded with the border colour, so border padding keeps the background uniform."""
+    n = x.shape[0]
+    ang = torch.rand(n, device=x.device) * 2 * math.pi
+    sc = 1 / (0.85 + 0.3 * torch.rand(n, device=x.device))
+    flip = torch.where(torch.rand(n, device=x.device) < 0.5, -1.0, 1.0)
+    cos, sin = torch.cos(ang) * sc, torch.sin(ang) * sc
+    theta = torch.stack([torch.stack([cos * flip, -sin, (torch.rand(n, device=x.device) - 0.5) * 0.1], 1),
+                         torch.stack([sin * flip, cos, (torch.rand(n, device=x.device) - 0.5) * 0.1], 1)], 1)
+    grid = F.affine_grid(theta, x.shape, align_corners=False)
+    x = F.grid_sample(x, grid, mode="bilinear", padding_mode="border", align_corners=False)
+    b = 1 + (torch.rand(n, 1, 1, 1, device=x.device) - 0.5) * 0.2
+    c = 1 + (torch.rand(n, 1, 1, 1, device=x.device) - 0.5) * 0.2
+    m = x.mean((1, 2, 3), keepdim=True)
+    return ((x - m) * c + m * b).clamp(0, 1)
+
+
+def batches(X, idx, mean, std, aug):
+    for i in range(0, len(idx), BS if aug else 256):
+        j = idx[i:i + (BS if aug else 256)]
+        x = X[j].to(dev, non_blocking=True).float().div_(255)
+        if aug:
+            x = augment(x)
+        yield j, (x - mean) / std
+
+
+def predict(m, ds, idx, mean, std):
+    m.eval()
+    out = []
+    with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
+        for _, x in batches(DATA[ds]["X"], idx, mean, std, False):
+            out.append(m(x).float().cpu())
+    return torch.cat(out).numpy() if out else np.zeros((0, 2))
+
+
+def macro_f1(y, p, k):
+    f = []
+    for c in range(k):
+        if (y == c).sum() == 0:
+            continue
+        tp = ((p == c) & (y == c)).sum()
+        fp = ((p == c) & (y != c)).sum()
+        fn = ((p != c) & (y == c)).sum()
+        f.append(2 * tp / max(2 * tp + fp + fn, 1))
+    return float(np.mean(f))
+
+
+def bal_acc(y, p):
+    return float(np.mean([(p[y == c] == c).mean() for c in np.unique(y)]))
+
+
+# ---------- one run ----------
+def run(spec):
+    name = f"{spec['task']}__{spec['source']}__{spec['backbone']}__s{spec['seed']}"
+    if os.path.exists(f"{OUT}/metrics/{name}.json"):
+        print("skip (done)", name, flush=True)
+        return
+    seed = spec["seed"]
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    src, task = spec["source"], spec["task"]
+    D, y = DATA[src], labels(src, task)
+    classes = [0, 1] if task == "binary" else sorted({int(c) for c in y[(D["split"] == "train") & (y >= 0)]})
+    remap = {c: i for i, c in enumerate(classes)}
+    k = len(classes)
+    tr = np.where((D["split"] == "train") & np.isin(y, classes))[0]
+    va = np.where((D["split"] == "val") & np.isin(y, classes))[0]
+    ytr = torch.tensor([remap[int(c)] for c in y[tr]])
+    mid, lr = BACKBONES[spec["backbone"]]
+    kw = {"img_size": SIZE} if "dinov2" in mid else {}
+    m = timm.create_model(mid, pretrained=True, num_classes=k, **kw).to(dev).to(memory_format=torch.channels_last)
+    cfg = m.pretrained_cfg
+    mean = torch.tensor(cfg["mean"], device=dev).view(1, 3, 1, 1)
+    std = torch.tensor(cfg["std"], device=dev).view(1, 3, 1, 1)
+    head = set(id(p) for p in m.get_classifier().parameters())
+    opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if id(p) not in head], "lr": lr},
+                             {"params": [p for p in m.parameters() if id(p) in head], "lr": lr * 10}],
+                            weight_decay=WD)
+    steps_ep = max(1, len(tr) // BS)
+    epochs = 1 if SMOKE else EPOCHS
+    total = steps_ep * epochs
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / steps_ep) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
+    counts = torch.bincount(ytr, minlength=k).float()
+    wts = (counts.sum() / (k * counts.clamp(min=1))).to(dev)
+    scaler = torch.amp.GradScaler("cuda")
+    best, best_state, bad, hist = -1.0, None, 0, []
+    t_start = time.time()
+    g = torch.Generator().manual_seed(seed)
+    ymap = dict(zip(tr.tolist(), ytr.tolist()))
+    for ep in range(epochs):
+        m.train()
+        perm = tr[torch.randperm(len(tr), generator=g).numpy()][: steps_ep * BS]
+        for n, (j, x) in enumerate(batches(D["X"], perm, mean, std, True)):
+            yy = torch.tensor([ymap[int(i)] for i in j], device=dev)
+            with torch.autocast("cuda", dtype=torch.float16):
+                loss = F.cross_entropy(m(x.contiguous(memory_format=torch.channels_last)), yy, weight=wts)
+            opt.zero_grad(set_to_none=True)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+            sched.step()
+            if SMOKE and n >= 3:
+                break
+        pv = predict(m, src, va, mean, std).argmax(1)
+        yv = np.array([remap[int(c)] for c in y[va]])
+        f1 = macro_f1(yv, pv, k)
+        hist.append({"epoch": ep + 1, "val_macro_f1": round(f1, 4), "loss": round(loss.item(), 4)})
+        print(f"{name} ep{ep + 1} loss {loss.item():.3f} val F1 {f1:.4f} ({time.time() - t_start:.0f} s)", flush=True)
+        if f1 > best:
+            best, bad = f1, 0
+            best_state = {kk: v.detach().to("cpu", copy=True) for kk, v in m.state_dict().items()}
+        else:
+            bad += 1
+            if bad >= PATIENCE:
+                break
+    m.load_state_dict(best_state)
+    os.makedirs(f"{OUT}/ckpt", exist_ok=True)
+    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
+               f"{OUT}/ckpt/{name}.pt")
+    # predictions: source test split, and every crop of every other dataset in the task
+    os.makedirs(f"{OUT}/preds", exist_ok=True)
+    res = {"run": name, **spec, "classes": [FINE[c] for c in classes] if task == "fine" else ["normal", "defect"],
+           "epochs_run": len(hist), "best_val_macro_f1": round(best, 4), "train_s": round(time.time() - t_start),
+           "history": hist, "lr": lr, "timm_id": mid, "eval": {}}
+    with gzip.open(f"{OUT}/preds/{name}.csv.gz", "wt", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["crop_id", "dataset", "split", "y"] + [f"logit_{c}" for c in range(k)])
+        for ds in TASKS[task]:
+            Dd, yd = DATA[ds], labels(ds, task)
+            idx = np.where(Dd["split"] == "test")[0] if ds == src else np.arange(len(Dd["ids"]))
+            lg = predict(m, ds, idx, mean, std)
+            for i, row in zip(idx, lg):
+                w.writerow([Dd["ids"][i], ds, Dd["split"][i], int(yd[i])] + [f"{v:.4f}" for v in row])
+            ok = np.isin(yd[idx], classes)
+            if ok.sum():
+                yt = np.array([remap[int(c)] for c in yd[idx][ok]])
+                pt = lg[ok].argmax(1)
+                res["eval"][ds] = {"role": "in_dataset_test" if ds == src else "cross_all",
+                                   "n": int(ok.sum()), "macro_f1": round(macro_f1(yt, pt, k), 4),
+                                   "bal_acc": round(bal_acc(yt, pt), 4), "acc": round(float((yt == pt).mean()), 4)}
+                if ds != src:  # same numbers on the target's held-out test split only
+                    te = Dd["split"][idx][ok] == "test"
+                    res["eval"][ds]["test_split"] = {"n": int(te.sum()), "macro_f1": round(macro_f1(yt[te], pt[te], k), 4),
+                                                     "bal_acc": round(bal_acc(yt[te], pt[te]), 4)}
+    os.makedirs(f"{OUT}/metrics", exist_ok=True)
+    json.dump(res, open(f"{OUT}/metrics/{name}.json", "w"), indent=1)
+    print("done", name, json.dumps({d: (v["macro_f1"], v["bal_acc"]) for d, v in res["eval"].items()}), flush=True)
+    del m, opt, best_state
+    torch.cuda.empty_cache()
+
+
+for spec in RUNS:
+    run(spec)
+print("ALL DONE", flush=True)

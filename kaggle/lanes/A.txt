@@ -1,0 +1,13 @@
+cs-bin-s2-dinov2-b14
+cs-bin-s2-resnet50
+cs-bin-s2-efficientnet-b0
+cs-bin-s3-dinov2-s14
+cs-bin-s3-swin-t
+cs-fac-smoke-masked
+cs-fac-gope-masked
+cs-fac-masked-rest
+cs-fac-degrade-test
+cs-fine-s1-dinov2-b14
+cs-fine-s1-resnet50
+cs-fine-s1-efficientnet-b0
+END

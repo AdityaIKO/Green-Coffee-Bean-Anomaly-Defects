@@ -1,0 +1,13 @@
+cs-bin-s3-dinov2-b14
+cs-bin-s2-swin-t
+cs-bin-s2-dinov2-s14
+cs-bin-s3-resnet50
+cs-bin-s3-efficientnet-b0
+cs-fac-smoke-degrade
+cs-fac-gope-bgonly
+cs-fac-bgonly-rest
+cs-repredict-cnn
+cs-fac-degrade-train
+cs-fine-s1-swin-t
+cs-fine-s1-dinov2-s14
+END

@@ -24,6 +24,11 @@ from PIL import Image
 
 RUNS = __RUNS__          # list of {"backbone", "task", "source", "seed"}
 SMOKE = __SMOKE__        # True: few steps, small subsets (pipeline check)
+VARIANT = __VARIANT__    # "none" | "masked" | "bgonly" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+
+# ---- inlined from src/prep/bean_mask.py ----
+__BEAN_MASK__
+# ---- end inline ----
 
 TASKS = {"binary": ["usk_coffee", "gope", "ws_green_beans", "j4ckdev_colombia"],
          "fine": ["gope", "gcb_sca", "himawan_sni", "j4ckdev_colombia"]}
@@ -79,6 +84,24 @@ for ds in needed:
     print(f"loaded {ds}: {len(rows)} crops, {X.nbytes / 1e9:.2f} GB", flush=True)
 print(f"data in RAM after {time.time() - t0:.0f} s", flush=True)
 
+if VARIANT in ("masked", "bgonly"):
+    from multiprocessing import Pool
+    fn = bean_masked if VARIANT == "masked" else background_only
+    t0 = time.time()
+    for ds in needed:
+        arr = DATA[ds]["X"].permute(0, 2, 3, 1).numpy()
+        with Pool(os.cpu_count()) as pool:
+            arr = np.stack(pool.map(fn, list(arr), chunksize=64))
+        DATA[ds]["X"] = torch.from_numpy(arr).permute(0, 3, 1, 2).contiguous()
+    print(f"{VARIANT} applied to all crops in {time.time() - t0:.0f} s", flush=True)
+
+
+def degrade_batch(x, target_px):
+    """GPU version of src/prep/degrade.py: shrink so the bean is ~target_px across, bicubic back up."""
+    small = max(4, round(SIZE * target_px / (SIZE / 1.2)))
+    x = F.interpolate(x, size=(small, small), mode="bicubic", antialias=True, align_corners=False)
+    return F.interpolate(x, size=(SIZE, SIZE), mode="bicubic", align_corners=False).clamp(0, 1)
+
 
 def labels(ds, task):
     return DATA[ds]["binary"] if task == "binary" else DATA[ds]["fine"]
@@ -109,15 +132,21 @@ def batches(X, idx, mean, std, aug):
         x = X[j].to(dev, non_blocking=True).float().div_(255)
         if aug:
             x = augment(x)
+            if VARIANT == "degrade_train":
+                x = degrade_batch(x, random.uniform(27, 56))  # WS bean size p10-p90
         yield j, (x - mean) / std
 
 
 def predict(m, ds, idx, mean, std):
     m.eval()
     out = []
-    with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
+    with torch.no_grad():
         for _, x in batches(DATA[ds]["X"], idx, mean, std, False):
-            out.append(m(x).float().cpu())
+            with torch.autocast("cuda", dtype=torch.float16):
+                lg = m(x).float()
+            if not torch.isfinite(lg).all():  # fp16 overflow (seen in CNNs on unfamiliar images): redo in fp32
+                lg = m(x).float()
+            out.append(lg.cpu())
     return torch.cat(out).numpy() if out else np.zeros((0, 2))
 
 
@@ -140,6 +169,8 @@ def bal_acc(y, p):
 # ---------- one run ----------
 def run(spec):
     name = f"{spec['task']}__{spec['source']}__{spec['backbone']}__s{spec['seed']}"
+    if VARIANT != "none":
+        name += f"__{VARIANT}"
     if os.path.exists(f"{OUT}/metrics/{name}.json"):
         print("skip (done)", name, flush=True)
         return
@@ -207,7 +238,7 @@ def run(spec):
                f"{OUT}/ckpt/{name}.pt")
     # predictions: source test split, and every crop of every other dataset in the task
     os.makedirs(f"{OUT}/preds", exist_ok=True)
-    res = {"run": name, **spec, "classes": [FINE[c] for c in classes] if task == "fine" else ["normal", "defect"],
+    res = {"run": name, **spec, "variant": VARIANT, "classes": [FINE[c] for c in classes] if task == "fine" else ["normal", "defect"],
            "epochs_run": len(hist), "best_val_macro_f1": round(best, 4), "train_s": round(time.time() - t_start),
            "history": hist, "lr": lr, "timm_id": mid, "eval": {}}
     with gzip.open(f"{OUT}/preds/{name}.csv.gz", "wt", newline="") as f:

@@ -1,0 +1,8 @@
+[
+ {
+  "backbone": "dinov2_s14",
+  "task": "binary",
+  "source": "gope",
+  "seed": 1
+ }
+]

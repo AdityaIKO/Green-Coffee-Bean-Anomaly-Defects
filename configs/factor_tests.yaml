@@ -12,16 +12,26 @@ resolution:
       desc: Same, bean size 27, 39, 56 px (WS p10, median, p90).
       target_px: [27, 39, 56]
     - name: train_degraded_to_ws
-      desc: Sources degraded (RandomDegrade 27-56 px) at training time, tested on WS.
+      desc: Sources degraded (random bean size 27-56 px per batch, GPU bicubic) at training time, tested on WS.
+      kernels: [cs-fac-degrade-train]
+  test_kernel: cs-fac-degrade-test   # seed-1 checkpoints of all 5 backbones, levels clean/56/39/27
   read_out: "Drop explained by resolution = F1(full target) - F1(degraded target); compare with the drop to WS."
 
 background:
   purpose: Shortcut learning on backgrounds (Gope backgrounds are digitally black).
   arms:
     - name: bean_masked
-      desc: Background replaced by mid-grey in every dataset using the segmentation mask.
+      desc: Background replaced by mid-grey (128) in every dataset, train and test, using src/prep/bean_mask.py.
+      kernels: [cs-fac-gope-masked, cs-fac-masked-rest]
     - name: background_only
-      desc: Bean region replaced by its mean colour; model sees only background. Above-chance cross-dataset accuracy means shortcut.
+      desc: >-
+        Bean region (mask dilated 3 px) replaced by mid-grey; the model sees background and silhouette only.
+        Changed from "mean bean colour" on 2026-11-13: mean colour would leak defect colour (black beans).
+        Above-chance accuracy means the background (or shape) carries the label.
+      kernels: [cs-fac-gope-bgonly, cs-fac-bgonly-rest]
+  backbones: [resnet50, dinov2_b14]
+  seeds: [1]
+  mask_note: Masks are clean for USK, Gope, j4ckdev; WS masks can merge touching neighbours.
 
 colour:
   purpose: Camera and light differences.
