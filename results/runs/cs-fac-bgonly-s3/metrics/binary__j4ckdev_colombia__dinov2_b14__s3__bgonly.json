@@ -1,0 +1,139 @@
+{
+ "run": "binary__j4ckdev_colombia__dinov2_b14__s3__bgonly",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "j4ckdev_colombia",
+ "seed": 3,
+ "variant": "bgonly",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 15,
+ "best_val_macro_f1": 0.8675,
+ "train_s": 85,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.717,
+   "loss": 0.4228
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.6246,
+   "loss": 0.6312
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.6015,
+   "loss": 0.5497
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.7912,
+   "loss": 0.5158
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7736,
+   "loss": 0.4782
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8024,
+   "loss": 0.3176
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.8323,
+   "loss": 0.4824
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.8233,
+   "loss": 0.2466
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.8575,
+   "loss": 0.4653
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8575,
+   "loss": 0.1137
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.8474,
+   "loss": 0.4477
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.8675,
+   "loss": 0.2663
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.8239,
+   "loss": 0.1972
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.8455,
+   "loss": 0.1622
+  },
+  {
+   "epoch": 15,
+   "val_macro_f1": 0.8575,
+   "loss": 0.1695
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.3123,
+   "bal_acc": 0.5298,
+   "acc": 0.3262,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.3169,
+    "bal_acc": 0.5284
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.4943,
+   "bal_acc": 0.7359,
+   "acc": 0.6765,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.5063,
+    "bal_acc": 0.7695
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.2342,
+   "bal_acc": 0.5039,
+   "acc": 0.2818,
+   "test_split": {
+    "n": 2606,
+    "macro_f1": 0.232,
+    "bal_acc": 0.505
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.876,
+   "bal_acc": 0.8661,
+   "acc": 0.8929
+  }
+ }
+}

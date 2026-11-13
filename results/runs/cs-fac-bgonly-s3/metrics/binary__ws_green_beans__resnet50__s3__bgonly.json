@@ -1,0 +1,124 @@
+{
+ "run": "binary__ws_green_beans__resnet50__s3__bgonly",
+ "backbone": "resnet50",
+ "task": "binary",
+ "source": "ws_green_beans",
+ "seed": 3,
+ "variant": "bgonly",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.7355,
+ "train_s": 609,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.6215,
+   "loss": 0.7143
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.6546,
+   "loss": 0.8527
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.6949,
+   "loss": 0.4304
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.685,
+   "loss": 0.5486
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7066,
+   "loss": 0.518
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7214,
+   "loss": 0.3758
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.7318,
+   "loss": 0.2822
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7323,
+   "loss": 0.3402
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.7355,
+   "loss": 0.6095
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.7324,
+   "loss": 0.4744
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.7307,
+   "loss": 0.606
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.7338,
+   "loss": 0.4775
+  }
+ ],
+ "lr": 0.0002,
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.5582,
+   "bal_acc": 0.5793,
+   "acc": 0.6172,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.5357,
+    "bal_acc": 0.5521
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.279,
+   "bal_acc": 0.5733,
+   "acc": 0.3201,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.2786,
+    "bal_acc": 0.5895
+   }
+  },
+  "ws_green_beans": {
+   "role": "in_dataset_test",
+   "n": 2606,
+   "macro_f1": 0.7217,
+   "bal_acc": 0.7024,
+   "acc": 0.8047
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.4116,
+   "bal_acc": 0.4636,
+   "acc": 0.5997,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.4219,
+    "bal_acc": 0.4643
+   }
+  }
+ }
+}
