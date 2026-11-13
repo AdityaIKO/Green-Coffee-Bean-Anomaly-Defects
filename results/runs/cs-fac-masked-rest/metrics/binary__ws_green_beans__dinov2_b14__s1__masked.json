@@ -1,0 +1,124 @@
+{
+ "run": "binary__ws_green_beans__dinov2_b14__s1__masked",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "ws_green_beans",
+ "seed": 1,
+ "variant": "masked",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.794,
+ "train_s": 2100,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.6537,
+   "loss": 0.5507
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.7553,
+   "loss": 0.4972
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.7554,
+   "loss": 0.5317
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.7706,
+   "loss": 0.3797
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7712,
+   "loss": 0.605
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7754,
+   "loss": 0.5158
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.7876,
+   "loss": 0.209
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7737,
+   "loss": 0.2837
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.794,
+   "loss": 0.3912
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.7713,
+   "loss": 0.1496
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.7714,
+   "loss": 0.1109
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.7828,
+   "loss": 0.1386
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.3826,
+   "bal_acc": 0.5798,
+   "acc": 0.388,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.3716,
+    "bal_acc": 0.5663
+   }
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 5295,
+   "macro_f1": 0.5187,
+   "bal_acc": 0.7251,
+   "acc": 0.7277,
+   "test_split": {
+    "n": 758,
+    "macro_f1": 0.5221,
+    "bal_acc": 0.7397
+   }
+  },
+  "ws_green_beans": {
+   "role": "in_dataset_test",
+   "n": 2606,
+   "macro_f1": 0.771,
+   "bal_acc": 0.7644,
+   "acc": 0.8246
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.838,
+   "bal_acc": 0.8178,
+   "acc": 0.866,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8415,
+    "bal_acc": 0.8214
+   }
+  }
+ }
+}
