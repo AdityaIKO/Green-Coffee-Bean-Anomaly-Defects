@@ -29,6 +29,14 @@ if not paths:  # dataset kept the zips: extract to the working dir
 paths = [p for p in paths if not os.path.basename(p).startswith("._")][:20000]
 print("images found:", len(paths), flush=True)
 
+# Warm the page cache: /kaggle/input is network-mounted and the first read of each file is slow.
+# Run 1 (results/timing/run1_coldcache) showed step times falling in run order because of this.
+from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+_t = time.time()
+with ThreadPoolExecutor(16) as ex:
+    nbytes = sum(ex.map(lambda q: len(open(q, "rb").read()), paths))
+print(f"cache warmed: {nbytes / 1e6:.0f} MB in {time.time() - _t:.0f} s", flush=True)
+
 tf = T.Compose([T.RandomResizedCrop(224, scale=(0.8, 1.0)), T.RandomHorizontalFlip(), T.ToTensor(),
                 T.Normalize([0.485, 0.456, 0.406], [0.229, 0.224, 0.225])])
 
@@ -58,7 +66,7 @@ def run(name, src, mid, frozen=False):
         for n, p in m.named_parameters():
             p.requires_grad = n.startswith("head")
     opt = torch.optim.AdamW([p for p in m.parameters() if p.requires_grad], lr=1e-4)
-    scaler = torch.cuda.amp.GradScaler()
+    scaler = torch.amp.GradScaler("cuda")
     dl = DataLoader(DS(), batch_size=BS, shuffle=True, num_workers=4, drop_last=True, pin_memory=True)
     it = iter(dl)
     torch.cuda.reset_peak_memory_stats()
@@ -82,10 +90,25 @@ def run(name, src, mid, frozen=False):
     torch.cuda.synchronize()
     dt = time.time() - t0
     mem = torch.cuda.max_memory_allocated() / 1e9
-    print(f"{name}: {dt / STEPS * 1000:.1f} ms/step, {STEPS * BS / dt:.0f} img/s, peak {mem:.1f} GB", flush=True)
+    # GPU-only: same steps on a fixed batch already on the GPU (no decoding, no augmentation)
+    xs, ys = x.clone(), y.clone()
+    for step in range(STEPS + WARM):
+        if step == WARM:
+            torch.cuda.synchronize()
+            t1 = time.time()
+        with torch.autocast("cuda", dtype=torch.float16):
+            loss = torch.nn.functional.cross_entropy(m(xs), ys)
+        opt.zero_grad(set_to_none=True)
+        scaler.scale(loss).backward()
+        scaler.step(opt)
+        scaler.update()
+    torch.cuda.synchronize()
+    dt_gpu = time.time() - t1
+    print(f"{name}: {dt / STEPS * 1000:.1f} ms/step, {STEPS * BS / dt:.0f} img/s, gpu-only {dt_gpu / STEPS * 1000:.1f} ms/step, peak {mem:.1f} GB", flush=True)
     del m, opt
     torch.cuda.empty_cache()
     return {"model": name, "ms_per_step": round(dt / STEPS * 1000, 1), "img_per_s": round(STEPS * BS / dt),
+            "gpu_only_ms_per_step": round(dt_gpu / STEPS * 1000, 1),
             "peak_gb": round(mem, 2), "gpu": torch.cuda.get_device_name(0), "batch": BS, "amp": "fp16", "timm": timm.__version__}
 
 
@@ -111,7 +134,7 @@ def embed_rate():
         torch.cuda.synchronize()
         rate = n / (time.time() - t0)
         print(f"{name}: {rate:.0f} img/s", flush=True)
-        out.append({"model": name, "ms_per_step": "", "img_per_s": round(rate), "peak_gb": "",
+        out.append({"model": name, "ms_per_step": "", "img_per_s": round(rate), "gpu_only_ms_per_step": "", "peak_gb": "",
                     "gpu": torch.cuda.get_device_name(0), "batch": 128, "amp": "fp16", "timm": timm.__version__})
         del m
         torch.cuda.empty_cache()

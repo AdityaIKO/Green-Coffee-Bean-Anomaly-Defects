@@ -1,0 +1,19 @@
+[{"stream_name":"stdout","time":20.601223744,"data":"torch 2.11.0+cu130 cuda available: True\n"}
+,{"stream_name":"stdout","time":22.768830065,"data":"images found: 20000\n"}
+,{"stream_name":"stdout","time":87.769575849,"data":"cache warmed: 260 MB in 65 s\n"}
+,{"stream_name":"stdout","time":149.56829991,"data":"resnet50: 122.6 ms/step, 261 img/s, gpu-only 122.7 ms/step, peak 1.9 GB\n"}
+,{"stream_name":"stdout","time":194.262639633,"data":"efficientnet_b0: 95.6 ms/step, 335 img/s, gpu-only 82.3 ms/step, peak 1.5 GB\n"}
+,{"stream_name":"stdout","time":306.798697415,"data":"vit_b16: 251.0 ms/step, 127 img/s, gpu-only 251.2 ms/step, peak 3.7 GB\n"}
+,{"stream_name":"stdout","time":388.198432594,"data":"swin_t: 182.7 ms/step, 175 img/s, gpu-only 180.6 ms/step, peak 2.8 GB\n"}
+,{"stream_name":"stdout","time":445.272029054,"data":"dinov2_s14_ft: 128.3 ms/step, 249 img/s, gpu-only 126.9 ms/step, peak 2.0 GB\n"}
+,{"stream_name":"stdout","time":593.208924929,"data":"dinov2_b14_ft: 333.5 ms/step, 96 img/s, gpu-only 330.2 ms/step, peak 4.7 GB\n"}
+,{"stream_name":"stdout","time":641.359543023,"data":"dinov2_b14_linear: 105.2 ms/step, 304 img/s, gpu-only 104.9 ms/step, peak 0.6 GB\n"}
+,{"stream_name":"stdout","time":656.637853568,"data":"dinov2_b14_embed: 311 img/s\n"}
+,{"stream_name":"stdout","time":668.526192741,"data":"clip_b16_embed: 418 img/s\n"}
+,{"stream_name":"stderr","time":676.869145427,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":676.869241755,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":677.180421002,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":677.180459722,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":678.081146206,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":679.185367422,"data":"[NbConvertApp] Writing 309245 bytes to __results__.html\n"}
+]

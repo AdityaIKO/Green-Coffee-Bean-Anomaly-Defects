@@ -1,0 +1,10 @@
+model,ms_per_step,img_per_s,gpu_only_ms_per_step,peak_gb,gpu,batch,amp,timm
+resnet50,122.6,261,122.7,1.89,Tesla T4,32,fp16,1.0.30
+efficientnet_b0,95.6,335,82.3,1.54,Tesla T4,32,fp16,1.0.30
+vit_b16,251.0,127,251.2,3.75,Tesla T4,32,fp16,1.0.30
+swin_t,182.7,175,180.6,2.8,Tesla T4,32,fp16,1.0.30
+dinov2_s14_ft,128.3,249,126.9,2.0,Tesla T4,32,fp16,1.0.30
+dinov2_b14_ft,333.5,96,330.2,4.71,Tesla T4,32,fp16,1.0.30
+dinov2_b14_linear,105.2,304,104.9,0.59,Tesla T4,32,fp16,1.0.30
+dinov2_b14_embed,,311,,,Tesla T4,128,fp16,1.0.30
+clip_b16_embed,,418,,,Tesla T4,128,fp16,1.0.30

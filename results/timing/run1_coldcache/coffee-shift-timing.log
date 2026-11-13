@@ -1,0 +1,20 @@
+[{"stream_name":"stdout","time":30.635937778,"data":"torch 2.11.0+cu130 cuda available: True\n"}
+,{"stream_name":"stdout","time":36.141548115,"data":"images found: 20000\n"}
+,{"stream_name":"stderr","time":36.908569202,"data":"/kaggle/src/script.py:61: FutureWarning: `torch.cuda.amp.GradScaler(args...)` is deprecated. Please use `torch.amp.GradScaler('cuda', args...)` instead.\n"}
+,{"stream_name":"stderr","time":36.908606676,"data":"  scaler = torch.cuda.amp.GradScaler()\n"}
+,{"stream_name":"stdout","time":182.8794738,"data":"resnet50: 606.1 ms/step, 53 img/s, peak 1.9 GB\n"}
+,{"stream_name":"stdout","time":280.137541697,"data":"efficientnet_b0: 405.8 ms/step, 79 img/s, peak 1.5 GB\n"}
+,{"stream_name":"stdout","time":348.181223553,"data":"vit_b16: 288.8 ms/step, 111 img/s, peak 3.7 GB\n"}
+,{"stream_name":"stdout","time":395.909545099,"data":"swin_t: 203.2 ms/step, 157 img/s, peak 2.8 GB\n"}
+,{"stream_name":"stdout","time":430.810481744,"data":"dinov2_s14_ft: 149.5 ms/step, 214 img/s, peak 2.0 GB\n"}
+,{"stream_name":"stdout","time":510.58317599,"data":"dinov2_b14_ft: 350.8 ms/step, 91 img/s, peak 4.7 GB\n"}
+,{"stream_name":"stdout","time":537.349515431,"data":"dinov2_b14_linear: 111.2 ms/step, 288 img/s, peak 0.6 GB\n"}
+,{"stream_name":"stdout","time":553.879241161,"data":"dinov2_b14_embed: 289 img/s\n"}
+,{"stream_name":"stdout","time":566.615797815,"data":"clip_b16_embed: 394 img/s\n"}
+,{"stream_name":"stderr","time":580.125739089,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":580.125779904,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":580.612741202,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":580.612768667,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":581.853275031,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":583.500170805,"data":"[NbConvertApp] Writing 303014 bytes to __results__.html\n"}
+]

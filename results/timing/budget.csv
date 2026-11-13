@@ -1,0 +1,8 @@
+block,runs,gpu_hours
+"Embedding extraction (DINOv2-B, CLIP B/16; 4 image variants)",2,0.44
+Fine-tune grid (5 backbones x 8 source-task cells x 3 seeds),120,20.24
+"Few-shot full fine-tune (24 ordered pairs x 5 k x 3 seeds, slowest backbone)",360,20.32
+"Few-shot linear probes (2 backbones, on cached embeddings)",864,0.0
+Factor tests (20 runs),20,4.62
+Conformal batch simulation,0,0.0
+Total,,45.61
