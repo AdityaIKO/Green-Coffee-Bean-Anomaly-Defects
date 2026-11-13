@@ -1,0 +1,26 @@
+[
+ {
+  "backbone": "efficientnet_b0",
+  "task": "binary",
+  "source": "usk_coffee",
+  "seed": 1
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "binary",
+  "source": "gope",
+  "seed": 1
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "binary",
+  "source": "ws_green_beans",
+  "seed": 1
+ },
+ {
+  "backbone": "efficientnet_b0",
+  "task": "binary",
+  "source": "j4ckdev_colombia",
+  "seed": 1
+ }
+]
