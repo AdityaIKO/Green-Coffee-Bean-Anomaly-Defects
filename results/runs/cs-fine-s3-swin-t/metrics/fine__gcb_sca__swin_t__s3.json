@@ -1,0 +1,97 @@
+{
+ "run": "fine__gcb_sca__swin_t__s3",
+ "backbone": "swin_t",
+ "task": "fine",
+ "source": "gcb_sca",
+ "seed": 3,
+ "variant": "none",
+ "classes": [
+  "black",
+  "cherry",
+  "sour_brown",
+  "broken",
+  "other_defect"
+ ],
+ "epochs_run": 6,
+ "best_val_macro_f1": 0.739,
+ "train_s": 28,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.4913,
+   "loss": 1.1186
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.5779,
+   "loss": 0.68
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.739,
+   "loss": 0.6752
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.6832,
+   "loss": 0.1737
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7295,
+   "loss": 0.2513
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7228,
+   "loss": 0.2596
+  }
+ ],
+ "lr": 0.0001,
+ "timm_id": "swin_tiny_patch4_window7_224.ms_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 5043,
+   "macro_f1": 0.4379,
+   "bal_acc": 0.4203,
+   "acc": 0.607,
+   "test_split": {
+    "n": 721,
+    "macro_f1": 0.4321,
+    "bal_acc": 0.4173
+   }
+  },
+  "gcb_sca": {
+   "role": "in_dataset_test",
+   "n": 139,
+   "macro_f1": 0.7932,
+   "bal_acc": 0.8263,
+   "acc": 0.7842
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 4700,
+   "macro_f1": 0.5497,
+   "bal_acc": 0.4064,
+   "acc": 0.4064,
+   "test_split": {
+    "n": 677,
+    "macro_f1": 0.5161,
+    "bal_acc": 0.375
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 387,
+   "macro_f1": 0.3915,
+   "bal_acc": 0.4142,
+   "acc": 0.5323,
+   "test_split": {
+    "n": 56,
+    "macro_f1": 0.3369,
+    "bal_acc": 0.3667
+   }
+  }
+ }
+}
