@@ -1,0 +1,84 @@
+{
+ "run": "fine__himawan_sni__efficientnet_b0__s1",
+ "backbone": "efficientnet_b0",
+ "task": "fine",
+ "source": "himawan_sni",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "cherry",
+  "sour_brown"
+ ],
+ "epochs_run": 4,
+ "best_val_macro_f1": 0.9627,
+ "train_s": 37,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9627,
+   "loss": 0.1044
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9613,
+   "loss": 0.0024
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9583,
+   "loss": 0.0069
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9463,
+   "loss": 0.0271
+  }
+ ],
+ "lr": 0.0003,
+ "timm_id": "efficientnet_b0.ra_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 3766,
+   "macro_f1": 0.5626,
+   "bal_acc": 0.3914,
+   "acc": 0.3914,
+   "test_split": {
+    "n": 538,
+    "macro_f1": 0.5459,
+    "bal_acc": 0.3755
+   }
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 213,
+   "macro_f1": 0.4657,
+   "bal_acc": 0.5652,
+   "acc": 0.4695,
+   "test_split": {
+    "n": 31,
+    "macro_f1": 0.4423,
+    "bal_acc": 0.5082
+   }
+  },
+  "himawan_sni": {
+   "role": "in_dataset_test",
+   "n": 677,
+   "macro_f1": 0.9631,
+   "bal_acc": 0.9631,
+   "acc": 0.9631
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 45,
+   "macro_f1": 0.5833,
+   "bal_acc": 0.75,
+   "acc": 0.6,
+   "test_split": {
+    "n": 6,
+    "macro_f1": 0.7778,
+    "bal_acc": 0.9
+   }
+  }
+ }
+}

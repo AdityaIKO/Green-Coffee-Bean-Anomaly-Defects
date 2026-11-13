@@ -1,0 +1,127 @@
+{
+ "run": "fine__gcb_sca__efficientnet_b0__s1",
+ "backbone": "efficientnet_b0",
+ "task": "fine",
+ "source": "gcb_sca",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "black",
+  "cherry",
+  "sour_brown",
+  "broken",
+  "other_defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.7698,
+ "train_s": 23,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.4333,
+   "loss": 0.9899
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.6052,
+   "loss": 0.593
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.6037,
+   "loss": 0.2876
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.6635,
+   "loss": 0.522
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.7259,
+   "loss": 0.514
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.7314,
+   "loss": 0.556
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.6933,
+   "loss": 0.3961
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.7273,
+   "loss": 0.1076
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.7698,
+   "loss": 0.1868
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.7592,
+   "loss": 0.145
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.7302,
+   "loss": 0.1134
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.7425,
+   "loss": 0.0359
+  }
+ ],
+ "lr": 0.0003,
+ "timm_id": "efficientnet_b0.ra_in1k",
+ "eval": {
+  "gope": {
+   "role": "cross_all",
+   "n": 5043,
+   "macro_f1": 0.1879,
+   "bal_acc": 0.2684,
+   "acc": 0.1711,
+   "test_split": {
+    "n": 721,
+    "macro_f1": 0.1483,
+    "bal_acc": 0.2155
+   }
+  },
+  "gcb_sca": {
+   "role": "in_dataset_test",
+   "n": 139,
+   "macro_f1": 0.7907,
+   "bal_acc": 0.845,
+   "acc": 0.7986
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 4700,
+   "macro_f1": 0.0269,
+   "bal_acc": 0.0138,
+   "acc": 0.0138,
+   "test_split": {
+    "n": 677,
+    "macro_f1": 0.0288,
+    "bal_acc": 0.0148
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 387,
+   "macro_f1": 0.2165,
+   "bal_acc": 0.3971,
+   "acc": 0.3282,
+   "test_split": {
+    "n": 56,
+    "macro_f1": 0.2825,
+    "bal_acc": 0.5152
+   }
+  }
+ }
+}
