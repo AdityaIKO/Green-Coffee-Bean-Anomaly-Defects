@@ -1,0 +1,18 @@
+{
+  "id": "adityawahyuwijanarko/cs-fs-bin-s1-dinov2-b14",
+  "title": "cs-fs-bin-s1-dinov2-b14",
+  "code_file": "cs-fs-bin-s1-dinov2-b14.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "adityawahyuwijanarko/cs-bin-s1-dinov2-b14"
+  ]
+}
