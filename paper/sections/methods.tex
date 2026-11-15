@@ -1,0 +1,157 @@
+% DRAFT 2026-11-15. Every number has its source file in a comment. check_numbers.py must cover them before submission.
+
+\section{Methods}
+\label{sec:methods}
+
+\subsection{Datasets}
+\label{sec:methods-data}
+
+We used six public green coffee bean datasets (Table~\ref{tab:datasets}).
+USK-Coffee, Gope, WS green\_beans and j4ckdev contain normal and defective beans and form the binary task
+(normal versus defect).
+Gope, the Thai SCA set (GCB), Himawan and j4ckdev separate defect types and form the fine-grained task.
+The Amadea grade sets carry a lot grade for each photograph and were used only for batch grading (RQ4).
+% docs/datasets.md; data/manifest.csv
+We downloaded the least augmented version of each Roboflow project and kept one copy of every source photo.
+The Gope defect project (\texttt{coffeebean}) has no normal class, so we added the normal and peaberry beans of
+the second Gope project (\texttt{g\_p\_bean}), which uses the same capture setup.
+% _private/DECISIONS.md 2026-11-12
+Raw files were never modified.
+
+\subsection{Bean crops}
+\label{sec:methods-crops}
+
+Every bean became one square crop of $224\times224$ pixels.
+For box-annotated photographs we took the box, added 10\% on each side and padded the result to a square with
+the border colour.
+For single-bean photographs (USK-Coffee, GCB, j4ckdev) we segmented the bean by its distance from the border
+colour with an Otsu threshold and kept the largest component.
+USK-Coffee frames are loose (the bean fills 61\% of the side), so we re-framed them in the same way, giving every
+dataset the same framing (bean about 83\% of the side).
+% _private/DECISIONS.md 2026-11-12 (USK re-crop)
+WS boxes that touch the photo edge were skipped.
+This gave 37{,}766 crops (Table~\ref{tab:datasets}).
+% data/crops/index_*.csv
+The WS beans are much smaller in the source photographs than in the other datasets (median 39 pixels across,
+against 143 to 415 pixels), so WS is also a low-resolution domain.
+% src/prep/degrade.py docstring; _private/DECISIONS.md
+
+\subsection{Shared label map}
+\label{sec:methods-labels}
+
+Each original class was mapped to one of seven shared classes: normal, peaberry, black, cherry, sour or brown,
+broken, and other defect (labelmap/label\_map.yaml).
+Peaberry counts as normal in the binary task.
+Gope beans can carry several defect labels.
+Following the SNI 01-2907-2008 grading convention, which values a bean with several defects once at its most
+serious defect, a multi-label bean takes the class with the highest priority (black, then cherry, then sour or
+brown, then broken).
+A check on the 2{,}502 single-label Gope beans is reported in the supplement.
+% splits/gope_single_label.csv
+
+\subsection{Leakage audit and splits}
+\label{sec:methods-leakage}
+\label{sec:methods-splits}
+
+Duplicate beans were found in two stages.
+Perceptual hashes (distance at most 8) proposed candidate pairs.
+A pair was kept only when both its greyscale shape correlation ($\ge 0.90$) and its high-pass texture
+correlation ($\ge 0.85$), taken as the best of the eight rotations and flips of $64\times64$ thumbnails, were
+high.
+% results/leakage/params.txt
+Duplicates were joined into clusters.
+We then built new splits for every dataset with stratified group k-fold (7 folds, seed 0; one fold test, one
+fold validation, five folds training), grouping all beans from one source photo and every duplicate cluster.
+% src/prep/make_splits.py
+
+\subsection{Models and training}
+\label{sec:methods-models}
+
+Five backbones were fine-tuned in full: ResNet-50 and EfficientNet-B0 (ImageNet), Swin-T (ImageNet), and
+DINOv2 ViT-S/14 and ViT-B/14.
+Swin-T stands for the supervised transformers; it was 27\% faster than ViT-B/16 per step.
+% docs/compute.md
+Three frozen backbones (DINOv2-S, DINOv2-B and CLIP ViT-B/16) were used with a linear head: logistic regression
+with balanced class weights on L2-normalised embeddings, with the inverse regularisation strength chosen on the
+source validation split.
+% src/eval/linear_probe.py
+Fine-tuning used AdamW (weight decay 0.05), a ten times larger learning rate for the head, a cosine schedule
+with one warm-up epoch, class-weighted cross-entropy, batch 32, mixed precision, at most 15 epochs and early
+stopping on source validation macro F1 (patience 3).
+Base learning rates were fixed before any run: $2\times10^{-4}$ (ResNet-50), $3\times10^{-4}$
+(EfficientNet-B0), $10^{-4}$ (Swin-T), $5\times10^{-5}$ (DINOv2-S) and $2\times10^{-5}$ (DINOv2-B).
+% src/train/train_template.py
+No hyperparameter was tuned on a target dataset.
+Augmentation ran on the GPU: rotation by any angle, scale 0.85 to 1.15, shift up to 5\%, horizontal flip and
+brightness and contrast changes of up to 10\%; hue was not changed because colour marks several defects.
+Every setting was run with three seeds.
+Validation and test predictions were computed in 32-bit precision for the CNNs, after half-precision inference
+overflowed on some unfamiliar images.
+% _private/DECISIONS.md 2026-11-13 (fp32 retrains)
+
+\subsection{Protocols}
+\label{sec:methods-protocols}
+
+\emph{In-dataset}: train on the training split of one dataset, test on its test split.
+\emph{Cross-dataset (RQ1, RQ3)}: train on dataset A, test on every crop of dataset B, for every ordered pair.
+Scores on the held-out test split of B are stored as well.
+\emph{Few-shot adaptation (RQ2)}: start from the model trained on A and fine-tune on $k=10$, 25, 50, 100 or 200
+labelled beans per class from the training and validation splits of B, then test on the test split of B.
+The labelled beans are nested (the first $k$ of one random order per class and seed), and identical across
+backbones.
+Fine-tuning used a fixed budget of $\max(100, 30\lceil n/32\rceil)$ steps for $n$ labelled beans, without a
+target validation set.
+For frozen probes, the $k$-shot head was trained on the labelled target beans only, with its regularisation
+chosen by threefold cross-validation inside the $k$-shot sample.
+% src/train/fewshot_part.py; src/eval/fewshot_probe.py
+In the fine-grained task, a cross-dataset cell is scored only on the classes shared by the source model and the
+target, with prediction restricted to those classes, and we report chance-corrected balanced accuracy
+$(\mathrm{BA}-1/k)/(1-1/k)$ for $k$ shared classes.
+% src/eval/fine_analysis.py
+
+\subsection{Factor tests}
+\label{sec:methods-factors}
+
+Four input variants separate the bean from its surroundings (ResNet-50 and DINOv2-B, three seeds; variants are
+applied to training and test images alike).
+\emph{Bean only}: background replaced by mid-grey using a bean mask (same segmentation rule as the crops, keeping
+the component at the crop centre).
+\emph{Background and outline}: the bean region, dilated by 3 pixels, replaced by mid-grey.
+\emph{Outer frame only}: everything inside the outer 7\% frame (16 pixels) replaced by mid-grey.
+The bean enters a 7\% frame in at most 1\% of crops, against 96 to 100\% for a 10\% frame, so this variant
+carries no shape.
+% configs/factor_tests.yaml; _private/DECISIONS.md 2026-11-13
+For resolution, test images of the non-WS datasets were shrunk so the bean spans 27, 39 or 56 pixels (the 10th,
+50th and 90th percentile of WS bean size) and scaled back with bicubic interpolation, and models were also
+trained with a random bean size in that range and tested on WS.
+% src/prep/degrade.py
+Grad-CAM maps were computed for USK-trained models on original and outer-frame-only images.
+
+\subsection{Batch grading with conformal intervals (RQ4)}
+\label{sec:methods-conformal}
+
+Each bean has a true SNI defect weight from its original labels (Table 7 of SNI 01-2907-2008; for example a black
+bean counts 1, a brown bean 1/4 and a broken bean 1/5).
+A model's predicted weight is the expected weight under its softmax over the shared classes.
+Because the public datasets contain no full lots, we simulated lots of 1{,}800 beans (about 300\,g) with a defect
+share drawn uniformly between 0 and 30\%, and computed the lot defect value as the sum of the weights.
+We used bias-corrected split conformal prediction ($\alpha=0.1$): the median calibration residual is added to
+the prediction, and the interval half-width is the conformal quantile of the absolute residual around it over
+1{,}000 calibration lots.
+Intervals were mapped to SNI grades.
+Three settings were compared: in-domain, calibration on the source with evaluation on another dataset, and
+recalibration on $k=10$, 25 or 50 labelled beans per class of the new dataset.
+% src/conformal/batch_grading.py
+The Amadea photographs, which carry real lot grades, were used as a field check (Section~\ref{sec:results-rq4}).
+
+\subsection{Metrics and statistics}
+\label{sec:methods-stats}
+
+We report balanced accuracy and macro F1, the drop from in-dataset to cross-dataset, and AUROC as a
+threshold-free score.
+A cell where AUROC is at least 0.80 while balanced accuracy is at most 0.60 is marked as a threshold failure.
+Confidence intervals (95\%) come from 1{,}000 bootstrap resamples of the beans within a cell, with the
+statistic averaged over seeds.
+Backbones were compared with the Wilcoxon signed-rank test on the 36 cells matched by source, target and seed,
+with Holm correction over all pairs; we report the median paired difference and the rank-biserial correlation.
+% src/eval/cross_analysis.py; src/eval/stats_backbones.py

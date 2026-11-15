@@ -1,0 +1,106 @@
+# Paper outline, key numbers and figures (Gate G6, 2026-11-15)
+
+Working title: Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and
+conformal batch grading.
+
+Target journal: Smart Agricultural Technology (Elsevier, open access, companion to Computers and Electronics in
+Agriculture). Aggregator sites list it as Q1 (SJR 0.908 for 2024). **To check before writing:** the
+2025 quartile on scimagojr.com, and the article types and word limits in the Guide for Authors.
+
+All binary numbers: mean of 3 seeds; balanced accuracy unless stated. Source file in brackets.
+
+## 1. Introduction
+- Published defect models report 95 to 100% accuracy, almost always trained and tested inside one dataset.
+- Questions: RQ1 the cross-dataset drop; RQ2 how many labelled beans recover it; RQ3 foundation vs CNN vs
+  supervised transformer; RQ4 whether a batch SNI grade with a conformal interval survives the shift.
+- Contributions: a six-dataset benchmark with leak-free splits and a shared label map; the drop and what causes
+  it; a practical labelling rule; conformal batch grading under shift.
+
+## 2. Related work
+- Coffee defect classifiers (single-dataset), cross-dataset/domain shift in agricultural vision, foundation
+  models for plant images, conformal prediction. Source: docs/related_work.md (not yet written).
+
+## 3. Datasets and label map
+- Six public sets, 37,766 bean crops; Amadea grade photos (900) for RQ4 only. [data/crops/index_*.csv]
+- Leakage in published splits: Gope 4.0%, WS 1.1% plus 44 of 406 photos in several splits; label conflicts
+  among duplicates. [paper/sections/results_leakage_draft.tex]
+
+## 4. Methods
+Drafted: paper/sections/methods.tex.
+
+## 5. Results
+Drafted for RQ1, RQ3, factor tests: paper/sections/results_rq1_rq3_factors.tex. RQ2 and RQ4 wait for runs.
+
+### RQ1 key numbers
+| Backbone | In-dataset | Unseen datasets | Drop | Drop without WS |
+| --- | --- | --- | --- | --- |
+| ResNet-50 | 89.5 | 58.0 | 31.5 | 31.6 |
+| EfficientNet-B0 | 89.8 | 60.7 | 29.1 | 27.4 |
+| Swin-T | 92.0 | 68.6 | 23.5 | 19.6 |
+| DINOv2-S fine-tuned | 88.2 | 61.5 | 26.7 | 29.1 |
+| DINOv2-B fine-tuned | 90.6 | 64.0 | 26.6 | 26.9 |
+| DINOv2-S probe | 87.7 | 66.9 | 20.8 | 15.2 |
+| DINOv2-B probe | 89.3 | 66.4 | 22.9 | 18.9 |
+| CLIP B/16 probe | 89.6 | 67.9 | 21.6 | 16.8 |
+[results/cross/binary_drop_all.csv, binary_drop_no_ws.csv]
+
+- Median 95% CI width per cell 3.0 points; seed SD of the drop 0.4 to 2.3 points.
+- 39 of 288 cross cells predict one class for >98% of beans; 30 cells have AUROC >= 0.80 with BA <= 0.60.
+- Threshold re-tuning on 25 beans/class recovers a median 14% of the drop; best possible threshold 33%.
+  WS target AUROC 0.58. [binary_cells.csv, binary_recal.csv]
+- Fine-grained, chance-corrected on shared classes: in-dataset 0.76 to 0.86, unseen 0.22 to 0.46. [fine_drop.csv]
+
+### RQ3 key numbers
+- Holm-corrected Wilcoxon, 36 matched cells: Swin-T > ResNet-50 (+9.2), Swin-T > EffNet-B0 (+6.4),
+  Swin-T > DINOv2-S ft (+3.7); all probes > ResNet-50 (+5.7 to +7.8); CLIP probe > EffNet-B0 (+4.5);
+  DINOv2-B ft > ResNet-50 (+3.1). Swin-T, DINOv2-B ft and the probes not separable (p_Holm = 1.0).
+  [binary_backbone_tests.csv]
+- Fine-tuning DINOv2 gains 0.5 to 1.3 points in-dataset, loses 2.4 to 5.4 points on unseen data.
+- Fine-grained ranking: Swin-T 0.46 > CLIP probe 0.40 > DINOv2 0.33 to 0.34 ~ ResNet-50 0.31 > EffNet 0.22.
+- **Message:** CNNs transfer worst; frozen foundation features match fine-tuned transformers without training.
+  Do not claim "DINOv2 is best": it is not separable from Swin-T.
+
+### Factor tests key numbers (3 seeds, ResNet-50 and DINOv2-B) [results/factor/]
+- USK: outer-frame-only 73.4 / 71.5% in-dataset -> moderate background cue; with outline 90.7 / 85.1%.
+- j4ckdev, Gope: outer-frame-only at chance -> their background-only scores came from shape.
+- No background cue transfers (48 to 54% on unseen data).
+- Bean-only input helps CNN transfer (ResNet trained on WS 57.1 -> 76.1%), not Gope (50 to 59%).
+- Gope: no capture shortcut (8 shared beans, cosine 0.98, probe scores copies alike); label definitions differ.
+- Resolution: at 39 px, in-dataset loss DINOv2-B 1.7, Swin-T 7.3, EffNet 17.2, ResNet 19.7 points;
+  training with shrinking moves WS by -3 to +5.
+
+### RQ2 (partial: frozen probes; fine-tuned few-shot runs queued on Kaggle)
+- Binary probe curve (BA): k=0 0.67, 10 0.70-0.73, 25 0.78-0.82, 50 0.82-0.85, 200 0.87-0.89.
+- Labelled beans per class to reach 95% of in-dataset: median 50 (DINOv2-B probe), 37.5 (CLIP), 112.5
+  (DINOv2-S). By target: j4ckdev 25, Gope 50, USK 150, WS 200 or never. [results/fewshot/rule_binary*.csv]
+- Fine-grained probe: 10 to 37 per class for most targets, 200 for Himawan. [rule_fine*.csv]
+- Pending: fine-tuned curves (ResNet-50, Swin-T, DINOv2-B binary; DINOv2-B fine-grained).
+
+### RQ4 (simulated lots, bias-corrected split conformal, alpha = 0.1) [results/conformal/]
+- In-domain: coverage 0.90, width 44 to 72 SNI points, 1.8 to 2.2 grades per interval, true grade covered 99%.
+- New dataset with source calibration: coverage 0.00 to 0.22; mean error 110 to 720 points (prior shift:
+  defect-enriched training sets make models over-count defects in normal-heavy lots).
+- Recalibrated with k = 25 / 50 target beans per class: coverage 0.43 to 0.81; true grade covered 0.61 to 0.97.
+- Pending: Amadea field check (tile embeddings queued on Kaggle).
+- Must state plainly that lots are simulated.
+
+## 6. Discussion
+- Practical rule for cooperatives and labs: label about 50 beans per class from your own camera and lot before
+  trusting a public model; expect more for small or Robusta beans.
+- Limitations: public datasets only; Gope label definitions; WS low resolution; simulated lots; multi-label
+  priority rule; fade/fungus have no SNI weight.
+
+## 7. Conclusion
+
+## Figures (paper/figures/, from src/figures/make_figures.py)
+1. fig_drop_binary: in-dataset vs unseen, all datasets and without WS.
+2. fig_matrix_binary: source x target matrices, four backbones.
+3. fig_factor_background: four input variants, in-dataset and unseen.
+4. fig_factor_resolution: in-dataset accuracy vs bean size.
+5. fig_fewshot: few-shot curves (probes now; fine-tuned added when runs land).
+6. fig_conformal: coverage by setting.
+7. Grad-CAM panels (kernel cs-gradcam, queued).
+
+## Tables
+1. Datasets. 2. Leakage. 3. Binary drop with CIs. 4. Fine-grained chance-corrected. 5. Backbone tests.
+6. Few-shot rule. 7. Conformal coverage and grade sets.

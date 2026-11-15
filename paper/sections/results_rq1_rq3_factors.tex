@@ -1,0 +1,98 @@
+% DRAFT 2026-11-15. Sources in comments; all binary numbers are means over 3 seeds.
+% results/cross/binary_drop_all.csv, binary_drop_no_ws.csv, binary_cells.csv, binary_cells_ci.csv,
+% binary_backbone_tests.csv, binary_recal.csv, fine_drop.csv, fine_cells_ci.csv; results/factor/*.csv
+
+\subsection{RQ1: accuracy on a dataset the model has not seen}
+\label{sec:results-rq1}
+
+Every model lost a large share of its accuracy on an unseen dataset (Fig.~\ref{fig:drop}).
+In the binary task, in-dataset balanced accuracy ranged from 87.7 to 92.0\%, and the mean over the other
+datasets from 58.0 to 68.6\%.
+The drop was 20.8 to 31.5 points.
+% binary_drop_all.csv: in 0.877-0.920, cross 0.580-0.686, drop 0.208-0.315
+WS green\_beans was the hardest target (mean 53.1\% over all models and sources, against 60.1 to 72.2\% for the
+others), and it is also weak in-dataset (about 77\%).
+% binary_cells.csv cross mean by target: ws 0.531, usk 0.601, j4ck 0.716, gope 0.722
+To check that WS does not drive the result, we repeated the analysis without it.
+In-dataset accuracy then rose to 92.2 to 96.9\%, and the drop was 15.2 to 31.6 points, so the size of the
+effect does not depend on WS (Fig.~\ref{fig:drop}, right).
+% binary_drop_no_ws.csv
+The drop varied little between seeds (standard deviation 0.4 to 2.3 points per backbone), and the median 95\%
+confidence interval of a single cell was 3.0 points wide.
+% seed SD from binary_cells.csv; binary_cells_ci.csv median width 0.030, max 0.127
+
+Most of the loss is not a matter of the decision threshold.
+In 39 of the 288 cross-dataset cells the model called more than 98\% of the beans one class.
+In 30 cells AUROC was at least 0.80 while balanced accuracy stayed at or below 0.60, so the model ranked the
+beans well but its threshold no longer fitted the new data.
+% binary_cells.csv: collapsed (share_pred_defect > .98 or < .02) = 39; flag_threshold = 30
+Re-tuning the threshold on 25 labelled beans per class of the target recovered a median of 14\% of the drop,
+and even the best possible threshold, chosen on the test split itself, recovered only 33\%.
+% binary_recal.csv: median k25_recovered 0.14, oracle_recovered 0.33
+On WS the threshold-free score was itself near chance (mean AUROC 0.58), so no threshold could help there.
+% binary_recal.csv test_auroc by target: ws 0.575
+
+The fine-grained task lost more.
+Scored on the classes shared by source and target and corrected for chance, in-dataset scores of 0.76 to 0.86
+fell to 0.22 to 0.46 on other datasets (Table~\ref{tab:fine}).
+% fine_drop.csv: in_cc 0.761-0.855, cross_cc 0.224-0.457
+
+\subsection{RQ3: foundation backbones against CNNs and supervised transformers}
+\label{sec:results-rq3}
+
+The two CNNs lost most (ResNet-50 31.5 points, EfficientNet-B0 29.1).
+Swin-T lost 23.5 points, fine-tuned DINOv2 26.6 to 26.7, and frozen backbones with a linear head 20.8 to 22.9.
+% binary_drop_all.csv
+In paired tests over the 36 matched cells, Swin-T beat both CNNs (median difference 9.2 and 6.4 points, Holm
+$p<0.001$) and fine-tuned DINOv2-S (3.7 points, $p=0.005$).
+All three frozen probes beat ResNet-50 (5.7 to 7.8 points, $p\le 0.005$), and the CLIP probe also beat
+EfficientNet-B0 (4.5 points, $p=0.049$).
+Fine-tuned DINOv2-B beat ResNet-50 (3.1 points, $p=0.049$).
+% binary_backbone_tests.csv
+Swin-T, fine-tuned DINOv2-B and the three frozen probes could not be separated from each other after
+correction (all $p_{\mathrm{Holm}}=1.0$).
+Fine-tuning DINOv2 therefore did not improve transfer over its frozen features: it gained 0.5 to 1.3 points
+in-dataset and lost 2.4 to 5.4 points on unseen datasets.
+% binary_drop_all.csv: dinov2_b14 in 0.906 vs probe 0.893, cross 0.640 vs 0.664; dinov2_s14 in 0.882 vs 0.877,
+% cross 0.615 vs 0.669
+In the fine-grained task Swin-T transferred best (chance-corrected 0.46) followed by the CLIP probe (0.40);
+fine-tuned and frozen DINOv2 (0.33 to 0.34) were level with ResNet-50 (0.31), and EfficientNet-B0 was last
+(0.22). The ranking was the same with and without chance correction.
+% fine_drop.csv
+
+\subsection{What drives the drop: background, shape, resolution}
+\label{sec:results-factors}
+
+\emph{Background.}
+A model that saw only the background and the bean outline still predicted USK-Coffee labels at 90.7\%
+(DINOv2-B) and 85.1\% (ResNet-50), and j4ckdev labels at 82.4 and 88.4\% (Fig.~\ref{fig:background}).
+Removing the outline as well, by keeping only the outer 7\% frame, left 73.4 and 71.5\% on USK-Coffee but
+chance on j4ckdev (54.2 and 49.7\%) and Gope (50.0\%).
+% results/factor/background_summary.csv (in_mean, 3 seeds)
+USK-Coffee therefore contains a moderate background cue, while the high background-only scores elsewhere came
+from bean shape.
+None of these cues transferred: outer-frame models scored 48 to 54\% on unseen datasets.
+Removing the background helped transfer for some sources: ResNet-50 trained on WS rose from 57.1 to 76.1\% on
+unseen datasets and ResNet-50 trained on USK-Coffee from 68.8 to 74.4\%, but DINOv2-B trained on USK-Coffee fell
+slightly (77.3 to 74.4\%), and no variant rescued Gope (50 to 59\%).
+% background_summary.csv (cross_mean)
+
+\emph{Gope.}
+Gope models failed on every other dataset, and the failure survived masking.
+Its normal beans come from a second Roboflow project, so we tested for a capture shortcut.
+Both projects used the same export settings and JPEG quality, eight beans appear in both projects, the two
+copies of each are nearly identical in DINOv2 and CLIP space (median cosine 0.98), and a probe trained to tell
+the projects apart scored both copies alike.
+% results/factor/gope_acquisition/
+Seven of these eight beans are labelled peaberry or good in one project and sour or fade in the other.
+We read the Gope failure as a difference in label definitions rather than in capture.
+
+\emph{Resolution.}
+Shrinking test beans to the WS median size of 39 pixels cost DINOv2-B 1.7 points in-dataset, Swin-T 7.3,
+EfficientNet-B0 17.2 and ResNet-50 19.7 (Fig.~\ref{fig:resolution}).
+% results/factor/degrade_test_summary.csv in_dataset_test clean vs 39: dinov2_b14 95.0->93.3; swin 96.9->89.6;
+% effnet 94.6->77.4; resnet 93.8->74.1
+Accuracy between the non-WS datasets did not change with shrinking.
+Training on shrunken beans changed accuracy on WS by $-3$ to $+5$ points.
+% degrade_train_summary.csv
+Resolution thus explains part of the WS gap for CNNs but little of it for DINOv2.
