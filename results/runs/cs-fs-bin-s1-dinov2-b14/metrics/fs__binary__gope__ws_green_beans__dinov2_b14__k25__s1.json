@@ -1,0 +1,1 @@
+{"run": "fs__binary__gope__ws_green_beans__dinov2_b14__k25__s1", "backbone": "dinov2_b14", "task": "binary", "source": "gope", "target": "ws_green_beans", "k": 25, "seed": 1, "n_labelled": 50, "shared_classes": ["normal", "defect"], "secs": 54.9, "n_test": 2606, "bal_acc": 0.6138, "macro_f1": 0.5798, "auroc": 0.6366}

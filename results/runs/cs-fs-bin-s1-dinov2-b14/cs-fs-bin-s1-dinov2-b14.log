@@ -1,0 +1,89 @@
+[{"stream_name":"stdout","time":16.778908833,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":19.505672666,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":63.857001957,"data":"loaded gope: 5295 crops, 0.80 GB\n"}
+,{"stream_name":"stdout","time":68.704014599,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":132.771306108,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":274.38948559,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":274.389649164,"data":"data in RAM after 255 s\n"}
+,{"stream_name":"stdout","time":284.325001975,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k0__s1 0.8287 0.9621 9s\n"}
+,{"stream_name":"stderr","time":286.313275266,"data":"/kaggle/src/script.py:344: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":286.313313143,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":312.00670591,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k10__s1 0.889 0.9373 28s\n"}
+,{"stream_name":"stdout","time":354.281301339,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k25__s1 0.9216 0.9773 42s\n"}
+,{"stream_name":"stdout","time":409.522316666,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k50__s1 0.9168 0.9804 55s\n"}
+,{"stream_name":"stdout","time":499.365226567,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k100__s1 0.939 0.9859 90s\n"}
+,{"stream_name":"stdout","time":664.171269607,"data":"fs__binary__usk_coffee__gope__dinov2_b14__k200__s1 0.9702 0.9876 165s\n"}
+,{"stream_name":"stdout","time":676.841236643,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k0__s1 0.586 0.6392 12s\n"}
+,{"stream_name":"stdout","time":717.867481094,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k10__s1 0.6347 0.6873 41s\n"}
+,{"stream_name":"stdout","time":772.530287429,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k25__s1 0.6534 0.7105 55s\n"}
+,{"stream_name":"stdout","time":836.051292233,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k50__s1 0.6692 0.7288 63s\n"}
+,{"stream_name":"stdout","time":938.138759595,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k100__s1 0.7093 0.7738 102s\n"}
+,{"stream_name":"stdout","time":1116.977675802,"data":"fs__binary__usk_coffee__ws_green_beans__dinov2_b14__k200__s1 0.7417 0.8123 179s\n"}
+,{"stream_name":"stdout","time":1118.887295411,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k0__s1 0.9107 0.9751 2s\n"}
+,{"stream_name":"stdout","time":1148.038768792,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k10__s1 0.9554 0.979 29s\n"}
+,{"stream_name":"stdout","time":1190.570715584,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k25__s1 0.9554 0.9981 42s\n"}
+,{"stream_name":"stdout","time":1241.02890124,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k50__s1 0.9643 0.9981 50s\n"}
+,{"stream_name":"stdout","time":1328.928762742,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k100__s1 0.9911 1.0 88s\n"}
+,{"stream_name":"stdout","time":1478.353099296,"data":"fs__binary__usk_coffee__j4ckdev_colombia__dinov2_b14__k200__s1 0.9911 1.0 149s\n"}
+,{"stream_name":"stdout","time":1485.684276431,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k0__s1 0.5 0.8624 6s\n"}
+,{"stream_name":"stdout","time":1520.090141312,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k10__s1 0.6828 0.805 34s\n"}
+,{"stream_name":"stdout","time":1567.518575039,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k25__s1 0.847 0.9334 47s\n"}
+,{"stream_name":"stdout","time":1623.526857422,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k50__s1 0.9014 0.9596 56s\n"}
+,{"stream_name":"stdout","time":1717.069847319,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k100__s1 0.9241 0.9734 93s\n"}
+,{"stream_name":"stdout","time":1884.13845056,"data":"fs__binary__gope__usk_coffee__dinov2_b14__k200__s1 0.9264 0.9769 167s\n"}
+,{"stream_name":"stdout","time":1896.41652498,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k0__s1 0.5 0.5617 12s\n"}
+,{"stream_name":"stdout","time":1937.24279456,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k10__s1 0.6014 0.6312 41s\n"}
+,{"stream_name":"stdout","time":1992.276690217,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k25__s1 0.6138 0.6366 55s\n"}
+,{"stream_name":"stdout","time":2055.798241952,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k50__s1 0.6258 0.6604 63s\n"}
+,{"stream_name":"stdout","time":2157.959132025,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k100__s1 0.6701 0.7315 102s\n"}
+,{"stream_name":"stdout","time":2336.960670833,"data":"fs__binary__gope__ws_green_beans__dinov2_b14__k200__s1 0.7225 0.7899 179s\n"}
+,{"stream_name":"stdout","time":2338.587108173,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k0__s1 0.5 0.8935 2s\n"}
+,{"stream_name":"stdout","time":2368.209600952,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k10__s1 0.9643 0.986 30s\n"}
+,{"stream_name":"stdout","time":2411.217712191,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k25__s1 0.9732 0.9898 43s\n"}
+,{"stream_name":"stdout","time":2462.022170578,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k50__s1 0.9911 0.9981 51s\n"}
+,{"stream_name":"stdout","time":2549.860731956,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k100__s1 0.9911 1.0 88s\n"}
+,{"stream_name":"stdout","time":2699.640075386,"data":"fs__binary__gope__j4ckdev_colombia__dinov2_b14__k200__s1 0.9911 0.9987 150s\n"}
+,{"stream_name":"stdout","time":2706.681256701,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k0__s1 0.5536 0.7956 6s\n"}
+,{"stream_name":"stdout","time":2740.552619142,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k10__s1 0.6933 0.7678 34s\n"}
+,{"stream_name":"stdout","time":2788.192884168,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k25__s1 0.7934 0.8846 48s\n"}
+,{"stream_name":"stdout","time":2844.642009387,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k50__s1 0.8622 0.9364 56s\n"}
+,{"stream_name":"stdout","time":2938.012015888,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k100__s1 0.9171 0.9689 93s\n"}
+,{"stream_name":"stdout","time":3105.062595069,"data":"fs__binary__ws_green_beans__usk_coffee__dinov2_b14__k200__s1 0.9235 0.978 167s\n"}
+,{"stream_name":"stdout","time":3109.473210818,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k0__s1 0.7095 0.8207 4s\n"}
+,{"stream_name":"stdout","time":3141.56029803,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k10__s1 0.844 0.9024 32s\n"}
+,{"stream_name":"stdout","time":3187.070729605,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k25__s1 0.9223 0.9768 45s\n"}
+,{"stream_name":"stdout","time":3240.373499285,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k50__s1 0.9549 0.984 53s\n"}
+,{"stream_name":"stdout","time":3330.962647494,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k100__s1 0.9438 0.9867 90s\n"}
+,{"stream_name":"stdout","time":3494.960937952,"data":"fs__binary__ws_green_beans__gope__dinov2_b14__k200__s1 0.9581 0.9914 164s\n"}
+,{"stream_name":"stdout","time":3496.474440763,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k0__s1 0.5357 0.8667 1s\n"}
+,{"stream_name":"stdout","time":3525.504430546,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k10__s1 0.9554 0.9981 29s\n"}
+,{"stream_name":"stdout","time":3567.891815264,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k25__s1 0.9643 0.9936 42s\n"}
+,{"stream_name":"stdout","time":3618.590762222,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k50__s1 0.9821 1.0 51s\n"}
+,{"stream_name":"stdout","time":3706.353463348,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k100__s1 0.9732 0.9994 88s\n"}
+,{"stream_name":"stdout","time":3854.59303885,"data":"fs__binary__ws_green_beans__j4ckdev_colombia__dinov2_b14__k200__s1 0.9732 0.9994 148s\n"}
+,{"stream_name":"stdout","time":3861.732267092,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k0__s1 0.6444 0.8287 6s\n"}
+,{"stream_name":"stdout","time":3895.889244515,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k10__s1 0.6805 0.7548 34s\n"}
+,{"stream_name":"stdout","time":3943.895225461,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k25__s1 0.7763 0.8757 48s\n"}
+,{"stream_name":"stdout","time":4000.330331778,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k50__s1 0.8616 0.9408 56s\n"}
+,{"stream_name":"stdout","time":4094.181437833,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k100__s1 0.9212 0.9659 94s\n"}
+,{"stream_name":"stdout","time":4263.593428671,"data":"fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k200__s1 0.9288 0.9783 169s\n"}
+,{"stream_name":"stdout","time":4267.939784664,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k0__s1 0.8191 0.9278 4s\n"}
+,{"stream_name":"stdout","time":4299.707796383,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k10__s1 0.8849 0.9471 32s\n"}
+,{"stream_name":"stdout","time":4345.131725745,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k25__s1 0.9411 0.9832 45s\n"}
+,{"stream_name":"stdout","time":4399.055133714,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k50__s1 0.9376 0.989 54s\n"}
+,{"stream_name":"stdout","time":4490.082339905,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k100__s1 0.9619 0.9873 91s\n"}
+,{"stream_name":"stdout","time":4654.602266695,"data":"fs__binary__j4ckdev_colombia__gope__dinov2_b14__k200__s1 0.9667 0.9907 164s\n"}
+,{"stream_name":"stdout","time":4666.791134616,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k0__s1 0.5597 0.6259 12s\n"}
+,{"stream_name":"stdout","time":4707.46460208,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k10__s1 0.6417 0.6748 41s\n"}
+,{"stream_name":"stdout","time":4762.306773276,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k25__s1 0.6874 0.7463 55s\n"}
+,{"stream_name":"stdout","time":4825.420458927,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k50__s1 0.6745 0.7339 63s\n"}
+,{"stream_name":"stdout","time":4926.858032722,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k100__s1 0.7242 0.7915 101s\n"}
+,{"stream_name":"stdout","time":5105.364884058,"data":"fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k200__s1 0.7252 0.8033 178s\n"}
+,{"stream_name":"stdout","time":5105.485154282,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":5112.323411981,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":5112.323449597,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":5112.550704395,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":5112.550739192,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":5113.350301329,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":5114.317584269,"data":"[NbConvertApp] Writing 379862 bytes to __results__.html\n"}
+]
