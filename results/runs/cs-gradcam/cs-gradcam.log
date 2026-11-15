@@ -1,0 +1,10 @@
+[{"stream_name":"stderr","time":24.255080993,"data":"/kaggle/src/script.py:60: UserWarning: The given NumPy array is not writable, and PyTorch does not support non-writable tensors. This means writing to this tensor will result in undefined behavior. You may want to copy the array to protect its data or make it writable before converting it to a tensor. This type of warning will be suppressed for the rest of this program. (Triggered internally at /pytorch/torch/csrc/utils/tensor_numpy.cpp:213.)\n"}
+,{"stream_name":"stderr","time":24.255128116,"data":"  x = (torch.from_numpy(a).permute(2, 0, 1)[None].float().to(dev) / 255 - mean) / std\n"}
+,{"stream_name":"stdout","time":47.598470977,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":54.098686221,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":54.098714282,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":54.308187297,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":54.308211436,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":55.068270586,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":55.937190493,"data":"[NbConvertApp] Writing 307384 bytes to __results__.html\n"}
+]
