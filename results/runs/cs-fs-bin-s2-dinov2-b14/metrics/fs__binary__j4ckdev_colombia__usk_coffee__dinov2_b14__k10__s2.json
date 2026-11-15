@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__usk_coffee__dinov2_b14__k10__s2", "backbone": "dinov2_b14", "task": "binary", "source": "j4ckdev_colombia", "target": "usk_coffee", "k": 10, "seed": 2, "n_labelled": 20, "shared_classes": ["normal", "defect"], "secs": 30.1, "n_test": 1143, "bal_acc": 0.7173, "macro_f1": 0.7061, "auroc": 0.7859}

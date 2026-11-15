@@ -1,0 +1,1 @@
+{"run": "fs__binary__usk_coffee__gope__dinov2_b14__k25__s2", "backbone": "dinov2_b14", "task": "binary", "source": "usk_coffee", "target": "gope", "k": 25, "seed": 2, "n_labelled": 50, "shared_classes": ["normal", "defect"], "secs": 37.2, "n_test": 758, "bal_acc": 0.9338, "macro_f1": 0.7134, "auroc": 0.9777}
