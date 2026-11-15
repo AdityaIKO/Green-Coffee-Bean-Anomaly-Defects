@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__ws_green_beans__swin_t__k0__s3", "backbone": "swin_t", "task": "binary", "source": "j4ckdev_colombia", "target": "ws_green_beans", "k": 0, "seed": 3, "n_labelled": 0, "shared_classes": ["normal", "defect"], "secs": 6.4, "n_test": 2606, "bal_acc": 0.5783, "macro_f1": 0.4781, "auroc": 0.6485}

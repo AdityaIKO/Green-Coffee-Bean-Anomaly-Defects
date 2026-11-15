@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__usk_coffee__swin_t__k0__s3", "backbone": "swin_t", "task": "binary", "source": "j4ckdev_colombia", "target": "usk_coffee", "k": 0, "seed": 3, "n_labelled": 0, "shared_classes": ["normal", "defect"], "secs": 3.1, "n_test": 1143, "bal_acc": 0.5926, "macro_f1": 0.3984, "auroc": 0.7974}
