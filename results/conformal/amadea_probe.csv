@@ -1,0 +1,4 @@
+backbone,C,tile_auroc,mean_tile_p_defect,share_boxed_tiles,spearman_share_vs_grade,spearman_share_vs_boxcount
+dinov2_b14_linear,10.0,0.7556,0.4252,0.0365,0.8724,0.8111
+clip_b16_linear,100.0,0.6887,0.7748,0.0365,0.7462,0.7104
+annotation,,,,,0.9064,
