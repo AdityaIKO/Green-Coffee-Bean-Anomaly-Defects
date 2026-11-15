@@ -1,0 +1,22 @@
+[{"stream_name":"stderr","time":41.764516636,"data":"/usr/local/lib/python3.13/dist-packages/open_clip/factory.py:555: UserWarning: QuickGELU mismatch between final model config (quick_gelu=False) and pretrained tag 'openai' (quick_gelu=True).\n"}
+,{"stream_name":"stderr","time":41.764560693,"data":"  warnings.warn(\n"}
+,{"stream_name":"stderr","time":44.717518772,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":54.949208118,"data":"0 photos 5 s\n"}
+,{"stream_name":"stdout","time":206.082978057,"data":"100 photos 156 s\n"}
+,{"stream_name":"stdout","time":353.453162265,"data":"200 photos 303 s\n"}
+,{"stream_name":"stdout","time":499.13705291,"data":"300 photos 449 s\n"}
+,{"stream_name":"stdout","time":650.670572251,"data":"400 photos 601 s\n"}
+,{"stream_name":"stdout","time":810.73539344,"data":"500 photos 761 s\n"}
+,{"stream_name":"stdout","time":958.622326882,"data":"600 photos 909 s\n"}
+,{"stream_name":"stdout","time":1104.437628988,"data":"700 photos 1054 s\n"}
+,{"stream_name":"stdout","time":1250.868174806,"data":"800 photos 1201 s\n"}
+,{"stream_name":"stdout","time":1404.735135779,"data":"dinov2_b14 (137700, 768)\n"}
+,{"stream_name":"stdout","time":1410.574883072,"data":"clip_b16 (137700, 512)\n"}
+,{"stream_name":"stdout","time":1410.574925642,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":1417.367402301,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1417.367435126,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1417.581550509,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1417.581578967,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1418.323989217,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1419.190827165,"data":"[NbConvertApp] Writing 294514 bytes to __results__.html\n"}
+]
