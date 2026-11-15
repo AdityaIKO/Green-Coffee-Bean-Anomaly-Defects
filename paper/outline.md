@@ -3,9 +3,49 @@
 Working title: Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and
 conformal batch grading.
 
-Target journal: Smart Agricultural Technology (Elsevier, open access, companion to Computers and Electronics in
-Agriculture). Aggregator sites list it as Q1 (SJR 0.908 for 2024). **To check before writing:** the
-2025 quartile on scimagojr.com, and the article types and word limits in the Guide for Authors.
+Target journal: **Computers and Electronics in Agriculture (CEA)** first; fallback **Smart Agricultural Technology
+(SAT)**. Checked 2026-11-16 on each journal's ScienceDirect Guide for Authors.
+
+| Item | CEA | SAT |
+| --- | --- | --- |
+| Metrics on journal page | IF 10.3, CiteScore 17.3 | IF 7.1, CiteScore 8.6 (open access only) |
+| Scimago (secondary sources; scimagojr.com blocked by a bot check, confirm by hand) | Q1; SJR 1.834 (2024), 2.165 in the newest listing | Q1; SJR 0.908 (2024) |
+| Article type | Original research paper (no word, page, figure or table limit stated) | Same; no limits stated |
+| Abstract | max 250 words | max 250 words |
+| Keywords | 1 to 7 | 1 to 7 |
+| Highlights | required, 3 to 5 bullets, max 85 characters each, separate file | same |
+| Graphical abstract | encouraged, at least 1328 px wide, readable at 13 cm | same |
+| Research data | Option C: **must deposit** data and link it, or state why not | Option B: encouraged |
+| Generative AI | declaration section before the references, if AI tools were used | same |
+| Other statements | competing interests (declarations tool), funding sentence, CRediT roles | same |
+| Figures | separate files, 300 dpi photos, vector PDF/EPS charts, colour-blind safe | same |
+| Tables | editable text, no vertical rules, used sparingly | same |
+
+**CEA scope risk (read before submitting there).** CEA's aims and scope say that work prototyped on previously
+published datasets is "preliminary", and that authors should first collect a rigorous dataset under controlled,
+reported conditions. It also sends papers that apply off-the-shelf software without investigator-developed tools
+to SAT. This paper uses only public datasets and standard backbones, so a desk rejection at CEA is likely unless:
+1. we add a small own target set (for example 50 to 100 beans per class photographed with one phone under a
+   recorded setup), which would also test the practical rule directly; and
+2. we frame the contribution as investigator-developed tools: the two-stage leakage audit, the shared label map
+   with SNI weights, the factor-test protocol (outer-frame test) and bias-corrected conformal batch grading.
+SAT's scope names "primary product sorting or grading" and "product quality assessment" directly, so the paper
+fits SAT as it is.
+
+**Writing to CEA's limits.** No length cap is stated; aim for about 8,000 words of main text, 7 figures and 5
+tables, with the rest in the supplement (single-label Gope check, full matrices, fine-grained per-cell CIs,
+Grad-CAM panels beyond two examples).
+
+Draft highlights (each at most 85 characters):
+- Defect models lose 21 to 32 points of balanced accuracy on an unseen bean dataset
+- Frozen foundation features transfer as well as fine-tuned transformers; CNNs worst
+- 25 to 50 labelled beans per class reach 95% of in-dataset accuracy on 2 of 4 targets
+- Background cues explain part of the drop in one dataset; label definitions in another
+- Batch SNI intervals hold 90% coverage in-domain but only 0 to 22% under shift
+
+Required end matter: data availability (Zenodo DOI for code, splits, label map, results; raw images linked to
+their original licences), CRediT, competing interests, funding, generative AI declaration (draft in
+paper/ai_declaration_draft.md, the author decides the wording).
 
 All binary numbers: mean of 3 seeds; balanced accuracy unless stated. Source file in brackets.
 
