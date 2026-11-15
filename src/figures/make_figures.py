@@ -196,7 +196,38 @@ def fig_conformal():
     save(fig, "fig_conformal")
 
 
+def fig_amadea():
+    """Field check: predicted defect share per photo by real lot grade (frozen DINOv2-B probe)."""
+    f = ROOT / "results/conformal/amadea_photos.csv"
+    if not f.exists():
+        return
+    P = pd.read_csv(f)
+    grades = ["specialty", "premium", "exchange", "below", "off"]
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 2.6))
+    for ax, col, lab, c in ((axes[0], "share_dinov2_b14", "Predicted defect share (DINOv2-B probe)", FAM["Frozen + linear"]),
+                            (axes[1], "boxes", "Annotated defect beans per photo", MUTED)):
+        if col not in P:
+            continue
+        data = [P[P.grade == g][col].to_numpy() * (100 if col.startswith("share") else 1) for g in grades]
+        bp = ax.boxplot(data, widths=0.5, patch_artist=True, showfliers=False, medianprops={"color": INK, "lw": 1.5})
+        for b in bp["boxes"]:
+            b.set(facecolor=c, edgecolor=SURF, alpha=0.9)
+        ax.set_xticks(range(1, 6), grades, rotation=20, fontsize=7)
+        ax.set_ylabel(lab + (" (%)" if col.startswith("share") else ""), fontsize=7)
+        ax.grid(axis="y", color=GRID, lw=0.6)
+    save(fig, "fig_amadea")
+
+
+def fig_gradcam():
+    import shutil
+    for src in (ROOT / "results/runs/cs-gradcam/figures").glob("gradcam_*.png"):
+        shutil.copy(src, OUT / f"fig_{src.name}")
+
+
 if __name__ == "__main__":
-    for f in (fig_drop, fig_matrix, fig_background, fig_resolution, fig_fewshot, fig_conformal):
-        f()
-        print("ok", f.__name__)
+    for f in (fig_drop, fig_matrix, fig_background, fig_resolution, fig_fewshot, fig_conformal, fig_amadea, fig_gradcam):
+        try:
+            f()
+            print("ok", f.__name__)
+        except Exception as e:  # one missing input must not stop the other figures
+            print("FAILED", f.__name__, repr(e))
