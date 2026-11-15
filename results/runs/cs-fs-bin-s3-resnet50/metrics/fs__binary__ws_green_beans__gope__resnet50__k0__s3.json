@@ -1,0 +1,1 @@
+{"run": "fs__binary__ws_green_beans__gope__resnet50__k0__s3", "backbone": "resnet50", "task": "binary", "source": "ws_green_beans", "target": "gope", "k": 0, "seed": 3, "n_labelled": 0, "shared_classes": ["normal", "defect"], "secs": 1.3, "n_test": 758, "bal_acc": 0.6117, "macro_f1": 0.2409, "auroc": 0.6424}
