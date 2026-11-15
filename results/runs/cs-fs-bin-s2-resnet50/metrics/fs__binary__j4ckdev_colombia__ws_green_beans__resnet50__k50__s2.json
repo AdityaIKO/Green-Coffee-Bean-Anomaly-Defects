@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__ws_green_beans__resnet50__k50__s2", "backbone": "resnet50", "task": "binary", "source": "j4ckdev_colombia", "target": "ws_green_beans", "k": 50, "seed": 2, "n_labelled": 100, "shared_classes": ["normal", "defect"], "secs": 16.2, "n_test": 2606, "bal_acc": 0.635, "macro_f1": 0.5834, "auroc": 0.683}

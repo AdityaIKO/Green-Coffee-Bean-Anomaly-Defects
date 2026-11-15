@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__usk_coffee__resnet50__k10__s2", "backbone": "resnet50", "task": "binary", "source": "j4ckdev_colombia", "target": "usk_coffee", "k": 10, "seed": 2, "n_labelled": 20, "shared_classes": ["normal", "defect"], "secs": 8.9, "n_test": 1143, "bal_acc": 0.7741, "macro_f1": 0.7299, "auroc": 0.8585}

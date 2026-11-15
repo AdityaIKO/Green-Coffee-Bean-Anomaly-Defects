@@ -1,0 +1,1 @@
+{"run": "fs__binary__ws_green_beans__usk_coffee__resnet50__k200__s2", "backbone": "resnet50", "task": "binary", "source": "ws_green_beans", "target": "usk_coffee", "k": 200, "seed": 2, "n_labelled": 400, "shared_classes": ["normal", "defect"], "secs": 43.5, "n_test": 1143, "bal_acc": 0.9224, "macro_f1": 0.9028, "auroc": 0.9779}
