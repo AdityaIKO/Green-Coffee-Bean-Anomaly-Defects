@@ -1,0 +1,1 @@
+{"run": "fs__binary__usk_coffee__ws_green_beans__swin_t__k10__s2", "backbone": "swin_t", "task": "binary", "source": "usk_coffee", "target": "ws_green_beans", "k": 10, "seed": 2, "n_labelled": 20, "shared_classes": ["normal", "defect"], "secs": 21.4, "n_test": 2606, "bal_acc": 0.5778, "macro_f1": 0.5047, "auroc": 0.6393}
