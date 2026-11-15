@@ -1,0 +1,1 @@
+{"run": "fs__binary__gope__ws_green_beans__swin_t__k10__s1", "backbone": "swin_t", "task": "binary", "source": "gope", "target": "ws_green_beans", "k": 10, "seed": 1, "n_labelled": 20, "shared_classes": ["normal", "defect"], "secs": 19.0, "n_test": 2606, "bal_acc": 0.652, "macro_f1": 0.6571, "auroc": 0.6827}

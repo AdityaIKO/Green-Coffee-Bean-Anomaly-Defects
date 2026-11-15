@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__gope__swin_t__k10__s1", "backbone": "swin_t", "task": "binary", "source": "j4ckdev_colombia", "target": "gope", "k": 10, "seed": 1, "n_labelled": 20, "shared_classes": ["normal", "defect"], "secs": 14.8, "n_test": 758, "bal_acc": 0.8686, "macro_f1": 0.581, "auroc": 0.9546}

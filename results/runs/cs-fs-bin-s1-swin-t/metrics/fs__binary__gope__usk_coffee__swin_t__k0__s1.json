@@ -1,0 +1,1 @@
+{"run": "fs__binary__gope__usk_coffee__swin_t__k0__s1", "backbone": "swin_t", "task": "binary", "source": "gope", "target": "usk_coffee", "k": 0, "seed": 1, "n_labelled": 0, "shared_classes": ["normal", "defect"], "secs": 3.0, "n_test": 1143, "bal_acc": 0.6521, "macro_f1": 0.4899, "auroc": 0.8879}
