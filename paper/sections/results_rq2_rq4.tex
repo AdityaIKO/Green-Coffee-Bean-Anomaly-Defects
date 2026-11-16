@@ -29,9 +29,17 @@ In the defect-type task the fine-tuned models needed 10 (Swin-T), 25 (DINOv2-B) 
 class, and the probes 50 to 100.
 % results/fewshot/k95_ci_fine_summary.csv (cells=min30): swin_t 10, dinov2_b14 25, resnet50 50;
 % dinov2_b14_linear 50, clip_b16_linear 50, dinov2_s14_linear 100
-Not every cell reached the 95\% mark within 200 beans: in the binary task 67 to 83\% of the cells did for the
-fine-tuned models.
+These medians are taken over the cells that reached the 95\% mark within 200 beans, and in the binary task
+only 67 to 83\% of the fine-tuned cells did.
 % k95_ci_binary_summary.csv share_reached: swin_t 0.667, resnet50 0.75, dinov2_b14 0.833
+Counting the other cells as needing more than 200 beans raises the binary medians to 62.5 to 112.5 beans per
+class for the fine-tuned backbones (75 pooled).
+% k95_ci_binary_summary.csv (min30) median_k95_all_cells: dinov2_b14 62.5, resnet50 75, swin_t 112.5; pooled 75
+At 25 beans per class, 47\% of the fine-tuned binary cells had reached the mark, and 70\% of the defect-type
+cells.
+% k95_ci_binary_summary.csv fine-tuned (pooled) share_reached_by_25 0.472;
+% k95_ci_fine_summary.csv fine-tuned (pooled) share_reached_by_25 0.704
+The rule of about 25 beans per class therefore describes the targets where adaptation works, not every target.
 The medians use cells with at least 30 test beans.
 In the binary task no cell is smaller, so the numbers do not change.
 In the defect-type task the rule removes the cell from Himawan to j4ckdev for each of the six models, because

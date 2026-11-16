@@ -9,16 +9,20 @@
 A public defect model should not be trusted on a new lot, camera or origin until it has been checked on
 labelled beans from that setting.
 Our results give a simple rule: label about 25 beans per class from your own beans and camera (95\% CI 10 to
-50), and fine-tune the public model on them.
+50), fine-tune the public model on them, and check the result on further labelled beans.
 % results/fewshot/k95_ci_binary_summary.csv (min30): fine-tuned resnet50 25 [10, 50], swin_t 25 [10, 37.5],
 % dinov2_b14 25 [25, 50]; the CI stated is the range of the three per-backbone CIs (_private/DECISIONS.md)
-In our benchmark this brought the binary model to 95\% of the accuracy it would reach if trained on the full
-target dataset, in 67 to 83\% of the source--target pairs.
-% k95_ci_binary_summary.csv share_reached fine-tuned 0.667-0.833
+This is the median over the source--target pairs where fine-tuning reached 95\% of the accuracy of a model
+trained on the full target dataset.
+At 25 beans per class, 47\% of the binary pairs had reached that mark: all or nearly all pairs with j4ckdev or
+Gope as target, and none with USK-Coffee or WS green\_beans.
+% k95_ci_binary_summary.csv fine-tuned (pooled) share_reached_by_25 0.472;
+% k95_ci_binary.csv fine-tuned cells k95 <= 25: gope 8 of 9, j4ckdev_colombia 9 of 9, usk_coffee 0, ws_green_beans 0
+% calc: 89 = 100*8/9
 For a two-class sorter that is 50 labelled beans.
 % fixed: 50 (2 classes x 25)
 Three cautions apply.
-First, some targets need far more: USK-Coffee needed 150 beans per class and WS green\_beans, the low-resolution
+First, the check is not optional, because some targets need far more: USK-Coffee needed 150 beans per class and WS green\_beans, the low-resolution
 set with Robusta beans, often did not reach the mark at all.
 % k95_ci_binary_summary.csv level=target: usk_coffee 150, ws_green_beans 200 (share_reached 0.222)
 Second, the labelled beans should be used to fine-tune, not only to move the decision threshold, which
@@ -72,8 +76,8 @@ A shared, documented label map (here following the SNI 01-2907-2008 defect list)
 comparing defect models across sources.
 
 Backbone choice mattered less than these factors.
-Swin-T and the frozen foundation features transferred better than the CNNs, but they could not be separated
-from each other, and the best model still lost 21 points.
+Swin-T and the frozen foundation features transferred better than ResNet-50 (Swin-T and the CLIP probe also
+better than EfficientNet-B0), but they could not be separated from each other, and the best model still lost 21 points.
 % binary_drop_all.csv: clip_b16_linear drop 0.2164, dinov2_s14_linear 0.2077; binary_backbone_tests.csv
 We therefore do not recommend a backbone as a fix for shift.
 Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU

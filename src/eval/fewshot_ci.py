@@ -190,7 +190,10 @@ def main(task, boot):
             out.append({by: name, "n_cells": len(g), "median_k95": med[0],
                         "median_lo": pct(med[1:], 2.5), "median_hi": pct(med[1:], 97.5),
                         "share_reached": share[0], "share_lo": pct(share[1:], 2.5),
-                        "share_hi": pct(share[1:], 97.5), "min_n_test": g.n_test.min()})
+                        "share_hi": pct(share[1:], 97.5), "min_n_test": g.n_test.min(),
+                        # cells that never reach 95% counted as needing more than 200 (median_k95_all_cells)
+                        "median_k95_all_cells": float(np.median(M[:, 0])),
+                        **{f"share_reached_by_{k}": float((M[:, 0] <= k).mean()) for k in (10, 25, 50)}})
         return pd.DataFrame(out)
 
     parts = []
