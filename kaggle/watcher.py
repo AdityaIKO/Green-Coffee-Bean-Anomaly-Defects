@@ -21,6 +21,7 @@ OWNER = "adityawahyuwijanarko"
 WIB = dt.timezone(dt.timedelta(hours=7))
 SMOKE_AT = dt.datetime(2026, 11, 16, 1, 10, tzinfo=WIB)
 QLOG = ROOT / "_private/kaggle_queue.md"
+FAILED_ANALYSES = set()
 KG = "source env/activate.sh >/dev/null 2>&1; kaggle"
 PY = "source env/activate.sh >/dev/null 2>&1; python"
 
@@ -29,12 +30,24 @@ def now():
     return dt.datetime.now(WIB)
 
 
-def sh(cmd, timeout=3600):
+def sh(cmd, timeout=3600, rc=False):
     try:
         r = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=timeout, cwd=ROOT, executable="/bin/bash")
-        return (r.stdout + r.stderr).strip()
+        out = (r.stdout + r.stderr).strip()
+        return (r.returncode, out) if rc else out
     except subprocess.TimeoutExpired:
-        return "TIMEOUT"
+        return (-1, "TIMEOUT") if rc else "TIMEOUT"
+
+
+def run_py(script_args, timeout):
+    """Run an analysis script; a failure is logged and noted in STATUS, never hidden (author, 2026-11-16)."""
+    code, out = sh(f"{PY} {script_args}", timeout, rc=True)
+    if code != 0:
+        tail = out.strip().splitlines()[-1][:200] if out.strip() else "no output"
+        log(f"ANALYSIS FAILED: {script_args} (exit {code}): {tail}")
+        status_note(f"Analysis script failed: {script_args} (exit {code}): {tail}")
+        FAILED_ANALYSES.add(script_args)
+    return out
 
 
 def log(msg):
@@ -77,7 +90,8 @@ def pushed_since(t0):
 
 
 def scheduler_alive():
-    return bool(sh("pgrep -f 'kaggle/scheduler.py'").strip())
+    # full-command match: only the scheduler itself (python or its caffeinate wrapper), not shells that mention it
+    return bool(sh("pgrep -fx '(.*[Pp]ython|caffeinate -i \\S+) kaggle/scheduler.py'").strip())
 
 
 def our_queued():
@@ -87,6 +101,8 @@ def our_queued():
 
 
 def smoke_fix():
+    if now() > SMOKE_AT + dt.timedelta(hours=1):
+        return
     while now() < SMOKE_AT:
         time.sleep(60)
     st = kstatus("cs-fs-smoke")
@@ -122,11 +138,11 @@ def signature():
 
 def analyses():
     out = []
-    out.append(sh(f"{PY} src/eval/fewshot_rule.py binary", 1800)[-300:])
-    out.append(sh(f"{PY} src/eval/fewshot_rule.py fine", 1800)[-300:])
+    out.append(run_py("src/eval/fewshot_rule.py binary", 3600))
+    out.append(run_py("src/eval/fewshot_rule.py fine", 3600))
     if (ROOT / "results/runs/cs-amadea-embed/emb/amadea_tiles.csv").exists():
-        out.append(sh(f"{PY} src/conformal/amadea_field.py", 3600)[-300:])
-    out.append(sh(f"{PY} src/figures/make_figures.py", 1800)[-300:])
+        out.append(run_py("src/conformal/amadea_field.py", 3600))
+    out.append(run_py("src/figures/make_figures.py", 1800))
     sh("find results paper -name '._*' -delete; git add results paper/figures")
     sh(f"git commit -q -m {json.dumps('Analyses updated with new Kaggle results')}")
     return out
@@ -134,13 +150,16 @@ def analyses():
 
 def summary():
     import pandas as pd
-    L = [f"## Week 2 queue summary (watcher, {now():%Y-%m-%d %H:%M} WIB)"]
+    L = [f"## Week 2b queue summary: fine-grained few-shot Swin-T and ResNet-50 (watcher, {now():%Y-%m-%d %H:%M} WIB)"]
     q = sh(f"{KG} quota")
     m = re.search(r"GPU\s+([\d.]+)h\s+([\d.]+)h", q)
     L.append(f"- GPU hours used this week: {m.group(1) if m else '?'} of 30 (left {m.group(2) if m else '?'}).")
     text = QLOG.read_text()
     fails = sorted(set(re.findall(r"FAILED twice (\S+)", text)) | set(re.findall(r"push failed twice (\S+)", text)))
-    L.append("- Failed after one retry: " + (", ".join(fails) or "none") + ".")
+    L.append("- Kaggle jobs failed after one retry: " + (", ".join(fails) or "none") + ".")
+    L.append("- Analysis scripts that failed: " + (", ".join(sorted(FAILED_ANALYSES)) or "none") + ".")
+    if (ROOT / "results/fewshot/rq2_table.md").exists():
+        L.append("- RQ2 table with bootstrap 95% CIs: results/fewshot/rq2_table.md")
     sk = re.findall(r"stopping: (\d+) job", text)
     if sk:
         L.append(f"- Not run (no time or quota): {sk[-1]} job(s); see _private/kaggle_queue.md.")
