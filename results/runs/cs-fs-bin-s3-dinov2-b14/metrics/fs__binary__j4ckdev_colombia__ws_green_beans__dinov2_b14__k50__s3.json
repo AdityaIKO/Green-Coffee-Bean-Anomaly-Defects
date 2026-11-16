@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__ws_green_beans__dinov2_b14__k50__s3", "backbone": "dinov2_b14", "task": "binary", "source": "j4ckdev_colombia", "target": "ws_green_beans", "k": 50, "seed": 3, "n_labelled": 100, "shared_classes": ["normal", "defect"], "secs": 57.1, "n_test": 2606, "bal_acc": 0.683, "macro_f1": 0.6892, "auroc": 0.7621}
