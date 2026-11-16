@@ -53,7 +53,7 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI):
 
 | Model | Beans per class [95% CI] | Cells reached [95% CI] | Score k=0 / 50 / 200 |
 | --- | --- | --- | --- |
-| ResNet-50 fine-tuned | 30 [10, 50] | 100% [80, 100] of 10 | 30.0 / 88.2 / 90.2 |
+| ResNet-50 fine-tuned | 30 [10, 50] | 100% [80, 100] of 10 | 30.1 / 88.5 / 90.2 |
 | Swin-T fine-tuned | 10 [10, 17.5] | 100% [100, 100] of 10 | 46.7 / 91.2 / 93.8 |
 | DINOv2-B fine-tuned | 25 [10, 25] | 100% [90, 100] of 10 | 34.3 / 86.0 / 92.0 |
 | DINOv2-S frozen + linear | 75 [25, 200] | 100% [60, 100] of 10 | 30.9 / 83.7 / 87.2 |
@@ -81,7 +81,7 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI):
 | DINOv2-B fine-tuned | gope -> gcb_sca | 57 | 200 [50, not reached] |
 | DINOv2-B frozen + linear | gope -> gcb_sca | 57 | not reached [10, not reached] |
 | DINOv2-S frozen + linear | gope -> gcb_sca | 57 | 50 [10, not reached] |
-| ResNet-50 fine-tuned | gope -> gcb_sca | 57 | 100 [25, not reached] |
+| ResNet-50 fine-tuned | gope -> gcb_sca | 57 | 50 [25, not reached] |
 | Swin-T fine-tuned | gope -> gcb_sca | 57 | 50 [25, 200] |
 | CLIP B/16 frozen + linear | himawan_sni -> j4ckdev_colombia | 6 | 10 [0, 10] |
 | DINOv2-B fine-tuned | himawan_sni -> j4ckdev_colombia | 6 | 10 [10, 10] |
