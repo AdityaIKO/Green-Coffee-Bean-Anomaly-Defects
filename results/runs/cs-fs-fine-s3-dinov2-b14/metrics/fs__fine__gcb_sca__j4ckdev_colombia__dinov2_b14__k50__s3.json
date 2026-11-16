@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__j4ckdev_colombia__dinov2_b14__k50__s3", "backbone": "dinov2_b14", "task": "fine", "source": "gcb_sca", "target": "j4ckdev_colombia", "k": 50, "seed": 3, "n_labelled": 169, "shared_classes": ["black", "cherry", "sour_brown", "broken", "other_defect"], "secs": 64.6, "n_test": 56, "bal_acc": 0.9667, "macro_f1": 0.9093}

@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__himawan_sni__dinov2_b14__k0__s3", "backbone": "dinov2_b14", "task": "fine", "source": "gcb_sca", "target": "himawan_sni", "k": 0, "seed": 3, "n_labelled": 0, "shared_classes": ["cherry", "sour_brown"], "secs": 3.7, "n_test": 677, "bal_acc": 0.7633, "macro_f1": 0.7495}
