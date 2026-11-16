@@ -49,3 +49,13 @@ resnet50,himawan_sni,j4ckdev_colombia,10.0,0.5,1.25
 resnet50,j4ckdev_colombia,gcb_sca,50.0,0.264,1.075
 resnet50,j4ckdev_colombia,gope,100.0,0.08,0.937
 resnet50,j4ckdev_colombia,himawan_sni,25.0,0.245,0.988
+swin_t,gcb_sca,gope,25.0,0.559,1.082
+swin_t,gcb_sca,himawan_sni,10.0,0.887,1.0
+swin_t,gcb_sca,j4ckdev_colombia,10.0,0.15,1.006
+swin_t,gope,gcb_sca,25.0,0.37,1.051
+swin_t,gope,j4ckdev_colombia,10.0,0.459,1.038
+swin_t,himawan_sni,gcb_sca,10.0,0.875,1.0
+swin_t,himawan_sni,j4ckdev_colombia,10.0,0.6,1.0
+swin_t,j4ckdev_colombia,gcb_sca,100.0,0.53,1.116
+swin_t,j4ckdev_colombia,gope,10.0,0.209,1.101
+swin_t,j4ckdev_colombia,himawan_sni,10.0,0.497,0.994

@@ -54,6 +54,7 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI):
 | Model | Beans per class [95% CI] | Cells reached [95% CI] | Score k=0 / 50 / 200 |
 | --- | --- | --- | --- |
 | ResNet-50 fine-tuned | 25 [10, 37.5] | 100% [80, 100] of 10 | 32.4 / 87.9 / 89.9 |
+| Swin-T fine-tuned | 10 [10, 10] | 100% [100, 100] of 10 | 47.5 / 91.1 / 94.2 |
 | DINOv2-B fine-tuned | 25 [10, 25] | 100% [90, 100] of 10 | 34.3 / 86.0 / 92.0 |
 | DINOv2-S frozen + linear | 75 [25, 200] | 100% [60, 100] of 10 | 30.9 / 83.7 / 87.2 |
 | DINOv2-B frozen + linear | 37.5 [25, 100] | 80% [70, 100] of 10 | 30.3 / 83.8 / 87.6 |
@@ -61,10 +62,10 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI):
 
 | Target | Beans per class [95% CI] | Cells reached | Smallest test set (beans) |
 | --- | --- | --- | --- |
-| gcb_sca | 50 [25, 100] | 93% of 15 | 31 |
-| gope | 100 [25, 100] | 90% of 10 | 721 |
-| himawan_sni | 200 [75, 200] | 100% of 10 | 677 |
-| j4ckdev_colombia | 10 [10, 10] | 100% of 15 | 6 |
+| gcb_sca | 50 [25, 100] | 94% of 18 | 31 |
+| gope | 50 [25, 100] | 92% of 12 | 721 |
+| himawan_sni | 112.5 [37.5, 125] | 100% of 12 | 677 |
+| j4ckdev_colombia | 10 [10, 10] | 100% of 18 | 6 |
 
 Cells with fewer than 100 test beans (per-cell k95 and its CI):
 
@@ -75,23 +76,28 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI):
 | DINOv2-B frozen + linear | himawan_sni -> gcb_sca | 31 | 25 [10, not reached] |
 | DINOv2-S frozen + linear | himawan_sni -> gcb_sca | 31 | 10 [10, not reached] |
 | ResNet-50 fine-tuned | himawan_sni -> gcb_sca | 31 | 25 [0, 25] |
+| Swin-T fine-tuned | himawan_sni -> gcb_sca | 31 | 10 [0, 10] |
 | CLIP B/16 frozen + linear | gope -> gcb_sca | 57 | 50 [25, not reached] |
 | DINOv2-B fine-tuned | gope -> gcb_sca | 57 | 200 [50, not reached] |
 | DINOv2-B frozen + linear | gope -> gcb_sca | 57 | not reached [10, not reached] |
 | DINOv2-S frozen + linear | gope -> gcb_sca | 57 | 50 [10, not reached] |
 | ResNet-50 fine-tuned | gope -> gcb_sca | 57 | 100 [25, not reached] |
+| Swin-T fine-tuned | gope -> gcb_sca | 57 | 25 [25, 200] |
 | CLIP B/16 frozen + linear | himawan_sni -> j4ckdev_colombia | 6 | 10 [0, 10] |
 | DINOv2-B fine-tuned | himawan_sni -> j4ckdev_colombia | 6 | 10 [10, 10] |
 | DINOv2-B frozen + linear | himawan_sni -> j4ckdev_colombia | 6 | 10 [10, 10] |
 | DINOv2-S frozen + linear | himawan_sni -> j4ckdev_colombia | 6 | 10 [10, 10] |
 | ResNet-50 fine-tuned | himawan_sni -> j4ckdev_colombia | 6 | 10 [0, 10] |
+| Swin-T fine-tuned | himawan_sni -> j4ckdev_colombia | 6 | 10 [0, 10] |
 | CLIP B/16 frozen + linear | gope -> j4ckdev_colombia | 53 | 10 [10, 25] |
 | DINOv2-B fine-tuned | gope -> j4ckdev_colombia | 53 | 10 [10, 10] |
 | DINOv2-B frozen + linear | gope -> j4ckdev_colombia | 53 | 25 [10, 100] |
 | DINOv2-S frozen + linear | gope -> j4ckdev_colombia | 53 | 50 [25, not reached] |
 | ResNet-50 fine-tuned | gope -> j4ckdev_colombia | 53 | 10 [10, 25] |
+| Swin-T fine-tuned | gope -> j4ckdev_colombia | 53 | 10 [10, 25] |
 | CLIP B/16 frozen + linear | gcb_sca -> j4ckdev_colombia | 56 | 25 [10, not reached] |
 | DINOv2-B fine-tuned | gcb_sca -> j4ckdev_colombia | 56 | 10 [10, 25] |
 | DINOv2-B frozen + linear | gcb_sca -> j4ckdev_colombia | 56 | 25 [10, 100] |
 | DINOv2-S frozen + linear | gcb_sca -> j4ckdev_colombia | 56 | 25 [10, 200] |
 | ResNet-50 fine-tuned | gcb_sca -> j4ckdev_colombia | 56 | 10 [10, 50] |
+| Swin-T fine-tuned | gcb_sca -> j4ckdev_colombia | 56 | 10 [10, 25] |
