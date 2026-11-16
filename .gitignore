@@ -43,3 +43,6 @@ paper/*.synctex.gz
 results/leakage/candidates.csv
 results/runs/*/emb/
 results/runs/cs-smoke/
+
+# dataset counts quoted in the paper (not raw data)
+!results/data/
