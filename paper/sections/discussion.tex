@@ -97,7 +97,11 @@ The datasets are small in places: the j4ckdev test split holds 84 beans and some
 WS green\_beans is both low-resolution and the only Robusta source, so these two causes cannot be separated.
 Gope beans with several defect labels were mapped to their most serious defect, and we did not repeat the
 experiments on the single-label subset.
-The lot experiments are simulated from single beans and cover one pair of datasets, and the Amadea field check
-uses lot grades without per-bean labels.
+The lot experiments are simulated from single beans and cover one pair of datasets.
+Lots of 1,800 beans were drawn with replacement from test splits of 758 (Gope) and 84 (j4ckdev) beans, so each
+j4ckdev bean appears about 21 times per lot and lot-to-lot variation is underestimated.
+% results/data/dataset_counts.csv gope n_test 758, j4ckdev_colombia n_test 84
+% calc: 21 = 1800/84 ; fixed: 1800 (lot size)
+The Amadea field check uses lot grades without per-bean labels.
 Grade 4b (Robusta only) and the fade and fungus classes have no SNI weight in our mapping.
 Finally, three seeds per setting give a stable mean but cannot capture all training variation.

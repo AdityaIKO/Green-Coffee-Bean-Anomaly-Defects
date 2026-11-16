@@ -87,7 +87,10 @@ the projects apart scored both copies alike.
 % results/factor/gope_acquisition/
 All eight are labelled good or peaberry in one project and sour or fade in the other.
 % gope_acquisition/duplicates.csv: 8 rows per backbone, gpbean_label good|peaberry, coffeebean_label fade|sour
-We read the Gope failure as a difference in label definitions rather than in capture.
+We read the Gope failure mainly as a difference in label definitions.
+A capture difference cannot be fully excluded: a probe told the two projects apart with an AUROC of 0.98, but
+one project holds only normal beans and the other only defects, so this separability mixes capture and label.
+% results/factor/gope_acquisition/probe.csv dinov2_b14 project_auroc_cv 0.9839
 
 \emph{Resolution.}
 Shrinking test beans to the WS median size of 39 pixels cost DINOv2-B 1.7 points in-dataset, Swin-T 7.3,

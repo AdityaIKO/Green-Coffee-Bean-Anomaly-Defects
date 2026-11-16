@@ -105,6 +105,16 @@ target validation set.
 For frozen probes, the $k$-shot head was trained on the labelled target beans only, with its regularisation
 chosen by threefold cross-validation inside the $k$-shot sample.
 % src/train/fewshot_part.py; src/eval/fewshot_probe.py
+We summarise each curve by $k_{95}$, the smallest $k$ at which the mean score over seeds reaches 95\% of the
+in-dataset score of the same backbone on the same target, scored on the same test beans (and, for defect
+types, the same shared classes).
+Its 95\% confidence interval comes from 1{,}000 paired bootstrap resamples of the target test beans, applied
+to every $k$, seed and the reference at once.
+Medians over cells use cells with at least 30 test beans and leave out cells that never reach the mark; we
+report the share of cells that reach it, and the median when unreached cells count as more than 200.
+When we state one interval for several backbones, it is the range spanned by their individual intervals.
+RQ2 and RQ4 results are descriptive and carry no multiple-comparison correction.
+% src/eval/fewshot_ci.py; _private/DECISIONS.md 2026-11-16
 In the fine-grained task, a cross-dataset cell is scored only on the classes shared by the source model and the
 target, with prediction restricted to those classes, and we report chance-corrected balanced accuracy
 $(\mathrm{BA}-1/k)/(1-1/k)$ for $k$ shared classes.
