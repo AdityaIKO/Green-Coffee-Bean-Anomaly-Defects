@@ -4,6 +4,7 @@
 \small
 \caption{Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%). Sources Gope and j4ckdev, each evaluated on the other; mean over sources and seeds. Width and MAE in SNI defect points per 300\,g. Grades: mean number of SNI grades the interval touches; Grade cov.: share of lots whose true grade is in the set.}
 \label{tab:conformal}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrrrr}
 \toprule
 Backbone & Cov. in-dom. & Width & Grades & Cov. new set & MAE new set & Cov. $k$=25 & Width $k$=25 & Grade cov. $k$=25 \\
@@ -17,5 +18,5 @@ DINOv2-S (frozen + linear) & 90 & 46 & 1.8 & 22 & 416 & 61 & 147 & 86 \\
 DINOv2-B (frozen + linear) & 90 & 54 & 2.0 & 10 & 342 & 76 & 134 & 97 \\
 CLIP ViT-B/16 (frozen + linear) & 90 & 51 & 2.0 & 20 & 110 & 43 & 100 & 72 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

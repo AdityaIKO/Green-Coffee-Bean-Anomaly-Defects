@@ -4,6 +4,7 @@
 \small
 \caption{Field check on the Amadea grade photos (900 photos, five lot grades). Tile AUROC: defect probability of 120\,px tiles against the defect boxes. Spearman: per-photo score against the ordinal grade. Grade sets: split conformal ($\alpha=0.1$) over 50 random photo splits; coverage, mean set size (of 5 grades) and accuracy of the nearest grade.}
 \label{tab:amadea}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 Predictor & Tile AUROC & Spearman & Coverage & Set size & Point acc. \\
@@ -12,5 +13,5 @@ DINOv2-B (frozen + linear): predicted defect share & 0.76 & 0.87 & 90 & 1.97 & 5
 CLIP ViT-B/16 (frozen + linear): predicted defect share & 0.69 & 0.75 & 90 & 2.94 & 50 \\
 Annotated defect boxes (ceiling) & -- & 0.91 & 93 & 2.00 & 70 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

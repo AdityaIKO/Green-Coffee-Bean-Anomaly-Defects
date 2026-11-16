@@ -33,8 +33,8 @@ Eight backbone settings, from ResNet-50 to DINOv2 and CLIP, were trained on each
 others.
 For normal versus defect beans, balanced accuracy fell from 88 to 92\% in-dataset to 58 to 69\% on unseen
 datasets.
-Frozen foundation features with a linear head transferred as well as a fine-tuned Swin-T and better than
-ResNet-50, but no backbone removed the drop.
+Frozen foundation features with a linear head transferred as well as a fine-tuned Swin-T and lost fewer
+points than the CNNs, but no backbone removed the drop.
 Factor tests traced part of it to a background cue in one dataset and to different label definitions in
 another.
 Where fine-tuning recovered 95\% of the in-dataset accuracy, it needed about 25 labelled target beans per

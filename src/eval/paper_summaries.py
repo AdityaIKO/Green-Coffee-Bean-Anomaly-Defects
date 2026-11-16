@@ -59,7 +59,33 @@ def split_sizes():
     pd.DataFrame(rows).to_csv(ROOT / "results/data/split_sizes.csv", index=False)
 
 
+def ci_widths():
+    """Width of the per-cell 95% CIs of binary_cells_ci.csv (photo groups resampled), overall and by target."""
+    d = pd.read_csv(ROOT / "results/cross/binary_cells_ci.csv")
+    d["width"] = d.bal_acc_hi - d.bal_acc_lo
+    rows = [{"target": "all", "median_width": d.width.median(), "max_width": d.width.max()}]
+    rows += [{"target": t, "median_width": g.width.median(), "max_width": g.width.max()} for t, g in d.groupby("target")]
+    pd.DataFrame(rows).round(4).to_csv(ROOT / "results/cross/binary_ci_widths.csv", index=False)
+
+
+def drop_seed_sd():
+    """SD over seeds of the drop (mean over sources of in-dataset minus mean cross), per backbone."""
+    import numpy as np
+    C = pd.read_csv(ROOT / "results/cross/binary_cells.csv")
+    rows = []
+    for bb, g in C.groupby("backbone"):
+        per = []
+        for sd, h in g.groupby("seed"):
+            i = h[h.role == "in_dataset_test"].groupby("source").bal_acc.mean()
+            x = h[h.role == "cross"].groupby("source").bal_acc.mean()
+            per.append((i - x).mean())
+        rows.append({"backbone": bb, "n_seeds": len(per), "drop_seed_sd": np.std(per, ddof=1) if len(per) > 1 else 0.0})
+    pd.DataFrame(rows).round(4).to_csv(ROOT / "results/cross/binary_drop_seed_sd.csv", index=False)
+
+
 if __name__ == "__main__":
+    drop_seed_sd()
+    ci_widths()
     split_sizes()
     dataset_counts()
     gradcam()

@@ -2,20 +2,22 @@
 \begin{table}[t]
 \centering
 \small
-\caption{Backbone pairs that differ on unseen datasets (binary task): Wilcoxon signed-rank test on the 36 cells matched by source, target and seed, Holm-corrected over all 28 pairs. All other pairs: $p_{\mathrm{Holm}} \geq 0.05$.}
+\caption{Backbone pairs on unseen datasets (binary task), Wilcoxon signed-rank test. Primary: 12 source--target cells with seeds averaged; Holm correction over all 28 pairs. Last column: Holm $p$ when the 36 seed cells are treated as independent (sensitivity only). Shown: pairs with unadjusted $p < 0.05$ in the primary test or Holm $p < 0.05$ in the sensitivity test.}
 \label{tab:tests}
-\begin{tabular}{lrrr}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
 \toprule
-Pair & Median diff. (points) & $|r_{\mathrm{rb}}|$ & $p_{\mathrm{Holm}}$ \\
+Pair & Median diff. (points) & $|r_{\mathrm{rb}}|$ & $p$ (12) & $p_{\mathrm{Holm}}$ (12) & $p_{\mathrm{Holm}}$ (36) \\
 \midrule
-Swin-T $>$ ResNet-50 & 9.2 & 0.91 & $<0.001$ \\
-Swin-T $>$ EfficientNet-B0 & 6.3 & 0.79 & $<0.001$ \\
-CLIP ViT-B/16 (frozen + linear) $>$ ResNet-50 & 7.8 & 0.78 & 0.001 \\
-DINOv2-B (frozen + linear) $>$ ResNet-50 & 5.7 & 0.72 & 0.004 \\
-DINOv2-S (frozen + linear) $>$ ResNet-50 & 6.4 & 0.71 & 0.005 \\
-Swin-T $>$ DINOv2-S (fine-tuned) & 3.7 & 0.68 & 0.005 \\
-CLIP ViT-B/16 (frozen + linear) $>$ EfficientNet-B0 & 4.5 & 0.57 & 0.049 \\
-DINOv2-B (fine-tuned) $>$ ResNet-50 & 3.1 & 0.57 & 0.049 \\
+Swin-T $>$ EfficientNet-B0 & 6.7 & 0.95 & 0.001 & 0.041 & $<0.001$ \\
+Swin-T $>$ ResNet-50 & 10.1 & 0.92 & 0.002 & 0.066 & $<0.001$ \\
+CLIP ViT-B/16 (frozen + linear) $>$ ResNet-50 & 8.1 & 0.90 & 0.003 & 0.089 & 0.001 \\
+DINOv2-B (frozen + linear) $>$ ResNet-50 & 6.4 & 0.85 & 0.007 & 0.171 & 0.004 \\
+DINOv2-S (frozen + linear) $>$ ResNet-50 & 9.3 & 0.72 & 0.027 & 0.645 & 0.005 \\
+Swin-T $>$ DINOv2-S (fine-tuned) & 5.7 & 0.72 & 0.027 & 0.645 & 0.005 \\
+DINOv2-S (fine-tuned) $>$ ResNet-50 & 3.3 & 0.72 & 0.027 & 0.645 & 0.616 \\
+DINOv2-B (fine-tuned) $>$ ResNet-50 & 6.5 & 0.69 & 0.034 & 0.718 & 0.049 \\
+CLIP ViT-B/16 (frozen + linear) $>$ EfficientNet-B0 & 3.0 & 0.64 & 0.052 & 1.000 & 0.049 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

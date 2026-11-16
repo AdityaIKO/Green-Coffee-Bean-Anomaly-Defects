@@ -1,0 +1,9 @@
+backbone,n_seeds,drop_seed_sd
+clip_b16_linear,3,0.0
+dinov2_b14,3,0.0217
+dinov2_b14_linear,3,0.0
+dinov2_s14,3,0.0229
+dinov2_s14_linear,3,0.0
+efficientnet_b0,3,0.0174
+resnet50,3,0.0037
+swin_t,3,0.0106

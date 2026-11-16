@@ -76,8 +76,8 @@ A shared, documented label map (here following the SNI 01-2907-2008 defect list)
 comparing defect models across sources.
 
 Backbone choice mattered less than these factors.
-Swin-T and the frozen foundation features transferred better than ResNet-50 (Swin-T and the CLIP probe also
-better than EfficientNet-B0), but they could not be separated from each other, and the best model still lost 21 points.
+Swin-T and the frozen foundation features lost fewer points than the CNNs, a consistent difference that only
+for Swin-T against EfficientNet-B0 survived correction; they could not be separated from each other, and the best model still lost 21 points.
 % binary_drop_all.csv: clip_b16_linear drop 0.2164, dinov2_s14_linear 0.2077; binary_backbone_tests.csv
 We therefore do not recommend a backbone as a fix for shift.
 Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU
@@ -95,6 +95,12 @@ The datasets are small in places: the j4ckdev test split holds 84 beans and some
 57, so single cells carry wide intervals.
 % results/data/dataset_counts.csv j4ckdev_colombia n_test 84; results/fewshot/k95_ci_fine.csv n_test 31-57
 WS green\_beans is both low-resolution and the only Robusta source, so these two causes cannot be separated.
+In j4ckdev each source photo holds one class, so photo and class coincide; its beans are split and resampled
+one by one, and a photo-level cue in that set cannot be told apart from the label.
+Confidence intervals resample whole photos with their duplicates; for WS green\_beans the 2,606 test beans come
+from only 48 photos, so its intervals are wide.
+% results/data/dataset_counts.csv ws_green_beans n_test 2606; splits/ws_green_beans.csv 48 test groups
+% fixed: 48 (test groups in splits/ws_green_beans.csv)
 Gope beans with several defect labels were mapped to their most serious defect, and we did not repeat the
 experiments on the single-label subset.
 The lot experiments are simulated from single beans and cover one pair of datasets.

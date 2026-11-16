@@ -4,6 +4,7 @@
 \small
 \caption{Binary task (normal versus defect): balanced accuracy (\%) in-dataset and on unseen datasets, mean of three seeds over the four source datasets. Drop in points; SD over seeds. AUROC on unseen datasets (\%). Last column: drop when WS green\_beans is left out as source and target.}
 \label{tab:drop}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrrr}
 \toprule
 Backbone & In-dataset & Unseen & Drop & Seed SD & AUROC unseen & Drop w/o WS \\
@@ -17,5 +18,5 @@ DINOv2-S (frozen + linear) & 87.7 & 66.9 & 20.8 & 0.0 & 79.4 & 15.2 \\
 DINOv2-B (frozen + linear) & 89.3 & 66.4 & 22.9 & 0.0 & 80.7 & 18.9 \\
 CLIP ViT-B/16 (frozen + linear) & 89.6 & 67.9 & 21.6 & 0.0 & 76.9 & 16.8 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

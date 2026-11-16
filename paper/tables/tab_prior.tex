@@ -3,8 +3,9 @@
 \centering
 \small
 \caption{Comparison with prior green coffee studies, as stated in each paper's abstract or full text
-(docs/related_work.md). Other-dataset test: train on one dataset, test on another. Yes, partly or no.}
+(details in the supplement). Other-dataset test: train on one dataset, test on another. Yes, partly or no.}
 \label{tab:prior}
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{lccccccc}
 \toprule
 Study & Public data & Other-dataset test & Label budget & Foundation model & Shared label map & Uncertainty & Batch grade \\
@@ -21,5 +22,5 @@ Study & Public data & Other-dataset test & Label budget & Foundation model & Sha
 \citet{mdpi2026dualsided} & yes & no & no & no & no & no & no \\
 This study & yes & yes & yes & yes & yes & yes & yes \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table*}

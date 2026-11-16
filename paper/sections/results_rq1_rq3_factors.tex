@@ -17,9 +17,9 @@ To check that WS does not drive the result, we repeated the analysis without it.
 In-dataset accuracy then rose to 92.2 to 96.9\%, and the drop was 15.2 to 31.6 points, so the size of the
 effect does not depend on WS (Fig.~\ref{fig:drop}, right).
 % binary_drop_no_ws.csv
-The drop varied little between seeds (standard deviation 0.4 to 2.3 points per backbone), and the median 95\%
-confidence interval of a single cell was 3.0 points wide.
-% seed SD from binary_cells.csv; binary_cells_ci.csv median width 0.030, max 0.127
+The drop varied little between seeds (standard deviation 0.4 to 2.3 points for the fine-tuned backbones; the frozen probes are deterministic), and the median 95\%
+confidence interval of a single cell, resampling whole photos, was 3.6 points wide.
+% results/cross/binary_drop_seed_sd.csv; results/cross/binary_ci_widths.csv target=all median_width (photo groups)
 
 Most of the loss is not a matter of the decision threshold.
 In 39 of the 288 cross-dataset cells the model called more than 98\% of the beans one class.
@@ -44,14 +44,22 @@ fell to 0.22 to 0.46 on other datasets (Table~\ref{tab:fine}).
 The two CNNs lost most (ResNet-50 31.5 points, EfficientNet-B0 29.1).
 Swin-T lost 23.5 points, fine-tuned DINOv2 26.6 to 26.7, and frozen backbones with a linear head 20.8 to 22.9.
 % binary_drop_all.csv
-In paired tests over the 36 matched cells (Table~\ref{tab:tests}), Swin-T beat both CNNs (median difference 9.2 and 6.3 points, Holm
-$p<0.001$) and fine-tuned DINOv2-S (3.7 points, $p=0.005$).
-All three frozen probes beat ResNet-50 (5.7 to 7.8 points, $p\le 0.005$), and the CLIP probe also beat
-EfficientNet-B0 (4.5 points, $p=0.049$).
-Fine-tuned DINOv2-B beat ResNet-50 (3.1 points, $p=0.049$).
-% binary_backbone_tests.csv
-Swin-T, fine-tuned DINOv2-B and the three frozen probes could not be separated from each other after
-correction (all $p_{\mathrm{Holm}}=1.0$).
+We compared backbones with paired tests on the 12 source--target cells, with the three seeds averaged in each
+cell (Table~\ref{tab:tests}).
+Only one difference survived Holm correction over the 28 pairs: Swin-T beat EfficientNet-B0 by a median of 6.7
+points ($p_{\mathrm{Holm}}=0.041$).
+Swin-T over ResNet-50 (10.1 points) and the CLIP and DINOv2-B probes over ResNet-50 (8.1 and 6.4 points) were
+large and consistent effects (rank-biserial 0.85 to 0.92, unadjusted $p \le 0.007$), but with 12 cells they
+did not survive the correction ($p_{\mathrm{Holm}}$ 0.066 to 0.171).
+% results/cross/binary_backbone_tests_seedavg.csv: efficientnet_b0/swin_t -6.65, p_holm 0.041;
+% resnet50/swin_t -10.09, rb -0.923, p 0.0024, p_holm 0.0659; clip/resnet50 8.08, rb 0.897, p_holm 0.0889;
+% dinov2_b14_linear/resnet50 6.40, rb 0.846, p 0.0068, p_holm 0.1709
+Treating each seed as a separate cell (36 cells) makes eight pairs significant, but seeds share their data and
+are not independent, so we report that analysis only as a sensitivity check.
+% results/cross/binary_backbone_tests.csv p_holm < 0.05: 8 pairs
+Swin-T, fine-tuned DINOv2-B and the three frozen probes could not be separated from each other in either
+analysis (all unadjusted $p \ge 0.27$ with 12 cells).
+% binary_backbone_tests_seedavg.csv: among swin_t, dinov2_b14, three probes min p 0.2661
 Fine-tuning DINOv2 therefore did not improve transfer over its frozen features: it gained 0.5 to 1.3 points
 in-dataset and lost 2.4 to 5.4 points on unseen datasets.
 % binary_drop_all.csv: dinov2_b14 in 0.906 vs probe 0.893, cross 0.640 vs 0.664; dinov2_s14 in 0.882 vs 0.877,

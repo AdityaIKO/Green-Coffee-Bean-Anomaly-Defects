@@ -4,6 +4,7 @@
 \small
 \caption{Fine-grained task: chance-corrected balanced accuracy on the classes shared by source model and target (0 = chance, 1 = perfect), and raw balanced accuracy (\%). Mean of three seeds (probes: one, deterministic).}
 \label{tab:fine}
+\resizebox{\linewidth}{!}{%
 \begin{tabular}{lrrrrr}
 \toprule
 Backbone & In-dataset (cc) & Unseen (cc) & Drop (cc) & In-dataset BA & Unseen BA \\
@@ -17,5 +18,5 @@ DINOv2-S (frozen + linear) & 0.84 & 0.28 & 0.56 & 87.7 & 53.6 \\
 DINOv2-B (frozen + linear) & 0.84 & 0.34 & 0.50 & 87.3 & 57.0 \\
 CLIP ViT-B/16 (frozen + linear) & 0.81 & 0.40 & 0.41 & 84.7 & 58.8 \\
 \bottomrule
-\end{tabular}
+\end{tabular}}
 \end{table}

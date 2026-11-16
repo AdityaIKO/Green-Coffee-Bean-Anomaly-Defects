@@ -161,8 +161,12 @@ The Amadea photographs, which carry real lot grades, were used as a field check 
 We report balanced accuracy and macro F1, the drop from in-dataset to cross-dataset, and AUROC as a
 threshold-free score.
 A cell where AUROC is at least 0.80 while balanced accuracy is at most 0.60 is marked as a threshold failure.
-Confidence intervals (95\%) come from 1{,}000 bootstrap resamples of the beans within a cell, with the
-statistic averaged over seeds.
-Backbones were compared with the Wilcoxon signed-rank test on the 36 cells matched by source, target and seed,
-with Holm correction over all pairs; we report the median paired difference and the rank-biserial correlation.
+Confidence intervals (95\%) come from 1{,}000 bootstrap resamples within a cell, with the statistic averaged
+over seeds.
+The resampling unit is a group: a source photo together with every bean that has a duplicate in it, the same
+groups that the splits keep together, because beans from one photo are not independent.
+Backbones were compared with the Wilcoxon signed-rank test on the 12 source--target cells, with the seeds
+averaged in each cell, and Holm correction over all 28 pairs; we report the median paired difference and the
+rank-biserial correlation.
+As a sensitivity check we repeated the tests on the 36 cells matched by source, target and seed.
 % src/eval/cross_analysis.py; src/eval/stats_backbones.py

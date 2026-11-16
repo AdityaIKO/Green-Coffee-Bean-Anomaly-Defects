@@ -11,7 +11,7 @@ no factor variants) and writes to results/cross/:
                      target train+val splits (200 draws), threshold set to maximise their balanced accuracy,
                      scored on the target test split. Also the oracle threshold on the test split itself
                      (best any threshold can do). recovered = share of the drop won back.
-  binary_cells_ci.csv per backbone x source x target: mean over seeds with 95% bootstrap CIs
+  binary_cells_ci.csv per backbone x source x target: mean over seeds with 95% bootstrap CIs (photo groups resampled)
                      (beans resampled within the target, same draw for every seed).
   binary_drop_*.csv  per backbone: in-dataset vs cross mean, with all four datasets and without WS.
 """
@@ -90,6 +90,18 @@ def load_preds():
     return runs
 
 
+GROUPS = {}
+
+
+def group_members(ds, crop_ids):
+    """Indices of crop_ids grouped by their split group (photo + duplicate cluster)."""
+    if ds not in GROUPS:
+        sp = pd.read_csv(ROOT / "splits" / f"{ds}.csv", usecols=["crop_id", "group"])
+        GROUPS[ds] = dict(zip(sp.crop_id, sp.group))
+    g = pd.Series([GROUPS[ds].get(c, c) for c in crop_ids])
+    return [v.to_numpy() for _, v in g.groupby(g).groups.items()]
+
+
 def main(boot):
     rng = np.random.default_rng(0)
     runs = load_preds()
@@ -140,7 +152,8 @@ def main(boot):
     R = pd.DataFrame(recal)
     R.round(4).to_csv(OUT / "binary_recal.csv", index=False)
 
-    # bootstrap CIs of the seed mean, per cell (beans resampled; same draw for all seeds)
+    # bootstrap CIs of the seed mean, per cell. Resampling unit = group (source photo joined with its duplicate
+    # clusters, splits/<ds>.csv), because beans from one photo are correlated; same draw for all seeds.
     ci = []
     for (bb, src), grp in C.groupby(["backbone", "source"]):
         seeds = sorted(grp.seed.unique())
@@ -150,9 +163,10 @@ def main(boot):
             n = len(gs[0])
             y = gs[0].y.to_numpy()
             S = np.stack([g.score.to_numpy() for g in gs])
+            members = group_members(tgt, gs[0].crop_id.to_numpy())
             ba, au = [], []
             for _ in range(boot):
-                i = rng.integers(0, n, n)
+                i = np.concatenate([members[j] for j in rng.integers(0, len(members), len(members))])
                 ba.append(np.mean([bal_acc(y[i], (S[j, i] > 0).astype(int)) for j in range(len(seeds))]))
                 au.append(np.mean([auroc(y[i], S[j, i]) for j in range(len(seeds))]))
             pt_ba = np.mean([bal_acc(y, (S[j] > 0).astype(int)) for j in range(len(seeds))])
