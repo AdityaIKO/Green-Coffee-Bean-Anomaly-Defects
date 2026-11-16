@@ -88,7 +88,7 @@ Drafted for RQ1, RQ3, factor tests: paper/sections/results_rq1_rq3_factors.tex. 
 - 39 of 288 cross cells predict one class for >98% of beans; 30 cells have AUROC >= 0.80 with BA <= 0.60.
 - Threshold re-tuning on 25 beans/class recovers a median 14% of the drop; best possible threshold 33%.
   WS target AUROC 0.58. [binary_cells.csv, binary_recal.csv]
-- Fine-grained, chance-corrected on shared classes: in-dataset 0.76 to 0.86, unseen 0.22 to 0.46. [fine_drop.csv]
+- Fine-grained, chance-corrected on shared classes: in-dataset 0.76 to 0.85, unseen 0.22 to 0.46. [fine_drop.csv]
 
 ### RQ3 key numbers
 - Holm-corrected Wilcoxon, 36 matched cells: Swin-T > ResNet-50 (+9.2), Swin-T > EffNet-B0 (+6.4),

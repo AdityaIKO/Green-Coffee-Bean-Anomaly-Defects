@@ -31,7 +31,7 @@ dataset the same framing (bean about 83\% of the side).
 % _private/DECISIONS.md 2026-11-12 (USK re-crop)
 WS boxes that touch the photo edge were skipped.
 This gave 37{,}766 crops (Table~\ref{tab:datasets}).
-% data/crops/index_*.csv
+% results/data/dataset_counts.csv (total crops; per dataset)
 The WS beans are much smaller in the source photographs than in the other datasets (median 39 pixels across,
 against 143 to 415 pixels), so WS is also a low-resolution domain.
 % src/prep/degrade.py docstring; _private/DECISIONS.md
@@ -48,7 +48,7 @@ serious defect, a multi-label bean takes the class with the highest priority (bl
 brown, then broken).
 A split restricted to the 2{,}502 single-label Gope beans is released for this purpose; we did not re-run the
 experiments on it.
-% splits/gope_single_label.csv (2,502 rows); results/data/dataset_counts.csv
+% results/data/split_sizes.csv gope_single_label.csv rows 2502
 
 \subsection{Leakage audit and splits}
 \label{sec:methods-leakage}

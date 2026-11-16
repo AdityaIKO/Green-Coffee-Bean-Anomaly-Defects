@@ -26,6 +26,7 @@ In 39 of the 288 cross-dataset cells the model called more than 98\% of the bean
 In 30 cells AUROC was at least 0.80 while balanced accuracy stayed at or below 0.60, so the model ranked the
 beans well but its threshold no longer fitted the new data.
 % binary_cells.csv: collapsed (share_pred_defect > .98 or < .02) = 39; flag_threshold = 30
+% calc: 288 = 8*12*3 ; backbones x ordered pairs x seeds
 Re-tuning the threshold on 25 labelled beans per class of the target recovered a median of 14\% of the drop,
 and even the best possible threshold, chosen on the test split itself, recovered only 33\%.
 % binary_recal.csv: median k25_recovered 0.14, oracle_recovered 0.33
@@ -33,9 +34,9 @@ On WS the threshold-free score was itself near chance (mean AUROC 0.58), so no t
 % binary_recal.csv test_auroc by target: ws 0.575
 
 The fine-grained task lost more.
-Scored on the classes shared by source and target and corrected for chance, in-dataset scores of 0.76 to 0.86
+Scored on the classes shared by source and target and corrected for chance, in-dataset scores of 0.76 to 0.85
 fell to 0.22 to 0.46 on other datasets (Table~\ref{tab:fine}).
-% fine_drop.csv: in_cc 0.761-0.855, cross_cc 0.224-0.457
+% fine_drop.csv: in_cc 0.7608-0.8547, cross_cc 0.2243-0.4573
 
 \subsection{RQ3: foundation backbones against CNNs and supervised transformers}
 \label{sec:results-rq3}
@@ -91,8 +92,11 @@ We read the Gope failure as a difference in label definitions rather than in cap
 \emph{Resolution.}
 Shrinking test beans to the WS median size of 39 pixels cost DINOv2-B 1.7 points in-dataset, Swin-T 7.3,
 EfficientNet-B0 17.2 and ResNet-50 19.7 (Fig.~\ref{fig:resolution}).
-% results/factor/degrade_test_summary.csv in_dataset_test clean vs 39: dinov2_b14 95.0->93.3; swin 96.9->89.6;
-% effnet 94.6->77.4; resnet 93.8->74.1
+% results/factor/degrade_test_summary.csv in_dataset_test clean vs 39
+% calc: 1.7 = 100*(0.95-0.9327)
+% calc: 7.3 = 100*(0.9686-0.8958)
+% calc: 17.2 = 100*(0.9462-0.7743)
+% calc: 19.7 = 100*(0.938-0.7408)
 Accuracy between the non-WS datasets did not change with shrinking.
 Training on shrunken beans changed accuracy on WS by $-3$ to $+5$ points.
 % degrade_train_summary.csv

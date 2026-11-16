@@ -52,6 +52,14 @@ def gradcam():
     print(G.to_string(index=False))
 
 
+def split_sizes():
+    """Rows per released split file (for example the single-label Gope subset)."""
+    rows = [{"split_file": f.name, "rows": len(pd.read_csv(f))} for f in sorted((ROOT / "splits").glob("*.csv"))
+            if not f.name.startswith("._")]
+    pd.DataFrame(rows).to_csv(ROOT / "results/data/split_sizes.csv", index=False)
+
+
 if __name__ == "__main__":
+    split_sizes()
     dataset_counts()
     gradcam()
