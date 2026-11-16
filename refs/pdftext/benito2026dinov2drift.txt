@@ -1,0 +1,1073 @@
+Mitigating Domain Drift in Multi Species Segmentation with DINOv2: A
+Cross-Domain Evaluation in Herbicide Research Trials
+Artzai Picona,b,∗, Itziar Eguskizaa,b, Daniel Mugicaa, Javier Romerod, Carlos Javier Jimenezd, Eric Whitec,
+Gabriel Do-Lago-Junqueirae, Christian Klukase, Ramon Navarra-Mestree
+aTECNALIA, Basque Research and Technology Alliance (BRTA), Parque Tecnológico de Bizkaia, C/ Geldo. Edificio 700, E-48160
+Derio - Bizkaia (Spain)
+bUniversity of the Basque Country, Plaza Torres Quevedo, 48013 Bilbao (Spain)
+cBASF Corporation, 26 Davis Drive, North Carolina 27709-3528 Research Triangle Park (USA)
+dBASF Espanola S.L. Carretera A376, 41710 Utrera, Sevilla (Spain)
+eBASF SE, Speyererstrasse 2, 67117 Limburgerhof (Germany)
+Abstract
+We evaluate the effect of domain drift on plant species and herbicide-damage segmentation in realistic, complex
+agricultural scenarios, and quantify how vision foundation models alter robustness under those shifts. Models
+trained on controlled, in-distribution datasets commonly suffer large performance drops when faced with seasonal,
+geographic, device, and sensor variability; our goal is to measure those drops and assess whether large pretrained
+backbones mitigate them rather than to introduce a new segmentation method.
+Concretely, we analyze segmentation performance on a large, multi-year field dataset collected in Germany
+and Spain (2018–2020) covering 14 plant species and 4 damage classes, and evaluate generalization across three
+real-world shift axes: temporal/device drift (2023), geographic transfer to the United States, and extreme sen-
+sor/viewpoint shift to drone imagery (2024). We compare a foundation-model backbone (DINOv2) combined
+with hierarchical taxonomic inference against prior baselines to isolate the impact of pretrained representations
+on robustness.
+Our evaluation shows foundation models substantially reduce degradation from domain drift: species-level F1
+increases from 0.52 to 0.87 on in-distribution data, and foundation backbones retain far more performance under
+shift (moderate shift: 0.77 vs. 0.24; extreme aerial shift: 0.44 vs. 0.14). Hierarchical taxonomic inference further
+cushions failures by producing useful coarser-level predictions when species-level labels break down (e.g., family
+F1: 0.68, class F1: 0.88 on aerial imagery). Error analysis reveals that failures under severe shift stem primarily
+from vegetation–soil confusion, suggesting that taxonomic distinctions remain preserved despite background and
+viewpoint variability.
+These results provide empirical evidence that foundation visual models meaningfully mitigate domain drift in
+operational phenotyping pipelines, and they offer practical guidance for deploying robust segmentation systems in
+herbicide research trials across diverse regions and sensing setups.
+Keywords:Large Visual Models, Plant Species and Damage segmentation, precision agriculture, Precise Phenotyping for
+Herbicide Research Trials, Domain shift
+∗Corresponding author at: TECNALIA, Basque Research and Technology Alliance (BRTA), Parque Tecnológico de Bizkaia, C/
+Geldo. Edificio 700, E-48160 Derio - Bizkaia, Spain
+Email addresses:artzai.picon@tecnalia.com(Artzai Picon),itziar.eguskiza@tecnalia.com(Itziar Eguskiza),
+daniel.mugica@tecnalia.com(Daniel Mugica),javier.romero@basf.com(Javier Romero),carlos-javier.jimenez@basf.com
+(Carlos Javier Jimenez),eric.louis.white@basf.com(Eric White),gabriel.junqueira@basf.com(Gabriel Do-Lago-Junqueira),
+christian.klukas@basf.com(Christian Klukas),ramon.navarra-mestre@basf.com(Ramon Navarra-Mestre)
+arXiv:2508.07514v4  [cs.CV]  10 Apr 2026
+1. Introduction
+The advancement of deep learning and image-based AI has significantly increased awareness of automated weed
+identification. Publications addressing automated weed identification have increased tenfold since 2010 (Coleman
+et al. (2022)). This surge is due to the advent of deep learning technologies, which can better handle the variability
+of large-scale cropping systems for in-crop weed recognition (Coleman et al. (2022)).
+To manage weed populations and optimize crop yields, farmers rely on herbicides, which necessitates the
+developmentofmoreeffectiveherbicideswith greatersensitivity todifferentspecies. Thisprocessrequires extensive
+R&D field trials, where parameters such as vigor, crop cover, and species cover are quantified through visual
+assessments. These assessments depend heavily on the expertise of the field researcher, making them tedious,
+time-consuming, and susceptible to human variability. Automated weed segmentation algorithms, which serve
+to unequivocally identify each pixel in a field image, offer a promising solution to address these challenges by
+providing objective, consistent, and scalable assessments.
+Extensive work has been done on detecting and segmenting crops and weeds in images using deep learning
+approaches. Most recent research (see Table 1) focuses on the crop/generic weed identification problem (Bi et al.
+(2022); Gao et al. (2024); Ilyas et al. (2023); Gupta et al. (2023); You et al. (2020); Modi et al. (2023)), as this
+may be sufficient for automated weed removal systems. Other studies cover more species. For example, Wang
+et al. (2022) generated a dataset of 25 different weed species in the Chongqing region, whereas Zou et al. (2023)
+covered six species in two different fields. However, only Gao et al. (2024); Picon et al. (2022, 2025b) supported
+data acquisition in different fields and regions. Regarding drone data, only Gao et al. (2024), Weyler et al. (2024)
+and Rai and Sun (2024) evaluated weed recognition using drone data. For damage estimation, only Picon et al.
+(2025b) evaluated the effect and identification of types of damages in crops and weeds.
+Despite these advances, two critical limitations prevent existing systems from meeting the needs of real-world
+herbicide trials. First, analyzing damage across various weed species is crucial for accurate herbicide efficacy as-
+sessment, yet most studies do not address damage identification. Second, although the relevance of measuring the
+resilience of algorithms to domain drifts has been advised (Zhang et al. (2023); Rai et al. (2023)), most studies
+do not tackle this problem. In herbicide research and development, domain variability represents a fundamental
+challenge that directly impacts the reliability and cost-effectiveness of field trials. Herbicide efficacy varies signifi-
+cantly across different temporal conditions (growing seasons, weather patterns), geographical locations (soil types,
+climate zones), and species populations (genetic diversity, resistance patterns).
+As shown in Table 1, most studies do not evaluate their performance on unseen locations or different sensors,
+which limits their generalizability to novel environments and conditions. This represents a critical gap in the
+literature and precludes the use of these systems in real-world applications, as domain variability across years,
+devices, and species constitutes one of the most pressing challenges for in-field AI systems. Unlike controlled
+laboratory settings, agricultural environments exhibit substantial temporal drift due to seasonal variations, climate
+change effects, and evolving farming practices. Additionally, the proliferation of different imaging devices—from
+smartphone cameras to specialized agricultural sensors and drones—introduces significant technical variability in
+image characteristics such as color profiles, resolution, and noise patterns. Most importantly, the emergence of
+new weed species and the adaptation of existing species to herbicide treatments creates a continuously evolving
+biological challenge that existing models fail to address.
+2
+Supported SupportedSupported Evaluated on Evaluated on Evaluated on Evaluated on
+Work Species Damages Locations Unseen Locations Unseen Sensors Ulterior Data Drone data
+Wang et al.
+(2022)
+25 0 Chongqing No No No No
+Picon et al.
+(2025b)
+14 4 multiple fields in
+2 countries
+No No No No
+Picon et al.
+(2022)
+9 0 multiple fields in
+2 countries
+No No No No
+Modi et al.
+(2023)
+2 (crop, generic weed) 0 1 location No No No No
+Calderara-Cea
+et al. (2024)
+3 0 1 location No No No No
+Li et al. (2024) 8 0 1 field No No No No
+Zou et al. (2023) 6 0 2 fields No No No No
+Kamath et al.
+(2022)
+3 (crop, broad-leaf weed,
+grass-leaf-weed)
+0 1 location No No No No
+Bi et al. (2022) 2 (crop, generic weed) 0 1 field No No No No
+Gao et al. (2024) 2 (crop, generic weed) 0 fourfieldsin2re-
+gions
+Yes Yes No Yes
+Ilyas et al. (2023) 2 (crop, generic weed) 0 4 fields Yes No No No
+Gupta et al.
+(2023)
+2 (crop, generic weed) 0 1 farm No No No No
+You et al. (2020) 2 (crop, generic weed) 0 1 location No No No No
+Weyler et al.
+(2024)
+2 (crop, generic weed) 0 2 locations No No Yes Yes
+Rai and Sun
+(2024)
+3 weed species 0 multiple loca-
+tions
+No No No yes
+Table 1: Works targeting species and damage identification and their validation procedure.
+Prior work has predominantly evaluated models under in-domain conditions, where training and testing data
+share similar temporal, geographical, and technical characteristics (Bi et al. (2022); Gao et al. (2024); Ilyas et al.
+(2023); Gupta et al. (2023); You et al. (2020); Picon et al. (2022)). This evaluation paradigm severely overestimates
+model performance and fails to capture the reality of deployed agricultural systems, where models must operate
+effectively across multiple growing seasons, different geographical regions, and varying acquisition conditions. To
+addressthesefundamentalchallengesofdomainshiftandgeneralizationinagriculturalcomputervision, weadvance
+two key methodological innovations: (1) pre-training with DINOv2 (Oquab et al. (2023)), a self-supervised vision
+transformers, and (2) hierarchical inference for taxonomical classification that allows us to fall back to broader
+categories when fine-grained predictions are uncertain. We hypothesize that DINOv2’s self-supervised pre-training
+on diverse natural images will provide more robust visual representations that can better generalize across different
+agricultural domains compared to traditional CNN architectures.
+Totestthishypothesis, wedesignedacomprehensivethree-stageevaluationstrategythatprogressivelyincreases
+the challenge of domain shift. First, we trained our model on a multi-year dataset collected in Germany, Spain,
+and the United States between 2018 and 2020 using digital and mobile-phone cameras, establishing baseline
+performance under controlled conditions. Second, we tested the model on a reality check dataset collected in
+2023 from Germany, Spain, and the United States, measuring performance degradation under temporal drift
+and new species. Finally, we assessed the model’s effectiveness using a novel dataset collected in 2024 with
+drone images, testing generalization to an entirely different imaging modality. This systematic evaluation across
+temporal, geographical, and device domains provides a more realistic assessment of model robustness and enables
+3
+us to quantify the benefits of our DINOv2-based approach over traditional CNN baselines in handling real-world
+agricultural variability.
+2. Datasets
+In this section, we describe three complementary datasets that were generated to develop and validate our
+approach. These datasets were collected during multiple field campaigns conducted in Germany, Spain, and the
+United States between 2018 and 2024. The first dataset, BASE, was used for initial model development and
+training (2018-2020). To assess model generalization to new acquisition conditions, we created the REALITY
+dataset (2023) using mobile devices and digital cameras. Finally, to evaluate robustness under significant domain
+shift, we collected the drone-based REALITY dataset (2024) using aerial imagery at ultra-low altitude. Together,
+these datasets provide a comprehensive benchmark for evaluating weed detection algorithms across varying imaging
+platforms, environmental conditions, and geographical locations.
+2.1. BASE dataset (2018–2020)
+The BASE dataset was developed as the foundation for model training and initial validation. This dataset,
+previously described in Picon et al. (2025b), consists of manually annotated images collected from real field plots
+between 2018 and 2020 across multiple locations. The dataset captures 14 different crop and weed species under
+various growth conditions and damage states.
+The species included are:
+Abutilon theophrasti(eppo: abuth),Amaranthus retroflexus(eppo: amare),Chenopodium album(eppo: cheal),
+Digitaria sanguinalis(eppo: digsa),Echinochloa crus-galli(eppo: echcg),Portulaca oleracea(eppo: porol),Setaria
+viridis(eppo: setve), Maize,Zea mays(eppo: zeamx),Datura stramonium(eppo: datst),Echinochloa colona
+(eppo: echco),Glycine max(eppo: glxma),Helianthus annuus(eppo: helan),Polygonum convolvulus(eppo:
+polco), andSolanum nigrum(eppo: solni).
+Each species is identified according to the European and Mediterranean Plant Protection Organization (EPPO)
+code (OEPP/EPPO (1994), Ayllón-Benitez et al. (2023)). The dataset systematically documents various types
+of herbicide-induced damage including Initial, Initial-bleaching, Initial-Necrosis, Bleaching, Necrosis, and Leaf-
+Curling, along with annotated growth stages.
+The BASE dataset comprises two distinct collection strategies: Type A datasets contain real field images
+with naturally occurring mixtures of multiple species, while Type C datasets contain single-species images where
+other species were manually removed during image acquisition. This diversity in collection strategies ensures
+representation of both monoculture and polyculture field conditions. Images were collected from different locations
+and environmental conditions, resulting in natural variability in species abundance and distribution across field
+plots.
+All images were systematically annotated using CVAT (Sekachev et al. (2020)) and refined with existing
+vegetation segmentation models. Metadata including dataset location and image field of view were also annotated
+to enable scale correction and data augmentation. Cases involving annotation uncertainty or impossibility were
+labeled using specific class identifiers: other-broad (unknown broadleaf species), other-grass (unknown grassleaf
+species), or other-mixed (mixed species). Table 2 summarizes the content of the BASE dataset, and Figure 1
+shows an example of annotated species and damage masks.
+4
+Collection Type Images Species Damage Location
+2018A1 A 1107 abuth, amare, cheal, digsa, echcg, porol,
+setve, zeamx
+None Spain
+2019A1 A 147 abuth, amare, cheal, datst, digsa, echcg,
+echco, glxma, helan, polco, porol, setve, solni,
+zeamx
+Initial, Initial-bleaching,
+Initial-Necrosis, Bleaching,
+Necrosis
+Spain, Germany
+2019A2 A 282 abuth, amare, cheal, datst, digsa, echcg,
+echco, glxma, helan, polco, porol, setve, solni,
+zeamx
+Initial-bleaching, Initial-
+Necrosis, Bleaching,
+Necrosis
+Spain, Germany
+2019C1 C 249 abuth, amare, cheal, datst, digsa, echcg,
+glxma, helan, polco, porol, setve, solni, zeamx
+None Spain
+2019C2 C 303 abuth, amare, cheal, datst, digsa, echcg,
+glxma, helan, polco, porol, setve, solni, zeamx
+Necrosis Spain
+2020CDE1 C 139 abuth, amare, cheal, digsa, echcg, polco, porol Necrosis Germany
+2020CES1 C 222 abuth, amare, cheal, datst, digsa, echcg,
+echco, glxma, helan, polco, porol, setve, solni
+Bleaching, Necrosis, Leaf-
+Curling
+Spain
+Table 2: BASE dataset content summary
+An example of annotated images from the BASE dataset is provided in Figure 1, illustrating the annotation
+of both species and damage masks.
+Figure 1: 2019A2 dataset. Example image with species and damage masks. Left) Original Image, Middle) Species annotation, Right)
+Damage annotation.
+2.2. REALITY dataset (2023)
+To evaluate model robustness and generalization capabilities under different acquisition conditions, we cre-
+ated the REALITY dataset in 2023. This dataset was specifically designed to assess algorithm performance on
+previously unseen imaging equipment, locations, and environmental conditions that were not represented in the
+training data.
+Images were acquired in three countries (Germany, Spain, and the United States) using consumer-grade equip-
+ment: a BASF mobile application running on a Samsung A54 smartphone and a Nikon D750 digital camera. This
+contrasts with the BASE dataset’s acquisition setup, introducing significant domain shift to test model robustness.
+All images were manually annotated using CVAT(Sekachev et al. (2020)) following the same protocol as the BASE
+dataset.
+The REALITY dataset encompasses 35 different crop and weed species, significantly expanding the taxonomic
+coverage beyond the BASE dataset. The species include:Amaranthus hybridus(amach),Chenopodium album
+(cheal),Datura stramonium(datst),Echinochloa crus-galli(echcg),Glycine max(glxma),Helianthus annuus
+5
+(helan),Hordeum vulgare(horvx),Lamium amplexicaule(lamam),Lamium purpureum(lampu),Lolium multi-
+florum(lolmu),Mercurialis annua(meran),Polygonum aviculare(polam),Polygonum convolvulus(polco),Poly-
+gonum persicaria(polpe),Portulaca oleracea(porol),Setaria viridis(setve),Setaria verticillata(setvi),Sinapis
+alba(sinal),Spergula arvensis(sprar),Stellaria media(steme),Triticum aestivum(trzax),Zea mays(zeamx),
+Amaranthus blitoides(amabl),Amaranthus retroflexus(amare),Digitaria sanguinalis(digsa),Solanum nigrum
+(solni),Amaranthus palmeri(amapa),Amaranthus tuberculatus(amatu),Conyza canadensis(conar),Cyperus
+esculentus(cypes),Eleusine indica(elein),Kochia scoparia(kchsc),Mollugo verticillata(molve),Polygonum
+pensylvanicum(polpy), andSetaria pumila(setpu). As with the BASE dataset, uncertain identifications were
+annotated using the other-broad, other-grass, or other-mixed classes. Table 3 summarizes the dataset content,
+and Figure 2 presents representative examples from each country.
+Collection Type Images Species Damage Location
+2023ADE A 32 amach, cheal, datst, echcg, glxma, helan,
+horvx, lamam, lampu, lolmu, meran, polam,
+polco, polpe, porol, setve, setvi, sinal, sprar,
+steme, trzax, zeamx,
+Initial, Bleaching, Necro-
+sis, Leaf-Curling
+Germany
+2023AES A 36 amabl, amare, cheal, datst, digsa, echcg,
+glxma, helan, polco, porol, setve, setvi, solni,
+zeamx,
+Initial, Necrosis, Leaf-
+Curling
+Spain
+2023AUS A 37 amabl, amapa, amare, amatu, cheal, conar,
+cypes, digsa, echcg, elein, glxma, helan, kchsc,
+molve, polpy, porol, setpu, setvi, zeamx,
+Initial, Bleaching, Necro-
+sis, Leaf-Curling
+United States
+Table 3: REALITY dataset content summary
+Figure 2: Reality check dataset examples. Top) Germany, Middle) Spain, and Bottom) United States. Each figure shows an image
+with species and damage masks. Left) Original Image, Middle) Species annotation, Right) Damage annotation.
+6
+2.3. Drone-based REALITY dataset (2024)
+To assess algorithm performance under substantial domain shift, we collected a drone-based dataset in late 2023
+and throughout 2024. This dataset represents the most challenging evaluation scenario, introducing significant
+changes in imaging perspective (aerial vs. ground-level), spatial resolution, and field coverage compared to the
+BASE and REALITY datasets.
+Images were acquired using two DJI drone platforms: Matrice 300 RTK and Matrice 350 RTK, both equipped
+with DJI Zenmuse P1 cameras. Flights were conducted at 6 meters above ground level across field plots in Spain,
+Germany, and the United States. Two focal lengths were employed: 35 mm (used at all locations, providing
+0.75 mm/pixel ground sampling distance) and 50 mm (used in the USA only, providing 0.52 mm/pixel ground
+samplingdistance). Theflightpathswereplannedbasedonplotdimensions, andimagesweresubsequentlycropped
+according to plot shapefiles to ensure accurate spatial alignment.
+The dataset captures four crop species: maize (Zea mays, zeamx), sunflower (Helianthus annuus, helan),
+soybean (Glycine max, glxma), and cotton (Gossypium hirsutum, goshi). Cotton was included in the dataset but
+not in the evaluation as it represents a new crop still undergoing annotation. The complete dataset encompasses a
+significantly broader range of weed species compared to previous collections, with annotations for over 70 species
+across all three geographical regions.
+Table 4 provides detailed specifications for the imaging sensors and their footprint characteristics at the 6-meter
+flight altitude.
+Table 4: Specifications of the DJI Zenmuse P1 Sensors and their approximate imaging footprint at 6 meters of height.
+Sensor Height (m) Focal length (mm) GSD (mm/pixel) Width/Height (px) Width/Height (m)
+Zenmuse P1 6 35 0.7543 8192x5460 6.18x4.12
+Zenmuse P1 6 50 0.5280 8192x5460 4.33x2.88
+An example image is shown in Figure 4. As it can be seen the field of view of the drone images is much larger
+than the images on the BASE and REALITY datasets. Image color appearance is also different. A summary of
+the dataset can be found in Table 3.
+Figure 3: Drone-based reality dataset content summary
+Figure 4: Drone-based reality dataset. Example image with species and damage masks. Left) Original Image, Middle) Species
+annotation, Right) Damage annotation.
+2.4. Analysis of drift
+The analysis of drift in the datasets reveals that datasets without drift, such as 2018A1 and 2019A2, which
+were used for training and testing without any drift, show the lowest drift. On the other hand, the reality check
+dataset taken with mobile phones and digital cameras shows higher drift, as can be seen in Figure 5. The highest
+drift comes from the drone images dataset, which was the most challenging due to the different acquisition method
+7
+Collection Type Images Species Damage Location
+UAV241122 A 201 abuth, accos, alomy, amabl, amach, amapa,
+amare, amata, amatu, angar, avefa, brsnn,
+capbp, casob, cheal, chehy, cirar, conar,
+cypcp, cypes, datst, digsa, dttae, dttss, ecael,
+echcg, echco, elein, galap, glxma, goshi, helan,
+hisin, horvx, ipohe, ipola, kchsc, lamam,
+lampu, lolmu, meran, molve, other-broad,
+other-grass, other-mixed, pandi, panmi, pesgl,
+pibsa, polam, polco, polpe, polpy, porol,
+porpi, rapra, rchsc, senvu, setpu, setve, setvi,
+sidsp, sinal, soil, solni, soltu, sonol, sorvu,
+sprar, steme, trbte, trzax, urtdi, urtur, vioar,
+zeamx
+Initial, Bleaching, Necro-
+sis, Leaf-Curling
+Germany, Spain,
+United States
+and the larger variety of locations and environmental conditions. Embeddings were extracted using a DINOv2
+model (Oquab et al. (2023)) and visualized using t-SNE (Maaten and Hinton (2008)).
+Figure 5: t-SNE visualization of all dataset collections, illustrating the distribution of embeddings extracted from a DINOv2 model
+from images across the different datasets. Each point represents a different image, and each color represents a different location. The
+datasets used for training (Base) and the REALITY dataset and DRONE dataset are shown with different geometrical shapes.
+3. Proposed Method
+3.1. Large Visual Model (DinoV2) Based Architecture
+Previous work (Picon et al. (2025b)) was based on an EfficientNet architecture (Tan and Le (2019)) with a
+DeepLabV3+decoder (Chen et al. (2018)). EfficientNet is known for its ability to achieve high performance with
+fewer parameters and lower computational cost.
+On top of this backbone, three independent decoders were used to address the tasks of vegetation segmentation,
+speciesidentification, anddamageclassification. Eachdecoderwasdesignedtospecializeinitsrespectivetaskwhile
+sharing a common feature extraction backbone. This multi-decoder approach enabled the model to leverage shared
+8
+representations from the EfficientNet backbone while tailoring the final predictions to the specific requirements of
+each task.
+Although independent decoders are not strictly necessary, previous work has shown that this approach can
+enhance performance in multi-task learning scenarios by allowing each decoder to focus on the unique aspects
+of its task while also helping the backbone learn more general features (Yu et al. (2024), Picon et al. (2025a)).
+Additionally, computational efficiency is improved by sharing the backbone across tasks, reducing overall model
+size, training time, and inference cost compared to using separate models for each task.
+In this work, we have improved this network by integrating a more modern self-supervised large visual model
+based on the DinoV2 architecture (Oquab et al. (2023)). The selected decoder is based on SegFormer’s multi-scale
+decoder (Xie et al. (2021)) to seamlessly incorporate information from different scales. To address the different
+tasks, we used a common backbone for the three tasks with three independent decoders. The last layer of each
+decoder was removed, and a final convolutional layer of spatial size (1,1) was added per task. The number of
+filters in this layer corresponded to the number of classes in the task. The activation function for the species and
+damage tasks was softmax.
+This architecture allows the use of independent decoder networks while employing a single encoder for all tasks.
+The loss functions for the vegetation, species, and damage tasks were weighted categorical cross-entropy, where
+the weights were extracted using the effective number of samples method (Cui et al. (2019)), extended to semantic
+segmentation tasks. We employed an unbalancing beta parameter of 0.99.
+Figure 6: Proposed architecture. A common encoding backbone is connected to the three independent decoders. Each decoder handles
+one of the network tasks (vegetation, damage, and species). K1 represents the number of species classes, and K2 represents the number
+of damage classes.
+3.2. Hierarchical Inference
+During inference, hierarchical inference was implemented. This process is performed in a taxonomical manner
+for each pixel, similar to the approach described in Picon et al. (2025b), but applied during inference rather than
+training. Probabilities are aggregated across different taxonomy levels, similar to the method used by Hoang et al.
+(2023) for classification tasks, but extended to the pixel level as described in Picon et al. (2025b).
+9
+Hierarchical inference involves organizing the classification tasks into a tree-like structure, where each node
+represents a different level of the taxonomy. For species recognition tasks, the taxonomies include species, genus,
+family, order, and class. For damage classification, we established an initial damage-healthy hierarchy before
+identifying the specific type of damage. During inference, probabilities are aggregated toward their upper class
+nodes, starting from general nodes and moving toward more specific ones. An argmax is calculated for each
+hierarchical node, with recursive argmax values generated for the more specific nodes. This method prevents
+the "spreading" of classification probabilities over slightly different species that share a common genus or family.
+Additionally, hierarchical confidence is calculated at each node as the probability of the winning node.
+The hierarchical inference formula is as defined in equation 1:
+Pnodei+1 =
+X
+j∈children(node i)
+Pnodej (1)
+whereP nodei is the probability of each class at nodeiin the hierarchical tree, andchildren(nodei)is the set
+of child nodes of nodei. The probability of the winning class at the parent node is calculated as the sum of the
+probabilities of its child nodes. For species recognition tasks, the hierarchical structure is as follows: Species→
+Genus→Family→Order→Class→Vegetation/background. The model is able to report classifications at any
+of these taxonomical levels.
+For damage classification, the hierarchical structure is as follows: Specific Damage Type→Damage/healthy
+→Vegetation/background. The model first identifies whether the image contains damage, and then identifies the
+specific type of damage. The hierarchical inference mechanism allows the model to report the presence of damage
+without necessarily identifying the specific damage type. This is particularly useful when the model is uncertain
+about the specific damage type, as it can still report the presence of damage.
+Hierarchical inference allows us to report classifications at different taxonomical levels. In this sense, a single
+model can provide predictions at varying levels of specificity, from broad categories (e.g., family level) to fine-
+grained classifications (e.g., species level). In the future, confidence information can be used to report broader
+classifications when necessary. When the confidence at a specific level is below a predefined threshold, the model
+can fall back to a higher-level classification. This approach enhances the robustness of the model by providing
+more reliable predictions, especially in cases where fine-grained classification may be uncertain.
+3.3. Training Procedure
+For training the proposed architecture, we used the BASE dataset described in Section 2. This dataset contains
+images from multiple years (2018-2020), locations (Germany, Spain), and acquisition devices (digital cameras,
+mobile phones). This diversity in the training data helps the model learn robust features that can generalize well
+across different conditions. Training, validation, and test subsets were created as described in Picon et al. (2025b).
+This selection was performed plot-field-wise to avoid bias. This means that all images from a specific plot-field
+were assigned to the same subset (train, validation, or test) across time, as several image sequences were acquired
+from the same plot-field during the acquisition campaigns.
+To ensure replicability, the experiments were trained using the train, validation, and test subsets of the BASE
+dataset, with exactly the same subsets and training procedure as used in Picon et al. (2025b). Since our datasets
+have different numbers of images, we implemented a generator that fetches images from the different datasets
+in an equal manner. It takes one image from each dataset at a time. If a dataset runs out of images, it starts
+10
+over while maintaining the count for the others. During training, images were randomly cropped to tiles of size
+840x840 pixels. This size was selected to balance the need for sufficient context in the images while managing
+computational resources effectively. During inference tiling was used to process the full-size images with an overlap
+of 240 pixels between tiles to avoid edge artifacts.
+Data augmentation was applied every time a new image was fetched by the data generator. The transformations
+we applied for data augmentation are: rotation, height and width shift, zoom, vertical and horizontal flip, pixel-
+intensity shift (color change), Gaussian blur, perspective and artificial shadow simulation. These augmentations
+were applied using the Albumentations library (Buslaev et al. (2020)).
+The model was trained using the AdamW optimizer (Loshchilov and Hutter (2017)) with a learning rate of
+5×10 −5. AdamW was selected for its superior performance in transformer-based architectures due to its decoupled
+weight decay mechanism, which provides better regularization compared to standard Adam optimization. The
+relatively low learning rate was chosen to ensure stable convergence during fine-tuning of the pre-trained DINOv2
+backbone, preventing catastrophic forgetting of the learned representations while allowing gradual adaptation to
+the agricultural domain. The momentum parameter of0.9was employed to accelerate convergence and reduce
+oscillations in the gradient descent process, which is particularly beneficial for the complex multi-task learning
+scenario involving species classification, damage assessment, and vegetation segmentation tasks.
+For the EfficientNet decoder, the encoder weights were frozen for the first 25 epochs, and then the encoder
+weights were unfrozen for the remaining epochs. For the DinoV2 decoder, the weights were completely frozen
+during the training process. A total of 200 epochs were selected for training in order to fairly compare among the
+different experiments.
+For training the networks designed in our experiments, we used a NVIDIA Tesla H100 with 80GB of memory.
+Considering the size of the input images, we set thebatch sizeto 12.
+3.4. Evaluation Methodology
+For evaluating the model, we used both the test subset of the BASE dataset and two independent datasets:
+REALITY and DRONE, as described in Section 2. The BASE dataset test subset allows us to assess model
+performance under no domain shift conditions, while the REALITY dataset (2023) and DRONE dataset (2024)
+provide a realistic assessment of the model’s performance under temporal, geographical, and device domain shifts.
+These evaluation datasets contain images from different years, locations (Germany, Spain, United States), and
+acquisition devices (digital cameras, mobile phones, drones), and were not used during training.
+During the manual annotation process, some classes were used to facilitate the annotation process for field
+technicians. These classes include "other-broad", "other-grass", and "other-mixed", which group together various
+weed species that are not specifically targeted in the study or in situations of difficult annotation due to uncertainty
+(e.g., jungle images) or to speed up the annotation process. However, these classes do not provide relevant
+information for evaluating the model’s performance in identifying specific weed species or damage types. Therefore,
+for the purpose of model evaluation, these classes were excluded from the metrics calculation.
+To assess the uncertainty in the segmentation performance metrics, we employed an image-level bootstrap
+resampling approach. For each class, confusion matrix values (true positives, true negatives, false positives, and
+false negatives) were collected from all images in the dataset. Bootstrap samples (n=1000) were generated by
+randomly sampling images with replacement, maintaining the original sample size. For each bootstrap iteration,
+11
+confusion matrix values from the sampled images were aggregated, and performance metrics (sensitivity, specificity,
+accuracy, positive predictive value, negative predictive value, balanced accuracy, Dice coefficient, and F1 score)
+were calculated from these aggregated values. Confidence intervals (95%) were derived using the percentile method,
+with the lower and upper bounds corresponding to the 2.5th and 97.5th percentiles of the bootstrap distribution,
+respectively. Classes without positive samples (TP + FN = 0) across all images were excluded from the analysis.
+Additionally, to evaluate the relationship between annotated and detected class proportions, we calculated the
+coefficient of determination (R2) across images for each class, with bootstrap confidence intervals estimated using
+the same resampling strategy. This methodology provides robust estimates of classification performance and
+uncertainty, accounting for variability across images.
+When reporting results at different taxonomical levels using the hierarchical inference strategy described in
+Section 3.2, bootstrap confidence intervals were calculated for each taxonomical level using the same resampling
+strategy, ensuring robust estimates of performance metrics across different levels of the taxonomy.
+4. Results
+4.1. Evaluation on the BASE Dataset: No Domain Shift Conditions
+The objective of this experiment is to compare the performance of the proposed model with the previous state-
+of-the-art model presented in Picon et al. (2025b) under no domain shift conditions. To this end, the proposed
+model was trained and tested with the BASE dataset (see Section 2.1) using the same training, validation, and
+test splits as described in Picon et al. (2025b).
+The results presented are based on the test portion of the 2019A2 dataset. Since we completely updated
+the development stack, we retrained the model from Picon et al. (2025b) for fair comparison. The use of the
+self-supervised DINOv2 encoder has led to significantly improved performance across all tasks, including species
+identification, damage assessment, and vegetation classification. The study in Picon et al. (2025b) already provides
+an exhaustive analysis of various architectures.
+Table 5 presents a comprehensive comparison of the proposed DINOv2-based model against the previous
+DeepLabV3-based model across different taxonomical hierarchies for species identification. The DINOv2 model
+consistently outperforms the DeepLabV3 model at all hierarchical levels, from species to vegetation. Notably, at
+the species level, the DINOv2 model achieves a balanced accuracy of0.935±0.014, a precision of0.870±0.032,
+a recall of0.874±0.027, an F1 score of0.870±0.027, and anR 2 of0.983±0.017. In contrast, the DeepLabV3
+model records significantly lower metrics in all categories.
+Metrics are weighted averages across all classes, where each class is weighted by its total number of samples.
+Bootstrap analysis was performed at the file level by resampling files with replacement, aggregating confusion
+matrix values, and computing metrics for each bootstrap iteration. Values are reported as mean±half-width of
+the 95% confidence interval.R2 measures the correlation between annotated and detected percentages across files
+for each class.
+Regarding damage assessment, Table 6 shows the performance comparison between the proposed DINOv2-
+based model and the previous DeepLabV3-based model across damage classification tasks. The DINOv2 model
+demonstrates substantial improvements over the DeepLabV3 model in both damage class identification and
+healthy/damaged classification. For damage classes, the DINOv2 model achieves a balanced accuracy of0.922±
+12
+Table 5: Comparison of species identification performance between DeepLabV3 and DINOv2 models across different taxonomical
+hierarchies on the BASE dataset test set (2019A2).
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Species0.768±0.031 0.559±0.064 0.543±0.063 0.534±0.057 0.624±0.131
+DINOv2 Species0.935±0.014 0.870±0.032 0.874±0.027 0.870±0.027 0.983±0.017
+DeepLabV3 Genus0.781±0.031 0.594±0.067 0.570±0.062 0.567±0.058 0.663±0.133
+DINOv2 Genus0.942±0.013 0.891±0.029 0.887±0.025 0.888±0.025 0.987±0.014
+DeepLabV3 Family0.840±0.032 0.712±0.060 0.689±0.063 0.691±0.055 0.761±0.130
+DINOv2 Family0.964±0.006 0.926±0.015 0.933±0.012 0.929±0.013 0.998±0.002
+DeepLabV3 Order0.868±0.020 0.768±0.041 0.747±0.039 0.748±0.035 0.817±0.100
+DINOv2 Order0.969±0.004 0.947±0.007 0.945±0.008 0.946±0.007 0.999±0.001
+DeepLabV3 Class0.964±0.004 0.951±0.006 0.949±0.007 0.950±0.006 0.997±0.001
+DINOv2 Class0.976±0.002 0.967±0.004 0.968±0.003 0.967±0.003 1.000±0.000
+DeepLabV3 Vegetation0.970±0.002 0.974±0.002 0.970±0.003 0.972±0.002 0.998±0.000
+DINOv2 Vegetation0.977±0.001 0.977±0.002 0.977±0.002 0.977±0.002 1.000±0.000
+0.017, a precision of0.579±0.038, a recall of0.859±0.034, an F1 score of0.635±0.046, and anR2 of0.844±0.074.
+In contrast, the DeepLabV3 model records significantly lower metrics in all categories.
+Table 6: Comparison of damage assessment performance between DeepLabV3 and DINOv2 models on the BASE dataset test set
+(2019A2).
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Damage Classes0.811±0.032 0.470±0.028 0.652±0.065 0.423±0.044 0.538±0.087
+DINOv2 Damage Classes0.922±0.017 0.579±0.038 0.859±0.034 0.635±0.046 0.844±0.074
+DeepLabV3 Healthy/Damaged0.852±0.011 0.705±0.015 0.754±0.021 0.592±0.034 0.672±0.068
+DINOv2 Healthy/Damaged0.943±0.007 0.787±0.018 0.911±0.013 0.809±0.024 0.940±0.022
+4.1.1. Species identification
+Figures 7 show the confusion matrices for species identification at different taxonomical hierarchies using
+both the DINOv2-based model and the DeepLabV3-based model on the BASE dataset test set (2019A2). The
+DINOv2 model exhibits higher accuracy and fewer misclassifications across all hierarchical levels compared to the
+DeepLabV3 model.
+Figure 7: Species identification confusion matrices for the DeepLabV3-based model (top) and the DINOv2-based model (bottom) on
+the BASE dataset test set (2019A2) evaluated at different taxonomical hierarchies: species, genus, family, order, class
+Algorithm predictions are illustrated in Figures 8, 9, and 10 forHelianthus annuus,Glycine max, andZea mays
+fields, respectively. These visualizations demonstrate the model’s capability to accurately identify various species
+within different crop environments.
+13
+Figure 8: Algorithm species predictions forHelianthus annuusfield. Model trained and tested over the BASE dataset
+Figure 9: Algorithm species predictions forGlycine maxfield. Model trained and tested over the BASE dataset
+Table 7 provides a detailed breakdown of per-class performance metrics for species identification using the
+DINOv2-based model on the BASE dataset test set (2019A2). The results indicate that the model performs
+exceptionally well across most species, with balanced accuracy values exceeding 0.9 for the majority of classes.
+However, certain species such asEchinochloa colonaandSolanum nigrumexhibit relatively lower performance.
+14
+Figure 10: Algorithm species predictions forZea maysfield. Model trained and tested over the BASE dataset
+Table 7: Per-class species identification performance metrics using the DINOv2-based model on the BASE dataset test set (2019A2).
+Class Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+abuth0.951±0.007 0.923±0.011 0.901±0.014 0.912±0.012 0.997±0.002
+amare0.969±0.006 0.940±0.014 0.939±0.011 0.939±0.011 0.998±0.003
+cheal0.936±0.015 0.842±0.045 0.873±0.030 0.857±0.034 0.993±0.011
+datst0.960±0.007 0.908±0.014 0.920±0.014 0.914±0.013 0.999±0.001
+digsa0.903±0.044 0.837±0.046 0.808±0.087 0.822±0.067 0.973±0.030
+echcg0.944±0.008 0.846±0.018 0.891±0.015 0.868±0.013 0.988±0.006
+echco0.844±0.020 0.572±0.074 0.688±0.040 0.624±0.052 0.920±0.063
+glxma0.978±0.002 0.957±0.004 0.958±0.003 0.958±0.003 0.999±0.001
+helan0.988±0.002 0.984±0.003 0.977±0.004 0.980±0.003 1.000±0.000
+misc0.977±0.001 0.992±0.001 0.992±0.001 0.992±0.001 1.000±0.000
+polco0.966±0.015 0.952±0.025 0.933±0.030 0.942±0.027 1.000±0.001
+porol0.926±0.011 0.753±0.056 0.851±0.022 0.799±0.039 0.992±0.012
+setve0.910±0.016 0.847±0.043 0.822±0.032 0.834±0.034 0.983±0.009
+solni0.799±0.045 0.736±0.117 0.597±0.091 0.659±0.095 0.902±0.122
+zeamx0.977±0.004 0.959±0.008 0.955±0.008 0.957±0.007 1.000±0.000
+In summary, the proposed DINOv2-based model demonstrates superior performance in species identification
+compared to the previous DeepLabV3-based model across various taxonomical hierarchies. The detailed per-class
+analysis further highlights the model’s effectiveness in accurately identifying a wide range of species within the
+agricultural context under no domain shift conditions.
+15
+4.1.2. Damage identification
+Figures 11 show the confusion matrices for damage identification using both the DINOv2-based model (bottom)
+and the DeepLabV3-based model (top) on the BASE dataset test set (2019A2). The DINOv2 model exhibits higher
+accuracy and fewer misclassifications across all damage hierarchies compared to the DeepLabV3 model.
+Figure 11: Damage identification confusion matrices for the DINOv2-based model and the DeepLabV3-based model on the BASE
+dataset test set (2019A2) evaluated at different damage hierarchies: damage classes (bleaching, initial, necrosis) and healthy/damaged
+Algorithm predictions are illustrated in Figures 12, 13, and 14 forHelianthus annuus,Glycine max, andZea
+maysfields, respectively. These visualizations demonstrate the model’s capability to accurately assess various
+damage types within different crop environments.
+Table 8 provides a detailed breakdown of per-class performance metrics for damage identification using the
+DINOv2-based model on the BASE dataset test set (2019A2). The results indicate that the model performs well
+across most damage classes, with balanced accuracy values exceeding 0.9 for bleaching and misc classes. However,
+certain damage types such as initial and necrosis exhibit relatively lower performance. By definition, initial damage
+may be more challenging to detect due to its subtle visual cues compared to more pronounced damage types like
+bleaching and necrosis.
+Table 8: Per-class performance metrics for damage identification using the DINOv2-based model on the BASE dataset test set (2019A2)
+across different damage classes.
+Class Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+bleaching0.942±0.014 0.453±0.066 0.897±0.028 0.601±0.064 0.927±0.038
+healthy0.893±0.015 0.968±0.003 0.791±0.030 0.871±0.019 0.946±0.021
+initial0.914±0.027 0.138±0.057 0.835±0.054 0.236±0.085 0.609±0.197
+misc0.976±0.001 0.991±0.001 0.993±0.001 0.992±0.001 1.000±0.000
+necrosis0.885±0.029 0.343±0.060 0.780±0.058 0.476±0.062 0.740±0.116
+In summary, the proposed DINOv2-based model demonstrates superior performance in damage identification
+compared to the previous DeepLabV3-based model. The detailed per-class analysis further highlights the model’s
+effectiveness in accurately identifying various damage types within the agricultural context under no domain shift
+conditions.
+16
+Figure 12: Algorithm damage predictions forHelianthus annuusfield. Model trained and tested over the BASE dataset
+Figure 13: Algorithm damage predictions forGlycine maxfield. Model trained and tested over the BASE dataset
+4.2. Evaluation on the REALITY Dataset: Assessing Domain Shift Robustness
+In the REALITY dataset, factors such as geographical region, date, climate, drought, device, and weather,
+among others, can produce data biases in the organisms. To evaluate the real performance of the algorithm, in
+this experiment the algorithm was trained with the BASE dataset (generated between 2018–2020 in Germany and
+17
+Figure 14: Algorithm damage predictions forZea maysfield. Model trained and tested over the BASE dataset
+Spain) and tested with the REALITY dataset (generated in 2023 in Germany, Spain, and the U.S.). This ensures
+unbiased testing that evaluates the algorithm’s performance under unseen scenarios using the same type of sensors
+(mobile phones and digital cameras) as used in the BASE dataset.
+Table 9 presents a comprehensive comparison of the proposed DINOv2-based model against the previous
+DeepLabV3-based model across different taxonomical hierarchies for species identification on the REALITY
+dataset. The DINOv2 model consistently outperforms the DeepLabV3 model at all hierarchical levels, from species
+to vegetation. Notably, at the species level, the DINOv2 model achieves a balanced accuracy of0.898±0.050, a
+precision of0.741±0.117, a recall of0.803±0.100, an F1 score of0.766±0.102, and anR 2 of0.883±0.135. In
+contrast, the DeepLabV3 model records significantly lower metrics in all categories.
+Table 9: Comparison of species identification performance between DeepLabV3 and DINOv2 models across different taxonomical
+hierarchies on the REALITY dataset.
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Species0.645±0.054 0.375±0.111 0.306±0.108 0.243±0.085 0.193±0.159
+DINOv2 Species0.898±0.050 0.741±0.117 0.803±0.100 0.766±0.102 0.883±0.135
+DeepLabV3 Genus0.648±0.054 0.366±0.105 0.311±0.108 0.248±0.085 0.191±0.157
+DINOv2 Genus0.899±0.049 0.740±0.117 0.804±0.097 0.765±0.100 0.883±0.139
+DeepLabV3 Family0.688±0.050 0.430±0.068 0.400±0.100 0.319±0.059 0.317±0.136
+DINOv2 Family0.907±0.039 0.778±0.096 0.823±0.077 0.796±0.081 0.942±0.102
+DeepLabV3 Order0.716±0.046 0.525±0.061 0.461±0.092 0.414±0.067 0.403±0.143
+DINOv2 Order0.939±0.020 0.851±0.050 0.890±0.041 0.868±0.040 0.961±0.029
+DeepLabV3 Class0.880±0.023 0.839±0.041 0.800±0.044 0.808±0.041 0.754±0.124
+DINOv2 Class0.955±0.008 0.911±0.017 0.936±0.013 0.923±0.013 0.968±0.021
+DeepLabV3 Vegetation0.957±0.007 0.942±0.014 0.957±0.010 0.949±0.009 0.917±0.054
+DINOv2 Vegetation0.960±0.005 0.942±0.011 0.960±0.008 0.951±0.008 0.963±0.023
+18
+For damage assessment, Table 10 shows the performance comparison between the proposed DINOv2-based
+model and the previous DeepLabV3-based model across damage classification tasks on the REALITY dataset.
+The DINOv2 model demonstrates improvements over the DeepLabV3 model in both damage class identification
+and healthy/damaged classification. For damage classes, the DINOv2 model achieves a balanced accuracy of
+0.732±0.052, a precision of0.436±0.090, a recall of0.492±0.103, an F1 score of0.402±0.061, and anR 2 of
+0.522±0.207. In contrast, the DeepLabV3 model records lower metrics in all categories.
+Table 10: Comparison of damage identification performance between DeepLabV3 and DINOv2 models across different damage hier-
+archies on the REALITY dataset.
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Damage Classes0.713±0.041 0.379±0.045 0.465±0.080 0.347±0.054 0.418±0.198
+DINOv2 Damage Classes0.732±0.052 0.436±0.090 0.492±0.103 0.402±0.061 0.522±0.207
+DeepLabV3 Healthy/Damaged0.832±0.035 0.702±0.045 0.738±0.064 0.660±0.066 0.690±0.150
+DINOv2 Healthy/Damaged0.841±0.032 0.724±0.045 0.736±0.060 0.726±0.036 0.675±0.138
+It is evident that the performance of both models degrades when evaluated under domain shift conditions.
+However, the DINOv2-based model shows a smaller performance drop compared to the DeepLabV3-based model,
+indicating better robustness to domain shifts. The drop in F1-score at species level is 0.266 for the DeepLabV3-
+based model and 0.102 for the DINOv2-based model. For damage assessment, the F1-score drop for damage
+classes is 0.233 for both models. However, for the healthy/damaged classification, the DINOv2-based model shows
+a smaller drop (0.083) compared to the DeepLabV3-based model (0.232). These results highlight the advantages of
+using self-supervised foundation models like DINOv2 for agricultural applications, particularly in scenarios where
+domain shifts are prevalent.
+4.2.1. Species identification
+Figures 15 show the confusion matrices for species identification at different taxonomical hierarchies using
+both the DINOv2-based model and the DeepLabV3-based model on the REALITY dataset. The DINOv2 model
+exhibits higher accuracy and fewer misclassifications across all hierarchical levels compared to the DeepLabV3
+model.
+Figure 15: Species identification confusion matrices for the DINOv2-based model (bottom) and the DeepLabV3-based model (top) on
+the REALITY dataset evaluated at different taxonomical hierarchies: species, genus, family, order, class
+Algorithm predictions are illustrated in Figures 16, 17, and 18 forHelianthus annuus,Glycine max, andZea
+maysfields, respectively. These visualizations demonstrate the model’s capability to accurately identify various
+species within different crop environments.
+19
+Figure 16: Algorithm species predictions forHelianthus annuusfield. Model trained on the BASE dataset and tested on the REALITY
+dataset
+Figure 17: Algorithm species predictions forGlycine maxfield. Model trained on the BASE dataset and tested on the REALITY
+dataset
+Table 11 provides a detailed breakdown of per-class performance metrics for species identification using the
+DINOv2-based model on the REALITY dataset. The results indicate that the model performs well across most
+20
+Figure 18: Algorithm species predictions forZea maysfield. Model trained on the BASE dataset and tested on the REALITY dataset
+species, with balanced accuracy values exceeding 0.9 for several classes. However, certain species such asDigitaria
+sanguinalisandPolypogon convolutusexhibit relatively lower performance.
+Table 11: Per-class species identification performance metrics using the DINOv2-based model on the REALITY dataset.
+Class Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+abuth0.876±0.062 0.776±0.130 0.752±0.125 0.761±0.102 0.923±0.044
+amare0.925±0.028 0.657±0.122 0.857±0.057 0.742±0.091 0.770±0.183
+cheal0.952±0.019 0.693±0.124 0.909±0.040 0.785±0.093 0.984±0.024
+datst0.935±0.035 0.723±0.119 0.870±0.069 0.789±0.087 0.976±0.036
+digsa0.797±0.158 0.411±0.198 0.596±0.315 0.474±0.222 0.267±0.435
+echcg0.862±0.045 0.706±0.092 0.728±0.091 0.716±0.082 0.848±0.119
+glxma0.963±0.009 0.924±0.011 0.931±0.018 0.928±0.012 0.997±0.003
+helan0.976±0.008 0.963±0.006 0.955±0.016 0.959±0.009 0.999±0.001
+misc0.960±0.005 0.986±0.003 0.971±0.006 0.978±0.004 0.963±0.024
+polco0.710±0.131 0.480±0.351 0.421±0.263 0.442±0.293 0.796±0.478
+porol0.866±0.071 0.587±0.134 0.736±0.143 0.652±0.124 0.933±0.203
+setve0.884±0.064 0.732±0.210 0.772±0.129 0.749±0.172 0.931±0.283
+solni0.905±0.050 0.825±0.111 0.811±0.101 0.817±0.091 0.978±0.039
+zeamx0.959±0.013 0.918±0.015 0.920±0.027 0.919±0.018 0.995±0.004
+Classification confusion matrices at different taxonomical levels can be seen in Figure 15. The same clusters
+observed in the species confusion matrices are present. At the family and order levels, minor confusion clusters
+are detected. The Malvaceae family is mixed with the Amaranthaceae and Polygonaceae families. When analyzed
+at the order level, accuracy is greater than 0.85 except for the Malvales, which are mixed with the Caryophyllales.
+The classification accuracy for broadleaf species and grass-leaf species is above 0.89 in all cases, and we found
+21
+no relevant misclassifications among them. They are misclassified as miscellaneous (misc). However, this is due to
+the elevated percentage of damaged vegetation included in the REALITY dataset, as the misc category accounts
+for human annotation errors and plants with a high percentage of damage.
+The results in Table 11 demonstrate the model’s ability to generalize across different locations and species. No-
+tably, the model exhibits high accuracy for most species, with only a few species exhibiting lower performance. The
+species exhibiting lower performance areEchinochloa crus-galli,Digitaria sanguinalis, andPolypogon convolutus.
+Additionally, there are small misclassification clusters, including one involving grass species such asEchinochloa
+crus-galliandDigitaria sanguinalis, and another involving broad-leaved species such asPolygonum convolvulus,
+Amaranthus retroflexus,Abutilon theophrasti,Galinsoga parviflora, andChenopodium album. Despite these issues,
+the model correctly identified the majority of species.
+When analyzing the performance per location, Table 12 presents the results for Germany (DE), Spain (ES), and
+the United States (US). The DINOv2-based model consistently outperforms the DeepLabV3-based model across
+all locations. Notably, the model achieves the highest balanced accuracy in Spain (0.913±0.047) and the lowest in
+the United States (0.731±0.080). This is expected, as the training BASE dataset was acquired in Germany and
+Spain, with no data from the U.S. being included. The results highlight the model’s robustness and adaptability
+to different geographical regions, although performance may vary based on the similarity of the test data to the
+training data.
+Table 12: Per-location species identification performance metrics using the DINOv2-based model on the REALITY dataset.
+Experiment Location Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DINOv2 DE0.831±0.059 0.587±0.142 0.668±0.118 0.609±0.134 0.906±0.251
+DINOv2 ES0.913±0.047 0.797±0.107 0.831±0.094 0.809±0.100 0.919±0.085
+DINOv2 US0.731±0.080 0.436±0.163 0.471±0.160 0.434±0.143 0.566±0.201
+DeepLabV3 DE0.624±0.058 0.346±0.094 0.266±0.115 0.212±0.081 0.262±0.210
+DeepLabV3 ES0.649±0.071 0.420±0.170 0.316±0.141 0.288±0.125 0.355±0.269
+DeepLabV3 US0.575±0.034 0.307±0.064 0.163±0.063 0.169±0.048 0.211±0.156
+DINOv2 All0.898±0.050 0.741±0.116 0.802±0.100 0.765±0.100 0.883±0.134
+DeepLabV3 All0.644±0.054 0.374±0.111 0.305±0.108 0.242±0.086 0.193±0.159
+In summary, the DINOv2-based model demonstrates superior performance in species identification compared
+to the previous DeepLabV3-based model on the REALITY dataset.
+4.2.2. Damage identification
+Confusion matrices at different damage hierarchies can be seen in Figure 19. It can be appreciated that damage
+classes cannot be properly distinguished among them. However, if we analyze the confusion matrix in more detail,
+most of the misclassifications occur between similar damage types. For example, initial damage is mostly confused
+with healthy vegetation, and necrosis is mostly confused with the misc class that covers soil and dead vegetation.
+In contrast, healthy vegetation is almost never confused with any other damage type or with the misc class. This is
+expected, as these damage types have similar visual characteristics, making them more challenging to differentiate
+among damage classes under domain shift conditions.
+The REALITY dataset contains a much higher percentage of damaged vegetation than the BASE dataset.
+This is particularly evident in the elevated prevalence of the misc class, which includes soil and dead vegetation
+with a very high level of damage. Another detected issue is the percentage of leaf-curling that was classified as
+healthy. As shown in Figure 22 for theZea mayscrop, there is a high presence of leaf-curling in weed species.
+22
+Figure 19: Damage identification confusion matrices for the DINOv2-based model (bottom) and the DeepLabV3-based model (top)
+on the REALITY dataset evaluated at different damage hierarchies: damage classes and healthy/damaged
+However, leaf-curling in weed species did not appear in the BASE dataset and was almost insignificant for crop
+species. Because of this, leaf-curling will be left out of the analysis on the confusion matrices, as it contaminates
+the performance analysis.
+Algorithm predictions are illustrated in Figures 20, 21, and 22 forHelianthus annuus,Glycine max, andZea
+maysfields, respectively. These visualizations demonstrate the model’s capability to accurately identify various
+damage types within different crop environments.
+Figure 20: Algorithm damage predictions forHelianthus annuusfield. Model trained on the BASE dataset and tested on the REALITY
+dataset
+23
+Figure 21: Algorithm damage predictions forGlycine maxfield. Model trained on the BASE dataset and tested on the REALITY
+dataset
+Figure 22: Algorithm damage predictions forZea maysfield. Model trained on the BASE dataset and tested on the REALITY dataset
+Table 13 provides a detailed breakdown of per-class performance metrics for damage identification using the
+DINOv2-based model on the REALITY dataset. The results indicate that damage type identification is more
+challenging under domain shift conditions. However, if we want to perform damage/healthy identification, includ-
+24
+ing dead vegetation in the damaged class (misc class), the model performs quite well. Damage class identification
+remains challenging, with balanced accuracy values below 0.7 for most damage types except for healthy and misc
+classes.
+Table 13: Per-class damage identification performance metrics using the DINOv2-based model on the REALITY dataset.
+Class Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+bleaching0.680±0.121 0.022±0.022 0.365±0.242 0.042±0.039 0.283±0.248
+healthy0.893±0.021 0.881±0.056 0.825±0.040 0.852±0.037 0.767±0.164
+initial0.650±0.085 0.257±0.109 0.308±0.171 0.278±0.132 0.466±0.370
+leaf-curling0.517±0.029 0.336±0.303 0.034±0.059 0.051±0.094 0.018±0.278
+misc0.944±0.008 0.963±0.009 0.974±0.005 0.969±0.007 0.988±0.006
+necrosis0.719±0.052 0.152±0.039 0.466±0.106 0.228±0.052 0.613±0.201
+In summary, the proposed DINOv2-based model demonstrates improved performance in damage identification
+comparedtothepreviousDeepLabV3-basedmodelontheREALITYdataset, althoughbothmodelsfacechallenges
+under domain shift conditions. The detailed per-class analysis reveals that while healthy/damaged classification
+remainsrelativelyrobust, distinguishingbetweenspecificdamagetypesismorechallenginginunseenenvironments.
+These findings underscore the importance of developing models that can generalize across different environmental
+conditions and the value of self-supervised foundation models in achieving better domain robustness.
+4.3. Evaluation on the DRONE Dataset: Assessing Domain Shift Robustness from Different Sensor Modalities
+Evaluations were conducted on the DRONE dataset to assess the robustness of the proposed DINOv2-based
+model under domain shift conditions arising from different sensor modalities not seen during training (drone
+imagery). The performance of the DINOv2-based model was compared against the previous DeepLabV3-based
+model across various taxonomical hierarchies for species identification. Table 14 presents the results of this com-
+parison. It is evident that the DINOv2-based model significantly outperforms the DeepLabV3-based model across
+all taxonomical levels, demonstrating its superior ability to generalize to data from different sensor modalities.
+Table 14: Comparison of species identification performance between DeepLabV3 and DINOv2 models across different taxonomical
+hierarchies on the DRONE dataset.
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Species0.576±0.030 0.237±0.054 0.166±0.059 0.139±0.032 0.163±0.103
+DINOv2 Species0.791±0.049 0.444±0.076 0.591±0.097 0.444±0.080 0.498±0.146
+DeepLabV3 Genus0.588±0.030 0.252±0.052 0.192±0.059 0.168±0.042 0.186±0.109
+DINOv2 Genus0.796±0.042 0.467±0.085 0.600±0.085 0.482±0.081 0.542±0.133
+DeepLabV3 Family0.631±0.033 0.352±0.058 0.288±0.065 0.272±0.047 0.250±0.098
+DINOv2 Family0.877±0.033 0.660±0.097 0.768±0.065 0.681±0.085 0.782±0.155
+DeepLabV3 Order0.670±0.039 0.438±0.066 0.372±0.076 0.357±0.061 0.366±0.151
+DINOv2 Order0.904±0.020 0.748±0.071 0.826±0.040 0.764±0.061 0.802±0.114
+DeepLabV3 Class0.838±0.023 0.827±0.060 0.740±0.040 0.752±0.052 0.707±0.209
+DINOv2 Class0.935±0.009 0.857±0.061 0.913±0.014 0.880±0.040 0.728±0.198
+DeepLabV3 Vegetation0.911±0.010 0.933±0.033 0.911±0.013 0.921±0.017 0.831±0.151
+DINOv2 Vegetation0.935±0.008 0.883±0.043 0.935±0.013 0.907±0.028 0.636±0.241
+Figure 23 shows the confusion matrices for species identification at different taxonomical hierarchies using both
+the DINOv2-based model and the DeepLabV3-based model on the DRONE dataset. The DINOv2 model exhibits
+higher accuracy and fewer misclassifications across all hierarchical levels compared to the DeepLabV3 model.
+25
+Figure 23: Species identification confusion matrices for the DINOv2-based model (bottom) and the DeepLabV3-based model (top) on
+the DRONE dataset evaluated at different taxonomical hierarchies: species, genus, family, order, class
+Results of algorithm predictions are illustrated in Figures 24, 25, and 26 forHelianthus annuus,Glycine max,
+andZea maysfields, respectively. These visualizations demonstrate the model’s capability to accurately identify
+various species within different crop environments using drone imagery.
+Figure 24: Algorithm species predictions forHelianthus annuusfield. Model trained on the BASE dataset and tested on the DRONE
+dataset
+If we analyze the per-class results in Table 15, we can see that the DINOv2-based model performs well for
+several species, achieving balanced accuracy values above 0.8 for species such asAbutilon theophrasti,Amaranthus
+retroflexus,Datura stramonium,Glycine max,Helianthus annuus,Portulaca oleracea, andZea mays. However,
+certain species such asChenopodium album,Echinochloa colona,Setaria verticillata, andSolanum nigrumexhibit
+relatively lower performance, with balanced accuracy values below 0.7. These results highlight the challenges
+associated with species identification under domain shift conditions, particularly when dealing with data from
+different sensor modalities. However, most misclassifications occur among species and the misc class that arises
+26
+Figure 25: Algorithm species predictions forGlycine maxfield. Model trained on the BASE dataset and tested on the DRONE dataset
+Figure 26: Algorithm species predictions forZea maysfield. Model trained on the BASE dataset and tested on the DRONE dataset
+from damaged vegetation and soil, which is expected given the elevated presence of damaged vegetation in the
+DRONE dataset.
+When analyzing the performance per location, Table 16 presents the results for Germany (DE), Spain (ES), and
+27
+Table 15: Per-class performance metrics for species identification using the DINOv2-based model on the DRONE dataset.
+Class Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+abuth0.835±0.034 0.629±0.134 0.671±0.067 0.648±0.096 0.846±0.128
+amare0.867±0.031 0.095±0.082 0.749±0.064 0.166±0.124 0.081±0.193
+cheal0.631±0.103 0.061±0.054 0.264±0.205 0.093±0.066 0.060±0.144
+datst0.866±0.038 0.665±0.147 0.732±0.075 0.695±0.100 0.957±0.057
+digsa0.814±0.088 0.104±0.100 0.630±0.176 0.175±0.150 0.071±0.154
+echcg0.691±0.092 0.746±0.131 0.383±0.184 0.498±0.154 0.695±0.274
+echco0.845±0.097 0.001±0.001 0.694±0.194 0.002±0.002 0.078±0.345
+glxma0.949±0.013 0.931±0.011 0.899±0.027 0.915±0.012 0.983±0.011
+helan0.948±0.017 0.969±0.006 0.896±0.034 0.931±0.019 0.990±0.011
+misc0.935±0.008 0.990±0.002 0.974±0.012 0.982±0.006 0.636±0.248
+panmi0.500±0.000 0.000±0.000 0.000±0.000 0.000±0.000 0.000±0.000
+polco0.717±0.107 0.326±0.241 0.435±0.215 0.365±0.220 0.605±0.440
+porol0.865±0.046 0.523±0.204 0.734±0.092 0.606±0.167 0.937±0.147
+setve0.774±0.058 0.081±0.066 0.552±0.117 0.139±0.100 0.067±0.167
+solni0.542±0.027 0.037±0.026 0.085±0.055 0.050±0.031 0.001±0.003
+zeamx0.879±0.020 0.953±0.015 0.758±0.041 0.844±0.026 0.967±0.016
+the United States (US). The DINOv2-based model consistently outperforms the DeepLabV3-based model across
+all locations. Notably, the model achieves the highest balanced accuracy in Spain (0.775±0.059) and the lowest
+in the United States (0.742±0.068). These results highlight the model’s robustness and adaptability to different
+geographical regions, although performance may vary based on the similarity of the test data to the training data.
+Table 16: Per-location species identification performance metrics using the DINOv2-based model on the DRONE dataset.
+Experiment Location Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DINOv2 DE0.774±0.090 0.346±0.084 0.557±0.180 0.324±0.081 0.476±0.222
+DINOv2 ES0.775±0.059 0.516±0.065 0.560±0.117 0.495±0.072 0.580±0.130
+DINOv2 US0.742±0.068 0.232±0.051 0.493±0.137 0.247±0.068 0.235±0.217
+DeepLabV3 DE0.592±0.054 0.266±0.033 0.197±0.104 0.109±0.028 0.254±0.212
+DeepLabV3 ES0.557±0.028 0.312±0.054 0.132±0.054 0.112±0.038 0.209±0.165
+DeepLabV3 US0.564±0.029 0.205±0.019 0.145±0.056 0.130±0.021 0.148±0.111
+DINOv2 All0.791±0.049 0.444±0.076 0.591±0.097 0.444±0.080 0.498±0.146
+DeepLabV3 All0.576±0.030 0.237±0.054 0.166±0.059 0.139±0.032 0.163±0.103
+Most of the misclassifications occur between the species and the misc class, which includes damaged vegetation
+and soil. This is expected, as the REALITY dataset contains a high percentage of damaged vegetation, which is
+not present in the BASE dataset used for training. To better analyze the misclassifications between species, we
+present the data without the misc class below.
+Species identification confusion matrices excluding the misc class at different taxonomical hierarchies can
+be seen in Figure 27. It can be appreciated that the DINOv2-based model still outperforms the DeepLabV3-
+based model significantly, achieving higher accuracy and fewer misclassifications across all hierarchical levels and
+obtaining clearer distinctions between species.
+In summary, the DINOv2-based model demonstrates significantly improved performance compared to the
+DeepLabV3-based model when evaluated on the DRONE dataset, despite the substantial domain shift introduced
+by the different sensor modality. While performance is lower than on the BASE dataset, the DINOv2 model shows
+28
+Table 17: Comparison of species identification performance between DeepLabV3 and DINOv2 models across different taxonomical
+hierarchies on the DRONE dataset excluding the misc class.
+Experiment Hierarchy Balanced Accuracy Precision (PPV) Recall (Sensitivity) F1 Score R²
+DeepLabV3 Species0.546±0.043 0.197±0.058 0.147±0.084 0.095±0.040 0.053±0.048
+DINOv2 Species0.819±0.057 0.532±0.080 0.647±0.114 0.527±0.087 0.432±0.152
+DeepLabV3 Genus0.560±0.042 0.213±0.058 0.176±0.080 0.128±0.053 0.054±0.047
+DINOv2 Genus0.826±0.049 0.572±0.085 0.659±0.099 0.580±0.086 0.488±0.140
+DeepLabV3 Family0.586±0.046 0.299±0.065 0.254±0.088 0.213±0.059 0.114±0.054
+DINOv2 Family0.922±0.036 0.820±0.091 0.849±0.073 0.825±0.083 0.677±0.164
+DeepLabV3 Order0.623±0.054 0.377±0.073 0.351±0.106 0.291±0.077 0.151±0.062
+DINOv2 Order0.954±0.018 0.900±0.049 0.915±0.036 0.905±0.040 0.824±0.121
+DeepLabV3 Class0.733±0.054 0.839±0.064 0.734±0.062 0.744±0.076 0.464±0.125
+DINOv2 Class0.991±0.002 0.991±0.004 0.991±0.003 0.991±0.003 0.995±0.005
+Figure 27: Species identification confusion matrices for the DINOv2-based model (bottom) and the DeepLabV3-based model (top) on
+the DRONE dataset evaluated at different taxonomical hierarchies: species, genus, family, order, class excluding the misc class.
+remarkable robustness in generalizing from mobile phone and digital camera images to drone imagery. The results
+confirm that self-supervised foundation models like DINOv2 provide better transferability across different imaging
+platforms, making them particularly valuable for agricultural applications where multiple sensor types may be
+deployed. The higher performance on Spanish locations compared to the U.S. locations indicates that geographical
+similarity to the training data remains an important factor, suggesting potential benefits from incorporating more
+diverse geographical data in future training datasets.
+5. Implementation and deployment
+The models were implemented using PyTorch Lightning and trained on Tecnalia’s KATEA computing cluster
+equipped with Nvidia H100 nodes. The resulting models were deployed in the BASF system for biological trial
+management and assessment.
+6. Discussion
+The DINOv2-based model incorporating hierarchical inference demonstrates marked improvements over the
+DeepLabV3+ baseline across all evaluated datasets. These results indicate robust generalization capabilities under
+a range of domain shift scenarios.
+29
+6.1. Model Performance Across Domain Shifts
+6.1.1. Baseline Performance
+When trained and evaluated on the BASE dataset, the proposed model achieved substantial improvements
+relative to the baseline. The species identification F1 score increased from0.53±0.06(DeepLabV3) to0.87±0.03
+(DINOv2), corresponding to a 63% relative improvement. Similarly, the damage classification F1 score improved
+from0.38±0.07to0.64±0.05, a 69% relative increase. The highR 2 values (0.98±0.02for species,0.87±0.07for
+damage) further support the reliability of the quantitative predictions. Most species achieved balanced accuracies
+exceeding 0.9; however, certain species (e.g.,Echinochloa colona,Solanum nigrum) exhibited lower performance,
+likely attributable to visual similarity and limited training data. For damage classification, the detection of subtle
+early-stage symptoms remains a notable challenge.
+6.1.2. Moderate Domain Shift: REALITY Dataset
+The REALITY dataset (2023 images from Germany, Spain, and the United States) was used to assess general-
+ization across years, regions, and environmental conditions. The DINOv2 model maintained robust performance,
+with a species F1 score of0.77±0.10(a reduction of only 0.10 from the BASE dataset), whereas the DeepLabV3
+model experienced a more pronounced decline (from0.53±0.06to0.24±0.08), corresponding to a 215% relative
+improvement for DINOv2 under domain shift. TheR2 value also remained high for DINOv2 (0.88±0.13) compared
+to the baseline (0.19±0.16), indicating superior quantitative reliability.
+Geographic variation was observed: Spain achieved the highest accuracy (0.91±0.05), followed by Germany
+(0.83±0.06), and the United States (0.73±0.08). This pattern reflects the distribution of training data (Germany
+and Spain included, United States excluded). Notably, even in the previously unseen United States location, the
+DINOv2 model substantially outperformed the baseline (F1:0.43±0.14vs.0.17±0.05).
+The REALITY dataset introduced novel damage patterns (e.g., leaf-curling in weeds) absent from the training
+data, resulting in increased confusion among damage classes. Nevertheless, the model maintained satisfactory
+discrimination between healthy and damaged plants (F1:0.78±0.03), which is often the primary practical re-
+quirement.
+6.1.3. Extreme Domain Shift: DRONE Dataset
+The DRONE dataset constitutes an extreme domain shift, involving a transition from ground-level to aerial
+imagery at an altitude of 6 meters. Although species-level performance declined (F1:0.44±0.08), this result should
+be interpreted in the context of the DeepLabV3 baseline’s near-complete failure (F1:0.14±0.03), representing
+a 214% relative improvement. The hierarchical inference mechanism was particularly beneficial in this setting,
+preserving strong performance at higher taxonomic levels: genus (F1:0.48±0.08), family (F1:0.68±0.09), order
+(F1:0.76±0.06), and class (F1:0.88±0.04).
+When the miscellaneous class (dead vegetation and soil) is excluded, performance improves further at the
+species (F1:0.53±0.09), genus (F1:0.58±0.09), and family (F1:0.83±0.08) levels. This finding suggests that
+most errors are attributable to confusion between species and soil, rather than misclassification among species.
+Thus, the primary challenge lies in distinguishing vegetation from severely damaged or soil-like backgrounds.
+Such hierarchical resilience is essential for practical deployment, as it enables reliable coarse-grained classi-
+fications (e.g., crop vs. weed, broadleaf vs. grass) when fine-grained species identification is uncertain. The
+30
+system can adaptively report broader classifications based on confidence thresholds, thereby enhancing robustness
+in challenging scenarios.
+6.2. Factors Contributing to Improved Performance
+The observed performance gains are attributable to several key design choices. First, DINOv2’s self-supervised
+pre-training on large-scale, diverse datasets yields robust visual features that transfer effectively to agricultural
+domains, capturing patterns that generalize more successfully than those learned via supervised ImageNet pre-
+training. Second, hierarchical inference mitigates the dispersion of probability mass across visually similar species
+and enables graceful degradation under uncertainty. This property is particularly valuable when domain shift
+reduces species-level reliability but preserves higher-level accuracy. Finally, the BASE dataset’s inclusion of mul-
+tiple years (2018–2020), locations (Germany, Spain), and devices provides sufficient variability for learning robust
+features, although further geographic expansion would likely enhance generalization.
+The model’s robustness to temporal, geographic, device, and sensor shifts renders it suitable for real-world
+herbicide trial evaluation. It is currently deployed in BASF’s phenotyping pipeline for automated crop and weed
+monitoring. The hierarchical output structure enables flexible reporting, ranging from fine-grained species identi-
+fication to broad vegetation coverage, depending on confidence levels and application requirements. The model’s
+ability to generate meaningful predictions under extreme domain shift (e.g., ground-to-aerial transfer) underscores
+the potential of foundation model approaches in agricultural computer vision.
+6.3. Limitations and Future Directions
+Despite the substantial improvements observed, several limitations merit consideration. The geographic scope
+of the training data is restricted to Germany and Spain (2018–2020), which contributes to reduced performance on
+UnitedStateslocations. Thegapinsensormodalitiesisalsoevidentinthedroneimageryresults(speciesF1:0.44±
+0.08), although most errors are attributable to species-soil confusion rather than inter-species misclassification,
+potentially reflecting annotation inconsistencies. While this study demonstrates the utility of foundation models
+under severe domain drift, production deployments should incorporate training data from all relevant geographies
+and sensor modalities to optimize performance.
+Damage classification remains a challenging task, particularly for subtle damage types (e.g., initial damage F1:
+0.28±0.13) and patterns absent from the training data (e.g., leaf-curling in weeds: F1:0.05±0.09). Evolving
+annotation protocols and subjective criteria further complicate this task. Additionally, limited representation of
+certain species (e.g.,Echinochloa colona,Solanum nigrum) results in reduced performance, despite the use of
+effective sample weighting.
+In terms of computational requirements, the use of a frozen DINOv2 backbone with only the multi-task decoder
+trained ensures computational efficiency comparable to EfficientNet-based approaches.
+Although the model has been validated for herbicide field trials, further validation is necessary for other
+agricultural applications.
+Furthermore, the absence of explicit uncertainty quantification and explainability currently limits the auto-
+mated flagging of uncertain predictions for human review. The development of such capabilities is planned for
+future work.
+31
+Future research should prioritize expanding the diversity of training data across geographic regions and sensor
+modalities, developing methods for uncertainty quantification, and refining damage annotation protocols to address
+subjective criteria and capture emerging damage patterns.
+7. Conclusions
+This study evaluates the effect of domain drift on multi-species plant segmentation and herbicide-damage iden-
+tification, and quantifies how self-supervised vision foundation models (DINOv2) change robustness in realistic
+agricultural scenarios. Rather than proposing a novel segmentation algorithm, our emphasis is empirical: we mea-
+sure performance degradation across seasons, geographies, devices, and sensor modalities, and test whether large
+pretrained visual representations reduce those degradations in operational phenotyping contexts. Experiments
+span multiple years and platforms (smartphones, handheld cameras, and drones) and include herbicide field trials
+covering more than 70 species, exposing models to substantial variability in acquisition conditions.
+The three-stage evaluation delivers three core findings. First, models using a DINOv2 backbone substantially
+outperform a DeepLabV3+ baseline on in-distribution data (species F1: 0.87 vs. 0.52) and retain more perfor-
+mance under realistic shifts (moderate temporal/device shift: 0.77 vs. 0.24; extreme aerial shift: 0.44 vs. 0.14).
+Second, hierarchical taxonomic inference provides useful robustness: when fine-grained species predictions degrade
+(particularly on aerial imagery), coarser taxonomic outputs (family F1: 0.68, class F1: 0.88) remain informative
+for downstream phenotyping tasks. Third, remaining failures under the most severe shifts are dominated by
+vegetation–soil separation and viewpoint changes rather than wholesale loss of species-specific cues, suggesting
+pretrained features preserve relevant biological distinctions even as background and scale vary.
+Deployment within BASF’s phenotyping pipeline offers practical confirmation that foundation-backboned mod-
+els can improve operational performance compared to conventional baselines. That said, the training distribution
+remainsconcentratedinGermanyandSpain(2018–2020), whichlikelycontributestoreducedabsoluteperformance
+at U.S. sites despite consistent relative gains versus the baseline.
+Limitations point to clear, empirical next steps. Damage classification for early or rare symptom patterns
+remains challenging (e.g., initial damage F1: 0.28; uncommon damage types F1: 0.05), and drone imagery shows
+persistent vegetation–soil confusion; both issues likely reflect annotation coverage and representational gaps for
+aerial viewpoints. Incorporating more aerial and geographically diverse training data, standardizing damage anno-
+tations, and adding uncertainty estimation would directly address observed failure modes and improve automated
+quality control.
+Insummary, oursystematiccross-domainevaluationdemonstratesthatself-supervisedfoundationvisualmodels
+materially mitigate the effects of domain drift in complex agricultural settings. The quantitative results and error
+analyses here are intended as a practical guide for deploying robust segmentation systems in herbicide research
+trials: they show where pretrained representations help most, where failures persist, and which dataset expansions
+or controls are likely to yield the greatest operational benefit.
+8. Data A vailability Statement
+The data analyzed in this study is subject to the following licenses/restrictions. The dataset used in this article
+has been generated by the BASF R&D field research community. It could be made available on reasonable request
+32
+for non-commercial research purposes and under an agreement with BASF. Requests to access these datasets
+should be directed to ramon.navarra-mestre@basf.com.
+References
+Ayllón-Benitez, A., Bernabé-Diaz, J.A., Espinoza-Arias, P., Esnaola-Gonzalez, I., Beeckman, D.S., McCaig, B.,
+Hanzlik, K., Cools, T., Castro Iragorri, C., Palacios, N., 2023. Eppo ontology: a semantic-driven approach for
+plant and pest codes representation. Frontiers in Artificial Intelligence 6, 1131667.
+Bi, C., Hu, N., Zou, Y., Zhang, S., Xu, S., Yu, H., 2022. Development of deep learning methodology for maize
+seed variety recognition based on improved swin transformer. Agronomy 12, 1843.
+Buslaev, A., Iglovikov, V.I., Khvedchenya, E., Parinov, A., Druzhinin, M., Kalinin, A.A., 2020. Albumentations:
+Fast and flexible image augmentations. Information 11, 125. URL:https://doi.org/10.3390/info11020125,
+doi:10.3390/info11020125.
+Calderara-Cea, F., Torres-Torriti, M., Cheein, F.A., Delpiano, J., 2024. A two-stage deep learning strategy for
+weed identification in grassfields. Computers and Electronics in Agriculture 225, 109300.
+Chen, L.C., Papandreou, G., Kokkinos, I., Murphy, K., Yuille, A.L., 2018. Deeplab: Semantic image segmentation
+with deep convolutional nets, atrous convolution, and fully connected crfs. IEEE transactions on pattern analysis
+and machine intelligence 40, 834–848.
+Coleman, G.R., Bender, A., Hu, K., Sharpe, S.M., Schumann, A.W., Wang, Z., Bagavathiannan, M.V., Boyd, N.S.,
+Walsh, M.J., 2022. Weed detection to weed recognition: reviewing 50 years of research to identify constraints
+and opportunities for large-scale cropping systems. Weed Technology 36, 741–757.
+Cui, Y., Jia, M., Lin, T.Y., Song, Y., Belongie, S., 2019. Class-balanced loss based on effective number of samples,
+in: Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition, pp. 9268–9277.
+Gao, J., Liao, W., Nuyttens, D., Lootens, P., Xue, W., Alexandersson, E., Pieters, J., 2024. Cross-domain transfer
+learning for weed segmentation and mapping in precision farming using ground and uav images. Expert Systems
+with applications 246, 122980.
+Gupta, S.K., Yadav, S.K., Soni, S.K., Shanker, U., Singh, P.K., 2023. Multiclass weed identification using semantic
+segmentation: An automated approach for precision agriculture. Ecological Informatics 78, 102366.
+Hoang, V.N., Le, T.L., Nguyen, H.Q., Nguyen, T.T.N., Hoang, V.S., 2023. An adaptive hierarchical loss for
+taxonomic labels and its application for plant identification, in: 2023 International Conference on Multimedia
+Analysis and Pattern Recognition (MAPR), IEEE. pp. 1–6.
+Ilyas, T., Lee, J., Won, O., Jeong, Y., Kim, H., 2023. Overcoming field variability: unsupervised domain adaptation
+for enhanced crop-weed recognition in diverse farmlands. Frontiers in Plant Science 14, 1234616.
+Kamath, R., Balachandra, M., Vardhan, A., Maheshwari, U., 2022. Classification of paddy crop and weeds using
+semantic segmentation. Cogent engineering 9, 2018791.
+33
+Li, Z., Wang, D., Yan, Q., Zhao, M., Wu, X., Liu, X., 2024. Winter wheat weed detection based on deep learning
+models. Computers and Electronics in Agriculture 227, 109448.
+Loshchilov, I., Hutter, F., 2017. Decoupled weight decay regularization. arXiv preprint arXiv:1711.05101 .
+Maaten, L.v.d., Hinton, G., 2008. Visualizing data using t-sne. Journal of machine learning research 9, 2579–2605.
+Modi, R.U., Kancheti, M., Subeesh, A., Raj, C., Singh, A.K., Chandel, N.S., Dhimate, A.S., Singh, M.K., Singh,
+S., 2023. An automated weed identification framework for sugarcane crop: a deep learning approach. Crop
+Protection 173, 106360.
+OEPP/EPPO, 1994. Guideline on good plant protection practice: principles of good plant protection practice.
+Bulletin OEPP/EPPO Bulletin 24, 233–240. URL:https://www.eppo.int/.
+Oquab, M., Darcet, T., Moutakanni, T., Vo, H., Szafraniec, M., Khalidov, V., Fernandez, P., Haziza, D., Massa,
+F., El-Nouby, A., et al., 2023. Dinov2: Learning robust visual features without supervision. arXiv preprint
+arXiv:2304.07193 .
+Picon, A., Eguskiza, I., Galan, P., Gomez-Zamanillo, L., Romero, J., Klukas, C., Bereciartua-Perez, A., Scharner,
+M., Navarra-Mestre, R., 2025a. Crop-conditional semantic segmentation for efficient agricultural disease assess-
+ment. Artificial Intelligence in Agriculture 15, 79–87.
+Picon, A., Mugica, D., Eguskiza, I., Bereciartua-Perez, A., Romero, J., Jimenez, C.J., Klukas, C., Gomez-
+Zamanillo, L., Eggers, T., Navarra-Mestre, R., 2025b. Taxonomic hierarchical loss function for enhanced crop
+and weed phenotyping in multi-task semantic segmentation. Smart Agricultural Technology 10, 100761. URL:
+https://www.sciencedirect.com/science/article/pii/S2772375524003654, doi:10.1016/j.atech.2024.
+100761.
+Picon, A., San-Emeterio, M.G., Bereciartua-Perez, A., Klukas, C., Eggers, T., Navarra-Mestre, R., 2022. Deep
+learning-based segmentation of multiple species of weeds and corn crop using synthetic and real image datasets.
+Computers and Electronics in Agriculture 194, 106719.
+Rai, N., Sun, X., 2024. Weedvision: A single-stage deep learning architecture to perform weed detection and
+segmentation using drone-acquired images. Computers and Electronics in Agriculture 219, 108792.
+Rai, N., Zhang, Y., Ram, B.G., Schumacher, L., Yellavajjala, R.K., Bajwa, S., Sun, X., 2023. Applications of deep
+learning in precision weed management: A review. Computers and Electronics in Agriculture 206, 107698.
+Sekachev, B., Manovich, N., Zhiltsov, M., Zhavoronkov, A., Kalinin, D., Hoff, B., TOsmanov, Kruchinin, D.,
+Zankevich, A., DmitriySidnev, Markelov, M., Johannes222, Chenuet, M., a andre, telenachos, Melnikov, A.,
+Kim, J., Ilouz, L., Glazov, N., Priya4607, Tehrani, R., Jeong, S., Skubriev, V., Yonekura, S., vugia truong,
+zliang7, lizhming, Truong, T., 2020. opencv/cvat: v1.1.0, in: opencv/cvat: v1.1.0, Zenodo. URL:https:
+//doi.org/10.5281/zenodo.4009388, doi:10.5281/zenodo.4009388.
+Tan, M., Le, Q., 2019. Efficientnet: Rethinking model scaling for convolutional neural networks, in: International
+Conference on Machine Learning, PMLR. pp. 6105–6114.
+34
+Wang, P., Tang, Y., Luo, F., Wang, L., Li, C., Niu, Q., Li, H., 2022. Weed25: A deep learning dataset for weed
+identification. Frontiers in Plant Science 13, 1053329.
+Weyler, J., Magistri, F., Marks, E., Chong, Y.L., Sodano, M., Roggiolani, G., Chebrolu, N., Stachniss, C., Behley,
+J., 2024. PhenoBench — A Large Dataset and Benchmarks for Semantic Image Interpretation in the Agricultural
+Domain. IEEE Trans. on Pattern Analysis and Machine Intelligence (T-PAMI) .
+Xie, E., Wang, W., Yu, Z., Anandkumar, A., Alvarez, J.M., Luo, P., 2021. Segformer: Simple and efficient
+design for semantic segmentation with transformers. Advances in neural information processing systems 34,
+12077–12090.
+You, J., Liu, W., Lee, J., 2020. A dnn-based semantic segmentation for detecting weed and crop. Computers and
+Electronics in Agriculture 178, 105750.
+Yu, J., Dai, Y., Liu, X., Huang, J., Shen, Y., Zhang, K., Zhou, R., Adhikarla, E., Ye, W., Liu, Y., et al., 2024.
+Unleashing the power of multi-task learning: A comprehensive survey spanning traditional, deep, and pretrained
+foundation model eras. arXiv preprint arXiv:2404.18961 .
+Zhang, Y., Wang, M., Zhao, D., Liu, C., Liu, Z., 2023. Early weed identification based on deep learning: A review.
+Smart Agricultural Technology 3, 100123.
+Zou, K., Wang, H., Yuan, T., Zhang, C., 2023. Multi-species weed density assessment based on semantic segmen-
+tation neural network. Precision Agriculture 24, 458–481.
+35

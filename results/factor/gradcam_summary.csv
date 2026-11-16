@@ -1,0 +1,11 @@
+backbone,role,y,n,cam_inner,p_defect_orig,p_defect_border,cam_inner_min,uniform_reference
+dinov2_b14,cross,0,6,0.984,0.032,0.333,,0.74
+dinov2_b14,cross,1,6,0.763,0.772,0.357,,0.74
+dinov2_b14,in_dataset,0,4,0.993,0.01,0.222,,0.74
+dinov2_b14,in_dataset,1,4,0.8,0.968,0.509,,0.74
+resnet50,cross,0,6,0.796,0.144,0.262,,0.74
+resnet50,cross,1,6,0.807,0.304,0.444,,0.74
+resnet50,in_dataset,0,4,0.94,0.015,0.437,,0.74
+resnet50,in_dataset,1,4,0.974,0.832,0.613,,0.74
+dinov2_b14,all,-1,20,0.883,,,0.627,0.74
+resnet50,all,-1,20,0.864,,,0.547,0.74

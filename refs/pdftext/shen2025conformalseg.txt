@@ -1,0 +1,630 @@
+CONFORMAL SEGMENTATION IN INDUSTRIAL SURFACE DEFECT
+DETECTION WITH STATISTICAL GUARANTEES
+Cheng Shen, Yuewei Liu
+School of Information Science, School of Mathematics and Statistics
+Lanzhou University
+Lanzhou
+320220950671@lzu.edu.cn, lyw@lzu.edu.cn
+ABSTRACT
+In industrial settings, surface defects on steel can significantly compromise its service life and
+elevate potential safety risks. Traditional defect detection methods predominantly rely on manual
+inspection, which suffers from low efficiency and high costs. Although automated defect detection
+approaches based on Convolutional Neural Networks(e.g., Mask R-CNN) have advanced rapidly,
+their reliability remains challenged due to data annotation uncertainties during deep model training
+and overfitting issues. These limitations may lead to detection deviations when processing the given
+new test samples, rendering automated detection processes unreliable. To address this challenge,
+we first evaluate the detection model’s practical performance through calibration data that satisfies
+the independent and identically distributed (i.i.d) condition with test data. Specifically, we define a
+loss function for each calibration sample to quantify detection error rates, such as the complement
+of recall rate and false discovery rate. Subsequently, we derive a statistically rigorous threshold
+based on a user-defined risk level to identify high-probability defective pixels in test images, thereby
+constructing prediction sets (e.g., defect regions). This methodology ensures that the expected
+error rate (mean error rate) on the test set remains strictly bounced by the predefined risk level.
+Additionally, we observe a negative correlation between the average prediction set size and the
+risk level on the test set, establishing a statistically rigorous metric for assessing detection model
+uncertainty. Furthermore, our study demonstrates robust and efficient control over the expected test
+set error rate across varying calibration-to-test partitioning ratios, validating the method’s adaptability
+and operational effectiveness.
+Keywords Surface Defect Detection; Mask R-CNN;Uncertainty Quantification; Statistical Guarantees; False Discovery
+Rate; False Negative Rate; Risk Control
+1 Introduction
+In modern industrial production, metallic structural materials are susceptible to surface defects such as cracks, pores,
+and folds during manufacturing, transportation, and service processed due to multiple factors including mechanical
+stress and environmental corrosion. According to an ASTM (American Society for Testing and Materials) investigation
+report, approximately 62% of mechanical component failures can be attributed to stress concentration effects induced by
+surface defects. Such defects not only significantly reduce material fatigue life but may also trigger cascading structural
+failures - for instance, 0.1mm-level cracks in pressure vessels can propagate under cyclic loading, potentially leading to
+catastrophic bursting accidents. Therefore, comprehensive and precise defect detection is imperative.
+Traditional surface defect inspection primarily relies on manual visual examination, which suffers from strong subjec-
+tivity and low detection efficiency. Studies indicate that human inspection achieves an average FDR (False Detection
+Rate) of 18.7% in complex industrial scenarios[1]. Recent advancements in deep learning algorithms, particularly Mask
+R-CNN, have demonstrated remarkable progress in defect segmentation tasks, achieving over 94% detection accuracy
+through end-to-end feature learning[2]. However, these black-box models exhibit overconfident predictions and may
+generate severe misjudgments when encountering unseen defect types or noise interference.
+arXiv:2504.17721v1  [cs.LG]  24 Apr 2025
+Under Review
+To address these trustworthiness challenges [3, 4, 5], this study employs the Conformal Prediction (CP) framework,
+which constructs asymmetric prediction confidence intervals through calibration sets to provide statistically verifiable
+coverage guarantees under arbitrary data distributions. While conventional CP methods ensure theoretical lower
+bounds for defect detection rates, they fail to effectively control false detection proportions. We therefore propose a
+risk-controlled enhancement framework by defining FDR (False Discovery Rate) as the controllable risk metric:
+FDR = E
+False Defect Count
+Total Detected D
+
+. (1)
+This framework adaptively optimizes model sensitivity while maintaining precision constraints, ultimately achieving a
+balance between reliability and detection efficiency.
+Preliminary experiments with different backbone networks evaluated detection performance, with results shown in
+Table 2 revealing the inherent unreliability of deep learning-based defect detection methods. Our subsequent validation
+demonstrates consistent FDR control performance across datasets, indicating superior detection accuracy and reduced
+false positives. By designing a loss function reflecting false negative proportions for each calibration sample, we achieve
+user-specified FNR (False Negative Rate) metrics on test sets. Comparative analysis of FNR control performance under
+varying data splitting ratios systematically examines calibration set sensitivity, confirming strict adherence to reliability
+constraints across all partitioning schemes, thereby verifying method robustness.
+2 Related Works
+This section reviews prior work in surface defect detection, categorized into traditional machine vision approaches,
+deep learning-based methods and methods combined with CP and CRC.
+2.1 Traditional Machine Vision-Based Defect Detection Methods
+Traditional machine vision techniques for defect detection often rely on analyzing local anomalies, matching templates,
+or classifying handcrafted features. These methods typically exploit statistical or structural properties of images.
+One prominent approach involves statistical texture analysis to identify local deviations. For instance, Liu et al. [6]
+proposed an unsupervised method employing a Haar-Weibull variance model to represent the texture distribution within
+local image patches. This statistical modeling allowed for the detection of defects by identifying areas whose texture
+significantly deviated from the learned normal patterns, offering an effective way to characterize surface anomalies
+without prior defect knowledge.
+Another common strategy is template matching, where test images are compared against defect-free reference templates.
+To address challenges like rotation and scale variations, Chu and Gong [7] developed an invariant feature extraction
+method based on smoothed local binary patterns (SLBP) combined with statistical texture features. Their contribution
+lies in achieving robustness to geometric transformations common in industrial settings, enabling accurate defect
+classification even when the defect’s orientation or size varies relative to the template.
+2.2 Deep Learning-Based Defect Detection Methods
+Deep learning, particularly Convolutional Neural Networks (CNNs), has demonstrated superior performance in handling
+the complexity and variability of defects found in industrial environments, largely due to their ability to automatically
+learn hierarchical features directly from data. Methods enabling pixel-level localization, such as segmentation or salient
+object detection, are crucial for precise defect analysis.
+One line of research focuses on developing specialized network architectures for accurate pixel-level defect identification.
+Song et al. [8] proposed the Encoder-Decoder Residual Network (EDRNet) specifically for salient object detection
+of surface defects on strip steel. Their architecture incorporates residual refinement structures to enhance feature
+representation and boundary localization. This work provides an application-specific deep learning solution for
+generating pixel-accurate saliency maps highlighting defect regions, which is essential for detailed defect assessment
+and downstream analysis in steel manufacturing.
+For applications requiring precise defect boundaries and potentially instance differentiation, segmentation networks are
+employed. Huang et al. [ 9] proposed a Deep Separable U-Net, which utilizes depth-wise separable convolutions within
+a U-shape encoder-decoder architecture combined with multi-scale feature fusion. This work focused on optimizing the
+trade-off between segmentation accuracy and computational efficiency. By leveraging lightweight convolutions and
+2
+Under Review
+effective feature fusion, they achieved competitive performance suitable for automatic, pixel-level defect segmentation
+in resource-aware industrial scenarios.
+2.3 Conformal Prediction and Conformal Risk Control
+Existing surface defect detection methods, whether traditional machine vision or standard deep learning, often lack
+the strict reliability guarantees vital for industrial settings; traditional techniques struggle with complexity, while deep
+learning can be overconfident and uncontrolled regarding critical error rates. Conformal Prediction (CP) [10] offers a
+robust alternative via distribution-free, model-agnostic prediction sets with guaranteed coverage ((1 − α). However,
+coverage guarantees alone are often inadequate, and sets can be too conservative. Conformal Risk Control (CRC)
+[11] advances CP’s statistically sound framework by enabling direct control over the expected value of customizable,
+task-specific loss functions (e.g., FDR, FNR), ensuring they remain below a pre-set risk level (α).
+The following subsections delve into specific prior works that leverage these conformal methodologies.
+2.3.1 Conformal Prediction
+Conformal prediction can provide statistically rigorous guarantees of task-specific metrics by constructing prediction
+sets [11, 12, 13, 14, 15]. To address the need for reliable diagnostic predictions, Zhan et al. (2020) [16] implemented k-
+NN based Conformal Prediction (CP) for an electronic nose system detecting lung cancer. By leveraging a nonconformity
+score derived from nearest neighbor distances, they generated prediction sets and associated uncertainty metrics
+(confidence, credibility), empirically validating the key theoretical guarantee of CP, controlling the error rate below a
+predefined significance level α, particularly within an online prediction protocol.
+Integrating uncertainty quantification into real-time visual anomaly detection, Saboury and Uyguroglu (2025) [ 17]
+utilize the Conformal Prediction (CP) framework atop an unsupervised autoencoder. They calculate a nonconformity
+score for each image based on its reconstruction error (MAE + MSE). Using a calibration set of normal images, they
+compute statistically valid p-values for test images according to the standard inductive CP procedure. This allows
+classifying an image as anomalous if its p-value falls below a chosen significance level α, with the key guarantee that
+the false positive rate on normal images is controlled at or below α.
+2.3.2 Conformal Risk Control
+Conformal Risk Control (CRC) represents a generalization of the principles underlying Conformal Prediction, moving
+beyond the typical goal of coverage guarantees [11]. Instead of solely controlling the probability of miscoverage (a
+specific 0/1 risk), CRC provides a framework for controlling the expected value of more complex, user-specified loss
+functions. This allows for tailoring the uncertainty quantification to specific application needs where different types
+of errors might have varying costs or consequences, offering guarantees that the chosen risk metric will be bounded,
+often under the same minimal assumption of data exchangeability used in CP. While standard Conformal Prediction
+often concentrates on correctness coverage, CRC offers a pathway to manage broader notions of predictive risk using
+conformal methods.
+Extending conformal methods to semantic segmentation, Mossina et al. (2023) [18] utilized Conformal Risk Control
+(CRC) to produce statistically valid multi-labeled segmentation masks. They parameterized prediction sets using the
+Least Ambiguous Set-Valued Classifier (LAC) approach based on a thresholdλ applied to pixel-wise softmax scores.
+By defining specific monotonic loss functions, such as binary coverage or pixel miscoverage rate, and employing the
+CRC calibration procedure, they determined the optimal threshold ˆλ ensuring the expected value of the chosen loss on
+unseen images is bounded by the target risk α.
+To enhance the reliability of object detectors in safety-critical railway applications, Andéol et al. [19] implemented an
+image-wise Conformal Risk Control (CRC) approach. They defined specific loss functions suitable for object detection,
+including a box-wise recall loss (proportion of missed objects) and a pixel-wise recall loss (average proportion of missed
+object area). By computing these losses on a calibration set and applying the CRC methodology, they determined the
+necessary bounding box adjustments (ˆλ) to ensure that the expected value of the chosen image-level risk (e.g., missed
+pixel area) is controlled below a predefined threshold α on new data.
+To address confidence calibration issues in medical segmentation, Dai et al. [20] leveraged Conformal Risk Control
+(CRC). Their key contribution was the design of specific loss functions, calculated per calibration sample, that directly
+corresponded to 1-Precision (for FDR control) or 1-Recall (for FNR control) at a given segmentation threshold.
+Applying the CRC methodology allowed them to determine a data-driven segmentation threshold ˆλ that guarantees the
+expected value of either the chosen FDR or FNR metric on unseen test images is controlled below a pre-specified risk
+tolerance α.
+3
+Under Review
+Addressing the need for reliable uncertainty quantification in AI-assisted lung cancer screening, Hulsman et al. (2024)
+[13] employed Conformal Risk Control (CRC). They defined the per-scan False Negative Rate (FNR) as the risk metric
+of interest and used a calibration dataset to find the appropriate confidence threshold λ for their nodule detection
+model. To be more detailed, by defining a loss function based on the per-scan False Negative Rate and applying the
+CRC framework to calibrate the detector’s confidence threshold, they achieved guaranteed control over the expected
+sensitivity (as 1-FNR) for new patient scans, demonstrating CRC’s utility in safety-critical medical imaging applications.
+This CRC procedure guarantees that the expected FNR on a future scan will not exceed a pre-specified risk tolerance α,
+offering a principled method to ensure high sensitivity with statistical validity.
+3 Risk Control Framework
+3.1 Mask R-CNN
+The mainstream instance segmentation method, Mask R-CNN [21], integrates object detection and segmentation by
+extending Faster R-CNN with a pixel-level segmentation branch. The model can be formalized as the following
+optimization problem.
+M(x) ={(Bi, Ci, Mi)}K i=1 = arg max θ X
+(x,y)∈D
+Lmulti(fθ(x), y). (2)
+where the multi-task loss function is defined as:
+Lmulti = λ1Lcls + λ2Lbox + λ3Lmask. (3)
+The hyperparameters λi balance classification loss, bounding box regression loss, and mask segmentation loss. Despite
+its strong performance on benchmark datasets, Mask R-CNN lacks uncertainty quantification, which may lead to
+dangerously overconfident false predictions when test data deviates from the training distribution.
+For an input image xi, the model outputs three semantic components:
+• Bounding box coordinates Bi = (xmin, ymin, xmax, ymax)
+• Defect category label Ci ∈ {1, ..., K}, where K denotes the predefined number of classes
+• Binary segmentation mask Mi ∈ {0, 1}h×w that precisely localizes defect pixels
+3.2 Rules of Conformal Prediction and Conformal Risk Control
+Conformal Prediction (CP) provides a framework to address the reliability challenges in machine learning models by
+offering rigorous statistical guarantees, particularly valuable for deep learning systems [10]. Its core contribution is
+constructing prediction sets that provably contain the true outcome with at least a user-specified probability (1 − α),
+known as marginal coverage. This guarantee holds under minimal assumptions, as CP is distribution-free and model-
+agnostic, making it widely applicable across diverse data types and complex black-box models. Operationally, it
+leverages an independent calibration dataset to compute nonconformity scores, determines a critical threshold based
+on the quantiles of these scores, and uses this threshold to form prediction sets for new instances, all without needing
+specific distributional knowledge. The complete framework of Conformal Prediction is illustrated in previous work
+[10].
+While powerful, traditional Conformal Prediction is limited primarily to guaranteeing coverage probability, often failing
+to provide assurances for specific task-relevant metrics (like false discovery rates) and sometimes producing prediction
+sets too large for practical utility. Conformal Risk Control (CRC) was developed to address these shortcomings by
+extending CP’s principles. CRC inherits the statistical rigor of CP but shifts the focus from mere coverage to controlling
+the expected value of a user-defined, measurable loss function (ell(·) pertinent to the application (e.g., controlling the
+expected False Discovery Rate). By ensuring this expected risk satisfies (E[ℓ] ≤ α) for a chosen risk level (α), CRC
+provides a more flexible and generalized framework capable of accommodating diverse application requirements where
+specific types of errors need explicit management.
+The Conformal Risk Control theory is described as follows [11]:
+Given an i.i.d calibration dataset{(xi, y∗ i )}n i=1 where xi ∈ Rh×w denotes input images and y∗ i ⊆ {1, ..., h}×{ 1, ..., w}
+represents defect pixel coordinates, consider a deep learning model f : Rh×w → [0, 1]h×w that outputs pixel-wise
+probability maps. Define a threshold-controlled prediction set:
+4
+Under Review
+Ci(λ) ={(j, k)|f (xi)j,k ≥ 1 − λ}. (4)
+This set contains all pixels with prediction confidence exceeding 1 − λ. For each calibration sample, we construct a
+FDR (False Discovery Rate) loss function:
+li(λ) = 1− |Ci(λ) ∩ y∗ i | |Ci(λ)| ∨1 ≤ 1. (5)
+where | · |denotes set cardinality and ∨ prevents division-by-zero errors for empty prediction sets. The loss function
+monotonically decreases with λ, reflecting reduced false discovery rates under higher confidence thresholds.
+The empirical risk is computed on the calibration set:
+Ln(λ) = 1 n
+nX
+i=1
+li(λ). (6)
+Under the exchangeability assumption, the expected test risk satisfies:
+E[ln+1(λ)] = nLn(λ) + [ln+1(λ)] n + 1 . (7)
+The optimal threshold is determined by solving:
+bλ = inf
+
+λ: nLn(λ) + 1 n + 1 ≤ α  = inf  λ:Ln(λ) ≤ α(n + 1)− 1 n  . (8)
+The threshold selection strategy ensures rigorous risk control:
+E
+h
+ln+1(bλ)
+i
+= nLn(bλ) +ln+1(bλ) n + 1 ≤ nLn(λ) + 1 n + 1 ≤ α. (9)
+The method achieves statistically strict FDR control while dynamically adjusting thresholds to maximize prediction
+coverage.
+3.3 Workflow of our Approach
+To achieve reliable industrial surface defect detection with statistical guarantees, we propose a risk-controlled segmen-
+tation framework, as illustrated in Figure 1. This approach combines the instance segmentation capabilities of Mask
+R-CNN with the robust guarantees offered by Conformal Risk Control (CRC). We selected Mask R-CNN because of
+its strong baseline performance in localizing and classifying defects at the pixel level. However, its standard output
+lacks uncertainty quantification. To address this, CRC is employed to calibrate Mask R-CNN’s predictions, specifically
+controlling the False Discovery Rate (FDR) — the proportion of falsely identified defect pixels — to be below a
+user-defined risk level, α, thereby enhancing the reliability of the automated detection process.
+The workflow begins by processing an input test image (Xtest) using a pre-trained Mask R-CNN model. In the initial
+defect detection step, this generates pixel-wise defect probability maps (P test), which retain crucial raw uncertainty
+information required for the conformalization process. Although Mask R-CNN also produces binary masks, we use the
+probability maps for calibration purposes.
+At the heart of our method is the CRC Calibration stage, shown in the central block of Figure 1. Using a separate
+calibration dataset ( Dcalib = {(xi, yi)}n i=1), where yi denotes the ground-truth defect pixels for the image xi, we
+generate prediction sets Cλ(xi) for each calibration sample. These sets are based on a candidate threshold λ applied to
+the model’s probability outputs: ( Cλ(xi) = {(j, k)|f (xi)j,k ≥ 1 − λ}). We then compute a loss function for each
+sample — specifically, the FDR loss li(λ), as detailed in Eq. 5), which quantifies the false discovery proportion at that
+threshold. The empirical risk Ln(λ) (Eq. 6) is calculated by averaging these losses over the calibration set. Using this
+empirical risk and the target risk level α, we determine the optimal data-driven threshold ˆλ via constrained optimization
+as detailed in Eq. 3), identifying the least conservative (largest) threshold that satisfies the risk constraint based on the
+calibration data.
+5
+Under Review
+Finally, the risk-calibrated threshold ˆλ is applied to generate statistically rigorous prediction sets on the test image. The
+final prediction set (Stest) is formed by including all pixels in the test probability map P test whose confidence score is
+greater than or equal to 1 − ˆλ (Stest = {(j, k) :P test j,k ≥ 1 − ˆλ}). This entire process provides a formal guarantee as
+presented by Eq. 9): the expected FDR of the resulting prediction set Stest on unseen test data is rigorously controlled
+to be no greater than the predefined risk level α (E[FDR(Stest)] ≤ α).
+Figure 1: Workflow of our Approach
+This framework ensures user-specified risk control while adaptively tuning detection sensitivity based on the data-
+dependent threshold ˆλ, effectively balancing statistical rigor with operational practicality.
+4 Experiment Analysis
+4.1 Datasets and Benchmarks
+This study is validated on two complementary steel surface defect datasets, Figure 2 gives an intuitive visualization:
+• Severstal Industrial Inspection Dataset: Derived from the industrial inspection platform of Severstal, a
+Russian steel giant, this dataset contains 25,894 high-resolution images (2,560 × 1,600 pixels) covering four
+typical defect categories in cold-rolled steel production:
+– Class 1: Edge cracks (37.2% prevalence)
+– Class 2: Inclusions (28.5% prevalence)
+– Class 3: Surface scratches (19.8% prevalence)
+– Class 4: Rolled-in scale (14.5% prevalence)
+This dataset exhibits multi-scale defect characteristics under real industrial scenarios, with the smallest defect
+regions occupying only 0.03% of the image area. Each image contains up to three distinct defect categories,
+annotated with pixel-wise segmentation masks and multi-label classifications. The data acquisition process
+simulates complex industrial conditions, including production line vibrations and mist interference. The
+primary challenge is quantified by:
+C1 = 1 N
+NX
+i=1
+Defective Pixeli
+Total Pixels
+
+= 0.18%. (10)
+where C1 denotes the average defect coverage ratio, highlighting the difficulty of small-target detection.
+• NEU Surface Defect Benchmark: A widely adopted academic standard comprising 1,800 grayscale images
+(200×200 pixels) uniformly covering six hot-rolled steel defect categories:
+– Rolled-in scale (RS)
+– Patches (Pa)
+– Crazing (Cr)
+– Pitted surface (PS)
+– Inclusion (In)
+6
+Under Review
+– Scratches (Sc)
+The dataset provides dual annotations (bounding boxes and pixel-level masks). Its core challenge arises from
+the contrast between intra-class variation Dintra and inter-class similarity Dinter:
+Dintra
+Dinter
+= E[d(f (xi), f(xj))|yi=yj ] E[d(f (xi), f(xj))|yi̸=yj ] = 1.27. (11)
+where f (·) denotes a ResNet-50 feature extractor and d(·) measures cosine distance. A ratio exceeding 1
+indicates that inter-class discriminability is weaker than intra-class variability, posing significant challenges
+for classifier design.
+(a) Multi-scale Defect Examples from Severstal
+ (b) Inter-class Similarity Analysis in NEU
+Figure 2: Visual Dataset Analysis
+4.2 Experimental Setup
+To evaluate the impact of different feature extraction modules, we implemented Mask R-CNN with ResNet-50 and
+several alternative backbone networks for feature extraction. For fair comparison, all backbones were initialized with
+ImageNet pretrained weights and fine-tuned under identical training protocols:
+• ResNet-50: A classic residual network comprising 50 layers (49 convolutional layers and 1 fully connected
+layer). It employs residul blocks with shortcut connections to mitigate gradient vanishing issues and optimizes
+computational effieciency through bottleneck design.[22]
+• ResNet-34: A lightweight variant of ResNet with 34 convolutional layers. It stacks BasicBlocks (dual 3×3
+convolutions) to reduce computational complexity, making it suitable for low-resource scenarios. [22]
+• SqueezeNet: Utilizes reduced 3 ×3 convolution kernels and "Fire modules" (squeeze + expand layers) to
+compress parameters to 1.2M. While achieving lower single-precision performance than standard ResNets, it
+is ideal for lightweight applications with relaxed accuracy requirements. [23]
+• ShuffleNetv2_x2: Addresses feature isolation in group convolutions via channel shuffle operations. The
+2× width factor version balances 0.6G FLOPs computational cost with 73.7% accuracy through depthwise
+separable convolutions and memory access optimization. [24]
+• MobileNetv3-Large: Combines inverted residual structures, depthwise separable convolutions, and squeeze-
+excitation (SE) modules for efficient feature extraction. Enhanced by h-swish activation, it achieves 75.2%
+accuracy. [25]
+• GhostNetv3: Generates redundant feature maps via cheap linear operations, augmented by reparameterization
+and knowledge distillation to strengthen feature representation. [26]
+7
+Under Review
+Network Params(M) FLOPs(G) ImageNet top-1(%)
+ResNet-50 25.6 4.1 76.0
+ResNet-34 21.8 3.6 73.3
+SqueezeNet 1.2 0.8 57.5
+ShuffleNetv2_x2 7.4 0.6 73.7
+MobileNetv3-Large 5.4 0.2 75.2
+GhostNetv3 5.2 0.1 79.1
+Table 1: Performance Comparison of Backbone Networks (input resolution: 224 × 224)
+4.3 Results and Analysis of Preliminary Experiment
+Table 2 compares the performance of six backbone networks (ResNet-50, ResNet-34, SqueezeNet, MobileNetv3,
+ShuffleNetv2_x2, GhostNetv3) on two industrial defect detection datasets (Severstal and NEU), evaluated by IoU
+(Intersection-over-Union), Precision, and Recall. This analysis reveals model-specific detection capabilities and inherent
+unreliability in deeplearning-based defect detection methods.
+Table 2: Performance Comparison of Backbone Networks across Datasets
+Backbone Severstal Dataset NEU Dataset
+IoU Precision Recall IoU Precision Recall
+ResNet-50 0.1963 0.3478 0.2500 0.3570 0.5997 0.4504
+ResNet-34 0.1713 0.3845 0.2086 0.4328 0.7266 0.5036
+SqueezeNet 0.0602 0.2422 0.1330 0.2512 0.5491 0.3573
+MobileNetv3 0.0814 0.2113 0.1113 0.2827 0.5833 0.3757
+ShuffleNetv2_x2 0.1354 0.3382 0.1708 0.5540 0.7522 0.6418
+GhostNetv3 0.0981 0.2422 0.1330 0.3836 0.6397 0.4775
+• Generalization Failure from Dataset Dependency: Models exhibit drastic performance variations across
+datasets (e.g., ResNet-34 shows a 2.5-fold IoU difference), highlighting the strong dependence of deep
+learning models on training data distributions. This characteristic necessitates costly parameter/architecture
+reconfiguration for cross-scenario applications, undermining deployment stability.
+• Absence of Universal Model Selection Criteria: Optimal models vary by dataset (e.g., ShuffleNetv2_x2
+excels on NEU but underperforms on Severstal), indicating no "one-size-fits-all" solution for industrial defect
+detection. Extensive trial-and-error tuning is required for task-specific optimization, increasing implementation
+complexity.
+• Decision Risks from Metric Conflicts: Significant precision-recall imbalances (e.g., MobileNetv3 achieves a
+20.76% precision-recall gap on NEU) suggest improper optimization objectives or loss functions, elevating
+risks of false positives or missed defects. In real-world settings, such conflicts may induce quality control
+loopholes or unnecessary production line shutdowns.
+These results demonstrate substantial unreliability in deep learning-based defect detection methods, primarily manifested
+in:
+• Limited model generalization capabilities
+• High sensitivity to dataset and architecture choices
+• Challenges in balancing key performance metrics
+4.4 Guarantees
+4.4.1 Guarantees of the FDR metric
+As demonstrated by the theoretical guarantee in Equation 7, our method achieves strict FDR (False Discovery Rate)
+control on both datasets. Figure 3 illustrates that when users specify risk levels α ∈ [0.1, 0.9], the empirical FDR for
+all backbone networks remains below the theoretical reference line.
+8
+Under Review
+FDR = E
+ |xi ∈ S: yi = 0|
+|S| ∨1
+
+≤ α. (12)
+Notably, on the industrial-grade Severstal dataset (Figure 3(b)), ResNet-50 attains the highest FDR value of0.677±0.021
+at α = 0.7, still below the theoretical bound. The lightweight GhostNetv3 exhibits the largest FDR deviation of
+−0.013 (0.887 − 0.9) at α = 0.9, validating the impact of model capacity on control accuracy in complex scenarios.
+Experimental results confirm that our proposed FDR risk control method maintains high defect detection precision
+while significantly reducing false positives.
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Target FDR level ( )
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0Empirical FDR ( )
+FDR Calibration Performance Comparison of NEU-DET
+Reference
+GhostNetV3
+MobileNetV3
+ResNet34
+ResNet50
+ShuffleNetV2
+SqueezeNet
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Target FDR level ( )
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0Empirical FDR ( )
+FDR Calibration Performance Comparison of Severstal
+Reference
+GhostNetV3
+MobileNetV3
+ResNet34
+ResNet50
+ShuffleNetV2
+SqueezeNet
+Figure 3: Guarantee of the FDR Metric
+4.4.2 Guarantees of the FNR metric
+By adjusting the denominator in Equation 12 to the ground-truth defect pixel count y∗ i , we formulate an enhanced FNR
+(False Negative Rate) control objective:
+FNR = E
+ |xi ∈ Sc : yi = 1|P y∗ i  . (13)
+Figure 4 reveals a monotonically decreasing relationship between the λ parameter and FNR. As λ increases from 0.1 to
+0.9, ResNet-50 reduces its FNR on NEU-DET from 0.436 to 0.305 (a 30.0% reduction), while SqueezeNet exhibits a
+steeper decline (0.495→0.316, 36.2% reduction).
+4.5 Correlation Between Risk Levels and Prediction Set Size
+4.5.1 Experimental Objectives
+Traditional evaluation of classification models in test tasks typically focuses on comparing average accuracy rates.
+However, when two models achieve comparable accuracy, their uncertainty characteristics may differ substantially,
+rendering accuracy alone insufficient to capture performance disparities.
+Since backbone networks directly influence the final prediction set size, the average prediction set size across test data
+can serve as an additional metric to evaluate feature extraction capabilities. This experiment investigates prediction
+set sizes for different backbone networks under varying risk levels ( α) and explores potential correlations between
+prediction set size and risk tolerance.
+4.5.2 Experimental Results and Analysis
+Correlation Between Prediction Set Size and Risk Level Experiments across risk levels (α ∈ (0.1, 0.9)) on
+Severstal dataset reveal a significant nonlinear positive correlation between prediction set size (PredSize) and α (Figure
+9
+Under Review
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Target FNR level ( )
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0Empirical FNR ( )
+FNR Calibration Performance Comparison of NEU-DET
+Reference
+GhostNetV3
+MobileNetV3
+ResNet34
+ResNet50
+ShuffleNetV2
+SqueezeNet
+0.0 0.1 0.2 0.3 0.4 0.5 0.6 0.7 0.8 0.9 1.0
+Target FNR level ( )
+0.0
+0.1
+0.2
+0.3
+0.4
+0.5
+0.6
+0.7
+0.8
+0.9
+1.0Empirical FNR ( )
+FNR Calibration Performance Comparison of Severstal
+Reference
+GhostNetV3
+MobileNetV3
+ResNet34
+ResNet50
+ShuffleNetV2
+SqueezeNet
+Figure 4: Guarantee of the FNR Metric
+0.0 0.2 0.4 0.6 0.8 1.0
+Risk Level (Alpha)
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+1.4Average prediction set size (pixels)
+1e6
+ Comparison of prediction set sizes for different network structures (Severstal)
+ResNet50
+ResNet34
+SqueezeNet
+GhostNetV3
+ShuffleNetV2
+MobileNetV3
+Figure 5: Comparison of Prediction Set Sizes across Network Architectures
+5). In industrial defect detection Severstal, this correlation intensifies: ResNet-50’s PredSize escalates from 75,413
+to 275,284 pixels as α increases from 0.7 to 0.9, with a Pearson correlation coefficient of 0.91 (p < 0.01). This
+demonstrates that higher risk tolerance necessitates larger prediction sets to maintain FDR (False Discovery Rate)
+control, validating the applicability of statistical reliability theory.
+Quantitative Evaluation of Feature Extraction Capability Prediction set size-based metrics highlight significant
+disparities in feature representation capacity. GhostNetV3 achieves a PredSize of 382,254 pixels at α = 0.8 on
+Severstal, which increases 267% over ResNet-50 (104,159 pixels under identical conditions). This situation suggests
+potential feature confusion issues. Figure 5 compares average PredSize at different risk level, ResNet-50 outperforms
+other lightweight backbone networks, confirming the superiority of deep residual networks in pixel-level uncertainty
+modeling.
+Complementarity with Traditional Metrics A decoupling phenomenon emerges between prediction set size and
+classification accuracy. On Severstal, ResNet-34 and MobileNetV3 achieve FDRs of 0.683 and 0.785 at α = 0.7,
+respectively, yet ResNet-34’s PredSize (181,279 pixels) is only 74% of MobileNetV3’s (245,064 pixels). This implies
+that accuracy metrics alone may obscure uncertainty variations, while PredSize effectively quantifies coverage demands
+for challenging samples. Further analysis reveals a negative correlation (r = −0.76) between PredSize and model
+parameters, suggesting that lightweight designs may compromise decision certainty, which serves as a critical insight
+for industrial model selection.
+10
+Under Review
+4.6 Ablation Experiment
+4.6.1 Experiment Design and Configuration
+To systematically evaluate the sensitivity of calibration set split ratios on FNR (False Negative Rate) control performance,
+we established a Mask R-CNN baseline framework with a ResNet-50-FPN backbone. Controlled experiments were
+conducted on the NEU-DET surface defect dataset. The experimental design adopts a three-fold validation protocol,
+focusing on three critical split ratios (split ratio∈ {0.3, 0.5, 0.7}) across risk levels α ∈ [0.1, 1.0], with granular
+analysis at industrial inspection thresholds (α = 0.1, 0.2, 0.3).
+4.6.2 Experiment Results and Analysis
+Table 3: FNR Control Performance Under Different Split Ratios
+Target α Empirical FNR Optimal λ
+Split=0.3 Split=0.5 Split=0.7 Split=0.3/0.5/0.7 Control Status
+0.1 0.0911 0.0857 0.0817 0.5/0.5/0.5 ✓
+0.2 0.1929 0.1357 0.1813 0.8/0.7/0.8 ✓
+0.3 0.2834 0.2754 0.2707 0.9/0.9/0.9 ✓
+Notes: 1) Symbol ✓ indicates Empirical FNR ≤ α;
+2) Split=0.3 denotes a 30% calibration set proportion;
+3) Optimal λ values are listed in the order Split=0.3/0.5/0.7.
+Cross-configuration comparative analysis (Table 3) demonstrates that all split ratios strictly satisfy the reliability
+constraint F N R≤ α, validating the robustness of the control method. Notably, increasing the calibration set proportion
+from 30% to 70% reduces empirical FNR by 9.15% (0.0911 → 0.0817) under the high-risk scenario (α = 0.1) and by
+5.96% at (α = 0.2). This longitudinal trend (split ratio increasing from 0.3 to 0.7) indicates that expanding calibration
+data enables incremental improvements, enhancing control precision under stringent risk levels.
+Parameter space analysis reveals hierarchical characteristics in optimal λ∗: at α = 0.1, λ∗ uniformly equals 0.5, while
+for α ≥ 0.2, λ∗ monotonically increases with risk levels. This behavior aligns with the theoretical threshold update
+mechanism λ∗ = 1− α k (where k is the calibration sample quantile), confirming the adaptive regulation capability of the control system. Remarkably, when split ratio= 0.5, the λ∗ = 0.7 at α = 0.2 is significantly lower that other
+configurations, suggesting moderate calibration scales may better facilitate tight threshold identification.
+5 Conclusion
+This study proposes a statistically guaranteed FDR control method that adaptively selects threshold parameters λ by
+defining a false discovery loss function on calibration data, ensuring the expected FDR of test sets remains strictly below
+user-specified risk levels α. Experimental results demonstrate stable FDRFNR control across varying data distributions
+and calibration-test set split ratios. Additionally, we introduce the average prediction set size under different risk levels
+as a novel uncertainty quantification metric, providing a new dimension for industrial model selection.
+Looking ahead, the interpretable and verifiable reliability control paradigm developed for industrial defect detection can
+extend to other high-stakes AI decision-making scenarios, such as medical diagnosis and autonomous driving. Future
+work should explore risk control strategies for multi-defect categories and investigate dynamic calibration mechanisms
+to address time-varying distribution shifts in production line data.
+References
+[1] Y . Liu, X. Zhang, and J. Wang. Deep learning-based defect detection in steel manufacturing: A review. IEEE
+Transactions on Industrial Informatics, 17(5):3061–3072, 2021.
+[2] H. Wang, J. Li, and F. Zhou. Deep learning for industrial defect detection: A comprehensive review. Pattern
+Recognition, 107:107254, 2020.
+[3] Yiming Xiao, Haidong Shao, Minjie Feng, Te Han, Jiafu Wan, and Bin Liu. Towards trustworthy rotating
+machinery fault diagnosis via attention uncertainty in transformer.Journal of Manufacturing Systems, 70:186–201,
+2023.
+11
+Under Review
+[4] Jakob Gawlikowski, Cedrique Rovile Njieutcheu Tassi, Mohsin Ali, Jongseok Lee, Matthias Humt, Jianxiang
+Feng, Anna Kruspe, Rudolph Triebel, Peter Jung, Ribana Roscher, et al. A survey of uncertainty in deep neural
+networks. Artificial Intelligence Review, 56(Suppl 1):1513–1589, 2023.
+[5] Zhiyuan Wang, Jinhao Duan, Chenxi Yuan, Qingyu Chen, Tianlong Chen, Yue Zhang, Ren Wang, Xiaoshuang Shi,
+and Kaidi Xu. Word-sequence entropy: Towards uncertainty estimation in free-form medical question answering
+applications and beyond. Engineering Applications of Artificial Intelligence, 139:109553, 2025.
+[6] Kun Liu, Heying Wang, Haiyong Chen, Erqing Qu, Ying Tian, and Hexu Sun. Steel surface defect detection
+using a new haar–weibull-variance model in unsupervised manner. IEEE transactions on instrumentation and
+measurement, 66(10):2585–2596, 2017.
+[7] Maoxiang Chu and Rongfen Gong. Invariant feature extraction method based on smoothed local binary pattern
+for strip steel surface defect. ISIJ International, 55(9):1956–1962, 2015.
+[8] Guorong Song, Kechen Song, and Yunhui Yan. Edrnet: Encoder–decoder residual network for salient object
+detection of strip steel surface defects. IEEE Transactions on Instrumentation and Measurement, 69(12):9709–
+9719, 2020.
+[9] Zheng Huang, Jiajun Wu, and Feng Xie. Automatic surface defect segmentation for hot-rolled steel strip using
+depth-wise separable u-shape network. Materials Letters, 301:130271, 2021.
+[10] V olodya V ovk, Alexander Gammerman, and Craig Saunders. Machine-learning applications of algorithmic
+randomness. 1999.
+[11] Anastasios N Angelopoulos, Stephen Bates, Adam Fisch, Lihua Lei, and Tal Schuster. Conformal risk control.
+arXiv preprint arXiv:2208.02814, 2022.
+[12] Zhiyuan Wang, Jinhao Duan, Lu Cheng, Yue Zhang, Qingni Wang, Xiaoshuang Shi, Kaidi Xu, Heng Tao Shen,
+and Xiaofeng Zhu. Conu: Conformal uncertainty in large language models with correctness coverage guarantees.
+In Findings of the Association for Computational Linguistics: EMNLP 2024, pages 6886–6898, 2024.
+[13] Roel Hulsman, Valentin Comte, Lorenzo Bertolini, Tobias Wiesenthal, Antonio Puertas Gallardo, and Mario
+Ceresa. Conformal risk control for pulmonary nodule detection. arXiv preprint arXiv:2412.20167, 2024.
+[14] Qingni Wang, Tiantian Geng, Zhiyuan Wang, Teng Wang, Bo Fu, and Feng Zheng. Sample then identify: A
+general framework for risk control and assessment in multimodal large language models. In The Thirteenth
+International Conference on Learning Representations, 2025.
+[15] Zhiyuan Wang, Qingni Wang, Yue Zhang, Tianlong Chen, Xiaofeng Zhu, Xiaoshuang Shi, and Kaidi Xu. Sconu:
+Selective conformal uncertainty in large language models. arXiv preprint arXiv:2504.14154, 2025.
+[16] Xianghao Zhan, Zhan Wang, Meng Yang, Zhiyuan Luo, You Wang, and Guang Li. An electronic nose-based
+assistive diagnostic prototype for lung cancer detection with conformal prediction. Measurement, 158:107588,
+2020.
+[17] Arya Saboury and Mustafa Kemal Uyguroglu. Uncertainty-aware real-time visual anomaly detection with
+conformal prediction in dynamic indoor environments. IEEE Robotics and Automation Letters, 2025.
+[18] Luca Mossina, Joseba Dalmau, and Léo Andéol. Conformal semantic image segmentation: Post-hoc quantifi-
+cation of predictive uncertainty. In Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern
+Recognition, pages 3574–3584, 2024.
+[19] Léo Andéol, Thomas Fel, Florence De Grancey, and Luca Mossina. Confident object detection via conformal
+prediction and conformal risk control: an application to railway signaling. In Conformal and Probabilistic
+Prediction with Applications, pages 36–55. PMLR, 2023.
+[20] Mengxia Dai, Wenqian Luo, and Tianyang Li. Statistical guarantees of false discovery rate in medical instance
+segmentation tasks based on conformal risk control. arXiv preprint arXiv:2504.04482, 2025.
+[21] Kaiming He, Georgia Gkioxari, Piotr Dollár, and Ross Girshick. Mask r-cnn. In Proceedings of the IEEE
+International Conference on Computer Vision (ICCV), pages 2961–2969, 2017.
+[22] Kaiming He, Xiangyu Zhang, Shaoqing Ren, and Jian Sun. Deep residual learning for image recognition. In
+Proceedings of the IEEE conference on computer vision and pattern recognition, pages 770–778, 2016.
+[23] Forrest N Iandola, Song Han, Matthew W Moskewicz, Khalid Ashraf, William J Dally, and Kurt Keutzer.
+Squeezenet: Alexnet-level accuracy with 50x fewer parameters and< 0.5 mb model size. arXiv preprint
+arXiv:1602.07360, 2016.
+[24] Ningning Ma, Xiangyu Zhang, Hai-Tao Zheng, and Jian Sun. Shufflenet v2: Practical guidelines for efficient
+cnn architecture design. In Proceedings of the European conference on computer vision (ECCV), pages 116–131,
+2018.
+12
+Under Review
+[25] Andrew Howard, Mark Sandler, Grace Chu, Liang-Chieh Chen, Bo Chen, Mingxing Tan, Weijun Wang, Yukun
+Zhu, Ruoming Pang, Vijay Vasudevan, et al. Searching for mobilenetv3. In Proceedings of the IEEE/CVF
+international conference on computer vision, pages 1314–1324, 2019.
+[26] Zhenhua Liu, Zhiwei Hao, Kai Han, Yehui Tang, and Yunhe Wang. Ghostnetv3: Exploring the training strategies
+for compact models. arXiv preprint arXiv:2404.11202, 2024.
+13

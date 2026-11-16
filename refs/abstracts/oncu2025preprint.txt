@@ -1,0 +1,4 @@
+source: openalex
+Withdrawn: Deep Learning Framework for Coffee Quality Assessment via YOLOv8n Object Detection of Bean Defects
+
+This preprint has been withdrawn at the request of the author due to the lack of prior formal agreement from all rightful co-authors.

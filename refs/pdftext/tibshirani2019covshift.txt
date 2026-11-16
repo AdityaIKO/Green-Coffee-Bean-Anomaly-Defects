@@ -1,0 +1,2157 @@
+Conformal Prediction Under Covariate Shift
+Ryan J. Tibshirani Rina Foygel Barber Emmanuel J. Candès Aaditya Ramdas
+Abstract
+We extend conformal prediction methodology beyond the case of exchangeable data. In particular, we show that a
+weighted version of conformal prediction can be used to compute distribution-free prediction intervals for problems in
+which the test and training covariate distributions differ, but the likelihood ratio between these two distributions is
+known—or, in practice, can be estimated accurately with access to a large set of unlabeled data (test covariate points).
+Our weighted extension of conformal prediction also applies more generally, to settings in which the data satisﬁes a
+certain weighted notion of exchangeability. We discuss other potential applications of our new conformal methodology,
+including latent variable and missing data problems.
+1 Introduction
+Let (Xi,Yi)∈ Rd× R,i = 1,...,n denote training data that is assumed to be i.i.d. from an arbitrary distributionP .
+Given a desired coverage rate 1−α∈ (0, 1), consider the problem of constructing a band ˆCn : Rd→{ subsets of R},
+based on the training data such that, for a new i.i.d. point (Xn+1,Yn+1),
+P
+{
+Yn+1∈ ˆCn(Xn+1)
+}
+≥ 1−α, (1)
+where this probability is taken over then + 1 points (Xi,Yi),i = 1,...,n + 1 (then training points and the test point).
+Crucially, we will require (1) to hold with no assumptions whatsoever on the common distributionP .
+Conformal prediction, a framework pioneered by Vladimir V ovk and colleagues in the 1990s, provides a means for
+achieving this goal, relying only on exchangeablility of the training and test data. The deﬁnitive reference is the book
+by V ovk et al. (2005); see also Shafer and V ovk (2008); V ovk et al. (2009); V ovk (2013); Burnaev and V ovk (2014), and
+http://www.alrw.net for an often-updated list of conformal prediction work by V ovk and colleagues. Moreover,
+we refer to Lei and Wasserman (2014); Lei et al. (2018) for recent developments in the areas of nonparametric and
+high-dimensional regression. In this work, we extend conformal prediction beyond the setting of exchangeable data,
+allowing for provably valid inference even when the training and test data are not drawn from the same distribution.
+We begin by reviewing the basics of conformal prediction, in this section. In Section 2, we describe an extension of
+conformal prediction to the setting of covariate shift, and give supporting empirical results. In Section 3, we cover the
+mathematical details behind our conformal extension. We conclude in Section 4, and discuss several other possible
+applications of our new conformal methodology.
+1.1 Quantile lemma
+Before explaining the basic ideas behind conformal inference (i.e., conformal prediction, we will use these two terms
+interchangeably), we introduce some notation. We denote by Quantile(β;F ) the levelβ quantile of a distributionF ,
+i.e., forZ∼F ,
+Quantile(β;F ) = inf
+{
+z : P{Z≤z}≥ β
+}
+.
+In our use of quantiles, we will allow for distributionsF on the augmented real line, R∪{∞} . For valuesv1,...,v n,
+we writev1:n ={v1,...,v n} to denote their multiset. Note that this is unordered, and allows for multiple instances the
+same element; thus in the present case, ifvi =vj fori⁄=j, then this value appears twice inv1:n. To denote quantiles
+of the empirical distribution of the valuesv1,...,v n, we abbreviate
+Quantile(β;v1:n) = Quantile
+(
+β; 1 n
+n∑
+i=1
+δvi
+)
+,
+1
+arXiv:1904.06019v3  [stat.ME]  6 Jul 2020
+whereδa denotes a point mass ata (i.e., the distribution that places all mass at the valuea). The next result is a simple
+but key component underlying conformal prediction.
+Lemma 1. IfV1,...,V n+1 are exchangeable random variables, then for anyβ∈ (0, 1), we have
+P
+{
+Vn+1≤ Quantile
+(
+β;V1:n∪{∞}
+)}
+≥β.
+Furthermore, if ties betweenV1,...,V n+1 occur with probability zero, then the above probability is upper bound by
+β + 1/(n + 1).
+Proof. Consider the following useful fact about quantiles of a discrete distributionF , with support pointsa1,...,a k∈
+R: denotingq = Quantile(β;F ), if we reassign the pointsai >q to arbitrary values strictly larger thanq, yielding a
+new distribution ~F , then the levelβ quantile remains unchanged, Quantile(β;F ) = Quantile(β;~F ). Using this fact,
+Vn+1 > Quantile
+(
+β;V1:n∪{∞}
+)
+⇐⇒ Vn+1 > Quantile
+(
+β;V1:(n+1)
+)
+,
+or equivalently,
+Vn+1≤ Quantile
+(
+β;V1:n∪{∞}
+)
+⇐⇒ Vn+1≤ Quantile
+(
+β;V1:(n+1)
+)
+. (2)
+Moreover, it is straightforward to check that
+Vn+1≤ Quantile
+(
+β;V1:(n+1)
+)
+⇐⇒ Vn+1 is among the⌈β(n + 1)⌉ smallest ofV1,...,V n+1.
+By exchangeability, the latter event occurs with probability at least⌈β(n + 1)⌉/(n + 1)≥β, which proves the lower
+bound; when there are almost surely no ties, it holds with probability exactly⌈β(n + 1)⌉/(n + 1)≤β + 1/(n + 1),
+which proves the upper bound.
+1.2 Conformal prediction
+We now return to the regression setting. DenoteZi = (Xi,Yi),i = 1,...,n , andZ1:n ={Z1,...,Z n}. We will use
+the abbreviationZ−i =Z1:n\{Zi}. In what follows, we describe the construction of a prediction band satisfying (1),
+using conformal inference, due to V ovk et al. (2005). We ﬁrst choose a score functionS, whose arguments consist of a
+point (x,y ), and a multisetZ.1 Informally, a low value ofS((x,y ),Z ) indicates that the point (x,y ) “conforms” toZ,
+whereas a high value indicates that (x,y ) is atypical relative to the points inZ. For example, we might choose to deﬁne
+S by
+S
+(
+(x,y ),Z
+)
+=|y−ˆµ(x)|, (3)
+whereˆµ : Rd→ R is a regression function that was ﬁtted by running an algorithmA on (x,y ) andZ.
+Next, at eachx∈ Rd, we deﬁne the conformal prediction interval2 ˆCn(x) by repeating the following procedure for
+eachy∈ R. We calculate the nonconformity scores
+V (x,y) i =S ( Zi,Z−i∪{ (x,y )} ) , i= 1,...,n, and V (x,y) n+1 =S ( (x,y ),Z 1:n ) , (4)
+and includey in our prediction interval ˆCn(x) if
+V (x,y) n+1 ≤ Quantile ( 1−α;V (x,y) 1:n ∪{∞} ) ,
+whereV (x,y) 1:n ={V (x,y) 1 ,...,V (x,y) n }. Importantly, the symmetry in the construction of the nonconformity scores (4)
+guarantees exact coverage in ﬁnite samples. The next theorem summarizes this coverage result. The lower bound is a
+standard result in conformal inference, due to V ovk et al. (2005); the upper bound, as far as we know, was ﬁrst pointed
+out by Lei et al. (2018).
+1We emphasize that by deﬁningZ to be a multiset, we are treating its points as unordered. Hence, to be perfectly explicit, the score function S
+cannot accept the points inZ in any particular order, and it must take them in as unordered. The same is true of the base algorithm A used to deﬁne
+the ﬁtted regression function ˆµ, in the choice of absolute residual score function (3).
+2For convenience, throughout, we will refer to ˆCn(x) as an “interval”, even though this may actually be a union of multiple nonoverlapping
+intervals. Similarly, for simplicity, we will refer to ˆCn as a “band”.
+2
+Theorem 1 (V ovk et al. 2005; Lei et al. 2018). Assume that (Xi,Yi)∈ Rd× R,i = 1,...,n + 1 are exchangeable.
+For any score functionS, and anyα∈ (0, 1), deﬁne the conformal band (based on the ﬁrstn samples) atx∈ Rd by
+ˆCn(x) =
+{
+y∈ R :V (x,y) n+1 ≤ Quantile ( 1−α;V (x,y) 1:n ∪{∞} )} , (5)
+whereV (x,y) i ,i = 1,...,n + 1 are as deﬁned in (4). Then ˆCn satisﬁes
+P
+{
+Yn+1∈ ˆCn(Xn+1)
+}
+≥ 1−α.
+Furthermore, if ties betweenV (Xn+1,Yn+1) 1 ,...,V (Xn+1,Yn+1) n+1 occur with probability zero, then this probability is upper
+bounded by 1−α + 1/(n + 1).
+Proof. To lighten notation, abbreviateVi =V (Xn+1,Yn+1) i ,i = 1,...,n + 1. Observe
+Yn+1∈ ˆCn(Xn+1) ⇐⇒ Vn+1≤ Quantile ( 1−α;V1:n∪{∞} ) .
+By the symmetric construction of the nonconformity scores in (4),
+(Z1,...,Z n+1)
+d
+= (Zσ(1),...,Z σ(n+1)) ⇐⇒ (V1,...,V n+1)
+d
+= (Vσ(1),...,V σ(n+1)),
+for any permutationσ of the numbers 1,...,n + 1. Therefore, asZ1,...,Z n+1 are exchangeable, so areV1,...,V n+1,
+and applying Lemma 1 gives the result.
+Remark 1. Theorem 1 is stated for exchangeable samples (Xi,Yi),i = 1,...,n + 1, which is (signiﬁcantly) weaker
+than assuming i.i.d. samples. As we will see in what follows, it is furthermore possible to relax the exchangeability
+assumption, under an appropriate modiﬁcation to the conformal procedure.
+Remark 2. If we use an appropriate random tie-breaking rule (to determine the rank ofVn+1 amongV1,...,V n+1),
+then the upper bounds in Lemma 1 and Theorem 1 hold in general (without assuming there are no ties almost surely).
+The result in Theorem 1, albeit very simple to prove, is quite remarkable. It gives us a recipe for distribution-free
+prediction intervals, with nearly exact coverage, starting from an arbitrary score functionS; e.g., absolute residuals
+with respect to a ﬁtted regression function from any base algorithmA, as in (3). For more discussion of conformal
+prediction, its properties, and its variants, we refer to V ovk et al. (2005); Lei et al. (2018) and references therein.
+2 Covariate shift
+In this paper, we are concerned with settings in which the data (Xi,Yi),i = 1,...,n + 1 are no longer exchangeable.
+Our primary focus will be a setting in which we observe data according to
+(Xi,Yi)
+i.i.d.
+∼ P =PX×PY|X, i= 1,...,n,
+(Xn+1,Yn+1)∼ ~P = ~PX×PY|X, independently. (6)
+Notice that the conditional distribution ofY|X is assumed to be the same for both the training and test data. Such a
+setting is often called covariate shift (e.g., see Shimodaira 2000; Quinonero-Candela et al. 2009; see also Remark 4
+below for more discussion of this literature). The key realization is the following: if we know the ratio of test to training
+covariate likelihoods, d~PX/dPX, then we can still perform a modiﬁed of version conformal inference, using a quantile
+of a suitably weighted empirical distribution of nonconformity scores. The next subsection gives the details; following
+this, we describe a more computationally efﬁcient conformal procedure, and give an empirical demonstration.
+2.1 Weighted conformal prediction
+In conformal prediction, we compare the value of a nonconformity score at a test point to the empirical distribution of
+nonconformity scores at the training points. In the covariate shift case, where the covariate distributions PX,~PX in
+our training and test sets differ, we will now weight each nonconformity scoreV (x,y) i (which measures how wellZi =
+3
+(Xi,Yi) conforms to the other points) by a probability proportional to the likelihood ratiow(Xi) = d~PX (Xi)/dPX (Xi).
+Therefore, we will no longer be interested in the empirical distribution
+1
+n + 1
+n∑
+i=1
+δV (x,y) i + 1 n + 1δ∞,
+as in Theorem 1, but rather, a weighted version
+n∑
+i=1
+pw i (x)δV (x,y) i +pw n+1(x)δ∞,
+where the weights are deﬁned by
+pw i (x) = w(Xi)∑n
+j=1w(Xj) +w(x), i= 1,...,n, and pw n+1(x) = w(x)∑n j=1w(Xj) +w(x). (7)
+Due this careful weighting, draws from the discrete distribution in the second to last display resemble nonconformity
+scores computed on the test population, and thus, they “look exchangeable” with the nonconformity score at our test
+point. Our main result below formalizes these claims.
+Corollary 1. Assume data from the model(6). Assume that ~PX is absolutely continuous with respect toPX, and denote
+w = d~PX/dPX. For any score functionS, and anyα∈ (0, 1), deﬁne forx∈ Rd,
+ˆCn(x) =
+{
+y∈ R :V (x,y) n+1 ≤ Quantile
+(
+1−α;
+n∑
+i=1
+pw i (x)δV (x,y) i +pw n+1(x)δ∞
+)}
+, (8)
+whereV (x,y) i ,i = 1,...,n + 1 are as in (4), andpw i (x),i = 1,...,n + 1 are as in (7). Then ˆCn satisﬁes
+P
+{
+Yn+1∈ ˆCn(Xn+1)
+}
+≥ 1−α.
+Corollary 1 is a special case of a more general result that we present later in Theorem 2, which extends conformal
+inference to a setting in which the data are what we call weighted exchangeable. The proof is given in Section 3.5.
+Remark 3. The same result as in Corollary 1 holds ifw∝ d~PX/dPX, i.e., with an unknown normalization constant,
+because this normalization constant cancels out in the calculation of probabilities in (7).
+Remark 4. Though the basic premise of covariate shift—and certainly the techniques employed in addressing it—are
+related to much older ideas in statistics, the speciﬁc setup (6) has recently generated great interest in machine learning:
+e.g., see Sugiyama and Muller (2005); Sugiyama et al. (2007); Quinonero-Candela et al. (2009); Agarwal et al. (2011);
+Wen et al. (2014); Reddi et al. (2015); Chen et al. (2016) and references therein). The focus is usually on correcting
+estimators, model evaluation, or model selection approaches to account for covariate shift. Correcting distribution-free
+prediction intervals, as we examine in this work, is (as far as we know) a new contribution. As one might expect, the
+likelihood ratio d~PX/dPX, a key component of our conformal construction in Corollary 1, also plays a critical role in
+much of the literature on covariate shift.
+2.2 Weighted split conformal
+In general, constructing a conformal prediction band can be computationally intensive, though this of course depends
+on the choice of score function. Consider the use of absolute residuals as in (3). To compute the nonconformity scores
+in (4), we must ﬁrst run our base algorithmA on the data setZ1:n∪{ (x,y )} to produce a ﬁtted regression functionˆµ,
+and then calculate
+V (x,y) i =|Yi−ˆµ(Xi)|, i= 1,...,n, and V (x,y) n+1 =|y−ˆµ(x)|.
+As the formation of the conformal set in (5) (ordinary case) or (8) (covariate shift case) requires us to do this for each
+x∈ Rd andy∈ R (which requires reﬁttingˆµ each time), this can clearly become computationally burdernsome.
+A fast alternative, known as split conformal prediction (Papadopoulos et al., 2002; Lei et al., 2015), resolves this
+issue by taking the score functionS to be deﬁned using absolute residuals with respect to a ﬁxed regression function,
+4
+typically, one that has been trained on an preliminary data set. Denote by (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ) this preliminary
+data set, used for ﬁtting the regression functionµ0, and consider the score function
+S
+(
+(x,y ),Z
+)
+=|y−µ0(x)|.
+Given data (X1,Y 1),..., (Xn,Yn), independent of (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ), we calculate
+V (x,y) i =|Yi−µ0(Xi)|, i= 1,...,n, and V (x,y) n+1 =|y−µ0(x)|.
+The conformal prediction interval (5), deﬁned at a pointx∈ Rd, reduces to
+ˆCn(x) = µ0(x)± Quantile
+(
+1−α;
+{
+|Yi−µ0(Xi)|
+}n
+i=1∪{∞}
+)
+, (9)
+and by Theorem 1 it has coverage at least 1−α, conditional on (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ). This coverage result holds
+because, when we treatµ0 as ﬁxed (meaning, condition on (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 )), the scoresV (x,y) 1 ,...,V (x,y) n+1
+scores are exchangeable for (x,y ) = (Xn+1,Yn+1), as (X1,Y 1),..., (Xn+1,Yn+1) are.
+As split conformal prediction can be seen as a special case of conformal prediction, in which the regression function
+µ0 is treated as ﬁxed, Corollary 1 also applies to the split scenario, and guarantees that the band deﬁned forx∈ Rd by
+ˆCn(x) = µ0(x)± Quantile
+(
+1−α;
+n∑
+i=1
+pw i (x)δ|Yi−µ0(Xi)| +pw n+1(x)δ∞
+)
+, (10)
+where the probabilities are as in (7), has coverage at least 1−α, conditional on (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ).
+2.3 Airfoil data example
+We demonstrate the use of conformal prediction in the covariate shift setting in an empirical example. We consider the
+airfoil data set from the UCI Machine Learning Repository (Dua and Graff, 2019), which hasN = 1503 observations of
+a responseY (scaled sound pressure level of NASA airfoils), and a covariateX withd = 5 dimensions (log frequency,
+angle of attack, chord length, free-stream velocity, and suction side log displacement thickness). For efﬁciency, we use
+the split conformal prediction methods in (9) and (10) for the unweighted and weighted case, respectively. R code to
+reproduce these simulation results can be found at http://www.github.com/ryantibs/conformal/.
+Creating training data, test data, and covariate shift. We repeated an experiment for 5000 trials, where for each
+trial we randomly partitioned the data{(Xi,Yi)}N i=1 into three setsDpre,D train,D test, and also constructed a covariate
+shift test setDshift, which have the following roles.
+• Dpre, containing 25% of the data, is used to preﬁt a regression functionµ0 via linear regression, to be used in
+constructing split conformal intervals.
+• Dtrain, containing 25% of the data, is our training set, i.e., (Xi,Yi),i = 1,...,n , used to compute the residual
+quantiles in the construction of the split conformal prediction intervals (9) and (10).
+• Dtest, containing 50% of the data, is our test set (as these data points are exchangeable with those inDtrain, there
+is no covariate shift in this test set).
+• Dshift is a second test set, constructed to simulate covariate shift, by sampling 25% of the points fromDtest with
+replacement, with probabilities proportional to
+w(x) = exp(xTβ), where β = (−1, 0, 0, 0, 1). (11)
+As the original data pointsDtrain∪Dtest can be seen as draws from the same underlying distribution, we can view
+w(x) as the likelihood ratio of covariate distributions between the test setDshift and training setDtrain. Note that the test
+covariate distribution~PX, which satisﬁes d~PX∝ exp(xTβ)dPX as we have deﬁned it here, is called an exponential
+tilting of the training covariate distributionPX. Figure 1 visualizes the effect of this exponential tilting, in the airfoil
+data set, with our choiceβ = (−1, 0, 0, 0, 1). Only the 1st and 5th dimensions of the covariate distribution are tilted;
+the bottom row of Figure 1 plots the marginal densities of the 1st and 5th covariates (estimated via kernel smoothing)
+before and after the tilt. The top row plots the response versus the 1st and 5th covariates, simply to highlight the fact
+that there is heteroskedasticity, and thus we might expect the shift in the covariate distribution to have some effect on
+the validity of the ordinary conformal prediction intervals.
+5
+●
+●
+●●
+●
+●
+●
+●
+●● ● ●
+●
+●
+●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●● ●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●●
+●
+● ● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●●
+●●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●● ●●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+● ●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●●
+●● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●● ●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●
+● ● ●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+● ●
+●
+●
+●
+●● ●
+●
+●●
+●
+●
+●
+● ●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●
+●
+●●
+●● ●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+● ●
+● ●●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+● ●
+●
+●
+●
+●●
+●
+●●
+6 7 8 9 10
+110 120 130 140
+x1
+y
+5 6 7 8 9 10
+0.0 0.1 0.2 0.3 0.4 0.5
+x1
+Frequency
+●
+●
+●●
+●
+●
+●
+●
+●● ●●
+●
+●
+●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●● ●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●●
+●
+●● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●●
+●●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●●●●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●●
+●● ●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●● ●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●
+●
+●● ●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●
+●●●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●●
+●● ●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●
+●●
+●●●
+●
+●
+●
+●
+●● ●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●
+●
+●
+●●
+●
+●
+●
+●●
+●
+●●
+−8 −7 −6 −5 −4 −3
+110 120 130 140
+x5
+y
+−8 −7 −6 −5 −4 −3 −2
+0.0 0.1 0.2 0.3 0.4 0.5 0.6
+x5
+Frequency
+Figure 1: The top row plots the response in (a randomly chosen half of) the airfoil data set, versus the 1st and 5th covariates. The
+bottom row plots kernel density estimates for the 1st and 5th covariates, in black. Also displayed are kernel density estimates for the
+1st and 5th covariates after exponential tilting (11), in blue.
+Loss of coverage of ordinary conformal prediction under covariate shift. First, we examine the performance of
+ordinary split conformal prediction (9). The nominal coverage level was set to be 90% (meaningα = 0.1), here and
+throughout. The results are shown in the top row of Figure 2. In each of the 5000 trials, we computed the empirical
+coverage from the split conformal intervals over points in the test sets, and the histograms show the distribution of these
+empirical coverages over the trials. We see that for the original test dataDtest (no covariate shift, shown in red), split
+conformal works as expected, with the average of the empirical coverages (over the 5000 trials) being 90.2%; but for
+the nonuniformly subsampled test dataDshift (covariate shift, in blue), split conformal considerably undercovers, with
+its average coverage being 82.2%.
+Coverage of weighted conformal prediction with oracle weights. Next, displayed in the middle row of Figure 2,
+we consider weighted split conformal prediction (10), to cover the points inDshift (shown in orange). At the moment,
+we assume oracle knowledge of the true weight functionw in (11) needed to calculate the probabilities in (7). We see
+that this brings the coverage back to the desired level, with the average coverage being 90.8%. However, the histogram
+is more dispersed than it is when there is no covariate shift (compare to the top row, in red). This is because, by using a
+quantile of the weighted empirical distribution of nonconformity scores, we are relying on a reduced “effective sample
+size”. Given training pointsX1,...,X n, and a likelihood ratiow of test to training covariate distributions, a popular
+heuristic formula from the covariate shift literature for the effective sample size ofX1,...,X n is (Gretton et al., 2009;
+Reddi et al., 2015):
+ˆn = [∑n i=1|w(Xi)|]2 ∑n
+i=1|w(Xi)|2 =‖w(X1:n)‖2 1 ‖w(X1:n)‖2 2 ,
+6
+Coverage
+Frequency
+0.7 0.8 0.9 1.0
+0 100 300 500 700 No covariate shift
+Covariate shift
+Coverage
+Frequency
+0.7 0.8 0.9 1.0
+0 100 300 500 700 Oracle weights
+No shift, fewer samples
+Coverage
+Frequency
+0.7 0.8 0.9 1.0
+0 100 300 500 700 Logistic regression weights
+Random forest weights
+Figure 2: Empirical coverages of conformal prediction intervals, computed using 5000 different random splits of the airfoil data set.
+The averages of empirical coverages in each histogram are marked on the x-axis.
+7
+where we abbreviatew(X1:n) = (w(X1),...,w (Xn))∈ Rn. To compare weighted conformal prediction against the
+unweighted method at the same effective sample size, in each trial, we ran unweighted split conformal on the original
+test setDtest, but we used onlyˆn subsampled points fromDtrain to compute the quantile of nonconformity scores, when
+constructing the prediction interval (9). The results (the middle row of Figure 2, in purple) line up very closely with
+those from weighted conformal, which demonstrates that apparent overdispersion in the coverage histogram from the
+latter is fully explained by the reduced effective sample size.
+Coverage of weighted conformal with estimated weights. Denote byX1,...,X n the covariate points inDtrain and
+byXn+1,...,X n+m the covariate points inDshift. Here we describe how to estimatew = d~PX/dPX, the likelihood
+ratio of interest, by applying logistic regression or random forests (more generally, any classiﬁer that outputs estimated
+probabilities of class membership) to the feature-class pairs (Xi,Ci),i = 1,...,n +m, whereCi = 0 fori = 1,...,n
+andCi = 1 fori =n + 1,...,n +m. Noting that
+P(C = 1|X =x)
+P(C = 0|X =x) = P(C = 1) P(C = 0) d~PX dPX (x),
+we can take the conditional odds ratiow(x) = P(C = 1|X =x)/P(C = 0|X =x) as an equivalent representation
+for the oracle weight function (since we only need to know the likelihood ratio up to a proportionality constant, recall
+Remark 3). Therefore, ifˆp(x) is an estimate of P(C = 1|X =x) obtained by ﬁtting a classiﬁer to the data (Xi,Ci),
+i = 1,...,n +m, then we can use
+ˆw(x) = ˆp(x) 1−ˆp(x) (12)
+as our estimated weight function for the calculation of probabilities (7), needed for conformal (8) or split conformal
+(10). There is in fact a sizeable literature on density ratio estimation, and the method just describe falls into a class
+called probabilistic classiﬁcation approaches; two other classes are based on moment matching, and minimization of
+φ-divergences (e.g., Kullblack-Leibler divergence). For a comprehensive review of these approaches, and supporting
+theory, see Sugiyama et al. (2012).
+The bottom row of Figure 2 shows the results from using weighted split conformal prediction to cover the points
+inDshift, where the weight function ˆw has been estimated as in (12), using logistic regression (in gray) and random
+forests3 (in green) to ﬁt the class probability functionˆp. Note that logistic regression is well-speciﬁed in this example,
+because it assumes the log odds is a linear function ofx, which is exactly as in (11). Random forests, of course, allows
+more ﬂexibility in the ﬁtted model. Both classiﬁcation approaches deliver weights that translate into good average
+coverage, being 91.0% for each approach. Furthermore, their histograms are only a little more dispersed than that for
+the oracle weights (middle row, in orange).
+Lengths of weighted conformal intervals. Figure 3 conveys the same setup as Figure 2, but displays histograms of
+the median lengths of prediction intervals rather than empirical coverages (meaning, in each of the 5000 trials, we ran
+unweighted or weighted split conformal prediction to cover test points, and report the median length of the prediction
+intervals over the test sets). We see no differences in the lengths of ordinary split conformal intervals (top row) when
+there is or is not covariate shift, as expected since these two settings differ only in the distributions of their test sets,
+but use the same procedure and have the same distribution of the training data. We see that the oracle-weighted split
+conformal intervals are longer than the ordinary split conformal intervals that use an equivalent effective sample size
+(middle row). This is also as expected, since in the former situation, the regression functionµ0 was ﬁt on training data
+Dtrain of a different distribution thanDshift, andµ0 itself should ideally be adjusted to account for covariate shift (plenty
+of methods for this are available from the covariate shift literature, but we left it unadjusted for simplicity). Lastly, we
+see that the random forests-weighted split conformal intervals are more variable, and in some cases, much longer, than
+the logistic regression-weighted split conformal intervals (bottom row, difﬁcult to conﬁrm visually because the bars in
+the histogram lie so close to the x-axis).
+3In the random forests approach, we clipped the estimated test class probability ˆp(x) to lie in between 0.01 and 0.99, to prevent the estimated
+weight (likelihood ratio) ˆw(x) from being inﬁnite. Without clipping, the estimated probability of being in the test class was sometimes exactly 1 (this
+occurred in about 2% of the cases encountered over all 5000 repetitions), resulting in an inﬁnite weight, and causing numerical issues.
+8
+Length
+Frequency
+10 15 20 25 30 35 40
+0 500 1000 1500 No covariate shift
+Covariate shift
+Length
+Frequency
+10 15 20 25 30 35 40
+0 500 1000 1500 Oracle weights
+No shift, fewer samples
+Length
+Frequency
+10 15 20 25 30 35 40
+0 500 1000 1500 Logistic regression weights
+Random forest weights
+Figure 3: Median lengths of conformal prediction intervals, computed using 5000 different random splits of the airfoil data set. The
+averages of median lengths in each histogram are marked on the x-axis.
+9
+Coverage
+Frequency
+0.80 0.85 0.90 0.95 1.00
+0 100 300 500
+Unity weights
+Logistic regression weights
+Random forest weights
+Length
+Frequency
+12 14 16 18 20 22 24
+0 200 400 600 800
+Figure 4: Empirical coverages and median lengths from conformal prediction, on the airfoil data set, with no covariate shift.
+Weighted conformal when there is actually no covariate shift. Lastly, Figure 4 compares the empirical coverages
+and median lengths of split conformal intervals to cover points inDtest (no covariate shift), using the ordinary unweighted
+approach (in red), the logistic regression-weighted approach (in gray), and the random forests-weighted approach (in
+green). The unweighted and logistic regression approaches are very similar. The random forests approach yields slightly
+more dispersed coverages and lengths. This is because random forests are very ﬂexible, and in the present case of
+no covariate shift, the estimated weights from random forests in each repetition are in general further from constant
+(compared to those from logistic regression). Still, random forests must not be overﬁtting dramatically here, since the
+coverages and lengths are still reasonable.
+3 Weighted exchangeability
+In this section, we develop a general result on conformal prediction for settings in which the data satisfy what we call
+weighted exchangeability. In the ﬁrst subsection, we take a look back at the key quantile result in Lemma 1, and present
+an alternative proof from a somewhat different perspective. Then we precisely deﬁne weighted exchangeability, extend
+Lemma 1 to this new (and broader) setting, and extend conformal prediction as well. The last subsection provides a
+proof of Corollary 1, as a special case of our general conformal result.
+3.1 Alternate proof of Lemma 1
+The general strategy we pursue here is to condition on the unlabeled multiset of values obtained by our random variables
+V1,...,V n+1, and then inspect the probabilities that the last random variableVn+1 attains each one of these values. For
+10
+simplicity, we assume that there are almost surely no ties among the scoresV1,...,V n+1, so that we can work with sets
+rather than multisets (our arguments apply to the general case as well, but the notation is more cumbersome).
+Denote byEv the event that{V1,...,V n+1} ={v1,...,v n+1}, and consider
+P{Vn+1 =vi|Ev}, i= 1,...,n + 1. (13)
+Denote byf the probability density function4 of the joint distributionV1,...,V n+1. Exchangeability implies that
+f (v1,...,v n+1) = f (vσ(1),...,v σ(n+1))
+for any permutationσ of the numbers 1,...,n + 1. Thus, for eachi, we have
+P{Vn+1 =vi|Ev} =
+∑
+σ:σ(n+1)=if (vσ(1),...,v σ(n+1)) ∑
+σf (vσ(1),...,v σ(n+1))
+=
+∑
+σ:σ(n+1)=if (v1,...,v n+1) ∑
+σf (v1,...,v n+1)
+= n! (n + 1)! = 1 n + 1. (14)
+This shows that the distribution ofVn+1|Ev is uniform on the set{v1,...,v n+1}, i.e.,
+Vn+1|Ev∼ 1 n + 1
+n+1∑
+i=1
+δvi,
+and it follows immediately that
+P
+{
+Vn+1≤ Quantile
+(
+β; 1 n + 1
+n+1∑
+i=1
+δvi
+)⏐⏐⏐⏐Ev } ≥β.
+On the eventEv, we have{V1,...,V n+1} ={v1,...,v n+1}, so
+P
+{
+Vn+1≤ Quantile
+(
+β; 1 n + 1
+n+1∑
+i=1
+δVi
+)⏐⏐⏐⏐Ev } ≥β.
+Because this true for anyv, we can marginalize to obtain
+P
+{
+Vn+1≤ Quantile
+(
+β; 1 n + 1
+n+1∑
+i=1
+δVi
+)}
+≥β,
+which, as argued in (2), is equivalent to the desired lower bound in the lemma. (The upper bound follows similarly.)
+3.2 Weighted exchangeability
+The alternate proof in the last subsection is certainly more complicated than our ﬁrst proof of Lemma 1. What good
+did it do? Recall, we proceeded as if we had observed the unordered set of nonconformity scores{V1,...,V n+1} =
+{v1,...,v n+1} but had forgotten the labels (as if we forgot which random variableVi was associated with which value
+vj). We then reduced the construction of a prediction interval forVn+1 to the computation of probabilities in (13), that
+the last random variableVn+1 attains each one of the observed valuesv1,...,v n+1. The critical point was that this
+strategy isolated the role of exchangeability: it was used precisely to compute these probabilities, in (14). As we will
+show, the same probabilities in (13) can be calculated in a broader setting of interest, beyond the exchangeable one.
+We ﬁrst deﬁne a generalized notion of exchangeability.
+4More generally,f may be the Radon-Nikodym derivative with respect to an arbitrary base measure; this measure may be discrete, continuous, or
+neither; henceforth, we will use the term “density” just for simplicity.
+11
+Deﬁnition 1. Random variablesV1,...,V n are said to be weighted exchangeable, with weight functionsw1,...,w n,
+if the density5f of their joint distribution can be factorized as
+f (v1,...,v n) =
+n∏
+i=1
+wi(vi)·g(v1,...,v n),
+whereg is any function that does not depend on the ordering of its inputs, i.e.,g(vσ(1),...,v σ(n)) = g(v1,...,v n) for
+any permutationσ of 1,...,n .
+Clearly, weighted exchangeability with weight functionswi≡ 1 fori = 1,...,n reduces to ordinary exchange-
+ability. Furthermore, independent draws (where all marginal distributions are absolutely continuous with respect to,
+say, the ﬁrst one) are always weighted exchangeable, with weight functions given by the appropriate Radon-Nikodym
+derivatives, i.e., likelihood ratios. This is stated next; the proof follows directly from Deﬁnition 1 and is omitted.
+Lemma 2. LetZi∼Pi,i = 1,...,n be independent draws, where eachPi is absolutely continuous with respect to
+P1, fori≥ 2. ThenZ1,...,Z n are weighted exchangeable, with weight functionsw1≡ 1, andwi = dPi/dP1,i≥ 2.
+Lemma 2 highlights an important special case (which we note, includes the covariate shift model in (6)). But it is
+worth being clear that our deﬁnition of weighted exchangeability encompasses more than independent sampling, and
+allows for a nontrivial dependency structure between the variables, just as exchangeability is broader than the i.i.d. case.
+3.3 Weighted quantile lemma
+Now we give a weighted generalization of Lemma 1.
+Lemma 3. LetZi,i = 1,...,n + 1 be weighted exchangeable random variables, with weight functionsw1,...,w n+1.
+LetVi =S(Zi,Z−i), whereZ−i =Z1:(n+1)\{Zi}, fori = 1,...,n + 1, andS is an arbitrary score function. Deﬁne
+pw i (z1,...,z n+1) =
+∑
+σ:σ(n+1)=i
+∏n+1
+j=1 wj(zσ(j)) ∑
+σ
+∏n+1
+j=1 wj(zσ(j))
+, i= 1,...,n + 1, (15)
+where the summations are taken over permutationsσ of the numbers 1,...,n + 1. Then for anyβ∈ (0, 1),
+P
+{
+Vn+1≤ Quantile
+(
+β;
+n∑
+i=1
+pw i (Z1,...,Z n+1)δVi +pw n+1(Z1,...,Z n+1)δ∞
+)}
+≥β.
+Proof. We follow the same general strategy in the alternate proof of Lemma 1 in Section 3.1. As before, we assume for
+simplicity thatV1,...,V n+1 are distinct almost surely (but the result holds in the general case as well).
+LetEz denote the event that{Z1,...,Z n+1} ={z1,...,z n+1}, and letvi =S(zi,z−i), wherez−i =z1:(n+1)\
+{zi}, fori = 1,...,n + 1. Letf be the density function of the joint sampleZ1,...,Z n+1. For eachi,
+P{Vn+1 =vi|Ez} = P{Zn+1 =zi|Ez} =
+∑
+σ:σ(n+1)=if (zσ(1),...,z σ(n+1)) ∑
+σf (zσ(1),...,z σ(n+1)) ,
+and asZ1,...,Z n+1 are weighted exchangeable,
+∑
+σ:σ(n+1)=if (zσ(1),...,z σ(n+1)) ∑
+σf (zσ(1),...,z σ(n+1)) =
+∑
+σ:σ(n+1)=i
+∏n+1
+j=1 wj(zσ(j))·g(zσ(1),...,z σ(n+1)) ∑
+σ
+∏n+1
+j=1 wj(zσ(j))·g(zσ(1),...,z σ(n+1))
+=
+∑
+σ:σ(n+1)=i
+∏n+1
+j=1 wj(zσ(j))·g(z1,...,z n+1) ∑
+σ
+∏n+1
+j=1 wj(zσ(j))·g(z1,...,z n+1)
+=pw i (z1,...,z n+1).
+5As before,f may be the Radon-Nikodym derivative with respect to an arbitrary base measure.
+12
+In other words,
+Vn+1|Ez∼
+n+1∑
+i=1
+pw i (z1,...,z n+1)δvi,
+which implies that
+P
+{
+Vn+1≤ Quantile
+(
+β;
+n+1∑
+i=1
+pw i (z1,...,z n+1)δvi
+)⏐⏐⏐⏐Ez } ≥β.
+This is equivalent to
+P
+{
+Vn+1≤ Quantile
+(
+β;
+n+1∑
+i=1
+pw i (Z1,...,Z n+1)δVi
+)⏐⏐⏐⏐Ez } ≥β,
+and after marginalizing,
+P
+{
+Vn+1≤ Quantile
+(
+β;
+n+1∑
+i=1
+pw i (Z1,...,Z n+1)δVi
+)}
+≥β.
+Finally, as in (2), this is equivalent to the claim in the lemma.
+Remark 5. WhenV1,...,V n+1 are exchangeable, we havewi≡ 1 fori = 1,...,n , and thuspw i ≡ 1 fori = 1,...,n
+as well. In this special case, then, the lower bound in Lemma 3 reduces to the ordinary unweighted lower bound in
+Lemma 1. Meanwhile, a obtaining meaningful upper bound on the probability in question in Lemma 3, as was done
+in Lemma 1 (under the assumption of no ties, almost surely), does not seem possible without further conditions on
+the weight functions in consideration. This is because the largest “jump” in the discontinuous cumulative distribution
+function ofVn+1|Ez is of size maxi=1,...,n+1pw i (z1,...,z n+1), which can potentially be very large; by comparison,
+in the unweighted case, this jump is always of size 1/(n + 1).
+3.4 Weighted conformal prediction
+A weighted version of conformal prediction follows immediately from Lemma 3.
+Theorem 2. Assume thatZi = (Xi,Yi)∈ Rd× R,i = 1,...,n + 1 are weighted exchangeable with weight functions
+w1,...,w n+1. For any score functionS, and anyα∈ (0, 1), deﬁne the weighted conformal band (based on the ﬁrstn
+samples) at a pointx∈ Rd by
+ˆCn(x) =
+{
+y∈ R :V (x,y) n+1 ≤ Quantile
+(
+1−α;
+n∑
+i=1
+pw i ( Z1,...,Z n, (x,y ) ) δV (x,y) i +pw n+1 ( Z1,...,Z n, (x,y ) ) δ∞
+)}
+,
+(16)
+whereV (x,y) i ,i = 1,...,n + 1 are as in (4), andpw i ,i = 1,...,n + 1 are as in (15). Then ˆCn satisﬁes
+P
+{
+Yn+1∈ ˆCn(Xn+1)
+}
+≥ 1−α.
+Proof. AbbreviateVi =V (Xn+1,Yn+1) i ,i = 1,...,n + 1. By construction,
+Yn+1∈ ˆCn(Xn+1) ⇐⇒ Vn+1≤ Quantile
+(
+1−α;
+n∑
+i=1
+pw i (Z1,...,Z n+1)δVi +pw n+1(Z1,...,Z n+1)δ∞
+)
+,
+and applying Lemma 3 gives the result.
+Remark 6. As explained in Section 2.2, the split conformal method is simply a special case of the conformal prediction
+framework, where we take the score function to beS((x,y ),Z ) =|y−µ0(x)|, withµ0 precomputed on a preliminary
+data set (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ). Hence, the result in Theorem 2 carries over to the split conformal method as well,
+in which case the weighted conformal prediction interval in (16) simpliﬁes to
+ˆCn(x) = µ0(x)± Quantile
+(
+1−α;
+n∑
+i=1
+pw i ( Z1,...,Z n, (x,y ) ) δ|Yi−µ0(Xi)| +pw n+1 ( Z1,...,Z n, (x,y ) ) δ∞
+)
+.
+By Theorem 2, this has coverage at least 1−α, conditional on (X 0 1,Y 0 1 ),..., (X 0 n0,Y 0 n0 ).
+13
+3.5 Proof of Corollary 1
+We return to the case of covariate shift, and show that Corollary 1 follows from the general weighted conformal result.
+By Lemma 2, we know that the independent drawsZi = (Xi,Yi),i = 1,...,n + 1 are weighted exchangeable with
+wi≡ 1 fori = 1,...,n , andwn+1((x,y )) = w(x). In this special case, the probabilities in (15) simplify to
+pw i (z1,...,z n+1) =
+∑
+σ:σ(n+1)=iw(xi) ∑
+σw(xσ(n+1)) = w(xi)∑n+1 j=1 w(xj) , i= 1,...,n + 1,
+in other words,pw i (Z1,...,Z n, (x,y )) = pw i (x),i = 1,...,n + 1, where the latter are as in (7). Applying Theorem 2
+gives the result.
+4 Discussion
+We described an extension of conformal prediction to handle weighted exchangeable data. This covers exchangeable
+data, and independent (but not identically distributed) data, as special cases. In general, the new weighted methodology
+requires computing quantiles of a weighted discrete distribution of nonconformity scores, which is combinatorially
+hard. But the computations simplify dramatically for a case of signiﬁcant practical interest, in which the test covariate
+distribution ~PX differs from the training covariate distributionPX by a known likelihood ratio d~PX/dPX (and the
+conditional distributionPY|X remains unchanged). In this case, known as covariate shift, the new weighted conformal
+prediction methodology is just as easy, computationally, as ordinary conformal prediction. When the likelihood ratio
+d~PX/dPX is not known, it can be estimated given access to unlabeled data (test covariate points), which we showed
+empirically, on a low-dimensional example, can still yield correct coverage.
+Beyond the setting of covariate shift that we have focused on (as the main application in this paper), our weighted
+conformal methodology can be applied to several other closely related settings, where ordinary conformal prediction
+will not directly yield correct coverage. We discuss three such settings below.
+Graphical models with covariate shift. Assume that the training data (Z,X,Y )∼P has the Markovian structure
+Z→X→Y . As an example, to make matters concrete, supposeZ is a low-dimensional covariate (such as ancenstry
+information),X is a high-dimensional set of features for a person (such as genetic measurements), andY is a real-valued
+outcome of interest (such as life expectancy). Suppose that on the test data (Z,X,Y )∼ ~P , the distribution ofZ has
+changed, causing a change in the distribution ofX, and thus causing a change in the distribution of the unobservedY
+(however the distribution ofX|Z is unchanged). One plausible solution to this problem would be to just ignoreZ in
+both training and test sets, and run weighted conformal prediction on only (X,Y ), treating this like a usual covariate
+shift problem. But, asX is high-dimensional, this would require estimating a ratio of two high-dimensional densities,
+which would be difﬁcult. AsZ is low-dimensional, we can instead estimate the weights by estimating the likelihood
+ratio ofZ between test and training sets, which follows because for the joint covariate (Z,X ),
+~PZ,X (z,x )
+PZ,X (z,x ) =
+~PZ(z)PX|Z=z(x)
+PZ(z)PX|Z=z(x) =
+~PZ(z)
+PZ(z).
+This may be a more tractable quantity to estimate for the purpose of weighted conformal inference. These ideas may be
+generalized to more complex graphical settings, which we leave to future work.
+Missing covariates with known summaries. As another concrete example, suppose that hospital A has collected a
+private training data set (Z,X,Y )∼PA whereZ∈{ 0, 1} is a sensitive patient covariate,X∈ Rd represents other
+covariates, andY ∈ R is a response that is expensive to measure. Hospital B also has its own data set, but in order to
+save money and not measure the responses for their patients, it asks hospital A for help to produce prediction intervals
+for these responses. Instead of sharing the collected data (Z,X )∼PB for each patient with hospital A, due to privacy
+concerns, hospital B only provides hospital A with theX covariate for each patient, along with a summary statistic
+forZ, representing the fraction ofZ values that equal one (more accurately, the probability of drawing a patient with
+Z = 1 from their underlying patient population). Assume thatPA X|Z =PB X|Z (e.g., ifZ is the sex of the patient, then
+this assumes there is one joint distribution onX for males and one for females, which does not depend on the hospital).
+The likelihood ratio of covariate distributions thus again reduces to calculating the likelihood ratio ofZ betweenPB
+andPA, which we can easily do, and use weighted conformal prediction.
+14
+Towards local conditional coverage? We ﬁnish by describing how the weighted conformal prediction methodology
+can be used to construct prediction bands that satisfy a certain approximate (locally-smoothed) notion of conditional
+coverage. Given i.i.d. points (Xi,Yi),i = 1,...,n + 1, consider instead of our original goal (1),
+P
+{
+Yn+1∈ ˆCn(x0)
+⏐⏐⏐Xn+1 =x0 } ≥ 1−α. (17)
+This is (exact) conditional coverage atx0∈ Rd. As it turns out, maintaining that (17) hold for almost all6x0∈ Rd
+and all distributionsP is far too strong: V ovk (2012); Lei and Wasserman (2014) prove that any method with such a
+property must yield an interval ˆCn(x0) with inﬁnite expected length at any non-atom point7x0, for any underlying
+distributionP .
+Thus we must relax (17) and seek some notion of approximate conditional coverage, if we hope to achieve it with a
+nontrivial prediction band. Some relaxations were recently considered in Barber et al. (2019), most of which were also
+impossible to achieve in a nontrivial way. A different, but natural relaxation of (17) is
+∫
+P
+(
+Yn+1∈ ˆCn(x0)|Xn+1 =x ) K (x−x0 h ) dPX (x)∫
+K
+(x−x0
+h
+)
+dPX (x) ≥ 1−α, (18)
+whereK is kernel function andh> 0 is bandwidth parameter. Here we are asking for a prediction band whose average
+conditional coverage, in some locally-weighted sense aroundx, is at least 1−α. We can equivalently write (18) as
+P
+{
+Yn+1∈ ˆCn(x0)
+⏐⏐⏐Xn+1 =x0 +hω } ≥ 1−α, (19)
+where the probability is taken over then + 1 data points and an independent drawω from a distribution whose density is
+proportional toK. (For example, when we takeK(x) = exp(−‖x‖2 2/2), the Gaussian kernel, we haveω∼N (0,I ).)
+As we can see from (18) (or (19)), this kind of locally-weighted guarantee should be close to a guarantee on conditional
+coverage, when the bandwidthh is small.
+In order to achieve (18) in a distribution-free manner, we can invoke the weighted conformal inference methodology.
+In particular, note that we can once more rewrite (19) as
+Px0
+{
+Yn+1∈ ˆCn(~Xn+1)
+}
+≥ 1−α, (20)
+where the probability is taken over training points (Xi,Yi),i = 1,...,n , that are i.i.d. fromP =PX×PY|X and an
+independent test point (~Xn+1,Yn+1), from ~P = ~PX×PY|X, where d~PX/dPX∝K((·− x0)/h). The subscriptx0
+on the probability operator in (20) emphasizes the dependence of the test covariate distribution onx0. Note that this
+precisely ﬁts into the covariate shift setting (6). To be explicit, for any score functionS, and anyα∈ (0, 1), given a
+center pointx0∈ Rd of interest, deﬁne
+ˆCn(x) =
+{
+y∈ R :V (x,y) n+1 ≤ Quantile
+(
+1−α;
+∑n
+i=1K
+(Xi−x0
+h
+)
+δV (x,y) i +K
+(x−x0
+h
+)
+δ∞
+∑n
+i=1K
+(Xi−x0
+h
+)
++K
+(x−x0
+h
+)
+)}
+,
+whereV (x,y) i ,i = 1,...,n + 1, are as in (4). Then by Corollary 1,
+Px0
+{
+Yn+1∈ ˆCn(Xn+1;x0)
+}
+≥ 1−α. (21)
+This is “almost” of the desired form (20) (equivalently (18), or (19)), except for one important caveat. The prediction
+band ˆCn(· ;x0) in (21) was constructed based on the center pointx0 (as suggested by our notation) to have the property
+in (21). If we were to ask for local conditional coverage at a new pointx0, then the entire band ˆCn(·;x0) must change
+(must be recomputed) in order to accommodate the new guarantee.
+In other words, we have not provided a recipe for the construction of a single bandˆCn based on the training data
+(Xi,Yi),i = 1,...,n that has the property (20) at allx0∈ Rd (or almost allx0∈ Rd). We have only described a way
+to satisfy such a property if the center pointx0 were speciﬁed in advance. Combined with our somewhat pessimistic
+results in Barber et al. (2019), many important practical and philosophical problems in assumption-lean conditional
+predictive inference remain open.
+6This is meant to be interpreted with respect toPX, i.e., for allx0 ∈ Rd except on a set whose probability underPX is zero.
+7This is a pointx0 in the support ofPX such thatPX {Br(x0)} → 0 asr → 0, whereBr(x0) is the ball of radiusr centered atx0.
+15
+Acknowledgements
+The authors thank the American Institute of Mathematics for supporting and hosting our collaboration. R.F.B. was
+partially supported by the National Science Foundation under grant DMS-1654076 and by an Alfred P. Sloan fellowship.
+E.J.C. was partially supported by the Ofﬁce of Naval Research under grant N00014-16-1-2712, by the National Science
+Foundation under grant DMS-1712800, and by a generous gift from TwoSigma. R.J.T. was partially supported by the
+National Science Foundation under grant DMS-1554123.
+References
+Deepak Agarwal, Lihong Li, and Alex Smola. Linear-time estimators for propensity scores. International Conference
+on Artiﬁcial Intelligence and Statistics, 2011.
+Rina Foygel Barber, Emmanuel J. Candes, Aaditya Ramdas, and Ryan J. Tibshirani. The limits of distribution-free
+conditional predictive inference. arXiv preprint arXiv:1903.04684, 2019.
+Evgeny Burnaev and Vladimir V ovk. Efﬁciency of conformalized ridge regression.Annual Conference on Learning
+Theory, 2014.
+Xiangli Chen, , Mathew Monfort, Anqi Liu, and Brian Da Ziebart. Robust covariate shift regression. International
+Conference on Artiﬁcial Intelligence and Statistics, 2016.
+Dheeru Dua and Casey Graff. UCI machine learning repository, 2019. URL http://archive.ics.uci.edu/
+ml.
+Arthur Gretton, Alex Smola, Jiayuan Huang, Marcel Schmittfull, Karsten Borgwardt, and Bernhard Scholkopf. Covariate
+shift by kernel mean matching. In Dataset Shift in Machine Learning, chapter 8, pages 131–160. MIT Press, 2009.
+Jing Lei and Larry Wasserman. Distribution-free prediction bands for non-parametric regression. Journal of the Royal
+Statistical Society: Series B, 76(1):71–96, 2014.
+Jing Lei, Alessandro Rinaldo, and Larry Wasserman. A conformal prediction approach to explore functional data.
+Annals of Mathematics and Artiﬁcial Intelligence, 74(1–2):29–43, 2015.
+Jing Lei, Max G’Sell, Alessandro Rinaldo, Ryan J. Tibshirani, and Larry Wasserman. Distribution-free predictive
+inference for regression. Journal of the American Statistical Association, 113(523):1094–1111, 2018.
+Harris Papadopoulos, Kostas Proedrou, V olodya V ovk, and Alex Gammerman. Inductive conﬁdence machines for
+regression. European Conference on Machine Learning, 2002.
+Joaquin Quinonero-Candela, Masashi Sugiyama, Anton Schwaighofer, and Neil D. Lawrence. Dataset Shift in Machine
+Learning. MIT Press, 2009.
+Sashank J. Reddi, Barnabas Poczos, and Alex Smola. Doubly robust covariate shift correction. AAAI Conference on
+Artiﬁcial Intelligence, 2015.
+Glenn Shafer and Vladimir V ovk. A tutorial on conformal prediction. Journal of Machine Learning Research, 9:
+371–421, 2008.
+Hidetoshi Shimodaira. Improving predictive inference under covariate shift by weighting the log-likelihood function.
+Journal of Statistical Planning and Inference, 90(2):227–244, 2000.
+Masashi Sugiyama and Klaus-Robert Muller. Input-dependent estimation of generalization error under covariate shift.
+Statistics & Decisions, 23(4):249–279, 2005.
+Masashi Sugiyama, Matthias Krauledat, and Klaus-Robert Muller. Covariate shift adaptation by importance weighted
+cross validation. Journal of Machine Learning Research, 8(985–1005), 2007.
+Masashi Sugiyama, Taiji Suzuki, and Takafumi Kanamori. Density Ratio Estimation in Machine Learning. Cambridge
+University Press, 2012.
+16
+Vladimir V ovk. Conditional validity of inductive conformal predictors.Asian Conference on Machine Learning, 2012.
+Vladimir V ovk. Transductive conformal predictors. Symposium on Conformal and Probabilistic Prediction with
+Applications, 2013.
+Vladimir V ovk, Alex Gammerman, and Glenn Shafer.Algorithmic Learning in a Random World. Springer, 2005.
+Vladimir V ovk, Ilia Nouretdinov, and Alex Gammerman. On-line predictive linear regression.Annals of Statistics, 37
+(3):1566–1590, 2009.
+Junfeng Wen, Chun-Nam Yu, and Russell Greiner. Robust learning under uncertain test distributions: Relating covariate
+shift to model misspeciﬁcation. International Conference on Machine Learning, 2014.
+17
