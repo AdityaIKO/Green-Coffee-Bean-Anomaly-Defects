@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__j4ckdev_colombia__swin_t__k25__s2", "backbone": "swin_t", "task": "fine", "source": "gcb_sca", "target": "j4ckdev_colombia", "k": 25, "seed": 2, "n_labelled": 108, "shared_classes": ["black", "cherry", "sour_brown", "broken", "other_defect"], "secs": 26.0, "n_test": 56, "bal_acc": 0.9467, "macro_f1": 0.8626}

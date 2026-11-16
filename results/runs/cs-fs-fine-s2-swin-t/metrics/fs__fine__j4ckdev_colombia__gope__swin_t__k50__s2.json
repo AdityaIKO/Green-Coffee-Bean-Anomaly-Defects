@@ -1,0 +1,1 @@
+{"run": "fs__fine__j4ckdev_colombia__gope__swin_t__k50__s2", "backbone": "swin_t", "task": "fine", "source": "j4ckdev_colombia", "target": "gope", "k": 50, "seed": 2, "n_labelled": 200, "shared_classes": ["normal", "black", "sour_brown", "broken"], "secs": 46.5, "n_test": 740, "bal_acc": 0.8993, "macro_f1": 0.6271}
