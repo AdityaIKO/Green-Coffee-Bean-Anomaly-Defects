@@ -1,4 +1,4 @@
-% DRAFT, written 2026-11-12 at G3. Numbers from results/leakage/summary.csv, pairs.csv and
+% DRAFT, written 2026-11-12 at G3, revised 2026-11-16. Numbers from results/leakage/summary.csv, pairs.csv and
 % thresholds.csv (rule in results/leakage/params.txt).
 % check_numbers.py must cover every number here before submission.
 
@@ -36,7 +36,7 @@ No duplicate crossed from one dataset to another.
 Duplicates also expose label noise.
 In Gope, 28 of 230 duplicate pairs carry different labels.
 Most mix sour or brown with broken (11 pairs) or with black (9 pairs).
-Eight pairs link the two Gope projects: the same bean is labelled sour in the defect project and
+Eight pairs link the two Gope projects: the same bean is labelled sour or fade in the defect project and
 normal (2) or peaberry (6) in the normal-bean project.
 Two of the 28 are visually identical images (hash distance 0) with different labels.
 In WS green\_beans, 37 of 167 duplicate pairs disagree on whether the bean is normal or defective,
@@ -48,5 +48,5 @@ A test bean with a twin in training rewards memorisation, and a twin with a diff
 the accuracy any model can reach.
 We therefore rebuilt every split so that all beans from one photo, and every duplicate cluster,
 fall on one side only (Section~\ref{sec:methods-splits}).
-For USK-Coffee we also report the published split and a cleaned version of it, so our in-dataset
-numbers can be compared with earlier work.
+The published USK-Coffee split and a cleaned version of it are released with our splits, so that earlier
+in-dataset numbers can be re-tested; we did not train on them.

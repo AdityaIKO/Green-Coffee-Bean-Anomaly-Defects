@@ -1,0 +1,108 @@
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+\subsection{RQ2: how many labelled beans recover the loss}
+\label{sec:results-rq2}
+
+A few labelled beans from the new dataset recovered most of the loss (Fig.~\ref{fig:fewshot}).
+In the binary task, the fine-tuned models rose from 57.9 to 68.1\% balanced accuracy without target labels to
+79.3 to 80.9\% with 10 labelled beans per class, and to 87.8 to 90.1\% with 200.
+% results/fewshot/curve_binary.csv: k0 resnet50 0.579, swin_t 0.681; k10 dinov2_b14 0.793, swin_t 0.809;
+% k200 resnet50 0.878, dinov2_b14 0.901
+The frozen probes started at the same level (66.7 to 67.5\%) but gained less from few labels
+(70.0 to 72.8\% at 10 beans per class).
+% curve_binary.csv: k0 dinov2_b14_linear 0.667, dinov2_s14_linear 0.675; k10 clip 0.700, dinov2_s14_linear 0.728
+A fine-tuned model therefore turned a handful of target labels into more accuracy than a new linear head on
+frozen features.
+This is not only a threshold effect: re-tuning the threshold of the source model on 25 beans per class
+recovered a median 14\% of the drop (Section~\ref{sec:results-rq1}).
+% results/cross/binary_recal.csv: median k25_recovered 0.14
+
+We summarise each curve by the smallest number of labelled beans per class that reaches 95\% of the
+in-dataset accuracy on the same target ($k_{95}$, Table~\ref{tab:rq2}).
+For all three fine-tuned backbones the median $k_{95}$ was 25 beans per class in the binary task, with 95\%
+confidence intervals from 10 to 50 beans.
+% results/fewshot/k95_ci_binary_summary.csv (cells=min30, level=backbone): resnet50 25 [10, 50];
+% swin_t 25 [10, 37.5]; dinov2_b14 25 [25, 50]; family fine-tuned (pooled) 25
+The frozen probes needed 37.5 to 112.5 beans per class.
+% k95_ci_binary_summary.csv: clip_b16_linear 37.5, dinov2_s14_linear 112.5 (min30)
+In the defect-type task the fine-tuned models needed 10 (Swin-T), 25 (DINOv2-B) and 50 (ResNet-50) beans per
+class, and the probes 50 to 100.
+% results/fewshot/k95_ci_fine_summary.csv (cells=min30): swin_t 10, dinov2_b14 25, resnet50 50;
+% dinov2_b14_linear 50, clip_b16_linear 50, dinov2_s14_linear 100
+Not every cell reached the 95\% mark within 200 beans: in the binary task 67 to 83\% of the cells did for the
+fine-tuned models.
+% k95_ci_binary_summary.csv share_reached: swin_t 0.667, resnet50 0.75, dinov2_b14 0.833
+The medians use cells with at least 30 test beans.
+In the binary task no cell is smaller, so the numbers do not change.
+In the defect-type task the rule removes the cell from Himawan to j4ckdev for each of the six models, because
+it has only 6 test beans in the shared classes; Table~\ref{tab:rq2} shows both versions.
+% k95_ci_fine.csv: himawan_sni -> j4ckdev_colombia n_test 6, one row per backbone (6 rows);
+% k95_ci_fine_summary.csv n_cells all 10 vs min30 9 per backbone
+
+The target mattered more than the model.
+On j4ckdev and Gope 25 beans per class sufficed in the binary task, on USK-Coffee 150, and on WS green\_beans
+200, where only 22\% of the cells reached the mark at all.
+% k95_ci_binary_summary.csv (level=target, min30): gope 25, j4ckdev_colombia 25, usk_coffee 150,
+% ws_green_beans 200, share_reached 0.222
+For defect types, Himawan needed the most (112.5 beans per class).
+% k95_ci_fine_summary.csv (level=target, min30): himawan_sni 112.5
+Small test sets make single cells uncertain.
+The j4ckdev test split holds 84 beans, and individual cells on it have intervals from 10 to 200 beans per
+class; the per-cell values are in the supplement.
+% results/fewshot/k95_ci_binary.csv: j4ckdev_colombia n_test 84; e.g. clip usk_coffee -> j4ckdev k95_hi 200
+
+\subsection{RQ4: batch grades with conformal intervals}
+\label{sec:results-rq4}
+
+\emph{Simulated lots.}
+All lots in this part are simulated from single-bean test sets, because no public dataset contains whole
+graded lots with per-bean labels.
+Within the source dataset the bias-corrected intervals held their nominal coverage: 89.6 to 90.7\% of the
+lots fell inside the 90\% interval (Table~\ref{tab:conformal}, Fig.~\ref{fig:conformal}).
+% results/conformal/batch_grading_summary.csv in_domain coverage 0.896-0.907
+The intervals were 44 to 72 SNI defect points wide and touched 1.8 to 2.2 grades on average, and the true
+grade was inside the grade set for 98.9 to 99.5\% of the lots.
+% in_domain width 44.298-71.503, grade_set_size 1.818-2.173, grade_coverage 0.989-0.995
+On the other dataset the same intervals failed.
+With calibration on the source, coverage fell to 0 to 21.6\% and the mean absolute error of the lot value rose
+to 110 to 722 points per 300\,g, larger than any SNI grade band (the widest, grade 6, spans 75 points).
+% cross_source_calibrated coverage 0.000-0.216, mae 110.494-721.897
+% fixed: 75 (SNI 01-2907-2008 grade 6: 151 to 225)
+For seven of the eight backbones the error was an overestimate: the models counted too many defects.
+% cross_source_calibrated bias > 0 for all except clip_b16_linear (-104.284)
+Recalibrating on labelled beans of the new dataset helped but did not restore coverage.
+With 25 beans per class, coverage was 43.0 to 76.5\%, intervals widened to 100 to 217 points, and the true grade
+was in the set for 67.3 to 96.8\% of the lots.
+% cross_recalibrated k=25: coverage 0.430-0.765, width 99.863-216.958, grade_coverage 0.673-0.968
+More calibration beans did not close the gap (coverage 47.1 to 80.7\% at 50 beans per class).
+% cross_recalibrated k=50: coverage 0.471-0.807
+A likely reason is that a lot sums 1,800 beans, so a small per-bean bias that a calibration set of 25 or 50
+beans per class cannot estimate precisely becomes a large error in the lot value.
+% fixed: 1800 (lot size, src/conformal/batch_grading.py N)
+These results cover one pair of datasets in both directions (Gope and j4ckdev), the only two fine-grained
+sources with a normal class.
+
+\emph{Field check on real lot grades.}
+The Amadea photos carry a real grade for each lot (specialty, premium, exchange, below and off grade), and no
+part of them was used for training.
+A frozen DINOv2-B defect probe trained on the four binary datasets scored 120-pixel tiles of each photo.
+It separated tiles that contain an annotated defect from the rest with an AUROC of 0.76 (Table~\ref{tab:amadea},
+Fig.~\ref{fig:amadea}).
+% results/conformal/amadea_probe.csv dinov2_b14_linear tile_auroc 0.7556
+The mean tile defect probability per photo ranked the lots by grade almost as well as the annotated defect
+count did (Spearman 0.87 against 0.91).
+% amadea_probe.csv spearman_share_vs_grade dinov2_b14_linear 0.8724; annotation 0.9064
+The absolute level was wrong, however: the probe gave tiles a mean defect probability of 0.43, while 3.7\% of
+the tiles contain an annotated defect.
+% amadea_probe.csv mean_tile_p_defect 0.4252, share_boxed_tiles 0.0365
+This repeats the overestimate seen in the simulated lots.
+Because the ranking survives, a mapping from score to grade fitted on part of the photos works: conformal
+grade sets over 50 random photo splits covered 90\% of the test photos with 1.97 of the five grades on
+average, close to the sets built from the annotated counts (93\% coverage, 2.00 grades).
+The nearest single grade was right for 57\% of the photos, against 70\% for the annotated counts.
+% results/conformal/amadea_conformal.csv: dinov2_b14_linear share coverage_mean 0.8985, set_size_mean 1.9675,
+% point_acc_mean 0.5675; annotation 0.93, 1.9977, 0.698
+CLIP features ranked the lots less well (Spearman 0.75) and gave wider sets (2.94 grades).
+% amadea_probe.csv clip_b16_linear 0.7462; amadea_conformal.csv clip set_size_mean 2.9363
+The field check thus needs labelled photos from the new source too, here 40\% of them, to fit the mapping.
+% src/conformal/amadea_field.py: 40% fit, 30% calibrate, 30% test

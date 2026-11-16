@@ -1,0 +1,161 @@
+% DRAFT 2026-11-16. Elsevier elsarticle template; works for Smart Agricultural Technology and
+% Computers and Electronics in Agriculture (same Guide for Authors items, see paper/outline.md).
+\documentclass[preprint,review,12pt,authoryear]{elsarticle}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{figures/}}
+
+\journal{Smart Agricultural Technology}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and
+conformal batch grading}
+
+\author{Aditya Wahyu Wijanarko}
+\ead{wijanarko.adityawahyu@gmail.com}
+\affiliation{organization={[Department to confirm], Universitas Gadjah Mada},
+  city={Yogyakarta}, country={Indonesia}}
+
+% Abstract: at most 250 words (both journals). Numbers traced by check_numbers.py.
+\begin{abstract}
+Published green coffee defect models report accuracies close to 100\%, but they are almost always tested on
+beans from their training dataset.
+We measured what happens on beans from another dataset.
+Six public datasets (37{,}766 bean crops) were mapped to one label scheme based on SNI 01-2907-2008 and
+re-split after a duplicate audit, which found leaking published splits in two of them.
+Eight backbone settings, from ResNet-50 to fine-tuned and frozen DINOv2 and CLIP, were trained on each dataset
+and tested on all others.
+In the normal-versus-defect task, balanced accuracy fell from 88 to 92\% in-dataset to 58 to 69\% on unseen
+datasets.
+Frozen foundation features with a linear head transferred as well as a fine-tuned Swin-T and better than the
+CNNs, but no backbone removed the drop.
+Factor tests traced part of it to a background cue in one dataset and to different label definitions in
+another.
+Fine-tuning on about 25 labelled target beans per class (95\% CI 10 to 50) recovered 95\% of the in-dataset
+accuracy in most dataset pairs.
+Conformal intervals on the SNI defect value of simulated 300\,g lots held 90\% coverage in-domain but 0 to
+22\% on a new dataset, and at most 81\% after recalibration.
+On 900 photos with real lot grades, a frozen DINOv2 probe ranked lots by grade (Spearman 0.87) but
+overestimated their defect level.
+Public defect models should be adapted on a small labelled set from the place of use, and lot grades need
+intervals calibrated on local lots.
+% results/data/dataset_counts.csv 37766; results/leakage/summary.csv; results/cross/binary_drop_all.csv
+% in 0.877-0.920, cross 0.580-0.686; results/fewshot/k95_ci_binary_summary.csv 25;
+% results/conformal/batch_grading_summary.csv in_domain 0.896-0.907, cross 0.000-0.216, recal max 0.807;
+% results/conformal/amadea_probe.csv 0.8724; results/conformal/amadea_photos.csv 900 photos
+% fixed: 300 (g per lot), 01-2907-2008 (standard number)
+\end{abstract}
+
+\begin{keyword}
+green coffee \sep defect detection \sep dataset shift \sep foundation models \sep few-shot adaptation \sep
+conformal prediction \sep SNI grading
+\end{keyword}
+
+\end{frontmatter}
+
+\input{sections/introduction}
+\input{sections/related_work}
+\input{tables/tab_prior}
+\input{sections/methods}
+\input{tables/tab_datasets}
+
+\section{Results}
+\label{sec:results}
+\input{sections/results_leakage_draft}
+\input{sections/results_rq1_rq3_factors}
+\input{tables/tab_drop}
+\input{tables/tab_tests}
+\input{tables/tab_fine}
+\input{sections/results_rq2_rq4}
+\input{tables/tab_rq2}
+\input{tables/tab_conformal}
+\input{tables/tab_amadea}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_drop_binary.pdf}
+\caption{Binary task: balanced accuracy in-dataset and on unseen datasets per backbone, with all datasets
+(left) and without WS green\_beans (right). Mean of three seeds.}
+\label{fig:drop}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_matrix_binary.pdf}
+\caption{Source-by-target balanced accuracy for four backbones (binary task, mean of three seeds).}
+\label{fig:matrix}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_factor_background.pdf}
+\caption{Factor tests for background and shape: original input, bean only, background and outline only, and
+outer frame only, in-dataset and on unseen datasets (ResNet-50 and DINOv2-B, three seeds).}
+\label{fig:background}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_factor_resolution.pdf}
+\caption{In-dataset balanced accuracy when test beans are shrunk to 27, 39 and 56 pixels across (the 10th,
+50th and 90th percentile of WS green\_beans) and scaled back.}
+\label{fig:resolution}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_fewshot.pdf}
+\caption{Few-shot curves: score on the target test split against the number of labelled target beans per
+class, mean over source--target pairs and seeds. Binary task (left) and defect types (right).}
+\label{fig:fewshot}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_conformal.pdf}
+\caption{Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new
+dataset with source calibration, and after recalibration on $k$ labelled target beans per class.}
+\label{fig:conformal}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_amadea.pdf}
+\caption{Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B
+probe and the annotated defect count.}
+\label{fig:amadea}
+\end{figure}
+
+\input{sections/discussion}
+\input{sections/conclusion}
+
+\section*{Data and code availability}
+\label{sec:data-availability}
+Code, split files, the label map, configuration files and all per-run metrics and predictions will be
+deposited on Zenodo with a DOI [to be added at release]. The images are not redistributed; they are available
+from their original sources under their own licences
+\citep{data_gope_coffeebean,data_gope_gpbean,data_ws,data_himawan,data_gcb,data_j4ckdev,data_amadea,febriana2022usk}.
+
+\section*{CRediT authorship contribution statement}
+Aditya Wahyu Wijanarko: Conceptualization, Methodology, Software, Formal analysis, Investigation, Data
+curation, Visualization, Writing -- original draft, Writing -- review and editing.
+
+\section*{Declaration of competing interest}
+The author declares no competing interests.
+
+\section*{Funding}
+[To be completed by the author.]
+
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+[The author decides the wording; draft in paper/ai\_declaration\_draft.md.]
+
+\bibliographystyle{elsarticle-harv}
+\bibliography{../refs/references,extra}
+
+\end{document}

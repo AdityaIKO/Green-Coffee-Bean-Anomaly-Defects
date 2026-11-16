@@ -1,0 +1,18 @@
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Green coffee defect models that score about 90\% inside their own dataset fell to 58 to 69\% balanced accuracy
+on a dataset they had not seen.
+% results/cross/binary_drop_all.csv in_bal_acc 0.877-0.920, cross_bal_acc 0.580-0.686
+Backbone choice changed this by a few points; capture shortcuts, leaking splits and differences in label
+definitions explained more of it.
+About 25 labelled beans per class from the new setting, used to fine-tune the model, recovered 95\% of the
+in-dataset accuracy in most dataset pairs.
+% results/fewshot/k95_ci_binary_summary.csv fine-tuned median 25
+Batch grades with conformal intervals were valid inside a dataset but not after the shift, even after
+recalibration on labelled beans.
+Before a public model is used to sort or grade beans, it should be checked and adapted on labelled beans from
+the place where it will be used, and a lot grade should only be reported with an interval calibrated on that
+place's own lots.

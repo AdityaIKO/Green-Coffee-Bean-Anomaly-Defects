@@ -5,7 +5,7 @@
 \subsection{RQ1: accuracy on a dataset the model has not seen}
 \label{sec:results-rq1}
 
-Every model lost a large share of its accuracy on an unseen dataset (Fig.~\ref{fig:drop}).
+Every model lost a large share of its accuracy on an unseen dataset (Fig.~\ref{fig:drop}, Table~\ref{tab:drop}).
 In the binary task, in-dataset balanced accuracy ranged from 87.7 to 92.0\%, and the mean over the other
 datasets from 58.0 to 68.6\%.
 The drop was 20.8 to 31.5 points.
@@ -43,7 +43,7 @@ fell to 0.22 to 0.46 on other datasets (Table~\ref{tab:fine}).
 The two CNNs lost most (ResNet-50 31.5 points, EfficientNet-B0 29.1).
 Swin-T lost 23.5 points, fine-tuned DINOv2 26.6 to 26.7, and frozen backbones with a linear head 20.8 to 22.9.
 % binary_drop_all.csv
-In paired tests over the 36 matched cells, Swin-T beat both CNNs (median difference 9.2 and 6.4 points, Holm
+In paired tests over the 36 matched cells (Table~\ref{tab:tests}), Swin-T beat both CNNs (median difference 9.2 and 6.3 points, Holm
 $p<0.001$) and fine-tuned DINOv2-S (3.7 points, $p=0.005$).
 All three frozen probes beat ResNet-50 (5.7 to 7.8 points, $p\le 0.005$), and the CLIP probe also beat
 EfficientNet-B0 (4.5 points, $p=0.049$).
@@ -84,7 +84,8 @@ Both projects used the same export settings and JPEG quality, eight beans appear
 copies of each are nearly identical in DINOv2 and CLIP space (median cosine 0.98), and a probe trained to tell
 the projects apart scored both copies alike.
 % results/factor/gope_acquisition/
-Seven of these eight beans are labelled peaberry or good in one project and sour or fade in the other.
+All eight are labelled good or peaberry in one project and sour or fade in the other.
+% gope_acquisition/duplicates.csv: 8 rows per backbone, gpbean_label good|peaberry, coffeebean_label fade|sour
 We read the Gope failure as a difference in label definitions rather than in capture.
 
 \emph{Resolution.}
@@ -96,3 +97,15 @@ Accuracy between the non-WS datasets did not change with shrinking.
 Training on shrunken beans changed accuracy on WS by $-3$ to $+5$ points.
 % degrade_train_summary.csv
 Resolution thus explains part of the WS gap for CNNs but little of it for DINOv2.
+
+\emph{Where the models look.}
+Grad-CAM maps of the USK-trained models on 40 test beans from all four binary datasets put most of their
+mass inside the outer frame, where the bean lies: 88\% for DINOv2-B and 86\% for ResNet-50, against 74\% for
+a map spread evenly over the crop.
+% results/factor/gradcam_summary.csv role=all: dinov2_b14 cam_inner 0.883, resnet50 0.864, uniform_reference 0.74
+For normal beans DINOv2-B concentrated almost all of its map on the bean (98 to 99\%), while ResNet-50 spread
+more of it into the background on unseen datasets (80\%).
+% gradcam_summary.csv dinov2_b14 y=0 cross 0.984, in_dataset 0.993; resnet50 y=0 cross 0.796
+The outer-frame cue on USK-Coffee is real, but the full models draw mainly on the bean.
+These maps are qualitative and cover few beans (Fig.~S1 in the supplement).
+

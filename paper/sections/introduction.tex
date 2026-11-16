@@ -1,0 +1,59 @@
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+\section{Introduction}
+\label{sec:intro}
+
+The price of a green coffee lot depends on its defects.
+Black, sour, broken and insect-damaged beans lower the cup quality, and grading standards such as the
+Indonesian SNI 01-2907-2008 \citep{sni2008} set the grade of a lot by counting and weighting them.
+Counting is done by hand, takes time and varies between graders, so image-based defect detection has
+received much attention.
+
+Published models report high scores.
+Recent studies report 95 to 100\% accuracy, precision or mAP for defect classifiers and detectors
+\citep{chang2021applsci,ji2024jfpp,gope2025aims,hong2026crfs,deepcofenet2026}.
+% lit: chang2021applsci 95.2 and 100; ji2024jfpp 99.0; gope2025aims 0.992; hong2026crfs 99.2; deepcofenet2026 98.96
+Almost all of these numbers come from a test split of the same dataset that the model was trained on: one
+origin, one camera, one background and one team of annotators.
+Where a second dataset was used, the model was usually retrained on it \citep{jiao2025swinhssam}, or the
+cross-validation was run inside each dataset \citep{hong2026crfs}.
+The few external tests that exist already show a gap, from 98.78 to 99.84\% in cross-validation to 88.63\% on
+unseen beans \citep{arwatchananukul2024sat}, and from 100\% to 93\% on an external set with other lighting
+and backgrounds \citep{betancourt2026ingenius}.
+% lit: arwatchananukul2024sat 98.78, 99.84, 88.63; betancourt2026ingenius 100, 93
+A cooperative or laboratory that downloads a public model does not use it on the test split of its training
+data.
+It uses it on its own beans, photographed with its own camera.
+How much accuracy survives that step has not been measured for coffee.
+
+Other fields show why this matters.
+Chest X-ray models performed worse at hospitals they were not trained on and could recognise the hospital
+from the image alone \citep{zech2018plosmed}, and plant disease models lose much of their accuracy between
+laboratory and field images \citep{ahmad2023access,salman2025fpls}.
+Benchmarks of distribution shift report the same pattern across many domains
+\citep{gulrajani2020domainbed,koh2021wilds}.
+Self-supervised foundation models such as DINOv2 \citep{oquab2023dinov2} have been reported to transfer
+better under such shifts in agricultural imagery \citep{benito2026dinov2drift,agsmultirumex2026}, which
+raises the question whether they also help for coffee beans.
+
+This study measures the problem on six public green coffee datasets with a shared label map and leak-free
+splits.
+We ask four questions.
+RQ1: how much accuracy does a defect model lose on a dataset it has not seen?
+RQ2: how many labelled beans from the new dataset recover it?
+RQ3: do foundation backbones transfer better than CNNs and a supervised transformer?
+RQ4: can per-bean predictions give a batch SNI defect value and grade with a valid interval after the shift?
+We also test what drives the loss: background, bean shape, resolution, leaking splits and label definitions.
+
+The contributions are:
+\begin{itemize}
+\item a cross-dataset benchmark of 37{,}766 bean crops from six public datasets, with a shared label map
+  based on the SNI defect list, a two-stage duplicate audit and splits that keep every photo and duplicate
+  cluster on one side;
+  % results/data/dataset_counts.csv total crops 37766
+\item the size of the drop for eight backbone settings, with confidence intervals and paired tests, and
+  factor tests that separate background, shape, resolution and label definitions;
+\item a practical rule for how many target beans to label, with bootstrap intervals;
+\item a test of conformal batch grading under shift, on simulated lots and on photos with real lot grades.
+\end{itemize}
+Code, split files, the label map and all per-run results are released (Section~\ref{sec:data-availability}).

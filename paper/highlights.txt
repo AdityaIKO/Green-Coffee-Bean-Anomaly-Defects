@@ -1,0 +1,5 @@
+Defect models lose 21 to 32 points of balanced accuracy on an unseen bean dataset
+Frozen foundation features transfer as well as fine-tuned transformers; CNNs worst
+About 25 labelled beans per class recover 95% of in-dataset accuracy in most pairs
+Background cues, leaking splits and label definitions inflate in-dataset scores
+Batch SNI intervals hold 90% coverage in-domain but only 0 to 22% under shift

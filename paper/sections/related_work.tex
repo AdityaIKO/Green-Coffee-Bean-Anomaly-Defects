@@ -1,0 +1,50 @@
+% DRAFT 2026-11-16. Claims per paper from docs/related_work.md ("Read" column: PDF or abstract).
+
+\section{Related work}
+\label{sec:related}
+
+\emph{Green coffee defect models.}
+Image-based work on green coffee falls into single-bean classification and multi-bean detection.
+USK-Coffee \citep{febriana2022usk} provides 8,000 single-bean images in four classes and baseline CNNs; later
+studies compared many CNN and transformer backbones on it \citep{muchtar2025access,syaputra2025jaic}.
+% lit: febriana2022usk 8000
+Detection studies use YOLO variants or DETR on multi-bean photos
+\citep{gope2024scirep,gope2025aims,ji2024jfpp,hong2026crfs,amadea2024acm}.
+Classification of the 17 SCA defect types was studied on Thai beans \citep{arwatchananukul2024sat}, and other
+work proposes attention modules, multi-view generation or dual-sided imaging
+\citep{jiao2025swinhssam,deepcofenet2026,mdpi2026dualsided}.
+% lit: arwatchananukul2024sat 17
+Few-shot learning has been applied inside one dataset with Siamese networks \citep{siamese2025lwt}.
+Domain adaptation for coffee has so far addressed the shift from green to roasted beans
+\citep{ijeti2024roasted,cho_sensmat}, not the shift between datasets of green beans.
+Table~\ref{tab:prior} compares these studies with ours.
+None of them trains on one public green coffee dataset and tests on another, and none reports how many target
+labels are needed or gives an uncertainty for a lot grade.
+
+\emph{Dataset shift in agricultural and medical imaging.}
+Models that look accurate inside a dataset often fail on data from another site.
+In chest radiographs, models trained at one hospital system were worse at the others and could tell hospitals
+apart from the image \citep{zech2018plosmed}.
+In plant disease, models trained on laboratory images lose accuracy on field images
+\citep{salman2025fpls}, and a train-on-one, test-on-another design over five corn disease
+datasets found that removing the background improved generalisation \citep{ahmad2023access}.
+DomainBed showed that plain empirical risk minimisation is hard to beat when model selection is done fairly
+\citep{gulrajani2020domainbed}, and WILDS collected real shifts across many domains \citep{koh2021wilds}.
+We follow this line: we use no domain-generalisation method, keep model selection on the source, and
+measure the drop directly.
+
+\emph{Foundation backbones.}
+DINOv2 learns general visual features without labels \citep{oquab2023dinov2}.
+In herbicide trial segmentation a DINOv2 backbone kept a large lead under shifts in year, country and sensor
+\citep{benito2026dinov2drift}, and self-supervised ViTs handled the shift from ground to drone images of a weed
+better than ResNets \citep{agsmultirumex2026}.
+We test whether the same holds for coffee beans, both with frozen features and after fine-tuning.
+
+\emph{Uncertainty for grading.}
+Neural networks are often miscalibrated \citep{guo2017calibration}.
+Split conformal prediction gives intervals with a guaranteed coverage when calibration and test data are
+exchangeable \citep{angelopoulos2021gentle}; weighted conformal prediction extends this to covariate shift when
+the likelihood ratio can be estimated \citep{tibshirani2019covshift}.
+Conformal methods have been used for industrial defect segmentation \citep{shen2025conformalseg}.
+We apply split conformal prediction to the lot defect value and ask what happens to its coverage when the lot
+comes from another dataset.

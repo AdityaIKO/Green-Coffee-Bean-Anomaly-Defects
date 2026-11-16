@@ -1,0 +1,99 @@
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\subsection{A practical rule}
+\label{sec:discussion-rule}
+
+A public defect model should not be trusted on a new lot, camera or origin until it has been checked on
+labelled beans from that setting.
+Our results give a simple rule: label about 25 beans per class from your own beans and camera (95\% CI 10 to
+50), and fine-tune the public model on them.
+% results/fewshot/k95_ci_binary_summary.csv (min30): fine-tuned resnet50 25 [10, 50], swin_t 25 [10, 37.5],
+% dinov2_b14 25 [25, 50]; the CI stated is the range of the three per-backbone CIs (_private/DECISIONS.md)
+In our benchmark this brought the binary model to 95\% of the accuracy it would reach if trained on the full
+target dataset, in 67 to 83\% of the source--target pairs.
+% k95_ci_binary_summary.csv share_reached fine-tuned 0.667-0.833
+For a two-class sorter that is 50 labelled beans.
+% fixed: 50 (2 classes x 25)
+Three cautions apply.
+First, some targets need far more: USK-Coffee needed 150 beans per class and WS green\_beans, the low-resolution
+set with Robusta beans, often did not reach the mark at all.
+% k95_ci_binary_summary.csv level=target: usk_coffee 150, ws_green_beans 200 (share_reached 0.222)
+Second, the labelled beans should be used to fine-tune, not only to move the decision threshold, which
+recovered a median 14\% of the drop.
+% results/cross/binary_recal.csv median k25_recovered 0.14
+Third, the same labelled beans are not enough to certify a lot grade: after recalibration, interval coverage
+stayed below the nominal 90\% for every backbone.
+% results/conformal/batch_grading_summary.csv cross_recalibrated coverage max 0.807
+A cooperative or laboratory that wants a grade with a stated error rate needs a graded calibration set of whole
+lots from its own process, or must accept wide intervals.
+
+\subsection{What this means for published coffee results}
+\label{sec:discussion-published}
+
+Most published green coffee models report 95 to 100\% accuracy, precision or mAP, measured inside one dataset
+\citep{chang2021applsci,ji2024jfpp,hong2026crfs,deepcofenet2026,gope2025aims}.
+% lit: chang2021applsci 95.2 and 100; ji2024jfpp 99.0; hong2026crfs 99.2; deepcofenet2026 98.96
+Our in-dataset scores were in the same range, and they fell by 21 to 32 points as soon as the test beans came
+from another dataset.
+% results/cross/binary_drop_all.csv drop_bal_acc 0.2077-0.3153
+Three findings explain why in-dataset numbers overstate what a buyer of such a model would get.
+
+The first is shortcuts in the capture setup.
+On USK-Coffee a model that saw only the outer 7\% of each crop, with the bean and its outline replaced by grey,
+still predicted the label 71 to 73\% of the time.
+% results/factor/background_summary.csv usk_coffee border in_mean dinov2_b14 0.734, resnet50 0.715
+The defect and normal beans of this set therefore differ in their surroundings, perhaps because they were
+photographed in different sessions.
+A score on USK-Coffee mixes bean appearance with this cue, and the cue is worthless elsewhere (outer-frame
+models scored 48 to 54\% on other datasets).
+% background_summary.csv border cross_mean 0.48-0.54
+The same kind of shortcut is known from medical imaging, where models recognised the hospital from the image
+\citep{zech2018plosmed}.
+
+The second is leaking splits.
+Two of the published splits place copies of the same bean on both sides: 4.0\% of the Gope test beans, and in
+WS green\_beans 44 of 406 source photos appear in more than one split (Section~\ref{sec:results-leakage}).
+% results/leakage/summary.csv gope pct 3.96; results/leakage/ws_photo_level.json 44 of 406
+Results measured on such splits reward memorisation.
+Some duplicates also carry different labels, which caps the accuracy any model can reach and makes small
+differences between published models hard to interpret.
+
+The third is that label definitions differ between datasets.
+Gope models failed on every other dataset even with the background removed, and the eight beans that appear
+in both Gope projects are labelled good or peaberry in one and sour or fade in the other
+(Section~\ref{sec:results-factors}).
+% results/factor/gope_acquisition/duplicates.csv: 8 cross-project pairs
+"Sour" or "fade" in one dataset is therefore not the same category as in another, and no model can transfer a
+label that the annotators did not apply in the same way.
+A shared, documented label map (here following the SNI 01-2907-2008 defect list) is a precondition for
+comparing defect models across sources.
+
+Backbone choice mattered less than these factors.
+Swin-T and the frozen foundation features transferred better than the CNNs, but they could not be separated
+from each other, and the best model still lost 21 points.
+% binary_drop_all.csv: clip_b16_linear drop 0.2164, dinov2_s14_linear 0.2077; binary_backbone_tests.csv
+We therefore do not recommend a backbone as a fix for shift.
+Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU
+training and transferred as well as fine-tuned transformers; once labelled target beans exist, fine-tuning
+a model on them gave more accuracy per label (Section~\ref{sec:results-rq2}).
+
+\subsection{Limitations}
+\label{sec:discussion-limitations}
+
+All data are public.
+We did not photograph and grade our own beans, so the practical rule was derived on public datasets that
+differ from each other in origin, camera, background and labels at the same time; we cannot say which of
+these a new user will face.
+The datasets are small in places: the j4ckdev test split holds 84 beans and some defect-type cells only 31 to
+57, so single cells carry wide intervals.
+% results/data/dataset_counts.csv j4ckdev_colombia n_test 84; results/fewshot/k95_ci_fine.csv n_test 31-57
+WS green\_beans is both low-resolution and the only Robusta source, so these two causes cannot be separated.
+Gope beans with several defect labels were mapped to their most serious defect, and we did not repeat the
+experiments on the single-label subset.
+The lot experiments are simulated from single beans and cover one pair of datasets, and the Amadea field check
+uses lot grades without per-bean labels.
+Grade 4b (Robusta only) and the fade and fungus classes have no SNI weight in our mapping.
+Finally, three seeds per setting give a stable mean but cannot capture all training variation.
