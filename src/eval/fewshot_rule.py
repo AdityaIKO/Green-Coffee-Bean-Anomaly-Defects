@@ -5,7 +5,8 @@ Usage: python src/eval/fewshot_rule.py <task>
 Inputs: results/fewshot/probe_<task>.csv (frozen probes) and results/runs/cs-fs-*/metrics (fine-tuned).
 Reference per backbone and target: the same backbone trained on the full target training split (in-dataset
 test score; probes: k = -1 rows; fine-tuned: results/cross/<task> cells). Fine task: chance-corrected scores
-with k_shared classes are used for both curve and reference.
+with k_shared classes; the reference is the in-dataset model scored on the same shared classes and chance-
+corrected the same way (shared_reference).
 Writes results/fewshot/curve_<task>.csv (mean, sd over seeds and sources) and rule_<task>.csv.
 """
 import glob
@@ -20,6 +21,41 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/fewshot"
 
 
+def shared_reference(A):
+    """Fine task: in-dataset reference scored like the few-shot cell. For a cell (backbone, source -> target) with
+    shared classes S, take the same backbone trained on the full target training split, keep target test beans
+    of classes in S, predict by argmax over the S logits, balanced accuracy over S, chance-corrected with |S|,
+    mean over seeds. S comes from the fine-tuned run's metrics, or for probes from results/cross/fine_cells.csv
+    (classes of the source model present in the target, the same rule fewshot_probe.py uses)."""
+    sys.path.insert(0, str(ROOT / "src/eval"))
+    from fine_analysis import FINE, bal_acc, load
+    runs = load()
+    cells = pd.read_csv(ROOT / "results/cross/fine_cells.csv")
+    sh = cells[cells.role == "cross"].groupby(["backbone", "source", "target"]).shared.first()
+    if "shared" not in A:
+        A["shared"] = np.nan
+    A["shared"] = [s if isinstance(s, str) else sh.get((b, src, t), np.nan)
+                   for s, b, src, t in zip(A.shared, A.backbone, A.source, A.target)]
+    cache = {}
+
+    def score(bb, tgt, S):
+        if (bb, tgt, S) not in cache:
+            S_i = [FINE.index(c) for c in S.split("|")]
+            vals = []
+            for (b, seed, src), (cls, d) in runs.items():
+                if b != bb or src != tgt or not set(S_i) <= set(cls):
+                    continue
+                g = d[d.dataset == tgt]
+                g = g[g.y.isin(S_i)]
+                L = g[[c for c in d.columns if c.startswith("logit_")]].to_numpy()[:, [cls.index(c) for c in S_i]]
+                vals.append(bal_acc(g.y.to_numpy(), np.array(S_i)[L.argmax(1)], S_i))
+            k = len(S_i)
+            cache[(bb, tgt, S)] = (np.mean(vals) - 1 / k) / (1 - 1 / k) if vals else np.nan
+        return cache[(bb, tgt, S)]
+
+    return [score(b, t, S) if isinstance(S, str) else np.nan for b, t, S in zip(A.backbone, A.target, A.shared)]
+
+
 def main(task):
     P = pd.read_csv(OUT / f"probe_{task}.csv")
     ref = P[P.k == -1].set_index(["backbone", "target"]).bal_acc
@@ -30,7 +66,8 @@ def main(task):
             continue
         r = json.load(open(mp))
         rows.append({"backbone": r["backbone"], "task": task, "source": r["source"], "target": r["target"], "k": r["k"],
-                     "seed": r["seed"], "k_shared": len(r["shared_classes"]), "bal_acc": r["bal_acc"]})
+                     "seed": r["seed"], "k_shared": len(r["shared_classes"]), "bal_acc": r["bal_acc"],
+                     "shared": "|".join(r["shared_classes"])})
     F = pd.DataFrame(rows)
     if len(F):
         cells = pd.read_csv(ROOT / f"results/cross/{'binary_cells' if task == 'binary' else 'fine_cells'}.csv")
@@ -42,9 +79,10 @@ def main(task):
         A["score"] = (A.bal_acc - 1 / A.k_shared) / (1 - 1 / A.k_shared)
     else:
         A["score"] = A.bal_acc
-    A["ref"] = [ref.get((b, t), np.nan) for b, t in zip(A.backbone, A.target)]
-    if task == "fine":  # reference chance-corrected with the same k_shared as the cell
-        A["ref"] = (A.ref - 1 / A.k_shared) / (1 - 1 / A.k_shared)
+    if task == "fine":
+        A["ref"] = shared_reference(A)
+    else:
+        A["ref"] = [ref.get((b, t), np.nan) for b, t in zip(A.backbone, A.target)]
     A["rel"] = A.score / A.ref
     C = A.groupby(["backbone", "k"]).agg(score=("score", "mean"), score_sd=("score", "std"), rel=("rel", "mean"),
                                          n=("score", "size")).reset_index()
