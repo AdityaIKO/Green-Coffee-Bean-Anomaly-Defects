@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__himawan_sni__resnet50__k25__s1", "backbone": "resnet50", "task": "fine", "source": "gcb_sca", "target": "himawan_sni", "k": 25, "seed": 1, "n_labelled": 50, "shared_classes": ["cherry", "sour_brown"], "secs": 12.4, "n_test": 677, "bal_acc": 0.9793, "macro_f1": 0.9793}

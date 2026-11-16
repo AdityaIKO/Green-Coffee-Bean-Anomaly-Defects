@@ -1,0 +1,1 @@
+{"run": "fs__fine__j4ckdev_colombia__gcb_sca__resnet50__k0__s1", "backbone": "resnet50", "task": "fine", "source": "j4ckdev_colombia", "target": "gcb_sca", "k": 0, "seed": 1, "n_labelled": 0, "shared_classes": ["black", "cherry", "sour_brown", "broken", "other_defect"], "secs": 1.5, "n_test": 139, "bal_acc": 0.3637, "macro_f1": 0.2935}
