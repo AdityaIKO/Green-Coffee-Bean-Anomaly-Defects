@@ -109,12 +109,14 @@ Drafted for RQ1, RQ3, factor tests: paper/sections/results_rq1_rq3_factors.tex. 
 - Resolution: at 39 px, in-dataset loss DINOv2-B 1.7, Swin-T 7.3, EffNet 17.2, ResNet 19.7 points;
   training with shrinking moves WS by -3 to +5.
 
-### RQ2 (partial: frozen probes; fine-tuned few-shot runs queued on Kaggle)
+### RQ2 (probes and fine-tuned, 3 seeds)
 - Binary probe curve (BA): k=0 0.67, 10 0.70-0.73, 25 0.78-0.82, 50 0.82-0.85, 200 0.87-0.89.
 - Labelled beans per class to reach 95% of in-dataset: median 50 (DINOv2-B probe), 37.5 (CLIP), 112.5
   (DINOv2-S). By target: j4ckdev 25, Gope 50, USK 150, WS 200 or never. [results/fewshot/rule_binary*.csv]
-- Fine-grained probe: 10 to 37 per class for most targets, 200 for Himawan. [rule_fine*.csv]
-- Pending: fine-tuned curves (ResNet-50, Swin-T, DINOv2-B binary; DINOv2-B fine-grained).
+- Fine-tuned, binary: median 25 per class for ResNet-50, Swin-T and DINOv2-B; from 10 beans per class the
+  fine-tuned models lead the probes (about 80 vs 70 to 73%). [curve_binary.csv, rule_binary_summary.csv]
+- Fine-grained (reference scored on the same shared classes): fine-tuned DINOv2-B 25, probes 37.5 to 75;
+  by target j4ckdev 10, Gope and GCB 50, Himawan 200. [rule_fine*.csv]
 
 ### RQ4 (simulated lots, bias-corrected split conformal, alpha = 0.1) [results/conformal/]
 - In-domain: coverage 0.90, width 44 to 72 SNI points, 1.8 to 2.2 grades per interval, true grade covered 99%.
