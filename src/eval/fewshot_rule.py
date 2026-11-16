@@ -34,6 +34,7 @@ def main(task):
     F = pd.DataFrame(rows)
     if len(F):
         cells = pd.read_csv(ROOT / f"results/cross/{'binary_cells' if task == 'binary' else 'fine_cells'}.csv")
+        cells = cells[cells.backbone.isin(F.backbone.unique())]  # probes keep their own k = -1 reference
         ins = cells[cells.role == "in_dataset_test"].groupby(["backbone", "target"]).bal_acc.mean()
         ref = pd.concat([ref, ins])
     A = pd.concat([P, F], ignore_index=True)
