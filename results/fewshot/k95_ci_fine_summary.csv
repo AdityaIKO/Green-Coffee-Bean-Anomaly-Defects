@@ -1,11 +1,25 @@
-backbone,n_cells,median_k95,median_lo,median_hi,share_reached,share_lo,share_hi,min_n_test,level,target
-clip_b16_linear,10,50.0,25.0,100.0,1.0,0.9,1.0,6,backbone,
-dinov2_b14,10,25.0,10.0,25.0,1.0,0.9,1.0,6,backbone,
-dinov2_b14_linear,10,37.5,25.0,100.0,0.8,0.7,1.0,6,backbone,
-dinov2_s14_linear,10,75.0,25.0,200.0,1.0,0.6,1.0,6,backbone,
-resnet50,10,30.0,10.0,50.0,1.0,0.8,1.0,6,backbone,
-swin_t,10,17.5,10.0,25.0,1.0,1.0,1.0,6,backbone,
-,18,50.0,25.0,100.0,0.944,0.722,1.0,31,target,gcb_sca
-,12,50.0,25.0,100.0,0.917,0.75,1.0,721,target,gope
-,12,112.5,30.0,112.5,1.0,1.0,1.0,677,target,himawan_sni
-,18,10.0,10.0,10.0,1.0,0.944,1.0,6,target,j4ckdev_colombia
+group,n_cells,median_k95,median_lo,median_hi,share_reached,share_lo,share_hi,min_n_test,level,cells
+clip_b16_linear,10,50.0,25.0,100.0,1.0,0.9,1.0,6,backbone,all
+dinov2_b14,10,25.0,10.0,25.0,1.0,0.9,1.0,6,backbone,all
+dinov2_b14_linear,10,37.5,25.0,100.0,0.8,0.7,1.0,6,backbone,all
+dinov2_s14_linear,10,75.0,25.0,200.0,1.0,0.6,1.0,6,backbone,all
+resnet50,10,30.0,10.0,50.0,1.0,0.8,1.0,6,backbone,all
+swin_t,10,17.5,10.0,25.0,1.0,1.0,1.0,6,backbone,all
+fine-tuned (pooled),30,25.0,10.0,25.0,1.0,0.933,1.0,6,family,all
+frozen + linear (pooled),30,50.0,25.0,100.0,0.933,0.8,0.967,6,family,all
+gcb_sca,18,50.0,25.0,100.0,0.944,0.722,1.0,31,target,all
+gope,12,50.0,25.0,100.0,0.917,0.75,1.0,721,target,all
+himawan_sni,12,112.5,30.0,112.5,1.0,1.0,1.0,677,target,all
+j4ckdev_colombia,18,10.0,10.0,10.0,1.0,0.944,1.0,6,target,all
+clip_b16_linear,9,50.0,25.0,100.0,1.0,0.889,1.0,31,backbone,min30
+dinov2_b14,9,25.0,10.0,25.0,1.0,0.889,1.0,31,backbone,min30
+dinov2_b14_linear,9,50.0,25.0,150.0,0.778,0.667,1.0,31,backbone,min30
+dinov2_s14_linear,9,100.0,50.0,200.0,1.0,0.556,1.0,31,backbone,min30
+resnet50,9,50.0,10.0,50.0,1.0,0.778,1.0,31,backbone,min30
+swin_t,9,10.0,10.0,25.0,1.0,1.0,1.0,31,backbone,min30
+fine-tuned (pooled),27,25.0,10.0,25.0,1.0,0.926,1.0,31,family,min30
+frozen + linear (pooled),27,50.0,50.0,100.0,0.926,0.778,0.963,31,family,min30
+gcb_sca,18,50.0,25.0,100.0,0.944,0.722,1.0,31,target,min30
+gope,12,50.0,25.0,100.0,0.917,0.75,1.0,721,target,min30
+himawan_sni,12,112.5,30.0,112.5,1.0,1.0,1.0,677,target,min30
+j4ckdev_colombia,12,17.5,10.0,25.0,1.0,0.917,1.0,53,target,min30
