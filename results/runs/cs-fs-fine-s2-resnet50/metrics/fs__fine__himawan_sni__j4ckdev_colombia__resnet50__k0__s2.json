@@ -1,0 +1,1 @@
+{"run": "fs__fine__himawan_sni__j4ckdev_colombia__resnet50__k0__s2", "backbone": "resnet50", "task": "fine", "source": "himawan_sni", "target": "j4ckdev_colombia", "k": 0, "seed": 2, "n_labelled": 0, "shared_classes": ["cherry", "sour_brown"], "secs": 0.6, "n_test": 6, "bal_acc": 0.6, "macro_f1": 0.3333}
