@@ -2,8 +2,9 @@
 
 Usage: python src/eval/summarize_cross.py <task> [seed]
 Writes results/cross/<task>_matrix.csv (one row per backbone, source, target) and
-results/cross/<task>_drop.csv (per backbone and source: in-dataset score, mean cross score, drop),
-and prints markdown tables. Cross scores use every crop of the target ("cross_all").
+results/cross/<task>_drop_simple.csv (per backbone and source: in-dataset score, mean cross score, drop),
+and prints markdown tables. Cross scores use every crop of the target ("cross_all"). Superseded for the paper by cross_analysis.py
+(binary) and fine_analysis.py (fine); kept as a quick unfiltered overview.
 """
 import csv
 import json
@@ -19,8 +20,19 @@ ORDER = ["resnet50", "efficientnet_b0", "swin_t", "dinov2_s14", "dinov2_b14",
 
 
 def main(task, seed=None):
-    runs = [json.load(open(p)) for p in ROOT.glob("results/runs/*/metrics/*.json") if "smoke" not in p.parts[-3] and not p.name.startswith("._")]
-    runs = [r for r in runs if r["task"] == task and (seed is None or r["seed"] == int(seed))]
+    # training runs only (few-shot, factor variants and re-prediction metrics have other formats); when a run
+    # exists twice, the CNN retrain with fp32 validation (cs-bin-fp32) replaces the original, as in cross_analysis
+    files = sorted((p for p in ROOT.glob("results/runs/*/metrics/*.json")
+                    if "smoke" not in p.parts[-3] and not p.name.startswith("._")),
+                   key=lambda p: 1 if p.parts[-3].startswith("cs-bin-fp32") else 0)
+    keep = {}
+    for p in files:
+        r = json.load(open(p))
+        if "eval" not in r or r.get("variant", "none") != "none" or r.get("task") != task:
+            continue
+        if seed is None or r["seed"] == int(seed):
+            keep[(r["backbone"], r["seed"], r["source"])] = r
+    runs = list(keep.values())
     out = ROOT / "results/cross"
     out.mkdir(parents=True, exist_ok=True)
     mat, drop = [], []
@@ -28,7 +40,7 @@ def main(task, seed=None):
         for ds, e in r["eval"].items():
             mat.append({"backbone": r["backbone"], "seed": r["seed"], "source": r["source"], "target": ds,
                         "role": e["role"], "n": e["n"], "macro_f1": e["macro_f1"], "bal_acc": e["bal_acc"],
-                        "acc": e["acc"]})
+                        "acc": e.get("acc")})
     with open(out / f"{task}_matrix.csv", "w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(mat[0]))
         w.writeheader()
@@ -49,7 +61,7 @@ def main(task, seed=None):
                          "in_bal_acc": ind["bal_acc"], "cross_bal_acc": round(mb, 4),
                          "drop_bal_acc": round(ind["bal_acc"] - mb, 4)})
     drop.sort(key=lambda x: (ORDER.index(x["backbone"]) if x["backbone"] in ORDER else 99, x["seed"], x["source"]))
-    with open(out / f"{task}_drop.csv", "w", newline="") as f:
+    with open(out / f"{task}_drop_simple.csv", "w", newline="") as f:  # not fine_drop.csv (fine_analysis.py)
         w = csv.DictWriter(f, fieldnames=list(drop[0]))
         w.writeheader()
         w.writerows(drop)
