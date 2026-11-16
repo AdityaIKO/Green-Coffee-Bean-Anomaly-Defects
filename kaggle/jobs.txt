@@ -14,3 +14,4 @@ cs-amadea-embed 0.6 0
 cs-fs-fine-s1-dinov2-b14 2.5 60
 cs-fs-fine-s2-dinov2-b14 2.5 60
 cs-fs-fine-s3-dinov2-b14 2.5 60
+END
