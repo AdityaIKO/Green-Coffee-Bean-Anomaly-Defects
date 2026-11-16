@@ -102,6 +102,10 @@ def main(task):
     print(C.pivot(index="backbone", columns="k", values="score").round(3).to_string())
     print(S.to_string())
     print(R.groupby("target").k95.median())
+    # bootstrap CIs for k95 and results/fewshot/rq2_table.md (fails loudly, so the watcher logs it)
+    sys.path.insert(0, str(ROOT / "src/eval"))
+    import fewshot_ci
+    fewshot_ci.main(task, 1000)
 
 
 if __name__ == "__main__":

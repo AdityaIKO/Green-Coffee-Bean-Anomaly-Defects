@@ -5,7 +5,7 @@ k = 0: probe trained on the source (C on source val), scored on the target test 
 k > 0: probe trained on k labelled target beans per class only (target train+val pool). The draws are the
 same nested draws as the GPU few-shot kernels (src/train/fewshot_part.py: md5(ds|task|seed), one permutation
 per class, first k). C chosen by 3-fold CV inside the k-shot sample from {0.1, 1, 10, 100}.
-Fine task: shared classes only; argmax over shared classes. Writes results/fewshot/probe_<task>.csv.
+Fine task: shared classes only; argmax over shared classes. Writes results/fewshot/probe_<task>.csv and per-bean predictions probe_<task>_preds.csv.gz.
 """
 import csv
 import hashlib
@@ -59,7 +59,7 @@ def fit_cv(X, y):
 
 
 def main(task):
-    rows = []
+    rows, preds = [], []  # preds: per-bean predictions for the bootstrap CIs in fewshot_ci.py
     for bb in ("dinov2_s14", "dinov2_b14", "clip_b16"):
         z = np.load(ROOT / "results/runs/cs-embed/emb" / f"{bb}.npz")
         E = z["emb"].astype(np.float32)
@@ -81,6 +81,13 @@ def main(task):
                     best = (f, m)
             src_models[src] = (cls, best[1])
             ba = bal_acc(y[te], best[1].predict(X[src][te]), cls)
+            dref = best[1].decision_function(X[src][te])
+            if dref.ndim == 1:
+                dref = np.stack([-dref, dref], 1)
+            ids_te = np.asarray(S[src][0])[te]
+            for i, yy, row in zip(ids_te, y[te], dref):  # reference: scores per class, so any class subset can be scored
+                preds.append({"backbone": f"{bb}_linear", "source": src, "target": src, "k": -1, "seed": 0, "crop_id": i,
+                              "y": int(yy), "pred": -1, **{f"score_{c}": round(float(v), 4) for c, v in zip(best[1].classes_, row)}})
             rows.append({"backbone": f"{bb}_linear", "task": task, "source": src, "target": src, "k": -1, "seed": 0,
                          "k_shared": len(cls), "n_labelled": int(tr.sum()), "bal_acc": ba})
         for src in TASKS[task]:
@@ -112,10 +119,14 @@ def main(task):
                         rows.append({"backbone": f"{bb}_linear", "task": task, "source": src, "target": tgt, "k": k,
                                      "seed": seed, "k_shared": len(shared), "n_labelled": n_lab, "C": C,
                                      "bal_acc": bal_acc(yte, pred, shared)})
+                        ids_te = np.asarray(S[tgt][0])[te]
+                        preds += [{"backbone": f"{bb}_linear", "source": src, "target": tgt, "k": k, "seed": seed,
+                                   "crop_id": i, "y": int(yy), "pred": int(pp)} for i, yy, pp in zip(ids_te, yte, pred)]
             print(bb, src, "done", flush=True)
     out = ROOT / "results/fewshot"
     out.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows).round(4).to_csv(out / f"probe_{task}.csv", index=False)
+    pd.DataFrame(preds).to_csv(out / f"probe_{task}_preds.csv.gz", index=False)
 
 
 if __name__ == "__main__":

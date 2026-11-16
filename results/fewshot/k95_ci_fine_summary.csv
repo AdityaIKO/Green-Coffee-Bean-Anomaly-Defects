@@ -1,0 +1,9 @@
+backbone,n_cells,median_k95,median_lo,median_hi,share_reached,share_lo,share_hi,min_n_test,level,target
+clip_b16_linear,10,50.0,25.0,100.0,1.0,0.9,1.0,6,backbone,
+dinov2_b14,10,25.0,10.0,25.0,1.0,0.9,1.0,6,backbone,
+dinov2_b14_linear,10,37.5,25.0,100.0,0.8,0.7,1.0,6,backbone,
+dinov2_s14_linear,10,75.0,25.0,200.0,1.0,0.6,1.0,6,backbone,
+,12,50.0,25.0,100.0,0.917,0.667,1.0,31,target,gcb_sca
+,8,50.0,25.0,100.0,0.875,0.625,1.0,721,target,gope
+,8,200.0,100.0,200.0,1.0,1.0,1.0,677,target,himawan_sni
+,12,10.0,10.0,17.5,1.0,0.917,1.0,6,target,j4ckdev_colombia
