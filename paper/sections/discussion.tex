@@ -8,27 +8,30 @@
 
 A public defect model should not be trusted on a new lot, camera or origin until it has been checked on
 labelled beans from that setting.
-Our results give a simple rule: label about 25 beans per class from your own beans and camera (95\% CI 10 to
-50), fine-tune the public model on them, and check the result on further labelled beans.
-% results/fewshot/k95_ci_binary_summary.csv (min30): fine-tuned resnet50 25 [10, 50], swin_t 25 [10, 37.5],
-% dinov2_b14 25 [25, 50]; the CI stated is the range of the three per-backbone CIs (_private/DECISIONS.md)
-This is the median over the source--target pairs where fine-tuning reached 95\% of the accuracy of a model
-trained on the full target dataset.
-At 25 beans per class, 47\% of the binary pairs had reached that mark: all or nearly all pairs with j4ckdev or
-Gope as target, and none with USK-Coffee or WS green\_beans.
-% k95_ci_binary_summary.csv fine-tuned (pooled) share_reached_by_25 0.472;
-% k95_ci_binary.csv fine-tuned cells k95 <= 25: gope 8 of 9, j4ckdev_colombia 9 of 9, usk_coffee 0, ws_green_beans 0
-% calc: 89 = 100*8/9
-For a two-class sorter that is 50 labelled beans.
+How many labelled beans are needed depends on how far the new setting is from the training data.
+For the targets close to the other datasets in our benchmark (Gope and j4ckdev), about 25 labelled beans per
+class were enough for a fine-tuned model to reach 95\% of the accuracy of a model trained on the full target
+dataset, with per-backbone 95\% CIs between 10 and 50 beans.
+% results/fewshot/k95_ci_binary_summary.csv (min30) level=target: gope 25, j4ckdev_colombia 25;
+% level=backbone fine-tuned: resnet50 25 [10, 50], swin_t 25 [10, 37.5], dinov2_b14 25 [25, 50]
+% k95_ci_binary.csv fine-tuned cells k95 <= 25: gope 8 of 9, j4ckdev_colombia 9 of 9
+For the distant targets (USK-Coffee and WS green\_beans) 150 beans per class or more were needed, and on
+WS green\_beans most pairs did not reach the mark within 200.
+% k95_ci_binary_summary.csv level=target: usk_coffee 150, ws_green_beans 200, ws share_reached 0.222
+A user cannot know in advance which case applies, so the rule is a check, not a fixed number.
+Label about 25 beans per class from your own beans and camera, fine-tune the public model on them, and test it
+on a further set of labelled beans.
+Trust the model only if it reaches 95\% of the accuracy it is expected to have; in our benchmark that
+reference was a model trained on the full target dataset, and in practice it can be the accuracy the model
+reached on its own test data.
+If it falls short, label more beans: on our distant targets even 200 per class were not always enough.
+For a two-class sorter the first round is 50 labelled beans.
 % fixed: 50 (2 classes x 25)
-Three cautions apply.
-First, the check is not optional, because some targets need far more: USK-Coffee needed 150 beans per class and WS green\_beans, the low-resolution
-set with Robusta beans, often did not reach the mark at all.
-% k95_ci_binary_summary.csv level=target: usk_coffee 150, ws_green_beans 200 (share_reached 0.222)
-Second, the labelled beans should be used to fine-tune, not only to move the decision threshold, which
+Two further cautions apply.
+First, the labelled beans should be used to fine-tune, not only to move the decision threshold, which
 recovered a median 14\% of the drop.
 % results/cross/binary_recal.csv median k25_recovered 0.14
-Third, the same labelled beans are not enough to certify a lot grade: after recalibration, interval coverage
+Second, the same labelled beans are not enough to certify a lot grade: after recalibration, interval coverage
 stayed below the nominal 90\% for every backbone.
 % results/conformal/batch_grading_summary.csv cross_recalibrated coverage max 0.807
 A cooperative or laboratory that wants a grade with a stated error rate needs a graded calibration set of whole

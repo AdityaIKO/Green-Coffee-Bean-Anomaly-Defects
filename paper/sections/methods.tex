@@ -112,7 +112,7 @@ Its 95\% confidence interval comes from 1{,}000 paired bootstrap resamples of th
 to every $k$, seed and the reference at once.
 Medians over cells use cells with at least 30 test beans and leave out cells that never reach the mark; we
 report the share of cells that reach it, and the median when unreached cells count as more than 200.
-When we state one interval for several backbones, it is the range spanned by their individual intervals.
+We report one interval per backbone, never a single interval pooled across backbones.
 RQ2 and RQ4 results are descriptive and carry no multiple-comparison correction.
 % src/eval/fewshot_ci.py; _private/DECISIONS.md 2026-11-16
 In the fine-grained task, a cross-dataset cell is scored only on the classes shared by the source model and the

@@ -36,10 +36,9 @@ For normal versus defect beans, balanced accuracy fell from 88 to 92\% in-datase
 datasets.
 Frozen foundation features with a linear head transferred as well as a fine-tuned Swin-T and lost fewer
 points than the CNNs, but no backbone removed the drop.
-Factor tests traced part of it to a background cue in one dataset and to different label definitions in
-another.
-Where fine-tuning recovered 95\% of the in-dataset accuracy, it needed about 25 labelled target beans per
-class (95\% CI 10 to 50); this held on two of four binary targets, while the others needed 150 or more.
+Factor tests traced part of it to a background cue in one dataset and to label definitions in another.
+Fine-tuning on about 25 labelled target beans per class (per-backbone 95\% CIs between 10 and 50) reached 95\%
+of in-dataset accuracy on two of four binary targets; the others needed 150 or more.
 Conformal intervals on the SNI defect value of simulated 300\,g lots held 90\% coverage in-domain but 0 to
 22\% on a new dataset, and at most 81\% after recalibration.
 On 900 photos with real lot grades, a frozen DINOv2 probe ranked lots by grade (Spearman 0.87) but
