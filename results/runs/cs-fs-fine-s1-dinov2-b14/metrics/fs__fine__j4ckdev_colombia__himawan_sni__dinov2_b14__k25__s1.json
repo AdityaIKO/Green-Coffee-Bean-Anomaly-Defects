@@ -1,0 +1,1 @@
+{"run": "fs__fine__j4ckdev_colombia__himawan_sni__dinov2_b14__k25__s1", "backbone": "dinov2_b14", "task": "fine", "source": "j4ckdev_colombia", "target": "himawan_sni", "k": 25, "seed": 1, "n_labelled": 50, "shared_classes": ["cherry", "sour_brown"], "secs": 46.9, "n_test": 677, "bal_acc": 0.9808, "macro_f1": 0.9808}
