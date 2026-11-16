@@ -156,10 +156,10 @@ def fig_fewshot():
             r = C[C.backbone == bb].set_index("k").reindex(ks)
             c = FAM[NAMES[bb][1]]
             ls = "--" if bb in ("efficientnet_b0", "dinov2_s14", "dinov2_s14_linear") else ":" if bb == "clip_b16_linear" else "-"
-            ax.plot(range(len(ks)), 100 * r.score, color=c, lw=2, ls=ls, marker="o", ms=3.5)
-            ax.text(5.1, 100 * r.score.iloc[-1], NAMES[bb][0], fontsize=6, va="center")
+            ax.plot(range(len(ks)), 100 * r.score, color=c, lw=2, ls=ls, marker="o", ms=3.5, label=NAMES[bb][0])
+        ax.legend(fontsize=6, frameon=False, loc="lower right", handlelength=2.6)
         ax.set_xticks(range(len(ks)), [str(k) for k in ks])
-        ax.set_xlim(-0.2, 6.6)
+        ax.set_xlim(-0.2, 5.2)
         ax.set_xlabel("Labelled target beans per class")
         ax.set_ylabel(ylab)
         ax.set_title("Binary (normal vs defect)" if task == "binary" else "Defect types (shared classes)", fontsize=8, loc="left")
