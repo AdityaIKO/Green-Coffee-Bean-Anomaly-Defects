@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__himawan_sni__swin_t__k10__s1", "backbone": "swin_t", "task": "fine", "source": "gcb_sca", "target": "himawan_sni", "k": 10, "seed": 1, "n_labelled": 20, "shared_classes": ["cherry", "sour_brown"], "secs": 16.2, "n_test": 677, "bal_acc": 0.9763, "macro_f1": 0.9764}

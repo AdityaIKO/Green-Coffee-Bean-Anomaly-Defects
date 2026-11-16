@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__gope__swin_t__k0__s1", "backbone": "swin_t", "task": "fine", "source": "gcb_sca", "target": "gope", "k": 0, "seed": 1, "n_labelled": 0, "shared_classes": ["black", "sour_brown", "broken"], "secs": 2.5, "n_test": 721, "bal_acc": 0.6179, "macro_f1": 0.4787}
