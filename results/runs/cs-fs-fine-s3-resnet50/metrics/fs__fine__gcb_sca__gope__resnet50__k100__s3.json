@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__gope__resnet50__k100__s3", "backbone": "resnet50", "task": "fine", "source": "gcb_sca", "target": "gope", "k": 100, "seed": 3, "n_labelled": 300, "shared_classes": ["black", "sour_brown", "broken"], "secs": 32.8, "n_test": 721, "bal_acc": 0.8294, "macro_f1": 0.6615}

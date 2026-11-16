@@ -1,0 +1,1 @@
+{"run": "fs__fine__j4ckdev_colombia__gope__resnet50__k100__s3", "backbone": "resnet50", "task": "fine", "source": "j4ckdev_colombia", "target": "gope", "k": 100, "seed": 3, "n_labelled": 400, "shared_classes": ["normal", "black", "sour_brown", "broken"], "secs": 42.2, "n_test": 740, "bal_acc": 0.8643, "macro_f1": 0.5914}
