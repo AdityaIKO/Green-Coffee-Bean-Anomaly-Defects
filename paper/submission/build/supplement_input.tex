@@ -1,0 +1,223 @@
+\documentclass{article}\usepackage{natbib}
+\title{Supplementary material for: Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and conformal batch grading}
+\author{Aditya Wahyu Wijanarko}
+\date{}
+\begin{document}\maketitle
+
+
+\section*{S1. Grad-CAM panels}
+
+Grad-CAM maps of the models trained on USK-Coffee, on 40 test beans drawn from the test splits of the four
+binary datasets (four normal and four defect beans from USK-Coffee, two of each from the other three).
+For each bean the panel shows the input, the map of the model trained on the original crops, the outer-frame
+input (everything inside the outer 7\% of the crop replaced by grey) and the map of the model trained on that
+input, with the predicted defect probability.
+Summary values are in results/factor/gradcam\_summary.csv.
+
+\begin{figure}[htbp]
+
+\includegraphics[width=\textwidth]{figures/fig_gradcam_resnet50.png}
+\includegraphics[width=\textwidth]{figures/fig_gradcam_dinov2_b14.png}
+\caption{Figure S1. Grad-CAM of the USK-trained ResNet-50 (top) and DINOv2-B (bottom). Rows: input, map of the original
+model, outer-frame-only input, map of the outer-frame model. Titles give the dataset, the true label and the
+predicted defect probability.}
+\label{fig:s1}
+\end{figure}
+
+\section*{S2. Labelled beans needed, per cell}
+
+Tables S1 and S2 give $k_{95}$ for every source--target cell behind the medians of Table 6 in the main text.
+Cells with fewer than 30 test beans are listed but left out of the medians.
+Intervals resample whole test photos (a photo with every bean that has a duplicate in it), so beans from one
+photo move together.
+
+{\footnotesize
+\begin{longtable}{lrrrrrrr}
+\caption{Table S1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws). Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\%). In median: cell has at least 30 test beans and enters the medians of Table 6. ft: fine-tuned; lin: frozen backbone with a linear head.}\label{tab:s1}\\
+\toprule
+Model & Source & Target & Test & $k_{95}$ & 95\% CI & Reached & In median \\
+\midrule
+
+ResNet-50 & Gope & j4ckdev & 84 & 10 & [10, 25] & 100 & yes \\
+ResNet-50 & Gope & USK & 1,143 & 200 & [100, n.r.] & 91 & yes \\
+ResNet-50 & Gope & WS & 2,606 & n.r. & [n.r., n.r.] & 0 & yes \\
+ResNet-50 & j4ckdev & Gope & 758 & 50 & [10, 100] & 100 & yes \\
+ResNet-50 & j4ckdev & USK & 1,143 & 100 & [100, 200] & 100 & yes \\
+ResNet-50 & j4ckdev & WS & 2,606 & n.r. & [n.r., n.r.] & 0 & yes \\
+ResNet-50 & USK & Gope & 758 & 25 & [10, 50] & 100 & yes \\
+ResNet-50 & USK & j4ckdev & 84 & 10 & [0, 10] & 100 & yes \\
+ResNet-50 & USK & WS & 2,606 & n.r. & [n.r., n.r.] & 0 & yes \\
+ResNet-50 & WS & Gope & 758 & 25 & [10, 100] & 100 & yes \\
+ResNet-50 & WS & j4ckdev & 84 & 10 & [10, 10] & 100 & yes \\
+ResNet-50 & WS & USK & 1,143 & 100 & [100, 200] & 100 & yes \\
+Swin-T & Gope & j4ckdev & 84 & 25 & [10, 25] & 100 & yes \\
+Swin-T & Gope & USK & 1,143 & 200 & [100, n.r.] & 90 & yes \\
+Swin-T & Gope & WS & 2,606 & n.r. & [n.r., n.r.] & 0 & yes \\
+Swin-T & j4ckdev & Gope & 758 & 25 & [10, 50] & 100 & yes \\
+Swin-T & j4ckdev & USK & 1,143 & 200 & [100, n.r.] & 52 & yes \\
+Swin-T & j4ckdev & WS & 2,606 & n.r. & [200, n.r.] & 13 & yes \\
+Swin-T & USK & Gope & 758 & 10 & [0, 25] & 100 & yes \\
+Swin-T & USK & j4ckdev & 84 & 25 & [10, 25] & 100 & yes \\
+Swin-T & USK & WS & 2,606 & n.r. & [n.r., n.r.] & 1 & yes \\
+Swin-T & WS & Gope & 758 & 10 & [10, 100] & 100 & yes \\
+Swin-T & WS & j4ckdev & 84 & 25 & [10, 25] & 100 & yes \\
+Swin-T & WS & USK & 1,143 & n.r. & [100, n.r.] & 36 & yes \\
+DINOv2-B ft & Gope & j4ckdev & 84 & 10 & [10, 25] & 100 & yes \\
+DINOv2-B ft & Gope & USK & 1,143 & 100 & [100, 200] & 99 & yes \\
+DINOv2-B ft & Gope & WS & 2,606 & n.r. & [200, n.r.] & 8 & yes \\
+DINOv2-B ft & j4ckdev & Gope & 758 & 25 & [10, 50] & 100 & yes \\
+DINOv2-B ft & j4ckdev & USK & 1,143 & 200 & [100, 200] & 100 & yes \\
+DINOv2-B ft & j4ckdev & WS & 2,606 & n.r. & [200, n.r.] & 14 & yes \\
+DINOv2-B ft & USK & Gope & 758 & 25 & [10, 50] & 100 & yes \\
+DINOv2-B ft & USK & j4ckdev & 84 & 10 & [0, 25] & 100 & yes \\
+DINOv2-B ft & USK & WS & 2,606 & 200 & [200, n.r.] & 65 & yes \\
+DINOv2-B ft & WS & Gope & 758 & 25 & [10, 50] & 100 & yes \\
+DINOv2-B ft & WS & j4ckdev & 84 & 25 & [10, 25] & 100 & yes \\
+DINOv2-B ft & WS & USK & 1,143 & 100 & [100, 200] & 100 & yes \\
+DINOv2-S lin & Gope & j4ckdev & 84 & 25 & [10, 50] & 100 & yes \\
+DINOv2-S lin & Gope & USK & 1,143 & 200 & [100, 200] & 100 & yes \\
+DINOv2-S lin & Gope & WS & 2,606 & 200 & [100, 200] & 100 & yes \\
+DINOv2-S lin & j4ckdev & Gope & 758 & 25 & [0, 50] & 100 & yes \\
+DINOv2-S lin & j4ckdev & USK & 1,143 & 200 & [100, 200] & 100 & yes \\
+DINOv2-S lin & j4ckdev & WS & 2,606 & 200 & [100, 200] & 100 & yes \\
+DINOv2-S lin & USK & Gope & 758 & 0 & [0, 50] & 100 & yes \\
+DINOv2-S lin & USK & j4ckdev & 84 & 25 & [10, 50] & 100 & yes \\
+DINOv2-S lin & USK & WS & 2,606 & 200 & [100, 200] & 100 & yes \\
+DINOv2-S lin & WS & Gope & 758 & 25 & [0, 50] & 100 & yes \\
+DINOv2-S lin & WS & j4ckdev & 84 & 25 & [25, 50] & 100 & yes \\
+DINOv2-S lin & WS & USK & 1,143 & 200 & [100, 200] & 100 & yes \\
+DINOv2-B lin & Gope & j4ckdev & 84 & 50 & [25, 100] & 100 & yes \\
+DINOv2-B lin & Gope & USK & 1,143 & 100 & [50, 200] & 100 & yes \\
+DINOv2-B lin & Gope & WS & 2,606 & n.r. & [200, n.r.] & 49 & yes \\
+DINOv2-B lin & j4ckdev & Gope & 758 & 50 & [0, 100] & 100 & yes \\
+DINOv2-B lin & j4ckdev & USK & 1,143 & 100 & [50, 200] & 100 & yes \\
+DINOv2-B lin & j4ckdev & WS & 2,606 & n.r. & [200, n.r.] & 48 & yes \\
+DINOv2-B lin & USK & Gope & 758 & 50 & [25, 100] & 100 & yes \\
+DINOv2-B lin & USK & j4ckdev & 84 & 50 & [25, 100] & 100 & yes \\
+DINOv2-B lin & USK & WS & 2,606 & n.r. & [200, n.r.] & 51 & yes \\
+DINOv2-B lin & WS & Gope & 758 & 50 & [0, 100] & 100 & yes \\
+DINOv2-B lin & WS & j4ckdev & 84 & 50 & [25, 100] & 100 & yes \\
+DINOv2-B lin & WS & USK & 1,143 & 100 & [50, 200] & 100 & yes \\
+CLIP lin & Gope & j4ckdev & 84 & 25 & [0, n.r.] & 96 & yes \\
+CLIP lin & Gope & USK & 1,143 & n.r. & [200, n.r.] & 9 & yes \\
+CLIP lin & Gope & WS & 2,606 & n.r. & [200, n.r.] & 9 & yes \\
+CLIP lin & j4ckdev & Gope & 758 & 50 & [50, n.r.] & 97 & yes \\
+CLIP lin & j4ckdev & USK & 1,143 & n.r. & [200, n.r.] & 8 & yes \\
+CLIP lin & j4ckdev & WS & 2,606 & n.r. & [200, n.r.] & 10 & yes \\
+CLIP lin & USK & Gope & 758 & 50 & [50, 200] & 98 & yes \\
+CLIP lin & USK & j4ckdev & 84 & 25 & [25, 200] & 98 & yes \\
+CLIP lin & USK & WS & 2,606 & n.r. & [200, n.r.] & 9 & yes \\
+CLIP lin & WS & Gope & 758 & 50 & [50, 200] & 98 & yes \\
+CLIP lin & WS & j4ckdev & 84 & 25 & [25, n.r.] & 97 & yes \\
+CLIP lin & WS & USK & 1,143 & n.r. & [200, n.r.] & 10 & yes \\
+\bottomrule
+\end{longtable}
+}
+{\footnotesize
+\begin{longtable}{lrrrrrrr}
+\caption{Table S2. Defect-type task: $k_{95}$ per source--target cell (chance-corrected balanced accuracy on the shared classes; reference scored on the same classes). Columns as in Table S1.}\label{tab:s2}\\
+\toprule
+Model & Source & Target & Test & $k_{95}$ & 95\% CI & Reached & In median \\
+\midrule
+
+ResNet-50 & GCB & Gope & 721 & 100 & [50, n.r.] & 94 & yes \\
+ResNet-50 & GCB & Himawan & 677 & 10 & [10, 10] & 100 & yes \\
+ResNet-50 & GCB & j4ckdev & 56 & 10 & [10, 50] & 100 & yes \\
+ResNet-50 & Gope & GCB & 57 & 50 & [25, n.r.] & 84 & yes \\
+ResNet-50 & Gope & j4ckdev & 53 & 10 & [10, 10] & 100 & yes \\
+ResNet-50 & Himawan & GCB & 31 & 50 & [0, n.r.] & 90 & yes \\
+ResNet-50 & Himawan & j4ckdev & 6 & 10 & [10, 10] & 100 & no \\
+ResNet-50 & j4ckdev & GCB & 139 & 100 & [25, 200] & 99 & yes \\
+ResNet-50 & j4ckdev & Gope & 740 & 100 & [100, n.r.] & 89 & yes \\
+ResNet-50 & j4ckdev & Himawan & 677 & 10 & [10, 50] & 100 & yes \\
+Swin-T & GCB & Gope & 721 & 25 & [10, 25] & 100 & yes \\
+Swin-T & GCB & Himawan & 677 & 10 & [10, 10] & 100 & yes \\
+Swin-T & GCB & j4ckdev & 56 & 25 & [10, 50] & 100 & yes \\
+Swin-T & Gope & GCB & 57 & 25 & [25, 200] & 100 & yes \\
+Swin-T & Gope & j4ckdev & 53 & 10 & [10, 10] & 100 & yes \\
+Swin-T & Himawan & GCB & 31 & 10 & [0, 50] & 100 & yes \\
+Swin-T & Himawan & j4ckdev & 6 & 25 & [10, 25] & 100 & no \\
+Swin-T & j4ckdev & GCB & 139 & 100 & [50, 100] & 100 & yes \\
+Swin-T & j4ckdev & Gope & 740 & 10 & [10, 25] & 100 & yes \\
+Swin-T & j4ckdev & Himawan & 677 & 10 & [10, 10] & 100 & yes \\
+DINOv2-B ft & GCB & Gope & 721 & 25 & [25, 25] & 100 & yes \\
+DINOv2-B ft & GCB & Himawan & 677 & 10 & [10, 50] & 100 & yes \\
+DINOv2-B ft & GCB & j4ckdev & 56 & 10 & [10, 25] & 100 & yes \\
+DINOv2-B ft & Gope & GCB & 57 & 200 & [50, n.r.] & 85 & yes \\
+DINOv2-B ft & Gope & j4ckdev & 53 & 10 & [10, 10] & 100 & yes \\
+DINOv2-B ft & Himawan & GCB & 31 & 25 & [0, 50] & 100 & yes \\
+DINOv2-B ft & Himawan & j4ckdev & 6 & 10 & [10, 10] & 100 & no \\
+DINOv2-B ft & j4ckdev & GCB & 139 & 100 & [50, 200] & 100 & yes \\
+DINOv2-B ft & j4ckdev & Gope & 740 & 25 & [25, 25] & 100 & yes \\
+DINOv2-B ft & j4ckdev & Himawan & 677 & 25 & [10, 50] & 100 & yes \\
+DINOv2-S lin & GCB & Gope & 721 & 200 & [25, n.r.] & 53 & yes \\
+DINOv2-S lin & GCB & Himawan & 677 & 200 & [50, 200] & 99 & yes \\
+DINOv2-S lin & GCB & j4ckdev & 56 & 25 & [10, 200] & 100 & yes \\
+DINOv2-S lin & Gope & GCB & 57 & 50 & [10, n.r.] & 77 & yes \\
+DINOv2-S lin & Gope & j4ckdev & 53 & 50 & [25, n.r.] & 76 & yes \\
+DINOv2-S lin & Himawan & GCB & 31 & 10 & [10, n.r.] & 74 & yes \\
+DINOv2-S lin & Himawan & j4ckdev & 6 & 10 & [10, 10] & 100 & no \\
+DINOv2-S lin & j4ckdev & GCB & 139 & 200 & [100, n.r.] & 62 & yes \\
+DINOv2-S lin & j4ckdev & Gope & 740 & 100 & [50, n.r.] & 96 & yes \\
+DINOv2-S lin & j4ckdev & Himawan & 677 & 200 & [50, 200] & 100 & yes \\
+DINOv2-B lin & GCB & Gope & 721 & n.r. & [50, n.r.] & 44 & yes \\
+DINOv2-B lin & GCB & Himawan & 677 & 200 & [50, 200] & 100 & yes \\
+DINOv2-B lin & GCB & j4ckdev & 56 & 25 & [10, 100] & 100 & yes \\
+DINOv2-B lin & Gope & GCB & 57 & n.r. & [10, n.r.] & 60 & yes \\
+DINOv2-B lin & Gope & j4ckdev & 53 & 25 & [10, 100] & 100 & yes \\
+DINOv2-B lin & Himawan & GCB & 31 & 25 & [10, n.r.] & 73 & yes \\
+DINOv2-B lin & Himawan & j4ckdev & 6 & 10 & [10, 10] & 100 & no \\
+DINOv2-B lin & j4ckdev & GCB & 139 & 200 & [50, n.r.] & 85 & yes \\
+DINOv2-B lin & j4ckdev & Gope & 740 & 50 & [25, 200] & 98 & yes \\
+DINOv2-B lin & j4ckdev & Himawan & 677 & 200 & [50, 200] & 100 & yes \\
+CLIP lin & GCB & Gope & 721 & 100 & [25, 200] & 98 & yes \\
+CLIP lin & GCB & Himawan & 677 & 200 & [0, 200] & 100 & yes \\
+CLIP lin & GCB & j4ckdev & 56 & 25 & [10, n.r.] & 94 & yes \\
+CLIP lin & Gope & GCB & 57 & 50 & [25, n.r.] & 97 & yes \\
+CLIP lin & Gope & j4ckdev & 53 & 10 & [10, 25] & 100 & yes \\
+CLIP lin & Himawan & GCB & 31 & 0 & [0, 0] & 100 & yes \\
+CLIP lin & Himawan & j4ckdev & 6 & 10 & [0, 10] & 100 & no \\
+CLIP lin & j4ckdev & GCB & 139 & 50 & [50, n.r.] & 97 & yes \\
+CLIP lin & j4ckdev & Gope & 740 & 50 & [25, 100] & 100 & yes \\
+CLIP lin & j4ckdev & Himawan & 677 & 200 & [50, 200] & 100 & yes \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{S3. Prior studies behind Table 1}
+
+Table S3 lists, for each study in Table 1 of the main text, the data, model, test protocol and reported result,
+as stated in the full text or, where marked, in the abstract only.
+
+{\footnotesize
+\begin{longtable}{p{2.1cm}p{2.9cm}p{2.6cm}p{2.3cm}p{2.3cm}p{1.4cm}}
+\caption{Table S3. Details behind Table 1: data, model, test protocol and reported result of each prior study, as stated in the source we read (Read: full text or abstract only).}\label{tab:s3}\\
+\toprule
+Study & Data & Model & Test protocol & Reported result & Read \\
+\midrule
+
+\citet{febriana2022usk} & USK-Coffee, 8,000 single-bean images, 4 classes (Aceh) & MobileNetV2, ResNet-18 & Fixed split within the dataset & 81.31\% and 81.12\% accuracy & abstract (paywalled) \\
+\citet{muchtar2025access} & USK-Coffee & ResNet-34, VGG-16, EfficientNet-B7, DenseNet121, InceptionV4, ViT, Swin, ConvNeXt, FocalNet; Grad-CAM; Jetson edge & Within USK-Coffee & Compares accuracy, recall, specificity, F-score, run time & abstract \\
+\citet{syaputra2025jaic} & USK-Coffee & ViT-B/16, EfficientNet-B0 & Within USK-Coffee & 85\% and 87\% test accuracy & PDF \\
+\citet{gope2024scirep} & 4,032 train and 506 test images; black background & YOLOv3 to v8, custom YOLOv8n & Within one dataset & High precision, recall, F1, mAP for custom YOLOv8n & abstract \\
+\citet{gope2025aims} & 4,367 images from Bangladesh, 6 classes, white paper background & EfficientNet, ResNet-50, Faster R-CNN, YOLOv3 to v10 & 75/15/10 split within the dataset & YOLOv10-N precision 0.992, recall 0.984, mAP 0.995 & PDF \\
+\citet{arwatchananukul2024sat} & 979 original images, 17 SCA defect types (Thailand), rotated to 6,853 & MobileNetV2/V3, EfficientNetV2, InceptionV2, ResNetV2 & 5-fold CV, plus a test on unseen data & 98.78 to 99.84\% in CV; 88.63\% on unseen data & abstract \\
+\citet{chang2021applsci} & Eight types of coffee beans & CNN with a new dimensionality-reduction step & Within one dataset & 95.2\% (eight types), 100\% (defect or not) & abstract \\
+\citet{ji2024jfpp} & Green bean images with varied light and backgrounds & YOLOv8n with WIoUv3, ECA, C3Ghost & Within one dataset & 99.0\% accuracy & abstract \\
+\citet{ardian2026ilkom} & 4,080 Arabica images, 24.2 MP macro camera, controlled light & Modified VGG16, Slim-CNN & Within one dataset & 86.7\% test accuracy & abstract \\
+\citet{jiao2025swinhssam} & Proprietary set plus one public set & Swin-HSSAM (Swin with feature pyramid and attention) & Within each dataset & 96.34\% average grading accuracy & PDF \\
+\citet{betancourt2026ingenius} & USK-Coffee plus own Ecuadorian set & Swin Transformer V2 & Own test set plus an external set of 400 images with other light and backgrounds & 100\% on 150 test images, 93\% on the external set & abstract \\
+\citet{hong2026crfs} & Curated set, 7 SCA defect categories & Improved YOLOv10 & 5-fold CV; "cross-dataset analyses across processing states" & 99.2\% mAP@50 & abstract + note \\
+\citet{siamese2025lwt} & 3,220 images, sound beans and 6 defect types (Yunnan) & Siamese ResNet-18 & Few-shot within one dataset & 94.95\% accuracy & abstract \\
+\citet{deepcofenet2026} & Public SCAA-standard images & GAN multi-view plus dual-attention MobileNet & Within one dataset & 98.96\% accuracy & abstract \\
+\citet{mdpi2026dualsided} & 9,600 images (augmented), 12 classes, two 16 MP cameras & VGG-16/19, ResNet-50, YOLOv8 & Within one dataset & YOLOv8 precision 97.4\%, recall 99.6\%; dual-sided imaging raises per-class accuracy from 0.727 to 0.908 & abstract \\
+\citet{amadea2024acm} & Arabica grade photos (the Amadea sets we use for RQ4) & DETR, YOLOv8 & Within one dataset & Qualitative comparison of DETR and YOLOv8 & abstract (paywalled) \\
+\citet{ijeti2024roasted} & Raw (source) and roasted (target) beans & Domain-adversarial training & Raw to roasted transfer & "High-performance" inspection, no number in abstract & abstract \\
+\citet{cho_sensmat} & Green (source) and roasted (target) beans & ViT with class-aware unsupervised domain adaptation, pruning and distillation & Green to roasted transfer & High accuracy (no number in abstract) & abstract (PDF encrypted) \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{References}
+
+\end{document}

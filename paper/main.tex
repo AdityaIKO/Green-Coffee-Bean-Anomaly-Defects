@@ -1,6 +1,6 @@
 % DRAFT 2026-11-16. Elsevier elsarticle template; works for Smart Agricultural Technology and
 % Computers and Electronics in Agriculture (same Guide for Authors items, see paper/outline.md).
-\documentclass[preprint,review,12pt,authoryear]{elsarticle}
+\documentclass[preprint,review,12pt,number,sort&compress]{elsarticle}
 \usepackage{amsmath}
 \usepackage{graphicx}
 \usepackage{booktabs}
@@ -139,8 +139,9 @@ probe and the annotated defect count.}
 \section*{Data and code availability}
 \label{sec:data-availability}
 Code, split files, the label map, configuration files and all per-run metrics and predictions will be
-deposited on Zenodo with a DOI [to be added at release]. The images are not redistributed; they are available
-from their original sources under their own licences
+deposited in a public repository with a persistent identifier (Zenodo), which will be cited here at the latest
+on acceptance. The images are not redistributed; they are available from their original sources under their
+own licences
 \citep{data_gope_coffeebean,data_gope_gpbean,data_ws,data_himawan,data_gcb,data_j4ckdev,data_amadea,febriana2022usk}.
 
 \section*{CRediT authorship contribution statement}
@@ -156,7 +157,7 @@ The author declares no competing interests.
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 [The author decides the wording; draft in paper/ai\_declaration\_draft.md.]
 
-\bibliographystyle{elsarticle-harv}
+\bibliographystyle{elsarticle-num}
 \bibliography{../refs/references,extra}
 
 \end{document}

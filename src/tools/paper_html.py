@@ -39,7 +39,7 @@ def number(tex):
     labels, sec, sub = {}, 0, 0
     tab = fig = 0
     pos = []
-    for m in re.finditer(r"\\(section|subsection)(\*?)\{|\\begin\{(table\*?|figure\*?)\}|\\label\{([^}]+)\}", tex):
+    for m in re.finditer(r"\\(section|subsection)(\*?)\{|\\begin\{(table\*?|figure\*?|longtable)\}|\\label\{([^}]+)\}", tex):
         if m.group(1):
             if m.group(2):
                 pos.append(("unnumbered", None))
@@ -83,14 +83,14 @@ def clean(tex, labels):
         f += 1
         return m.group(0) + f"Figure {f}. "
     out, envs = [], []
-    for tok in re.split(r"(\\begin\{(?:table|figure)\}|\\end\{(?:table|figure)\}|\\caption\{)", tex):
+    for tok in re.split(r"(\\begin\{(?:table|figure|longtable)\}|\\end\{(?:table|figure|longtable)\}|\\caption\{)", tex):
         if tok.startswith("\\begin{"):
             envs.append(tok[7:-1])
         elif tok.startswith("\\end{") and envs:
             envs.pop()
         elif tok == "\\caption{" and envs:
             env = envs[-1]
-            if env == "table":
+            if env in ("table", "longtable"):
                 t += 1
                 tok = tok + f"Table {t}. "
             else:
