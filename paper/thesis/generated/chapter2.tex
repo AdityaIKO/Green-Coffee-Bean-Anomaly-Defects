@@ -1,0 +1,118 @@
+\chapter{Literature Review}
+% DRAFT 2026-11-16. Claims per paper from docs/related_work.md ("Read" column: PDF or abstract).
+
+\label{sec:related}
+
+\emph{Green coffee defect models.}
+Image-based work on green coffee falls into single-bean classification and multi-bean detection.
+USK-Coffee \citep{febriana2022usk} provides 8,000 single-bean images in four classes and baseline CNNs; later
+studies compared many CNN and transformer backbones on it \citep{muchtar2025access,syaputra2025jaic}.
+% lit: febriana2022usk 8000
+Detection studies use YOLO variants or DETR on multi-bean photos
+\citep{gope2024scirep,gope2025aims,ji2024jfpp,hong2026crfs,amadea2024acm}.
+Classification of the 17 SCA defect types was studied on Thai beans \citep{arwatchananukul2024sat}, and other
+work proposes attention modules, multi-view generation or dual-sided imaging
+\citep{jiao2025swinhssam,deepcofenet2026,mdpi2026dualsided}.
+% lit: arwatchananukul2024sat 17
+Few-shot learning has been applied inside one dataset with Siamese networks \citep{siamese2025lwt}.
+Domain adaptation for coffee has so far addressed the shift from green to roasted beans
+\citep{ijeti2024roasted,cho_sensmat}, not the shift between datasets of green beans.
+Table~\ref{tab:prior} compares these studies with ours.
+None of them trains on one public green coffee dataset and tests on another, and none reports how many target
+labels are needed or gives an uncertainty for a lot grade.
+
+\emph{Dataset shift in agricultural and medical imaging.}
+Models that look accurate inside a dataset often fail on data from another site.
+In chest radiographs, models trained at one hospital system were worse at the others and could tell hospitals
+apart from the image \citep{zech2018plosmed}.
+In plant disease, models trained on laboratory images lose accuracy on field images
+\citep{salman2025fpls}, and a train-on-one, test-on-another design over five corn disease
+datasets found that removing the background improved generalisation \citep{ahmad2023access}.
+DomainBed showed that plain empirical risk minimisation is hard to beat when model selection is done fairly
+\citep{gulrajani2020domainbed}, and WILDS collected real shifts across many domains \citep{koh2021wilds}.
+We follow this line: we use no domain-generalisation method, keep model selection on the source, and
+measure the drop directly.
+
+\emph{Foundation backbones.}
+DINOv2 learns general visual features without labels \citep{oquab2023dinov2}.
+In herbicide trial segmentation a DINOv2 backbone kept a large lead under shifts in year, country and sensor
+\citep{benito2026dinov2drift}, and self-supervised ViTs handled the shift from ground to drone images of a weed
+better than ResNets \citep{agsmultirumex2026}.
+We test whether the same holds for coffee beans, both with frozen features and after fine-tuning.
+
+\emph{Uncertainty for grading.}
+Neural networks are often miscalibrated \citep{guo2017calibration}.
+Split conformal prediction gives intervals with a guaranteed coverage when calibration and test data are
+exchangeable \citep{angelopoulos2021gentle}; weighted conformal prediction extends this to covariate shift when
+the likelihood ratio can be estimated \citep{tibshirani2019covshift}.
+Conformal methods have been used for industrial defect segmentation \citep{shen2025conformalseg}.
+We apply split conformal prediction to the lot defect value and ask what happens to its coverage when the lot
+comes from another dataset.
+
+
+% Written by hand from docs/related_work.md (comparison section). No results numbers.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Comparison with prior green coffee studies, as stated in each paper's abstract or full text
+(details in Table~\ref{tab:s3})]{Comparison with prior green coffee studies, as stated in each paper's abstract or full text
+(details in Table~\ref{tab:s3}). Other-dataset test: train on one dataset, test on another. Yes, partly or no.}
+\label{tab:prior}
+{\footnotesize\setlength{\tabcolsep}{2pt}%
+\begin{tabular}{p{3.0cm}*{7}{>{\centering\arraybackslash}p{1.45cm}}}
+\toprule
+Study & \scriptsize Public data & \scriptsize Other-dataset test & \scriptsize Label budget & \scriptsize Foundation model & \scriptsize Shared label map & \scriptsize Uncertainty & \scriptsize Batch grade \\
+\midrule
+\citet{febriana2022usk} & yes & no & no & no & no & no & no \\
+\citet{muchtar2025access} & yes & no & no & no & no & no & no \\
+\citet{syaputra2025jaic} & yes & no & no & no & no & no & no \\
+\citet{gope2024scirep} & likely & no & no & no & no & no & no \\
+\citet{arwatchananukul2024sat} & yes & no & no & no & no & no & no \\
+\citet{jiao2025swinhssam} & partly & no & no & no & no & no & no \\
+\citet{betancourt2026ingenius} & partly & partly & no & no & no & no & no \\
+\citet{hong2026crfs} & not stated & no & no & no & no & no & no \\
+\citet{siamese2025lwt} & not stated & no & partly & no & no & no & no \\
+\citet{mdpi2026dualsided} & yes & no & no & no & no & no & no \\
+This study & yes & yes & yes & yes & yes & yes & yes \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+% Generated by src/\allowbreak{}figures/\allowbreak{}make_tables.py. Do not edit by hand.
+{\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{longtable}{>{\raggedright\arraybackslash}p{2.70cm}>{\raggedright\arraybackslash}p{2.46cm}>{\raggedright\arraybackslash}p{2.21cm}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{1.95cm}>{\raggedright\arraybackslash}p{1.19cm}}
+\caption{Details behind Table~\ref{tab:prior}: data, model, test protocol and reported result of each prior study, as stated in the source we read (Read: full text or abstract only).}\label{tab:s3}\\
+\toprule
+Study & Data & Model & Test protocol & Reported result & Read \\
+\midrule
+\endfirsthead
+\toprule
+Study & Data & Model & Test protocol & Reported result & Read \\
+\midrule
+\endhead
+\citet{febriana2022usk} & USK-Coffee, 8,000 single-bean images, 4 classes (Aceh) & MobileNetV2, ResNet-18 & Fixed split within the dataset & 81.31\% and 81.12\% accuracy & abstract (paywalled) \\
+\citet{muchtar2025access} & USK-Coffee & ResNet-34, VGG-16, EfficientNet-B7, DenseNet121, InceptionV4, ViT, Swin, ConvNeXt, FocalNet; Grad-CAM; Jetson edge & Within USK-Coffee & Compares accuracy, recall, specificity, F-score, run time & abstract \\
+\citet{syaputra2025jaic} & USK-Coffee & ViT-B/\allowbreak{}16, EfficientNet-B0 & Within USK-Coffee & 85\% and 87\% test accuracy & PDF \\
+\citet{gope2024scirep} & 4,032 train and 506 test images; black background & YOLOv3 to v8, custom YOLOv8n & Within one dataset & High precision, recall, F1, mAP for custom YOLOv8n & abstract \\
+\citet{gope2025aims} & 4,367 images from Bangladesh, 6 classes, white paper background & EfficientNet, ResNet-50, Faster R-CNN, YOLOv3 to v10 & 75/\allowbreak{}15/\allowbreak{}10 split within the dataset & YOLOv10-N precision 0.992, recall 0.984, mAP 0.995 & PDF \\
+\citet{arwatchananukul2024sat} & 979 original images, 17 SCA defect types (Thailand), rotated to 6,853 & MobileNetV2/\allowbreak{}V3, EfficientNetV2, InceptionV2, ResNetV2 & 5-fold CV, plus a test on unseen data & 98.78 to 99.84\% in CV; 88.63\% on unseen data & abstract \\
+\citet{chang2021applsci} & Eight types of coffee beans & CNN with a new dimensionality-reduction step & Within one dataset & 95.2\% (eight types), 100\% (defect or not) & abstract \\
+\citet{ji2024jfpp} & Green bean images with varied light and backgrounds & YOLOv8n with WIoUv3, ECA, C3Ghost & Within one dataset & 99.0\% accuracy & abstract \\
+\citet{ardian2026ilkom} & 4,080 Arabica images, 24.2 MP macro camera, controlled light & Modified VGG16, Slim-CNN & Within one dataset & 86.7\% test accuracy & abstract \\
+\citet{jiao2025swinhssam} & Proprietary set plus one public set & Swin-HSSAM (Swin with feature pyramid and attention) & Within each dataset & 96.34\% average grading accuracy & PDF \\
+\citet{betancourt2026ingenius} & USK-Coffee plus own Ecuadorian set & Swin Transformer V2 & Own test set plus an external set of 400 images with other light and backgrounds & 100\% on 150 test images, 93\% on the external set & abstract \\
+\citet{hong2026crfs} & Curated set, 7 SCA defect categories & Improved YOLOv10 & 5-fold CV; "cross-dataset analyses across processing states" & 99.2\% mAP@50 & abstract + note \\
+\citet{siamese2025lwt} & 3,220 images, sound beans and 6 defect types (Yunnan) & Siamese ResNet-18 & Few-shot within one dataset & 94.95\% accuracy & abstract \\
+\citet{deepcofenet2026} & Public SCAA-standard images & GAN multi-view plus dual-attention MobileNet & Within one dataset & 98.96\% accuracy & abstract \\
+\citet{mdpi2026dualsided} & 9,600 images (augmented), 12 classes, two 16 MP cameras & VGG-16/\allowbreak{}19, ResNet-50, YOLOv8 & Within one dataset & YOLOv8 precision 97.4\%, recall 99.6\%; dual-sided imaging raises per-class accuracy from 0.727 to 0.908 & abstract \\
+\citet{amadea2024acm} & Arabica grade photos (the Amadea sets we use for RQ4) & DETR, YOLOv8 & Within one dataset & Qualitative comparison of DETR and YOLOv8 & abstract (paywalled) \\
+\citet{ijeti2024roasted} & Raw (source) and roasted (target) beans & Domain-adversarial training & Raw to roasted transfer & "High-performance" inspection, no number in abstract & abstract \\
+\citet{cho_sensmat} & Green (source) and roasted (target) beans & ViT with class-aware unsupervised domain adaptation, pruning and distillation & Green to roasted transfer & High accuracy (no number in abstract) & abstract (PDF encrypted) \\
+\bottomrule
+\end{longtable}
+}
+
+
+\FloatBarrier
+

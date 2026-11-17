@@ -4,8 +4,8 @@ Usage: python src/tools/paper_docx.py
 Writes paper/submission/: manuscript.docx, supplement.docx, highlights.docx, cover_letter.docx, figures/.
 Pipeline: the LaTeX preprocessing of paper_html.py (expand \\input, resolve \\ref to numbers, number captions),
 a title page built from main.tex, pandoc (latex -> docx) with a reference .docx for the styles and the
-Elsevier numbered CSL for references, then fixes in the .docx XML: A4 page, 2.5 cm margins, continuous line
-numbers, page-number footer, page breaks, full-width tables, yellow highlight on [TO FILL ...] placeholders.
+Elsevier numbered CSL for references, then fixes in the .docx XML: A4 page, 2.5 cm margins,
+page-number footer (no line numbers, at the author's request), page breaks, full-width tables, yellow highlight on [TO FILL ...] placeholders.
 Styles: Times New Roman 12 pt, 1.5 line spacing, black numbered headings, no coloured text, tables with
 horizontal rules only (no shading, no vertical rules).
 """
@@ -148,7 +148,7 @@ def fit_columns(m):
     return re.sub(r"<w:tr[ >].*?</w:tr>", fix_row, tbl, flags=re.S)
 
 
-def postprocess(path, line_numbers=True, breaks_before=(), single_spacing=False):
+def postprocess(path, line_numbers=False, breaks_before=(), single_spacing=False):
     with zipfile.ZipFile(path) as z:
         files = {n: z.read(n) for n in z.namelist()}
     if single_spacing:  # letters: single line spacing so the letter fits one page

@@ -47,3 +47,7 @@ results/runs/cs-smoke/
 # dataset counts quoted in the paper (not raw data)
 !results/data/
 .tools/
+
+# thesis build logs
+paper/thesis/*.log
+paper/thesis/*.blg

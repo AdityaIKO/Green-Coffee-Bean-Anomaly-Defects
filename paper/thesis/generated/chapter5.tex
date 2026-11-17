@@ -1,0 +1,118 @@
+\chapter{Discussion}
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+\label{sec:discussion}
+
+\section{A practical rule}
+\label{sec:discussion-rule}
+
+A public defect model should not be trusted on a new lot, camera or origin until it has been checked on
+labelled beans from that setting.
+How many labelled beans are needed depends on how far the new setting is from the training data.
+For the targets close to the other datasets in our benchmark (Gope and j4ckdev), about 25 labelled beans per
+class were enough for a fine-tuned model to reach 95\% of the accuracy of a model trained on the full target
+dataset, with per-backbone 95\% CIs between 10 and 50 beans.
+% results/fewshot/k95_ci_binary_summary.csv (min30) level=target: gope 25, j4ckdev_colombia 25;
+% level=backbone fine-tuned: resnet50 25 [10, 50], swin_t 25 [10, 37.5], dinov2_b14 25 [25, 50]
+% k95_ci_binary.csv fine-tuned cells k95 <= 25: gope 8 of 9, j4ckdev_colombia 9 of 9
+For the distant targets (USK-Coffee and WS green\_beans) 150 beans per class or more were needed, and on
+WS green\_beans most pairs did not reach the mark within 200.
+% k95_ci_binary_summary.csv level=target: usk_coffee 150, ws_green_beans 200, ws share_reached 0.222
+A user cannot know in advance which case applies, so the rule is a check, not a fixed number.
+Label about 25 beans per class from your own beans and camera, fine-tune the public model on them, and test it
+on a further set of labelled beans.
+Trust the model only if it reaches 95\% of the accuracy it is expected to have; in our benchmark that
+reference was a model trained on the full target dataset, and in practice it can be the accuracy the model
+reached on its own test data.
+If it falls short, label more beans: on our distant targets even 200 per class were not always enough.
+For a two-class sorter the first round is 50 labelled beans.
+% fixed: 50 (2 classes x 25)
+Two further cautions apply.
+First, the labelled beans should be used to fine-tune, not only to move the decision threshold, which
+recovered a median 14\% of the drop.
+% results/cross/binary_recal.csv median k25_recovered 0.14
+Second, the same labelled beans are not enough to certify a lot grade: after recalibration, interval coverage
+stayed below the nominal 90\% for every backbone.
+% results/conformal/batch_grading_summary.csv cross_recalibrated coverage max 0.807
+A cooperative or laboratory that wants a grade with a stated error rate needs a graded calibration set of whole
+lots from its own process, or must accept wide intervals.
+
+\section{What this means for published coffee results}
+\label{sec:discussion-published}
+
+Most published green coffee models report 95 to 100\% accuracy, precision or mAP, measured inside one dataset
+\citep{chang2021applsci,ji2024jfpp,hong2026crfs,deepcofenet2026,gope2025aims}.
+% lit: chang2021applsci 95.2 and 100; ji2024jfpp 99.0; hong2026crfs 99.2; deepcofenet2026 98.96
+Our in-dataset scores were in the same range, and they fell by 21 to 32 points as soon as the test beans came
+from another dataset.
+% results/cross/binary_drop_all.csv drop_bal_acc 0.2077-0.3153
+Three findings explain why in-dataset numbers overstate what a buyer of such a model would get.
+
+The first is shortcuts in the capture setup.
+On USK-Coffee a model that saw only the outer 7\% of each crop, with the bean and its outline replaced by grey,
+still predicted the label 71 to 73\% of the time.
+% results/factor/background_summary.csv usk_coffee border in_mean dinov2_b14 0.734, resnet50 0.715
+The defect and normal beans of this set therefore differ in their surroundings, perhaps because they were
+photographed in different sessions.
+A score on USK-Coffee mixes bean appearance with this cue, and the cue is worthless elsewhere (outer-frame
+models scored 48 to 54\% on other datasets).
+% background_summary.csv border cross_mean 0.48-0.54
+The same kind of shortcut is known from medical imaging, where models recognised the hospital from the image
+\citep{zech2018plosmed}.
+
+The second is leaking splits.
+Two of the published splits place copies of the same bean on both sides: 4.0\% of the Gope test beans, and in
+WS green\_beans 44 of 406 source photos appear in more than one split (Section~\ref{sec:results-leakage}).
+% results/leakage/summary.csv gope pct 3.96; results/leakage/ws_photo_level.json 44 of 406
+Results measured on such splits reward memorisation.
+Some duplicates also carry different labels, which caps the accuracy any model can reach and makes small
+differences between published models hard to interpret.
+
+The third is that label definitions differ between datasets.
+Gope models failed on every other dataset even with the background removed, and the eight beans that appear
+in both Gope projects are labelled good or peaberry in one and sour or fade in the other
+(Section~\ref{sec:results-factors}).
+% results/factor/gope_acquisition/duplicates.csv: 8 cross-project pairs
+``Sour'' or ``fade'' in one dataset is therefore not the same category as in another, and no model can transfer a
+label that the annotators did not apply in the same way.
+A shared, documented label map (here following the SNI 01-2907-2008 defect list) is a precondition for
+comparing defect models across sources.
+
+Backbone choice mattered less than these factors.
+Swin-T and the frozen foundation features lost fewer points than the CNNs, a consistent difference that only
+for Swin-T against EfficientNet-B0 survived correction; they could not be separated from each other, and the best model still lost 21 points.
+% binary_drop_all.csv: clip_b16_linear drop 0.2164, dinov2_s14_linear 0.2077; binary_backbone_tests.csv
+We therefore do not recommend a backbone as a fix for shift.
+Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU
+training and transferred as well as fine-tuned transformers; once labelled target beans exist, fine-tuning
+a model on them gave more accuracy per label (Section~\ref{sec:results-rq2}).
+
+\section{Limitations}
+\label{sec:discussion-limitations}
+
+All data are public.
+We did not photograph and grade our own beans, so the practical rule was derived on public datasets that
+differ from each other in origin, camera, background and labels at the same time; we cannot say which of
+these a new user will face.
+The datasets are small in places: the j4ckdev test split holds 84 beans and some defect-type cells only 31 to
+57, so single cells carry wide intervals.
+% results/data/dataset_counts.csv j4ckdev_colombia n_test 84; results/fewshot/k95_ci_fine.csv n_test 31-57
+WS green\_beans is both low-resolution and the only Robusta source, so these two causes cannot be separated.
+In j4ckdev each source photo holds one class, so photo and class coincide; its beans are split and resampled
+one by one, and a photo-level cue in that set cannot be told apart from the label.
+Confidence intervals resample whole photos with their duplicates; for WS green\_beans the 2,606 test beans come
+from only 48 photos, so its intervals are wide.
+% results/data/dataset_counts.csv ws_green_beans n_test 2606; splits/ws_green_beans.csv 48 test groups
+% fixed: 48 (test groups in splits/ws_green_beans.csv)
+Gope beans with several defect labels were mapped to their most serious defect, and we did not repeat the
+experiments on the single-label subset.
+The lot experiments are simulated from single beans and cover one pair of datasets.
+Lots of 1,800 beans were drawn with replacement from test splits of 758 (Gope) and 84 (j4ckdev) beans, so each
+j4ckdev bean appears about 21 times per lot and lot-to-lot variation is underestimated.
+% results/data/dataset_counts.csv gope n_test 758, j4ckdev_colombia n_test 84
+% calc: 21 = 1800/84 ; fixed: 1800 (lot size)
+The Amadea field check uses lot grades without per-bean labels.
+Grade 4b (Robusta only) and the fade and fungus classes have no SNI weight in our mapping.
+Finally, three seeds per setting give a stable mean but cannot capture all training variation.
+
+

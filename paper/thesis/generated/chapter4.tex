@@ -1,0 +1,529 @@
+\chapter{Results}
+% DRAFT, written 2026-11-12 at G3, revised 2026-11-16. Numbers from results/leakage/summary.csv, pairs.csv and
+% thresholds.csv (rule in results/leakage/params.txt).
+% check_numbers.py must cover every number here before submission.
+
+\section{Leakage in the published splits}
+\label{sec:results-leakage}
+
+We audited all 37,766 bean crops for near-duplicates before training.
+A pair counted as a duplicate only when its perceptual hashes were close and its greyscale and
+high-pass correlations, taken over the eight rotations and flips, were both high
+(Section~\ref{sec:methods-leakage}).
+Hashes alone were not enough.
+On USK-Coffee they flagged thousands of pairs of different beans, because single beans on a plain
+background look alike at low resolution.
+
+Two public splits leak.
+In the Gope set, 22 of the 555 published test beans (4.0\%) have a duplicate in the training split.
+% summary.csv: gope test_crops_with_train_twin=22, published_test_crops=555, pct=3.96
+In WS green\_beans the leak is larger and happens at the photo level.
+The published export places 44 of its 406 source photos (10.8\%) in more than one split.
+These photos hold 1,060 bean crops that appear in both the training and the test split.
+% results/leakage/ws_photo_level.json: ws_photos_in_multiple_splits=44 of 406;
+% calc: 10.8 = 100*44/406
+% ws_crops_from_photos_in_train_and_test=1060 (test|train 967 + test|train|valid 93)
+On top of this, 16 of the 1,511 remaining published test beans (1.1\%) have a near-duplicate in
+training.
+% summary.csv: ws test_crops_with_train_twin=16, published_test_crops=1511, pct=1.06
+The Himawan set shows a smaller leak (8 of 459 test beans, 1.7\%).
+USK-Coffee leaks very little (3 of 1,600 test beans, 0.19\%), and the Thai SCA set and the Colombian
+set show none.
+% summary.csv: usk_coffee test_crops_with_train_twin=3, published_test_crops=1600, pct=0.19
+USK-Coffee does contain beans photographed twice (37 to 65 pairs, by threshold), but almost all
+sit inside the training split.
+% thresholds.csv: usk_coffee texture_ge_0.9=37, texture_ge_0.85=65
+No duplicate crossed from one dataset to another.
+
+Duplicates also expose label noise.
+In Gope, 28 of 230 duplicate pairs carry different labels.
+Most mix sour or brown with broken (11 pairs) or with black (9 pairs).
+Eight pairs link the two Gope projects: the same bean is labelled sour or fade in the defect project and
+normal (2) or peaberry (6) in the normal-bean project.
+Two of the 28 are visually identical images (hash distance 0) with different labels.
+In WS green\_beans, 37 of 167 duplicate pairs disagree on whether the bean is normal or defective,
+and 13 of these sit on opposite sides of the published split.
+% pairs.csv: kind=within-dataset, fine_a != fine_b; exact=1; split_a != split_b
+
+These findings matter for the accuracies reported on these sets.
+A test bean with a twin in training rewards memorisation, and a twin with a different label caps
+the accuracy any model can reach.
+We therefore rebuilt every split so that all beans from one photo, and every duplicate cluster,
+fall on one side only (Section~\ref{sec:methods-splits}).
+The published USK-Coffee split and a cleaned version of it are released with our splits, so that earlier
+in-dataset numbers can be re-tested; we did not train on them.
+
+% DRAFT 2026-11-15. Sources in comments; all binary numbers are means over 3 seeds.
+% results/cross/binary_drop_all.csv, binary_drop_no_ws.csv, binary_cells.csv, binary_cells_ci.csv,
+% binary_backbone_tests.csv, binary_recal.csv, fine_drop.csv, fine_cells_ci.csv; results/factor/*.csv
+
+\section{RQ1: accuracy on a dataset the model has not seen}
+\label{sec:results-rq1}
+
+Every model lost a large share of its accuracy on an unseen dataset (Fig.~\ref{fig:drop}, Table~\ref{tab:drop}).
+In the binary task, in-dataset balanced accuracy ranged from 87.7 to 92.0\%, and the mean over the other
+datasets from 58.0 to 68.6\%.
+The drop was 20.8 to 31.5 points.
+% binary_drop_all.csv: in 0.877-0.920, cross 0.580-0.686, drop 0.208-0.315
+WS green\_beans was the hardest target (mean 53.1\% over all models and sources, against 60.1 to 72.2\% for the
+others), and it is also weak in-dataset (about 77\%).
+% binary_cells.csv cross mean by target: ws 0.531, usk 0.601, j4ck 0.716, gope 0.722
+Fig.~\ref{fig:matrix} shows every source--target pair.
+To check that WS does not drive the result, we repeated the analysis without it.
+In-dataset accuracy then rose to 92.2 to 96.9\%, and the drop was 15.2 to 31.6 points, so the size of the
+effect does not depend on WS (Fig.~\ref{fig:drop}, right).
+% binary_drop_no_ws.csv
+The drop varied little between seeds (standard deviation 0.4 to 2.3 points for the fine-tuned backbones; the frozen probes are deterministic), and the median 95\%
+confidence interval of a single cell, resampling whole photos, was 3.6 points wide.
+% results/cross/binary_drop_seed_sd.csv; results/cross/binary_ci_widths.csv target=all median_width (photo groups)
+
+Most of the loss is not a matter of the decision threshold.
+In 39 of the 288 cross-dataset cells the model called more than 98\% of the beans one class.
+In 30 cells AUROC was at least 0.80 while balanced accuracy stayed at or below 0.60, so the model ranked the
+beans well but its threshold no longer fitted the new data.
+% binary_cells.csv: collapsed (share_pred_defect > .98 or < .02) = 39; flag_threshold = 30
+% calc: 288 = 8*12*3 ; backbones x ordered pairs x seeds
+Re-tuning the threshold on 25 labelled beans per class of the target recovered a median of 14\% of the drop,
+and even the best possible threshold, chosen on the test split itself, recovered only 33\%.
+% binary_recal.csv: median k25_recovered 0.14, oracle_recovered 0.33
+On WS the threshold-free score was itself near chance (mean AUROC 0.58), so no threshold could help there.
+% binary_recal.csv test_auroc by target: ws 0.575
+
+The fine-grained task lost more.
+Scored on the classes shared by source and target and corrected for chance, in-dataset scores of 0.76 to 0.85
+fell to 0.22 to 0.46 on other datasets (Table~\ref{tab:fine}).
+% fine_drop.csv: in_cc 0.7608-0.8547, cross_cc 0.2243-0.4573
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_drop_binary.pdf}
+\caption[Binary task: balanced accuracy in-dataset and on unseen datasets per backbone, with all datasets
+(left) and without WS green\_beans (right)]{Binary task: balanced accuracy in-dataset and on unseen datasets per backbone, with all datasets
+(left) and without WS green\_beans (right). Mean of three seeds.}
+\label{fig:drop}
+\end{figure}
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Binary task (normal versus defect): balanced accuracy (\%) in-dataset and on unseen datasets, mean of three seeds over the four source datasets]{Binary task (normal versus defect): balanced accuracy (\%) in-dataset and on unseen datasets, mean of three seeds over the four source datasets. Drop in points; SD over seeds. AUROC on unseen datasets (\%). Last column: drop when WS green\_beans is left out as source and target.}
+\label{tab:drop}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Backbone & In-dataset & Unseen & Drop & Seed SD & AUROC unseen & Drop w/o WS \\
+\midrule
+ResNet-50 & 89.5 & 58.0 & 31.5 & 0.4 & 71.0 & 31.6 \\
+EfficientNet-B0 & 89.8 & 60.7 & 29.1 & 1.7 & 68.0 & 27.4 \\
+Swin-T & 92.0 & 68.6 & 23.5 & 1.1 & 82.2 & 19.6 \\
+DINOv2-S (fine-tuned) & 88.2 & 61.5 & 26.7 & 2.3 & 73.0 & 29.1 \\
+DINOv2-B (fine-tuned) & 90.6 & 64.0 & 26.6 & 2.2 & 82.5 & 26.9 \\
+DINOv2-S (frozen + linear) & 87.7 & 66.9 & 20.8 & 0.0 & 79.4 & 15.2 \\
+DINOv2-B (frozen + linear) & 89.3 & 66.4 & 22.9 & 0.0 & 80.7 & 18.9 \\
+CLIP ViT-B/16 (frozen + linear) & 89.6 & 67.9 & 21.6 & 0.0 & 76.9 & 16.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_matrix_binary.pdf}
+\caption{Source-by-target balanced accuracy for four backbones (binary task, mean of three seeds).}
+\label{fig:matrix}
+\end{figure}
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Fine-grained task: chance-corrected balanced accuracy on the classes shared by source model and target (0 = chance, 1 = perfect), and raw balanced accuracy (\%)]{Fine-grained task: chance-corrected balanced accuracy on the classes shared by source model and target (0 = chance, 1 = perfect), and raw balanced accuracy (\%). Mean of three seeds (probes: one, deterministic).}
+\label{tab:fine}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Backbone & In-dataset (cc) & Unseen (cc) & Drop (cc) & In-dataset BA & Unseen BA \\
+\midrule
+ResNet-50 & 0.84 & 0.31 & 0.53 & 87.3 & 54.0 \\
+EfficientNet-B0 & 0.85 & 0.22 & 0.63 & 88.6 & 49.7 \\
+Swin-T & 0.84 & 0.46 & 0.39 & 87.8 & 63.4 \\
+DINOv2-S (fine-tuned) & 0.76 & 0.33 & 0.44 & 80.8 & 55.0 \\
+DINOv2-B (fine-tuned) & 0.79 & 0.34 & 0.45 & 83.1 & 56.5 \\
+DINOv2-S (frozen + linear) & 0.84 & 0.28 & 0.56 & 87.7 & 53.6 \\
+DINOv2-B (frozen + linear) & 0.84 & 0.34 & 0.50 & 87.3 & 57.0 \\
+CLIP ViT-B/16 (frozen + linear) & 0.81 & 0.40 & 0.41 & 84.7 & 58.8 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\FloatBarrier
+\section{RQ3: foundation backbones against CNNs and supervised transformers}
+\label{sec:results-rq3}
+
+The two CNNs lost most (ResNet-50 31.5 points, EfficientNet-B0 29.1).
+Swin-T lost 23.5 points, fine-tuned DINOv2 26.6 to 26.7, and frozen backbones with a linear head 20.8 to 22.9.
+% binary_drop_all.csv
+We compared backbones with paired tests on the 12 source--target cells, with the three seeds averaged in each
+cell (Table~\ref{tab:tests}).
+Only one difference survived Holm correction over the 28 pairs: Swin-T beat EfficientNet-B0 by a median of 6.7
+points ($p_{\mathrm{Holm}}=0.041$).
+Swin-T over ResNet-50 (10.1 points) and the CLIP and DINOv2-B probes over ResNet-50 (8.1 and 6.4 points) were
+large and consistent effects (rank-biserial 0.85 to 0.92, unadjusted $p \le 0.007$), but with 12 cells they
+did not survive the correction ($p_{\mathrm{Holm}}$ 0.066 to 0.171).
+% results/cross/binary_backbone_tests_seedavg.csv: efficientnet_b0/swin_t -6.65, p_holm 0.041;
+% resnet50/swin_t -10.09, rb -0.923, p 0.0024, p_holm 0.0659; clip/resnet50 8.08, rb 0.897, p_holm 0.0889;
+% dinov2_b14_linear/resnet50 6.40, rb 0.846, p 0.0068, p_holm 0.1709
+Treating each seed as a separate cell (36 cells) makes eight pairs significant, but seeds share their data and
+are not independent, so we report that analysis only as a sensitivity check.
+% results/cross/binary_backbone_tests.csv p_holm < 0.05: 8 pairs
+Swin-T, fine-tuned DINOv2-B and the three frozen probes could not be separated from each other in either
+analysis (all unadjusted $p \ge 0.27$ with 12 cells).
+% binary_backbone_tests_seedavg.csv: among swin_t, dinov2_b14, three probes min p 0.2661
+Fine-tuning DINOv2 therefore did not improve transfer over its frozen features: it gained 0.5 to 1.3 points
+in-dataset and lost 2.4 to 5.4 points on unseen datasets.
+% binary_drop_all.csv: dinov2_b14 in 0.906 vs probe 0.893, cross 0.640 vs 0.664; dinov2_s14 in 0.882 vs 0.877,
+% cross 0.615 vs 0.669
+In the fine-grained task Swin-T transferred best (chance-corrected 0.46) followed by the CLIP probe (0.40);
+fine-tuned and frozen DINOv2 (0.33 to 0.34) were level with ResNet-50 (0.31), and EfficientNet-B0 was last
+(0.22). The ranking was the same with and without chance correction.
+% fine_drop.csv
+
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Backbone pairs on unseen datasets (binary task), Wilcoxon signed-rank test]{Backbone pairs on unseen datasets (binary task), Wilcoxon signed-rank test. Primary: 12 source--target cells with seeds averaged; Holm correction over all 28 pairs. Last column: Holm $p$ when the 36 seed cells are treated as independent (sensitivity only). Shown: pairs with unadjusted $p < 0.05$ in the primary test or Holm $p < 0.05$ in the sensitivity test.}
+\label{tab:tests}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Pair & Median diff. (points) & $|r_{\mathrm{rb}}|$ & $p$ (12) & $p_{\mathrm{Holm}}$ (12) & $p_{\mathrm{Holm}}$ (36) \\
+\midrule
+Swin-T $>$ EfficientNet-B0 & 6.7 & 0.95 & 0.001 & 0.041 & $<0.001$ \\
+Swin-T $>$ ResNet-50 & 10.1 & 0.92 & 0.002 & 0.066 & $<0.001$ \\
+CLIP ViT-B/16 (frozen + linear) $>$ ResNet-50 & 8.1 & 0.90 & 0.003 & 0.089 & 0.001 \\
+DINOv2-B (frozen + linear) $>$ ResNet-50 & 6.4 & 0.85 & 0.007 & 0.171 & 0.004 \\
+DINOv2-S (frozen + linear) $>$ ResNet-50 & 9.3 & 0.72 & 0.027 & 0.645 & 0.005 \\
+Swin-T $>$ DINOv2-S (fine-tuned) & 5.7 & 0.72 & 0.027 & 0.645 & 0.005 \\
+DINOv2-S (fine-tuned) $>$ ResNet-50 & 3.3 & 0.72 & 0.027 & 0.645 & 0.616 \\
+DINOv2-B (fine-tuned) $>$ ResNet-50 & 6.5 & 0.69 & 0.034 & 0.718 & 0.049 \\
+CLIP ViT-B/16 (frozen + linear) $>$ EfficientNet-B0 & 3.0 & 0.64 & 0.052 & 1.000 & 0.049 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\FloatBarrier
+\section{What drives the drop: background, shape, resolution}
+\label{sec:results-factors}
+
+\emph{Background.}
+A model that saw only the background and the bean outline still predicted USK-Coffee labels at 90.7\%
+(DINOv2-B) and 85.1\% (ResNet-50), and j4ckdev labels at 82.4 and 88.4\% (Fig.~\ref{fig:background}).
+Removing the outline as well, by keeping only the outer 7\% frame, left 73.4 and 71.5\% on USK-Coffee but
+chance on j4ckdev (54.2 and 49.7\%) and Gope (50.0\%).
+% results/factor/background_summary.csv (in_mean, 3 seeds)
+USK-Coffee therefore contains a moderate background cue, while the high background-only scores elsewhere came
+from bean shape.
+None of these cues transferred: outer-frame models scored 48 to 54\% on unseen datasets.
+Removing the background helped transfer for some sources: ResNet-50 trained on WS rose from 57.1 to 76.1\% on
+unseen datasets and ResNet-50 trained on USK-Coffee from 68.8 to 74.4\%, but DINOv2-B trained on USK-Coffee fell
+slightly (77.3 to 74.4\%), and no variant rescued Gope (50 to 59\%).
+% background_summary.csv (cross_mean)
+
+\emph{Gope.}
+Gope models failed on every other dataset, and the failure survived masking.
+Its normal beans come from a second Roboflow project, so we tested for a capture shortcut.
+Both projects used the same export settings and JPEG quality, eight beans appear in both projects, the two
+copies of each are nearly identical in DINOv2 and CLIP space (median cosine 0.98), and a probe trained to tell
+the projects apart scored both copies alike.
+% results/factor/gope_acquisition/
+All eight are labelled good or peaberry in one project and sour or fade in the other.
+% gope_acquisition/duplicates.csv: 8 rows per backbone, gpbean_label good|peaberry, coffeebean_label fade|sour
+We read the Gope failure mainly as a difference in label definitions.
+A capture difference cannot be fully excluded: a probe told the two projects apart with an AUROC of 0.98, but
+one project holds only normal beans and the other only defects, so this separability mixes capture and label.
+% results/factor/gope_acquisition/probe.csv dinov2_b14 project_auroc_cv 0.9839
+
+\emph{Resolution.}
+Shrinking test beans to the WS median size of 39 pixels cost DINOv2-B 1.7 points in-dataset, Swin-T 7.3,
+EfficientNet-B0 17.2 and ResNet-50 19.7 (Fig.~\ref{fig:resolution}).
+% results/factor/degrade_test_summary.csv in_dataset_test clean vs 39
+% calc: 1.7 = 100*(0.95-0.9327)
+% calc: 7.3 = 100*(0.9686-0.8958)
+% calc: 17.2 = 100*(0.9462-0.7743)
+% calc: 19.7 = 100*(0.938-0.7408)
+Accuracy between the non-WS datasets did not change with shrinking.
+Training on shrunken beans changed accuracy on WS by $-3$ to $+5$ points.
+% degrade_train_summary.csv
+Resolution thus explains part of the WS gap for CNNs but little of it for DINOv2.
+
+\emph{Where the models look.}
+Grad-CAM maps of the USK-trained models on 40 test beans from all four binary datasets put most of their
+mass inside the outer frame, where the bean lies: 88\% for DINOv2-B and 86\% for ResNet-50, against 74\% for
+a map spread evenly over the crop.
+% results/factor/gradcam_summary.csv role=all: dinov2_b14 cam_inner 0.883, resnet50 0.864, uniform_reference 0.74
+For normal beans DINOv2-B concentrated almost all of its map on the bean (98 to 99\%), while ResNet-50 spread
+more of it into the background on unseen datasets (80\%).
+% gradcam_summary.csv dinov2_b14 y=0 cross 0.984, in_dataset 0.993; resnet50 y=0 cross 0.796
+The outer-frame cue on USK-Coffee is real, but the full models draw mainly on the bean.
+These maps are qualitative and cover few beans (Fig.~\ref{fig:s1}).
+
+
+% DRAFT 2026-11-16. Sources in comments; check_numbers.py traces every number in the text.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_factor_background.pdf}
+\caption{Factor tests for background and shape: original input, bean only, background and outline only, and
+outer frame only, in-dataset and on unseen datasets (ResNet-50 and DINOv2-B, three seeds).}
+\label{fig:background}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_factor_resolution.pdf}
+\caption{In-dataset balanced accuracy when test beans are shrunk to 27, 39 and 56 pixels across (the 10th,
+50th and 90th percentile of WS green\_beans) and scaled back.}
+\label{fig:resolution}
+\end{figure}
+
+\begin{sidewaysfigure}
+\centering
+\includegraphics[width=0.92\textheight]{fig_gradcam_resnet50.png}
+\includegraphics[width=0.92\textheight]{fig_gradcam_dinov2_b14.png}
+\caption[Grad-CAM of the USK-trained ResNet-50 (top) and DINOv2-B (bottom)]{Grad-CAM of the USK-trained ResNet-50 (top) and DINOv2-B (bottom). Rows: input, map of the original
+model, outer-frame-only input, map of the outer-frame model. Titles give the dataset, the true label and the
+predicted defect probability.}
+\label{fig:s1}
+\end{sidewaysfigure}
+
+\FloatBarrier
+\section{RQ2: how many labelled beans recover the loss}
+\label{sec:results-rq2}
+
+A few labelled beans from the new dataset recovered most of the loss (Fig.~\ref{fig:fewshot}).
+In the binary task, the fine-tuned models rose from 57.9 to 68.1\% balanced accuracy without target labels to
+79.3 to 80.9\% with 10 labelled beans per class, and to 87.8 to 90.1\% with 200.
+% results/fewshot/curve_binary.csv: k0 resnet50 0.579, swin_t 0.681; k10 dinov2_b14 0.793, swin_t 0.809;
+% k200 resnet50 0.878, dinov2_b14 0.901
+The frozen probes started at the same level (66.7 to 67.5\%) but gained less from few labels
+(70.0 to 72.8\% at 10 beans per class).
+% curve_binary.csv: k0 dinov2_b14_linear 0.667, dinov2_s14_linear 0.675; k10 clip 0.700, dinov2_s14_linear 0.728
+A fine-tuned model therefore turned a handful of target labels into more accuracy than a new linear head on
+frozen features.
+This is not only a threshold effect: re-tuning the threshold of the source model on 25 beans per class
+recovered a median 14\% of the drop (Section~\ref{sec:results-rq1}).
+% results/cross/binary_recal.csv: median k25_recovered 0.14
+
+We summarise each curve by the smallest number of labelled beans per class that reaches 95\% of the
+in-dataset accuracy on the same target ($k_{95}$, Table~\ref{tab:rq2}).
+For all three fine-tuned backbones the median $k_{95}$ was 25 beans per class in the binary task, with per-backbone
+95\% confidence intervals between 10 and 50 beans.
+% results/fewshot/k95_ci_binary_summary.csv (cells=min30, level=backbone): resnet50 25 [10, 50];
+% swin_t 25 [10, 37.5]; dinov2_b14 25 [25, 50]; family fine-tuned (pooled) 25
+The frozen probes needed 37.5 to 112.5 beans per class.
+% k95_ci_binary_summary.csv: clip_b16_linear 37.5, dinov2_s14_linear 112.5 (min30)
+In the defect-type task the fine-tuned models needed 10 (Swin-T), 25 (DINOv2-B) and 50 (ResNet-50) beans per
+class, and the probes 50 to 100.
+% results/fewshot/k95_ci_fine_summary.csv (cells=min30): swin_t 10, dinov2_b14 25, resnet50 50;
+% dinov2_b14_linear 50, clip_b16_linear 50, dinov2_s14_linear 100
+These medians are taken over the cells that reached the 95\% mark within 200 beans, and in the binary task
+only 67 to 83\% of the fine-tuned cells did.
+% k95_ci_binary_summary.csv share_reached: swin_t 0.667, resnet50 0.75, dinov2_b14 0.833
+Counting the other cells as needing more than 200 beans raises the binary medians to 62.5 to 112.5 beans per
+class for the fine-tuned backbones (75 pooled).
+% k95_ci_binary_summary.csv (min30) median_k95_all_cells: dinov2_b14 62.5, resnet50 75, swin_t 112.5; pooled 75
+At 25 beans per class, 47\% of the fine-tuned binary cells had reached the mark, and 70\% of the defect-type
+cells.
+% k95_ci_binary_summary.csv fine-tuned (pooled) share_reached_by_25 0.472;
+% k95_ci_fine_summary.csv fine-tuned (pooled) share_reached_by_25 0.704
+The rule of about 25 beans per class therefore describes the targets where adaptation works, not every target.
+The medians use cells with at least 30 test beans.
+In the binary task no cell is smaller, so the numbers do not change.
+In the defect-type task the rule removes the cell from Himawan to j4ckdev for each of the six models, because
+it has only 6 test beans in the shared classes; Table~\ref{tab:rq2} shows both versions.
+% k95_ci_fine.csv: himawan_sni -> j4ckdev_colombia n_test 6, one row per backbone (6 rows);
+% k95_ci_fine_summary.csv n_cells all 10 vs min30 9 per backbone
+
+The target mattered more than the model.
+On j4ckdev and Gope 25 beans per class sufficed in the binary task, on USK-Coffee 150, and on WS green\_beans
+200, where only 22\% of the cells reached the mark at all.
+% k95_ci_binary_summary.csv (level=target, min30): gope 25, j4ckdev_colombia 25, usk_coffee 150,
+% ws_green_beans 200, share_reached 0.222
+For defect types, Himawan needed the most (112.5 beans per class).
+% k95_ci_fine_summary.csv (level=target, min30): himawan_sni 112.5
+Small test sets make single cells uncertain.
+The j4ckdev test split holds 84 beans, and individual cells on it have intervals from 10 to 200 beans per
+class; the per-cell values are in Appendix~\ref{app:k95}.
+% results/fewshot/k95_ci_binary.csv: j4ckdev_colombia n_test 84; e.g. clip usk_coffee -> j4ckdev k95_hi 200
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_fewshot.pdf}
+\caption[Few-shot curves: score on the target test split against the number of labelled target beans per
+class, mean over source--target pairs and seeds]{Few-shot curves: score on the target test split against the number of labelled target beans per
+class, mean over source--target pairs and seeds. Binary task (left) and defect types (right).}
+\label{fig:fewshot}
+\end{figure}
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans)]{Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans). Main columns: cells with at least 30 test beans (used in the text); 'all' includes smaller cells. Cells that never reach 95\% by $k=200$ are left out of the median and counted under 'reached'. Last column: score at $k = 0$, 50 and 200 (balanced accuracy, \%; defect types: chance-corrected, \%).}
+\label{tab:rq2}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Model & $k_{95}$ ($\geq$30) [CI] & Reached & $k_{95}$ (all) [CI] & Reached (all) & Score $k$=0/50/200 \\
+\midrule
+\emph{Binary} &  &  &  &  &  \\
+ResNet-50 & 25 [10, 50] & 75\% of 12 & 25 [10, 50] & 75\% of 12 & 57.9 / 84.9 / 87.8 \\
+Swin-T & 25 [10, 37.5] & 67\% of 12 & 25 [10, 37.5] & 67\% of 12 & 68.1 / 86.3 / 89.8 \\
+DINOv2-B (fine-tuned) & 25 [25, 50] & 83\% of 12 & 25 [25, 50] & 83\% of 12 & 63.7 / 85.8 / 90.1 \\
+DINOv2-S (frozen + linear) & 112.5 [50, 112.5] & 100\% of 12 & 112.5 [50, 112.5] & 100\% of 12 & 67.5 / 84.9 / 88.2 \\
+DINOv2-B (frozen + linear) & 50 [50, 100] & 75\% of 12 & 50 [50, 100] & 75\% of 12 & 66.7 / 84.9 / 88.5 \\
+CLIP ViT-B/16 (frozen + linear) & 37.5 [37.5, 100] & 50\% of 12 & 37.5 [37.5, 100] & 50\% of 12 & 67.3 / 82.4 / 86.6 \\
+Fine-tuned (pooled) & 25 [25, 25] & 75\% of 36 & 25 [25, 25] & 75\% of 36 &  \\
+Frozen + linear (pooled) & 50 [50, 100] & 75\% of 36 & 50 [50, 100] & 75\% of 36 &  \\
+\midrule
+\emph{Defect types} &  &  &  &  &  \\
+ResNet-50 & 50 [10, 50] & 100\% of 9 & 30 [10, 50] & 100\% of 10 & 30.1 / 88.5 / 90.2 \\
+Swin-T & 10 [10, 25] & 100\% of 9 & 17.5 [10, 25] & 100\% of 10 & 44.3 / 91.3 / 93.8 \\
+DINOv2-B (fine-tuned) & 25 [10, 25] & 100\% of 9 & 25 [10, 25] & 100\% of 10 & 34.3 / 86.0 / 92.0 \\
+DINOv2-S (frozen + linear) & 100 [37.5, 200] & 100\% of 9 & 75 [25, 200] & 100\% of 10 & 30.9 / 83.7 / 87.2 \\
+DINOv2-B (frozen + linear) & 50 [25, 150] & 78\% of 9 & 37.5 [25, 100] & 80\% of 10 & 30.3 / 83.8 / 87.6 \\
+CLIP ViT-B/16 (frozen + linear) & 50 [25, 100] & 100\% of 9 & 50 [25, 100] & 100\% of 10 & 40.2 / 83.0 / 87.1 \\
+Fine-tuned (pooled) & 25 [10, 25] & 100\% of 27 & 25 [10, 25] & 100\% of 30 &  \\
+Frozen + linear (pooled) & 50 [50, 100] & 93\% of 27 & 50 [25, 100] & 93\% of 30 &  \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\FloatBarrier
+\section{RQ4: batch grades with conformal intervals}
+\label{sec:results-rq4}
+
+\emph{Simulated lots.}
+All lots in this part are simulated from single-bean test sets, because no public dataset contains whole
+graded lots with per-bean labels.
+Within the source dataset the bias-corrected intervals held their nominal coverage: 89.6 to 90.7\% of the
+lots fell inside the 90\% interval (Table~\ref{tab:conformal}, Fig.~\ref{fig:conformal}).
+% results/conformal/batch_grading_summary.csv in_domain coverage 0.896-0.907
+The intervals were 44 to 72 SNI defect points wide and touched 1.8 to 2.2 grades on average, and the true
+grade was inside the grade set for 98.9 to 99.5\% of the lots.
+% in_domain width 44.298-71.503, grade_set_size 1.818-2.173, grade_coverage 0.989-0.995
+On the other dataset the same intervals failed.
+With calibration on the source, coverage fell to 0 to 21.6\% and the mean absolute error of the lot value rose
+to 110 to 722 points per 300\,g, larger than any SNI grade band (the widest, grade 6, spans 75 points).
+% cross_source_calibrated coverage 0.000-0.216, mae 110.494-721.897
+% fixed: 75 (SNI 01-2907-2008 grade 6: 151 to 225)
+For seven of the eight backbones the error was an overestimate: the models counted too many defects.
+% cross_source_calibrated bias > 0 for all except clip_b16_linear (-104.284)
+Recalibrating on labelled beans of the new dataset helped but did not restore coverage.
+With 25 beans per class, coverage was 43.0 to 76.5\%, intervals widened to 100 to 217 points, and the true grade
+was in the set for 67.3 to 96.8\% of the lots.
+% cross_recalibrated k=25: coverage 0.430-0.765, width 99.863-216.958, grade_coverage 0.673-0.968
+More calibration beans did not close the gap (coverage 47.1 to 80.7\% at 50 beans per class).
+% cross_recalibrated k=50: coverage 0.471-0.807
+A likely reason is that a lot sums 1,800 beans, so a small per-bean bias that a calibration set of 25 or 50
+beans per class cannot estimate precisely becomes a large error in the lot value.
+% fixed: 1800 (lot size, src/conformal/batch_grading.py N)
+These results cover one pair of datasets in both directions (Gope and j4ckdev), the only two fine-grained
+sources with a normal class.
+
+\emph{Field check on real lot grades.}
+The Amadea photos carry a real grade for each lot (specialty, premium, exchange, below and off grade), and no
+part of them was used for training.
+A frozen DINOv2-B defect probe trained on the four binary datasets scored 120-pixel tiles of each photo.
+It separated tiles that contain an annotated defect from the rest with an AUROC of 0.76 (Table~\ref{tab:amadea},
+Fig.~\ref{fig:amadea}).
+% results/conformal/amadea_probe.csv dinov2_b14_linear tile_auroc 0.7556
+The mean tile defect probability per photo ranked the lots by grade almost as well as the annotated defect
+count did (Spearman 0.87 against 0.91).
+% amadea_probe.csv spearman_share_vs_grade dinov2_b14_linear 0.8724; annotation 0.9064
+The absolute level was wrong, however: the probe gave tiles a mean defect probability of 0.43, while 3.7\% of
+the tiles contain an annotated defect.
+% amadea_probe.csv mean_tile_p_defect 0.4252, share_boxed_tiles 0.0365
+This repeats the overestimate seen in the simulated lots.
+Because the ranking survives, a mapping from score to grade fitted on part of the photos works: conformal
+grade sets over 50 random photo splits covered 90\% of the test photos with 1.97 of the five grades on
+average, close to the sets built from the annotated counts (93\% coverage, 2.00 grades).
+The nearest single grade was right for 57\% of the photos, against 70\% for the annotated counts.
+% results/conformal/amadea_conformal.csv: dinov2_b14_linear share coverage_mean 0.8985, set_size_mean 1.9675,
+% point_acc_mean 0.5675; annotation 0.93, 1.9977, 0.698
+CLIP features ranked the lots less well (Spearman 0.75) and gave wider sets (2.94 grades).
+% amadea_probe.csv clip_b16_linear 0.7462; amadea_conformal.csv clip set_size_mean 2.9363
+The field check thus needs labelled photos from the new source too, here 40\% of them, to fit the mapping.
+% src/conformal/amadea_field.py: 40% fit, 30% calibrate, 30% test
+
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%)]{Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%). Sources Gope and j4ckdev, each evaluated on the other; mean over sources and seeds. Width and MAE in SNI defect points per 300\,g. Grades: mean number of SNI grades the interval touches; Grade cov.: share of lots whose true grade is in the set.}
+\label{tab:conformal}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Backbone & Cov. in-dom. & Width & Grades & Cov. new set & MAE new set & Cov. $k$=25 & Width $k$=25 & Grade cov. $k$=25 \\
+\midrule
+ResNet-50 & 91 & 53 & 1.9 & 8 & 201 & 76 & 156 & 92 \\
+EfficientNet-B0 & 90 & 45 & 1.9 & 0 & 336 & 61 & 155 & 80 \\
+Swin-T & 91 & 50 & 2.0 & 12 & 153 & 58 & 109 & 79 \\
+DINOv2-S (fine-tuned) & 90 & 72 & 2.2 & 0 & 722 & 52 & 217 & 67 \\
+DINOv2-B (fine-tuned) & 90 & 44 & 1.8 & 0 & 557 & 76 & 180 & 85 \\
+DINOv2-S (frozen + linear) & 90 & 46 & 1.8 & 22 & 416 & 61 & 147 & 86 \\
+DINOv2-B (frozen + linear) & 90 & 54 & 2.0 & 10 & 342 & 76 & 134 & 97 \\
+CLIP ViT-B/16 (frozen + linear) & 90 & 51 & 2.0 & 20 & 110 & 43 & 100 & 72 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_conformal.pdf}
+\caption{Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new
+dataset with source calibration, and after recalibration on $k$ labelled target beans per class.}
+\label{fig:conformal}
+\end{figure}
+
+% Generated by src/figures/make_tables.py from results/. Do not edit by hand.
+\begin{table}[htbp]
+\centering
+\small
+\caption[Field check on the Amadea grade photos (900 photos, five lot grades)]{Field check on the Amadea grade photos (900 photos, five lot grades). Tile AUROC: defect probability of 120\,px tiles against the defect boxes. Spearman: per-photo score against the ordinal grade. Grade sets: split conformal ($\alpha=0.1$) over 50 random photo splits; coverage, mean set size (of 5 grades) and accuracy of the nearest grade.}
+\label{tab:amadea}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lrrrrr}
+\toprule
+Predictor & Tile AUROC & Spearman & Coverage & Set size & Point acc. \\
+\midrule
+DINOv2-B (frozen + linear): predicted defect share & 0.76 & 0.87 & 90 & 1.97 & 57 \\
+CLIP ViT-B/16 (frozen + linear): predicted defect share & 0.69 & 0.75 & 90 & 2.94 & 50 \\
+Annotated defect boxes (ceiling) & -- & 0.91 & 93 & 2.00 & 70 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_amadea.pdf}
+\caption{Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B
+probe and the annotated defect count.}
+\label{fig:amadea}
+\end{figure}
+
+\FloatBarrier
+
