@@ -204,7 +204,6 @@ def main():
     toc = "".join(f'<li><a href="#{i}">{t.strip()}</a></li>' for i, n, t in secs)
     name = re.sub(r"\\[a-z]+\{([^}]*)\}", r"\1", author)
     content = f"""<title>Coffee Defects Under Shift</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>{CSS}</style>
 <div class="page">

@@ -1,4 +1,4 @@
-"""Standalone Kaggle scheduler (week of 2026-11-14). Runs detached from any Claude session.
+"""Standalone Kaggle scheduler (week of 2026-11-14). Runs detached from any interactive session.
 
 Jobs come from kaggle/jobs.txt, re-read every loop, so jobs can be appended while it runs.
 Line format: "<slug> <est_gpu_h> <expected_metrics>"  (expected 0 = require "ALL DONE" in the log).
