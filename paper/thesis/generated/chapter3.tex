@@ -102,6 +102,10 @@ Three frozen backbones (DINOv2-S, DINOv2-B and CLIP ViT-B/16) were used with a l
 with balanced class weights on L2-normalised embeddings, with the inverse regularisation strength chosen on the
 source validation split.
 % src/eval/linear_probe.py
+As a control for the training mode, ResNet-50 with its ImageNet weights (the starting point of the fine-tuned
+ResNet-50) was also used frozen with the same linear head; it is reported separately and is not one of the
+backbones in the paired tests.
+% src/eval/probe_control.py; kaggle/runs/cs-embed-r50
 Fine-tuning used AdamW (weight decay 0.05), a ten times larger learning rate for the head, a cosine schedule
 with one warm-up epoch, class-weighted cross-entropy, batch 32, mixed precision, at most 15 epochs and early
 stopping on source validation macro F1 (patience 3).

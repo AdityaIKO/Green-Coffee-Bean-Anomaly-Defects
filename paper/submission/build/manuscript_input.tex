@@ -235,6 +235,9 @@ Swin-T stands for the supervised transformers; it was 27\% faster than ViT-B/16 
 Three frozen backbones (DINOv2-S, DINOv2-B and CLIP ViT-B/16) were used with a linear head: logistic regression
 with balanced class weights on L2-normalised embeddings, with the inverse regularisation strength chosen on the
 source validation split.
+As a control for the training mode, ResNet-50 with its ImageNet weights (the starting point of the fine-tuned
+ResNet-50) was also used frozen with the same linear head; it is reported separately and is not one of the
+backbones in the paired tests.
 Fine-tuning used AdamW (weight decay 0.05), a ten times larger learning rate for the head, a cosine schedule
 with one warm-up epoch, class-weighted cross-entropy, batch 32, mixed precision, at most 15 epochs and early
 stopping on source validation macro F1 (patience 3).
@@ -432,6 +435,13 @@ Swin-T, fine-tuned DINOv2-B and the three frozen probes could not be separated f
 analysis (all unadjusted $p \ge 0.27$ with 12 cells).
 Fine-tuning DINOv2 therefore did not improve transfer over its frozen features: it gained 0.5 to 1.3 points
 in-dataset and lost 2.4 to 5.4 points on unseen datasets.
+
+Freezing alone did not explain this.
+ImageNet ResNet-50 used frozen with the same linear head scored 59.5\% on unseen datasets, against 58.0\%
+fine-tuned, and 4.2 points less in-dataset (85.4 against 89.5\%).
+Frozen DINOv2-B features transferred better than frozen ImageNet features (66.4 against 59.5\%, median paired
+difference 4.7 points), but with 12 cells neither comparison was significant ($p = 0.85$ and $0.18$).
+
 In the fine-grained task Swin-T transferred best (chance-corrected 0.46) followed by the CLIP probe (0.40);
 fine-tuned and frozen DINOv2 (0.33 to 0.34) were level with ResNet-50 (0.31), and EfficientNet-B0 was last
 (0.22). The ranking was the same with and without chance correction.
@@ -814,7 +824,10 @@ Swin-T and the frozen foundation features lost fewer points than the CNNs, a con
 for Swin-T against EfficientNet-B0 survived correction; they could not be separated from each other, and the best model still lost 21 points.
 We therefore do not recommend a backbone as a fix for shift.
 Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU
-training and transferred as well as fine-tuned transformers; once labelled target beans exist, fine-tuning
+training and transferred as well as fine-tuned transformers.
+Frozen ImageNet ResNet-50 transferred no better than fine-tuned ResNet-50, which points to the pretraining
+rather than to freezing, although this difference was not significant.
+Once labelled target beans exist, fine-tuning
 a model on them gave more accuracy per label (Section 4.5).
 
 \subsection{Limitations}

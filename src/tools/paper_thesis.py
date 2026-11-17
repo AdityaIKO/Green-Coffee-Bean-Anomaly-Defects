@@ -1,7 +1,7 @@
 """Build one thesis-format document (paper and supplement together) with the UGM MKA thesis template.
 
 Usage: python src/tools/paper_thesis.py [path/to/MKA--Template_Tesis_MKA]
-Writes paper/thesis/thesis.tex and paper/thesis/thesis.pdf (Tectonic).
+Writes paper/thesis/thesis.tex and the PDF (Tectonic), saved as paper/thesis/<PDF_NAME>.
 The chapters are generated from the paper's own section files, so every number stays the one that
 check_numbers.py traces to results/. Section levels move up one step (paper section -> chapter).
 Every table and figure is placed in the section that first refers to it. Supplementary tables S1 and S2
@@ -20,6 +20,7 @@ OUT = PAPER / "thesis"
 GEN = OUT / "generated"
 TEMPLATE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Downloads/MKA--Template_Tesis_MKA (1)"
 TECTONIC = ROOT / ".tools/bin/tectonic"
+PDF_NAME = "Final Project PMML Coffee Bean.pdf"
 
 NAME = "Aditya Wahyu Wijanarko"
 NIM = "25/574566/PPA/07251"
@@ -323,7 +324,9 @@ def build():
                        capture_output=True, text=True)
     errs = [x for x in (r.stdout + r.stderr).splitlines() if x.startswith("error") or "Undefined" in x or "undefined" in x]
     print("\n".join(errs) or "no errors")
-    print("wrote", (OUT / "thesis.pdf").relative_to(ROOT), "floats placed:", len(placed), "unreferenced:", left)
+    if (OUT / "thesis.pdf").exists():
+        (OUT / "thesis.pdf").replace(OUT / PDF_NAME)
+    print("wrote", (OUT / PDF_NAME).relative_to(ROOT), "floats placed:", len(placed), "unreferenced:", left)
     return r.returncode
 
 

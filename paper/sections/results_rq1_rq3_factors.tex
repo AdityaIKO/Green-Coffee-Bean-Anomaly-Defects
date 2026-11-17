@@ -65,6 +65,15 @@ Fine-tuning DINOv2 therefore did not improve transfer over its frozen features: 
 in-dataset and lost 2.4 to 5.4 points on unseen datasets.
 % binary_drop_all.csv: dinov2_b14 in 0.906 vs probe 0.893, cross 0.640 vs 0.664; dinov2_s14 in 0.882 vs 0.877,
 % cross 0.615 vs 0.669
+
+Freezing alone did not explain this.
+ImageNet ResNet-50 used frozen with the same linear head scored 59.5\% on unseen datasets, against 58.0\%
+fine-tuned, and 4.2 points less in-dataset (85.4 against 89.5\%).
+Frozen DINOv2-B features transferred better than frozen ImageNet features (66.4 against 59.5\%, median paired
+difference 4.7 points), but with 12 cells neither comparison was significant ($p = 0.85$ and $0.18$).
+% results/control/r50_probe_drop.csv; results/control/r50_probe_tests.csv
+% calc: 4.2 = 100*(0.8954-0.8535)
+
 In the fine-grained task Swin-T transferred best (chance-corrected 0.46) followed by the CLIP probe (0.40);
 fine-tuned and frozen DINOv2 (0.33 to 0.34) were level with ResNet-50 (0.31), and EfficientNet-B0 was last
 (0.22). The ranking was the same with and without chance correction.

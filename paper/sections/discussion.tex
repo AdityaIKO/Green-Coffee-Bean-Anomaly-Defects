@@ -84,7 +84,11 @@ for Swin-T against EfficientNet-B0 survived correction; they could not be separa
 % binary_drop_all.csv: clip_b16_linear drop 0.2164, dinov2_s14_linear 0.2077; binary_backbone_tests.csv
 We therefore do not recommend a backbone as a fix for shift.
 Frozen DINOv2 or CLIP features with a linear head are a cheap and strong default, since they need no GPU
-training and transferred as well as fine-tuned transformers; once labelled target beans exist, fine-tuning
+training and transferred as well as fine-tuned transformers.
+Frozen ImageNet ResNet-50 transferred no better than fine-tuned ResNet-50, which points to the pretraining
+rather than to freezing, although this difference was not significant.
+% results/control/r50_probe_drop.csv; r50_probe_tests.csv
+Once labelled target beans exist, fine-tuning
 a model on them gave more accuracy per label (Section~\ref{sec:results-rq2}).
 
 \subsection{Limitations}
