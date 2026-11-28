@@ -72,6 +72,7 @@ conformal prediction \sep SNI grading
 \input{tables/tab_drop}
 \input{tables/tab_tests}
 \input{tables/tab_fine}
+\input{tables/tab_perclass}
 \input{sections/results_rq2_rq4}
 \input{tables/tab_rq2}
 \input{tables/tab_conformal}
@@ -106,6 +107,22 @@ outer frame only, in-dataset and on unseen datasets (ResNet-50 and DINOv2-B, thr
 \caption{In-dataset balanced accuracy when test beans are shrunk to 27, 39 and 56 pixels across (the 10th,
 50th and 90th percentile of WS green\_beans) and scaled back.}
 \label{fig:resolution}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_defect_recall.pdf}
+\caption{Binary task: defect recall (a) and normal recall (b) on the source test split (filled) and on unseen
+datasets (open, mean of 12 pairs), three-seed means. Numbers give the change in points.}
+\label{fig:recall}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{fig_confusion_pair.pdf}
+\caption{Defect-type task, Swin-T: confusion matrices on a close pair (a, GCB to Himawan) and a distant pair
+(b, j4ckdev to GCB). Rows are the true class and sum to 100\%; seeds pooled.}
+\label{fig:confusion}
 \end{figure}
 
 \begin{figure}[t]

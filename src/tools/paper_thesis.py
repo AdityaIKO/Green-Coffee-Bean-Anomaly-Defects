@@ -43,12 +43,13 @@ REWORD = [
     ("(Fig.~S1 in the supplement)", "(Fig.~\\ref{fig:s1})"),
     ("(details in the supplement)", "(details in Table~\\ref{tab:s3})"),
     ("Columns as in Table S1.", "Columns as in Table~\\ref{tab:s1}."),
-    ("enters the medians of Table 6.", "enters the medians of Table~\\ref{tab:rq2}."),
+    ("enters the medians of Table 7.", "enters the medians of Table~\\ref{tab:rq2}."),
     ("Details behind Table 1:", "Details behind Table~\\ref{tab:prior}:"),
-    ("the medians of Table 6 in the main text", "the medians of Table~\\ref{tab:rq2}"),
+    ("the medians of Table 7 in the main text", "the medians of Table~\\ref{tab:rq2}"),
     ("Table 1 of the main text", "Table~\\ref{tab:prior}"),
     ("Tables S1 and S2 give", "Tables~\\ref{tab:s1} and~\\ref{tab:s2} give"),
     ("(see Data and code availability)", "(Section~\\ref{sec:data-availability})"),
+    ("(Tables S4 and S5 in the supplement)", "(Tables~\\ref{tab:s4} and~\\ref{tab:s5})"),
 ]
 
 
@@ -198,7 +199,18 @@ def appendix():
     s2 = short_captions(reword((PAPER / "tables/tab_S2.tex").read_text()))
     return ("\\appendix\n\\renewcommand{\\thetable}{\\thechapter.\\arabic{table}}\n"
             "\\renewcommand{\\thefigure}{\\thechapter.\\arabic{figure}}\n"
-            "\\chapter{Labelled Beans Needed per Cell}\n\\label{app:k95}\n" + intro + "\n\n" + s1 + "\n" + s2 + "\n")
+            "\\chapter{Labelled Beans Needed per Cell}\n\\label{app:k95}\n" + intro + "\n\n" + s1 + "\n" + s2 + "\n"
+            + error_appendix(sup))
+
+
+def error_appendix(sup):
+    """Appendix B: precision, recall and calibration tables (supplement S4 and S5)."""
+    m = re.search(r"\\section\*\{S4\.[^}]*\}(.*?)\\input\{tables/tab_S4\}", sup, re.S)
+    intro = reword(m.group(1).strip()).replace("Table S4 gives", "Table~\\ref{tab:s4} gives").replace(
+        "and Table S5", "and Table~\\ref{tab:s5}")
+    s4 = short_captions(reword((PAPER / "tables/tab_S4.tex").read_text()))
+    s5 = short_captions(reword((PAPER / "tables/tab_S5.tex").read_text()))
+    return ("\\chapter{Precision, Recall and Calibration}\n\\label{app:error}\n" + intro + "\n\n" + s4 + "\n" + s5 + "\n")
 
 
 def data_availability():

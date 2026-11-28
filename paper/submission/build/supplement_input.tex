@@ -26,14 +26,14 @@ predicted defect probability.}
 
 \section*{S2. Labelled beans needed, per cell}
 
-Tables S1 and S2 give $k_{95}$ for every source--target cell behind the medians of Table 6 in the main text.
+Tables S1 and S2 give $k_{95}$ for every source--target cell behind the medians of Table 7 in the main text.
 Cells with fewer than 30 test beans are listed but left out of the medians.
 Intervals resample whole test photos (a photo with every bean that has a duplicate in it), so beans from one
 photo move together.
 
 {\footnotesize
 \begin{longtable}{lrrrrrrr}
-\caption{Table S1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws). Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\%). In median: cell has at least 30 test beans and enters the medians of Table 6. ft: fine-tuned; lin: frozen backbone with a linear head.}\label{tab:s1}\\
+\caption{Table S1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws). Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\%). In median: cell has at least 30 test beans and enters the medians of Table 7. ft: fine-tuned; lin: frozen backbone with a linear head.}\label{tab:s1}\\
 \toprule
 Model & Source & Target & Test & $k_{95}$ & 95\% CI & Reached & In median \\
 \midrule
@@ -217,6 +217,53 @@ Study & Data & Model & Test protocol & Reported result & Read \\
 \bottomrule
 \end{longtable}
 }
+
+\section*{S4. Precision, recall and calibration}
+
+Table S4 gives defect recall, normal recall, defect precision and defect F1 for the binary task, and Table S5
+the expected calibration error and the share of unseen-dataset beans predicted defective. Per-cell values with
+95\% group-bootstrap intervals, per-class results and all confusion matrices are in results/error\_analysis/.
+
+\begin{table}[htbp]
+
+
+\caption{Table S4. Binary task: defect recall, normal recall, defect precision and defect F1 (\%), and AUROC, on the source test split / mean of the 12 unseen-dataset cells (three seeds). Balanced accuracy, the headline metric, is the mean of defect and normal recall.}
+\label{tab:s4}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Defect recall & Normal recall & Defect precision & Defect F1 & AUROC \\
+\midrule
+ResNet-50 & 89.7 / 80.7 & 89.4 / 35.3 & 86.9 / 58.6 & 88.2 / 57.6 & 0.958 / 0.710 \\
+EfficientNet-B0 & 89.2 / 87.0 & 90.5 / 34.5 & 89.1 / 58.6 & 89.1 / 64.1 & 0.957 / 0.680 \\
+Swin-T & 89.5 / 82.3 & 94.6 / 54.8 & 90.5 / 64.2 & 89.9 / 65.7 & 0.960 / 0.822 \\
+DINOv2-S (fine-tuned) & 86.6 / 87.9 & 89.7 / 35.0 & 90.6 / 59.6 & 88.4 / 64.2 & 0.949 / 0.730 \\
+DINOv2-B (fine-tuned) & 87.9 / 88.3 & 93.2 / 39.7 & 90.5 / 59.2 & 89.1 / 64.2 & 0.963 / 0.825 \\
+DINOv2-S (frozen + linear) & 86.4 / 83.6 & 89.0 / 50.2 & 86.1 / 61.3 & 86.2 / 63.9 & 0.943 / 0.794 \\
+DINOv2-B (frozen + linear) & 87.0 / 85.9 & 91.6 / 46.8 & 87.4 / 60.3 & 87.2 / 64.8 & 0.945 / 0.807 \\
+CLIP ViT-B/16 (frozen + linear) & 87.8 / 78.1 & 91.4 / 57.8 & 85.1 / 63.6 & 86.3 / 64.9 & 0.944 / 0.769 \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{table}[htbp]
+
+
+\caption{Table S5. Binary task: expected calibration error (ECE, \%; 15 equal-width bins of the confidence of the predicted class) on the source test split and on unseen datasets, and the share of unseen-dataset beans predicted defective against the true share (\%). Means over cells of three-seed means.}
+\label{tab:s5}
+\begin{tabular}{lrrrr}
+\toprule
+Model & ECE in-dataset & ECE unseen & Predicted defect share & True defect share \\
+\midrule
+ResNet-50 & 3.0 & 38.8 & 76.2 & 53.4 \\
+EfficientNet-B0 & 2.7 & 35.4 & 81.5 & 53.4 \\
+Swin-T & 2.6 & 24.2 & 68.1 & 53.4 \\
+DINOv2-S (fine-tuned) & 3.2 & 29.4 & 80.9 & 53.4 \\
+DINOv2-B (fine-tuned) & 2.5 & 34.7 & 80.4 & 53.4 \\
+DINOv2-S (frozen + linear) & 4.5 & 29.7 & 72.7 & 53.4 \\
+DINOv2-B (frozen + linear) & 3.6 & 31.4 & 76.3 & 53.4 \\
+CLIP ViT-B/16 (frozen + linear) & 4.2 & 26.4 & 65.2 & 53.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \section*{References}
 

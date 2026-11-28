@@ -2,7 +2,7 @@
 
 Usage: python src/figures/check_numbers.py [--verbose]
 1. Tables: re-run make_tables.py into a temporary folder and diff each table against paper/tables/.
-2. Prose (paper/main.tex abstract, paper/sections/*.tex, paper/highlights.txt): every number in the text of a
+2. Prose (paper/main.tex abstract, paper/sections/*.tex, paper/supplement.tex, paper/highlights.txt): every number in the text of a
    paragraph must be traceable. A paragraph names its sources in LaTeX comments:
      % results/cross/binary_drop_all.csv ...        files whose numbers the paragraph may quote
      % fixed: 75 (reason)                           a constant of the method or a standard
@@ -108,12 +108,16 @@ def paragraphs(path):
     if path.name == "main.tex":  # only the abstract carries prose numbers in main.tex
         m = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", text, re.S)
         text = m.group(1) if m else ""
+    if path.name == "supplement.tex":  # prose of the supplement sections (captions and front matter excluded)
+        text = re.sub(r"\\begin\{(figure|frontmatter)\}.*?\\end\{\1\}", "", text.split("\\begin{document}")[1], flags=re.S)
+        text = re.sub(r"\\(input|section\*|bibliography(style)?)\{[^}]*\}", "", text)
     return [p for p in re.split(r"\n\s*\n", text) if p.strip()]
 
 
 def check_prose(verbose):
     bad, n = [], 0
-    files = [PAPER / "main.tex"] + sorted(p for p in PAPER.glob("sections/*.tex") if not p.name.startswith("._"))
+    files = ([PAPER / "main.tex"] + sorted(p for p in PAPER.glob("sections/*.tex") if not p.name.startswith("._"))
+             + [PAPER / "supplement.tex"])
     for f in files:
         for para in paragraphs(f):
             lines = para.splitlines()
@@ -163,7 +167,8 @@ def check_prose(verbose):
 
 def check_lit():
     bad, n = [], 0
-    files = [PAPER / "main.tex"] + sorted(p for p in PAPER.glob("sections/*.tex") if not p.name.startswith("._"))
+    files = ([PAPER / "main.tex"] + sorted(p for p in PAPER.glob("sections/*.tex") if not p.name.startswith("._"))
+             + [PAPER / "supplement.tex"])
     for f in files:
         for m in re.findall(r"lit:([^\n]*)", f.read_text()):
             for seg in m.split(";"):

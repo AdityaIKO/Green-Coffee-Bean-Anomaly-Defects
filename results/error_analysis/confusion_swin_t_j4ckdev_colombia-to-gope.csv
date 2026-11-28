@@ -1,0 +1,5 @@
+,pred_normal,pred_black,pred_sour_brown,pred_broken
+true_normal,0.548,0.0,0.0227,0.4293
+true_black,0.2307,0.0435,0.6005,0.1253
+true_sour_brown,0.065,0.0,0.2974,0.6376
+true_broken,0.1946,0.0,0.1965,0.6089

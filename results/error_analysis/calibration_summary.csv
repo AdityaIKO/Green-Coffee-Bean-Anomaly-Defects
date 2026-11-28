@@ -1,0 +1,9 @@
+model,ece_unseen,ece_in_dataset
+resnet50,0.3879,0.0301
+efficientnet_b0,0.3544,0.0269
+swin_t,0.2425,0.0259
+dinov2_s14,0.2939,0.032
+dinov2_b14,0.3474,0.0253
+dinov2_s14_linear,0.2969,0.0453
+dinov2_b14_linear,0.314,0.0363
+clip_b16_linear,0.2635,0.0423

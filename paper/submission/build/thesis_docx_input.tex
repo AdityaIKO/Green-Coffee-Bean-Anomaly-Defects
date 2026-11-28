@@ -123,9 +123,11 @@ CHAPTER IV RESULTS
 
 @@IND 4.4 What drives the drop: background, shape, resolution
 
-@@IND 4.5 RQ2: how many labelled beans recover the loss
+@@IND 4.5 Per-class errors under shift
 
-@@IND 4.6 RQ4: batch grades with conformal intervals
+@@IND 4.6 RQ2: how many labelled beans recover the loss
+
+@@IND 4.7 RQ4: batch grades with conformal intervals
 
 CHAPTER V DISCUSSION
 
@@ -140,6 +142,10 @@ CHAPTER VI CONCLUSION
 REFERENCES
 
 APPENDIX A LABELLED BEANS NEEDED PER CELL
+
+REFERENCES
+
+APPENDIX B PRECISION, RECALL AND CALIBRATION
 
 @@PAGEBREAK
 
@@ -161,15 +167,21 @@ Table 4.2. Fine-grained task: chance-corrected balanced accuracy on the classes 
 
 Table 4.3. Backbone pairs on unseen datasets (binary task), Wilcoxon signed-rank test
 
-Table 4.4. Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans)
+Table 4.4. Defect-type task, Swin-T (the fine-tuned model with the highest macro F1 on unseen datasets): recall per class (\%) on the source test split and on a close pair (GCB to Himawan, 4,700 beans) and a distant pair (j4ckdev to GCB, 966 beans)
 
-Table 4.5. Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%)
+Table 4.5. Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans)
 
-Table 4.6. Field check on the Amadea grade photos (900 photos, five lot grades)
+Table 4.6. Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%)
+
+Table 4.7. Field check on the Amadea grade photos (900 photos, five lot grades)
 
 Table A.1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws)
 
 Table A.2. Defect-type task: $k_{95}$ per source--target cell (chance-corrected balanced accuracy on the shared classes; reference scored on the same classes)
+
+Table B.1. Binary task: defect recall, normal recall, defect precision and defect F1 (\%), and AUROC, on the source test split / mean of the 12 unseen-dataset cells (three seeds)
+
+Table B.2. Binary task: expected calibration error (ECE, \%; 15 equal-width bins of the confidence of the predicted class) on the source test split and on unseen datasets, and the share of unseen-dataset beans predicted defective against the true share (\%)
 
 @@PAGEBREAK
 
@@ -189,11 +201,15 @@ Figure 4.4. In-dataset balanced accuracy when test beans are shrunk to 27, 39 an
 
 Figure 4.5. Grad-CAM of the USK-trained ResNet-50 (top) and DINOv2-B (bottom)
 
-Figure 4.6. Few-shot curves: score on the target test split against the number of labelled target beans per class, mean over source--target pairs and seeds
+Figure 4.6. Binary task: defect recall (a) and normal recall (b) on the source test split (filled) and on unseen datasets (open, mean of 12 pairs), three-seed means
 
-Figure 4.7. Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new dataset with source calibration, and after recalibration on $k$ labelled target beans per class
+Figure 4.7. Defect-type task, Swin-T: confusion matrices on a close pair (a, GCB to Himawan) and a distant pair (b, j4ckdev to GCB)
 
-Figure 4.8. Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B probe and the annotated defect count
+Figure 4.8. Few-shot curves: score on the target test split against the number of labelled target beans per class, mean over source--target pairs and seeds
+
+Figure 4.9. Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new dataset with source calibration, and after recalibration on $k$ labelled target beans per class
+
+Figure 4.10. Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B probe and the annotated defect count
 
 \section*{CHAPTER I\\INTRODUCTION}
 
@@ -522,7 +538,7 @@ the prediction, and the interval half-width is the conformal quantile of the abs
 Intervals were mapped to SNI grades.
 Three settings were compared: in-domain, calibration on the source with evaluation on another dataset, and
 recalibration on $k=10$, 25 or 50 labelled beans per class of the new dataset.
-The Amadea photographs, which carry real lot grades, were used as a field check (Section 4.6).
+The Amadea photographs, which carry real lot grades, were used as a field check (Section 4.7).
 
 \subsection*{3.9 Metrics and statistics}
 \label{sec:methods-stats}
@@ -530,6 +546,12 @@ The Amadea photographs, which carry real lot grades, were used as a field check 
 We report balanced accuracy and macro F1, the drop from in-dataset to cross-dataset, and AUROC as a
 threshold-free score.
 A cell where AUROC is at least 0.80 while balanced accuracy is at most 0.60 is marked as a threshold failure.
+All headline percentages are balanced accuracy.
+For the error analysis, defect recall is the share of defective beans called defective, normal recall the share
+of normal beans called normal, defect precision the share of beans called defective that are defective, defect
+F1 the harmonic mean of defect precision and recall, and expected calibration error (ECE) the gap between the
+confidence of the predicted class and its accuracy, averaged over 15 equal-width confidence bins weighted by
+their size.
 Confidence intervals (95\%) come from 1{,}000 bootstrap resamples within a cell, with the statistic averaged
 over seeds.
 The resampling unit is a group: a source photo together with every bean that has a duplicate in it, the same
@@ -780,8 +802,6 @@ The outer-frame cue on USK-Coffee is real, but the full models draw mainly on th
 These maps are qualitative and cover few beans (Fig. 4.5).
 
 
-
-
 \begin{figure}[htbp]
 
 \includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_factor_background.png}
@@ -809,10 +829,69 @@ predicted defect probability.}
 \end{figure}
 
 
-\subsection*{4.5 RQ2: how many labelled beans recover the loss}
+\subsection*{4.5 Per-class errors under shift}
+\label{sec:results-perclass}
+
+On unseen datasets the binary models kept finding defects but lost the normal beans.
+Defect recall went from 86.4 to 89.7\% in-dataset to 78.1 to 88.3\% on unseen datasets, while normal recall
+fell from 89.0 to 94.6\% to 34.5 to 57.8\% (Fig. 4.6).
+The models called 65.2 to 81.5\% of unseen beans defective, against a true share of 53.4\%.
+Their confidence did not follow the errors: expected calibration error rose from 2.5 to 4.5\% in-dataset to
+24.2 to 38.8\% (Tables B.1 and B.2).
+
+In the defect-type task, Swin-T, the fine-tuned model with the highest macro F1 on unseen datasets, kept
+dried cherry best (recall 64.7\% on unseen datasets) and broken beans worst (41.6\%).
+Between GCB and Himawan the two shared classes stayed apart (chance-corrected 0.76, Table 4.4).
+From j4ckdev to GCB, 0.3\% of black beans were called black and 48\% were called other defect, and 59\% of
+sour or brown beans were also called other defect (Fig. 4.7).
+The Gope pairs mix an image shift with a label shift.
+From j4ckdev to Gope, 60\% of Gope's black beans were called sour or brown; Gope labels many beans with several
+defects at once and its fade beans count as sour or brown in the shared map.
+
+
+
+
+
+\begin{figure}[htbp]
+
+\includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_defect_recall.png}
+\caption{Figure 4.6. Binary task: defect recall (a) and normal recall (b) on the source test split (filled) and on unseen
+datasets (open, mean of 12 pairs), three-seed means. Numbers give the change in points.}
+\label{fig:recall}
+\end{figure}
+
+\begin{table}[htbp]
+
+
+\caption{Table 4.4. Defect-type task, Swin-T (the fine-tuned model with the highest macro F1 on unseen datasets): recall per class (\%) on the source test split and on a close pair (GCB to Himawan, 4,700 beans) and a distant pair (j4ckdev to GCB, 966 beans). Scored on the classes shared by source and target; --: class not shared in that pair. Mean of three seeds.}
+\label{tab:perclass}
+\begin{tabular}{lrrrr}
+\toprule
+Class & GCB test & GCB to Himawan & j4ckdev test & j4ckdev to GCB \\
+\midrule
+Black & -- & -- & 100.0 & 0.3 \\
+Dried cherry & 100.0 & 76.3 & 100.0 & 72.8 \\
+Sour or brown & 88.4 & 99.8 & 86.7 & 29.3 \\
+Broken & -- & -- & 100.0 & 44.8 \\
+Other defect & -- & -- & 80.0 & 64.9 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{figure}[htbp]
+
+\includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_confusion_pair.png}
+\caption{Figure 4.7. Defect-type task, Swin-T: confusion matrices on a close pair (a, GCB to Himawan) and a distant pair
+(b, j4ckdev to GCB). Rows are the true class and sum to 100\%; seeds pooled.}
+\label{fig:confusion}
+\end{figure}
+
+
+\subsection*{4.6 RQ2: how many labelled beans recover the loss}
 \label{sec:results-rq2}
 
-A few labelled beans from the new dataset recovered most of the loss (Fig. 4.6).
+A few labelled beans from the new dataset recovered most of the loss (Fig. 4.8).
 In the binary task, the fine-tuned models rose from 57.9 to 68.1\% balanced accuracy without target labels to
 79.3 to 80.9\% with 10 labelled beans per class, and to 87.8 to 90.1\% with 200.
 The frozen probes started at the same level (66.7 to 67.5\%) but gained less from few labels
@@ -823,7 +902,7 @@ This is not only a threshold effect: re-tuning the threshold of the source model
 recovered a median 14\% of the drop (Section 4.2).
 
 We summarise each curve by the smallest number of labelled beans per class that reaches 95\% of the
-in-dataset accuracy on the same target ($k_{95}$, Table 4.4).
+in-dataset accuracy on the same target ($k_{95}$, Table 4.5).
 For all three fine-tuned backbones the median $k_{95}$ was 25 beans per class in the binary task, with per-backbone
 95\% confidence intervals between 10 and 50 beans.
 The frozen probes needed 37.5 to 112.5 beans per class.
@@ -839,7 +918,7 @@ The rule of about 25 beans per class therefore describes the targets where adapt
 The medians use cells with at least 30 test beans.
 In the binary task no cell is smaller, so the numbers do not change.
 In the defect-type task the rule removes the cell from Himawan to j4ckdev for each of the six models, because
-it has only 6 test beans in the shared classes; Table 4.4 shows both versions.
+it has only 6 test beans in the shared classes; Table 4.5 shows both versions.
 
 The target mattered more than the model.
 On j4ckdev and Gope 25 beans per class sufficed in the binary task, on USK-Coffee 150, and on WS green\_beans
@@ -853,7 +932,7 @@ class; the per-cell values are in Appendix A.
 \begin{figure}[htbp]
 
 \includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_fewshot.png}
-\caption{Figure 4.6. Few-shot curves: score on the target test split against the number of labelled target beans per
+\caption{Figure 4.8. Few-shot curves: score on the target test split against the number of labelled target beans per
 class, mean over source--target pairs and seeds. Binary task (left) and defect types (right).}
 \label{fig:fewshot}
 \end{figure}
@@ -861,7 +940,7 @@ class, mean over source--target pairs and seeds. Binary task (left) and defect t
 \begin{table}[htbp]
 
 
-\caption{Table 4.4. Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans). Main columns: cells with at least 30 test beans (used in the text); 'all' includes smaller cells. Cells that never reach 95\% by $k=200$ are left out of the median and counted under 'reached'. Last column: score at $k = 0$, 50 and 200 (balanced accuracy, \%; defect types: chance-corrected, \%).}
+\caption{Table 4.5. Labelled target beans per class needed to reach 95\% of in-dataset accuracy on the target (median over source--target cells, 95\% paired bootstrap CI over test beans). Main columns: cells with at least 30 test beans (used in the text); 'all' includes smaller cells. Cells that never reach 95\% by $k=200$ are left out of the median and counted under 'reached'. Last column: score at $k = 0$, 50 and 200 (balanced accuracy, \%; defect types: chance-corrected, \%).}
 \label{tab:rq2}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -892,14 +971,14 @@ Frozen + linear (pooled) & 50 [50, 100] & 93\% of 27 & 50 [25, 100] & 93\% of 30
 
 
 
-\subsection*{4.6 RQ4: batch grades with conformal intervals}
+\subsection*{4.7 RQ4: batch grades with conformal intervals}
 \label{sec:results-rq4}
 
 \emph{Simulated lots.}
 All lots in this part are simulated from single-bean test sets, because no public dataset contains whole
 graded lots with per-bean labels.
 Within the source dataset the bias-corrected intervals held their nominal coverage: 89.6 to 90.7\% of the
-lots fell inside the 90\% interval (Table 4.5, Fig. 4.7).
+lots fell inside the 90\% interval (Table 4.6, Fig. 4.9).
 The intervals were 44 to 72 SNI defect points wide and touched 1.8 to 2.2 grades on average, and the true
 grade was inside the grade set for 98.9 to 99.5\% of the lots.
 On the other dataset the same intervals failed.
@@ -919,8 +998,8 @@ sources with a normal class.
 The Amadea photos carry a real grade for each lot (specialty, premium, exchange, below and off grade), and no
 part of them was used for training.
 A frozen DINOv2-B defect probe trained on the four binary datasets scored 120-pixel tiles of each photo.
-It separated tiles that contain an annotated defect from the rest with an AUROC of 0.76 (Table 4.6,
-Fig. 4.8).
+It separated tiles that contain an annotated defect from the rest with an AUROC of 0.76 (Table 4.7,
+Fig. 4.10).
 The mean tile defect probability per photo ranked the lots by grade almost as well as the annotated defect
 count did (Spearman 0.87 against 0.91).
 The absolute level was wrong, however: the probe gave tiles a mean defect probability of 0.43, while 3.7\% of
@@ -937,7 +1016,7 @@ The field check thus needs labelled photos from the new source too, here 40\% of
 \begin{table}[htbp]
 
 
-\caption{Table 4.5. Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%). Sources Gope and j4ckdev, each evaluated on the other; mean over sources and seeds. Width and MAE in SNI defect points per 300\,g. Grades: mean number of SNI grades the interval touches; Grade cov.: share of lots whose true grade is in the set.}
+\caption{Table 4.6. Simulated 300\,g lots (1,800 beans): SNI defect value with bias-corrected split conformal intervals ($\alpha = 0.1$, target coverage 90\%). Sources Gope and j4ckdev, each evaluated on the other; mean over sources and seeds. Width and MAE in SNI defect points per 300\,g. Grades: mean number of SNI grades the interval touches; Grade cov.: share of lots whose true grade is in the set.}
 \label{tab:conformal}
 \begin{tabular}{lrrrrrrrr}
 \toprule
@@ -959,7 +1038,7 @@ CLIP ViT-B/16 (frozen + linear) & 90 & 51 & 2.0 & 20 & 110 & 43 & 100 & 72 \\
 \begin{figure}[htbp]
 
 \includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_conformal.png}
-\caption{Figure 4.7. Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new
+\caption{Figure 4.9. Coverage of 90\% conformal intervals for the SNI defect value of simulated lots: in-domain, on a new
 dataset with source calibration, and after recalibration on $k$ labelled target beans per class.}
 \label{fig:conformal}
 \end{figure}
@@ -967,7 +1046,7 @@ dataset with source calibration, and after recalibration on $k$ labelled target 
 \begin{table}[htbp]
 
 
-\caption{Table 4.6. Field check on the Amadea grade photos (900 photos, five lot grades). Tile AUROC: defect probability of 120\,px tiles against the defect boxes. Spearman: per-photo score against the ordinal grade. Grade sets: split conformal ($\alpha=0.1$) over 50 random photo splits; coverage, mean set size (of 5 grades) and accuracy of the nearest grade.}
+\caption{Table 4.7. Field check on the Amadea grade photos (900 photos, five lot grades). Tile AUROC: defect probability of 120\,px tiles against the defect boxes. Spearman: per-photo score against the ordinal grade. Grade sets: split conformal ($\alpha=0.1$) over 50 random photo splits; coverage, mean set size (of 5 grades) and accuracy of the nearest grade.}
 \label{tab:amadea}
 \begin{tabular}{lrrrrr}
 \toprule
@@ -984,7 +1063,7 @@ Annotated defect boxes (ceiling) & -- & 0.91 & 93 & 2.00 & 70 \\
 \begin{figure}[htbp]
 
 \includegraphics[width=\textwidth]{/Volumes/Aditya IKO /MCS in AI UGM/PMML Sem 2/Final Project/Green Coffee Bean Defect Detection Under Dataset Shift/paper/figures/fig_amadea.png}
-\caption{Figure 4.8. Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B
+\caption{Figure 4.10. Amadea field check: predicted defect share per photo against the lot grade, for the frozen DINOv2-B
 probe and the annotated defect count.}
 \label{fig:amadea}
 \end{figure}
@@ -1067,7 +1146,7 @@ training and transferred as well as fine-tuned transformers.
 Frozen ImageNet ResNet-50 transferred no better than fine-tuned ResNet-50, which points to the pretraining
 rather than to freezing, although this difference was not significant.
 Once labelled target beans exist, fine-tuning
-a model on them gave more accuracy per label (Section 4.5).
+a model on them gave more accuracy per label (Section 4.6).
 
 \subsection*{5.3 Limitations}
 \label{sec:discussion-limitations}
@@ -1119,13 +1198,13 @@ place's own lots.
 
 \section*{APPENDIX A\\LABELLED BEANS NEEDED PER CELL}
 \label{app:k95}
-Tables A.1 and A.2 give $k_{95}$ for every source--target cell behind the medians of Table 4.4.
+Tables A.1 and A.2 give $k_{95}$ for every source--target cell behind the medians of Table 4.5.
 Cells with fewer than 30 test beans are listed but left out of the medians.
 Intervals resample whole test photos (a photo with every bean that has a duplicate in it), so beans from one
 photo move together.
 
 \begin{longtable}{lrrrrrrr}
-\caption{Table A.1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws). Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\%). In median: cell has at least 30 test beans and enters the medians of Table 4.4. ft: fine-tuned; lin: frozen backbone with a linear head.}\label{tab:s1}\\
+\caption{Table A.1. Binary task: labelled target beans per class needed to reach 95\% of in-dataset accuracy ($k_{95}$) for every source--target cell, with the 95\% bootstrap CI over test photos (1,000 draws). Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\%). In median: cell has at least 30 test beans and enters the medians of Table 4.5. ft: fine-tuned; lin: frozen backbone with a linear head.}\label{tab:s1}\\
 \toprule
 Model & Source & Target & Test & $k_{95}$ & 95\% CI & Reached & In median \\
 \midrule
@@ -1273,5 +1352,53 @@ CLIP lin & j4ckdev & Gope & 740 & 50 & [25, 100] & 100 & yes \\
 CLIP lin & j4ckdev & Himawan & 677 & 200 & [50, 200] & 100 & yes \\
 \bottomrule
 \end{longtable}
+
+\section*{APPENDIX B\\PRECISION, RECALL AND CALIBRATION}
+\label{app:error}
+Table B.1 gives defect recall, normal recall, defect precision and defect F1 for the binary task, and Table B.2
+the expected calibration error and the share of unseen-dataset beans predicted defective. Per-cell values with
+95\% group-bootstrap intervals, per-class results and all confusion matrices are in results/error\_analysis/.
+
+\begin{table}[htbp]
+
+
+\caption{Table B.1. Binary task: defect recall, normal recall, defect precision and defect F1 (\%), and AUROC, on the source test split / mean of the 12 unseen-dataset cells (three seeds). Balanced accuracy, the headline metric, is the mean of defect and normal recall.}
+\label{tab:s4}
+\begin{tabular}{lrrrrr}
+\toprule
+Model & Defect recall & Normal recall & Defect precision & Defect F1 & AUROC \\
+\midrule
+ResNet-50 & 89.7 / 80.7 & 89.4 / 35.3 & 86.9 / 58.6 & 88.2 / 57.6 & 0.958 / 0.710 \\
+EfficientNet-B0 & 89.2 / 87.0 & 90.5 / 34.5 & 89.1 / 58.6 & 89.1 / 64.1 & 0.957 / 0.680 \\
+Swin-T & 89.5 / 82.3 & 94.6 / 54.8 & 90.5 / 64.2 & 89.9 / 65.7 & 0.960 / 0.822 \\
+DINOv2-S (fine-tuned) & 86.6 / 87.9 & 89.7 / 35.0 & 90.6 / 59.6 & 88.4 / 64.2 & 0.949 / 0.730 \\
+DINOv2-B (fine-tuned) & 87.9 / 88.3 & 93.2 / 39.7 & 90.5 / 59.2 & 89.1 / 64.2 & 0.963 / 0.825 \\
+DINOv2-S (frozen + linear) & 86.4 / 83.6 & 89.0 / 50.2 & 86.1 / 61.3 & 86.2 / 63.9 & 0.943 / 0.794 \\
+DINOv2-B (frozen + linear) & 87.0 / 85.9 & 91.6 / 46.8 & 87.4 / 60.3 & 87.2 / 64.8 & 0.945 / 0.807 \\
+CLIP ViT-B/16 (frozen + linear) & 87.8 / 78.1 & 91.4 / 57.8 & 85.1 / 63.6 & 86.3 / 64.9 & 0.944 / 0.769 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+
+
+\caption{Table B.2. Binary task: expected calibration error (ECE, \%; 15 equal-width bins of the confidence of the predicted class) on the source test split and on unseen datasets, and the share of unseen-dataset beans predicted defective against the true share (\%). Means over cells of three-seed means.}
+\label{tab:s5}
+\begin{tabular}{lrrrr}
+\toprule
+Model & ECE in-dataset & ECE unseen & Predicted defect share & True defect share \\
+\midrule
+ResNet-50 & 3.0 & 38.8 & 76.2 & 53.4 \\
+EfficientNet-B0 & 2.7 & 35.4 & 81.5 & 53.4 \\
+Swin-T & 2.6 & 24.2 & 68.1 & 53.4 \\
+DINOv2-S (fine-tuned) & 3.2 & 29.4 & 80.9 & 53.4 \\
+DINOv2-B (fine-tuned) & 2.5 & 34.7 & 80.4 & 53.4 \\
+DINOv2-S (frozen + linear) & 4.5 & 29.7 & 72.7 & 53.4 \\
+DINOv2-B (frozen + linear) & 3.6 & 31.4 & 76.3 & 53.4 \\
+CLIP ViT-B/16 (frozen + linear) & 4.2 & 26.4 & 65.2 & 53.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \end{document}

@@ -1,0 +1,6 @@
+,pred_black,pred_cherry,pred_sour_brown,pred_broken,pred_other_defect
+true_black,0.0031,0.2327,0.2673,0.0157,0.4811
+true_cherry,0.0,0.7284,0.2593,0.0,0.0123
+true_sour_brown,0.0,0.0,0.2935,0.1174,0.5891
+true_broken,0.0,0.0,0.0964,0.4479,0.4557
+true_other_defect,0.0006,0.0096,0.0983,0.2421,0.6493

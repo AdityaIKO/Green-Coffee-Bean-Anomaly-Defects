@@ -316,8 +316,8 @@ def cover_letter(title):
 def figures():
     fd = SUB / "figures"
     fd.mkdir(parents=True, exist_ok=True)
-    order = ["fig_drop_binary", "fig_matrix_binary", "fig_factor_background", "fig_factor_resolution", "fig_fewshot",
-             "fig_conformal", "fig_amadea"]
+    order = ["fig_drop_binary", "fig_matrix_binary", "fig_factor_background", "fig_factor_resolution",
+             "fig_defect_recall", "fig_confusion_pair", "fig_fewshot", "fig_conformal", "fig_amadea"]
     for i, f in enumerate(order, 1):
         shutil.copy(PAPER / "figures" / f"{f}.pdf", fd / f"Figure_{i}.pdf")
         shutil.copy(PAPER / "figures" / f"{f}.tif", fd / f"Figure_{i}.tif")

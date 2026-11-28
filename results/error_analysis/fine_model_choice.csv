@@ -1,0 +1,9 @@
+,mean_unseen_macro_f1
+resnet50,0.4651
+efficientnet_b0,0.395
+swin_t,0.5578
+dinov2_s14,0.4414
+dinov2_b14,0.4747
+dinov2_s14_linear,0.4307
+dinov2_b14_linear,0.4511
+clip_b16_linear,0.5094

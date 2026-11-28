@@ -191,6 +191,13 @@ The Amadea photographs, which carry real lot grades, were used as a field check 
 We report balanced accuracy and macro F1, the drop from in-dataset to cross-dataset, and AUROC as a
 threshold-free score.
 A cell where AUROC is at least 0.80 while balanced accuracy is at most 0.60 is marked as a threshold failure.
+All headline percentages are balanced accuracy.
+For the error analysis, defect recall is the share of defective beans called defective, normal recall the share
+of normal beans called normal, defect precision the share of beans called defective that are defective, defect
+F1 the harmonic mean of defect precision and recall, and expected calibration error (ECE) the gap between the
+confidence of the predicted class and its accuracy, averaged over 15 equal-width confidence bins weighted by
+their size.
+% src/eval/error_analysis.py
 Confidence intervals (95\%) come from 1{,}000 bootstrap resamples within a cell, with the statistic averaged
 over seeds.
 The resampling unit is a group: a source photo together with every bean that has a duplicate in it, the same

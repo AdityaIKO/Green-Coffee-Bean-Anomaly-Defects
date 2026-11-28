@@ -2,7 +2,8 @@
 
 Usage: python src/figures/make_tables.py [out_dir]   (default paper/tables)
 check_numbers.py runs this into a temporary folder and diffs the output against paper/tables.
-Tables: tab_datasets, tab_drop, tab_fine, tab_tests, tab_rq2, tab_conformal, tab_amadea; supplement tab_S1 to S3.
+Tables: tab_datasets, tab_drop, tab_fine, tab_tests, tab_rq2, tab_conformal, tab_amadea, tab_perclass; supplement
+tab_S1 to S5 (S4, S5 and tab_perclass from results/error_analysis/).
 The prior-work table (paper/tables/tab_prior.tex) holds no results numbers and is written by hand from
 docs/related_work.md.
 """
@@ -234,7 +235,7 @@ def tab_S1():
     return longtable("tab:s1", "Binary task: labelled target beans per class needed to reach 95\\% of in-dataset accuracy "
                      "($k_{95}$) for every source--target cell, with the 95\\% bootstrap CI over test photos (1,000 draws). "
                      "Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which the cell reached the mark (\\%). "
-                     "In median: cell has at least 30 test beans and enters the medians of Table 6. ft: fine-tuned; lin: frozen "
+                     "In median: cell has at least 30 test beans and enters the medians of Table 7. ft: fine-tuned; lin: frozen "
                      "backbone with a linear head.",
                      ["Model", "Source", "Target", "Test", "$k_{95}$", "95\\% CI", "Reached", "In median"],
                      _cells("binary"))
@@ -266,10 +267,76 @@ def tab_S3():
                      spec="p{2.1cm}p{2.9cm}p{2.6cm}p{2.3cm}p{2.3cm}p{1.4cm}")
 
 
+# ---------------------------------------------------------------- error analysis (results/error_analysis/)
+EA = R / "error_analysis"
+CLS = {"normal": "Normal", "peaberry": "Peaberry", "black": "Black", "cherry": "Dried cherry",
+       "sour_brown": "Sour or brown", "broken": "Broken", "other_defect": "Other defect"}
+
+
+def _pairs():
+    X = pd.read_csv(EA / "fine_pair_drops.csv")
+    nong = X[(X.source != "gope") & (X.target != "gope")]
+    return nong.loc[nong["drop"].idxmin()], nong.loc[nong["drop"].idxmax()]
+
+
+def tab_perclass():
+    """Per-class recall of the best fine-tuned defect-type model, close pair vs distant pair."""
+    ch = pd.read_csv(EA / "fine_model_choice.csv", index_col=0).iloc[:, 0]
+    bb = ch[[b for b in ch.index if not b.endswith("_linear")]].idxmax()
+    P = pd.read_csv(EA / f"perclass_{bb}.csv")
+    close, far = _pairs()
+    cols, keys = ["Class"], []
+    for r in (close, far):
+        cols += [f"{DSS[r.source]} test", f"{DSS[r.source]} to {DSS[r.target]}"]
+        keys += [(r.source, r.source, r.target), (r.source, r.target, r.target)]
+    classes = [c for c in CLS if c in set(P[(P.source == far.source) & (P.target == far.target)]["class"])
+               | set(P[(P.source == close.source) & (P.target == close.target)]["class"])]
+    rows = []
+    for c in classes:
+        row = [CLS[c]]
+        for src, tgt, pair_tgt in keys:
+            shared = set(P[(P.source == src) & (P.target == pair_tgt)]["class"])
+            v = P[(P.source == src) & (P.target == tgt) & (P["class"] == c)]
+            row.append(pct(float(v.recall.iloc[0])) if c in shared and len(v) else "--")
+        rows.append(row)
+    sup = lambda s, t: int(P[(P.source == s) & (P.target == t)].support.sum())  # noqa: E731
+    return table("tab:perclass",
+                 f"Defect-type task, {NAME[bb]} (the fine-tuned model with the highest macro F1 on unseen datasets): "
+                 f"recall per class (\\%) on the source test split and on a close pair ({DSS[close.source]} to "
+                 f"{DSS[close.target]}, {sup(close.source, close.target):,} beans) and a distant pair ({DSS[far.source]} "
+                 f"to {DSS[far.target]}, {sup(far.source, far.target):,} beans). Scored on the classes shared by "
+                 "source and target; --: class not shared in that pair. Mean of three seeds.", cols, rows)
+
+
+def tab_S4():
+    S = pd.read_csv(EA / "binary_metrics_summary.csv").set_index("model").reindex(ORDER)
+    rows = []
+    for bb, r in S.iterrows():
+        rows.append([NAME[bb]] + [f"{pct(r[f'in_{k}'])} / {pct(r[f'cross_{k}'])}" for k in
+                                  ("defect_recall", "normal_recall", "defect_precision", "defect_f1")]
+                    + [f"{num(r.in_auroc, 3)} / {num(r.cross_auroc, 3)}"])
+    return table("tab:s4", "Binary task: defect recall, normal recall, defect precision and defect F1 (\\%), and AUROC, "
+                 "on the source test split / mean of the 12 unseen-dataset cells (three seeds). Balanced accuracy, the "
+                 "headline metric, is the mean of defect and normal recall.",
+                 ["Model", "Defect recall", "Normal recall", "Defect precision", "Defect F1", "AUROC"], rows)
+
+
+def tab_S5():
+    S = pd.read_csv(EA / "calibration_summary.csv").set_index("model").reindex(ORDER)
+    B = pd.read_csv(EA / "binary_metrics_summary.csv").set_index("model").reindex(ORDER)
+    rows = [[NAME[bb], pct(r.ece_in_dataset), pct(r.ece_unseen), pct(B.loc[bb, "cross_share_pred_defect"]),
+             pct(B.loc[bb, "cross_share_true_defect"])] for bb, r in S.iterrows()]
+    return table("tab:s5", "Binary task: expected calibration error (ECE, \\%; 15 equal-width bins of the confidence of "
+                 "the predicted class) on the source test split and on unseen datasets, and the share of unseen-dataset "
+                 "beans predicted defective against the true share (\\%). Means over cells of three-seed means.",
+                 ["Model", "ECE in-dataset", "ECE unseen", "Predicted defect share", "True defect share"], rows)
+
+
 def main(out):
     out = pathlib.Path(out)
     out.mkdir(parents=True, exist_ok=True)
-    for f in (tab_datasets, tab_drop, tab_fine, tab_tests, tab_rq2, tab_conformal, tab_amadea, tab_S1, tab_S2, tab_S3):
+    for f in (tab_datasets, tab_drop, tab_fine, tab_tests, tab_rq2, tab_conformal, tab_amadea, tab_perclass, tab_S1,
+              tab_S2, tab_S3, tab_S4, tab_S5):
         (out / f"{f.__name__}.tex").write_text(f())
         print("wrote", out / f"{f.__name__}.tex")
 
