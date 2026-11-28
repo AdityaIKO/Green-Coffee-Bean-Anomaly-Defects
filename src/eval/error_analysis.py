@@ -70,7 +70,7 @@ def binary_files():
                    key=lambda p: 2 if "cs-bin-fp32" in p else 1 if "cs-repredict" in p else 0)
     chosen = {}
     for p in files:
-        if "smoke" in p or "/._" in p:
+        if "smoke" in p or "/._" in p or "/cs-sf-" in p:  # cs-sf-*: shift-fix experiments, not the grid
             continue
         m = re.match(r"binary__(.+?)__(.+?)__s(\d+)\.csv\.gz$", pathlib.Path(p).name)
         if not m:

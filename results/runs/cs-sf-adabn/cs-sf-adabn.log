@@ -1,0 +1,88 @@
+[{"stream_name":"stdout","time":20.622591359,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":25.182914206,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":73.996602191,"data":"loaded gope: 5295 crops, 0.80 GB\n"}
+,{"stream_name":"stdout","time":79.317688668,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":150.925021169,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":313.860814783,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":313.860955818,"data":"data in RAM after 289 s\n"}
+,{"stream_name":"stdout","time":315.283876619,"data":"24 checkpoints\n"}
+,{"stream_name":"stdout","time":351.831093292,"data":"done adabn__binary__gope__usk_coffee__efficientnet_b0__s1 test bal acc base 0.4969 adabn 0.5646\n"}
+,{"stream_name":"stdout","time":419.439939675,"data":"done adabn__binary__gope__ws_green_beans__efficientnet_b0__s1 test bal acc base 0.5007 adabn 0.5235\n"}
+,{"stream_name":"stdout","time":424.030885106,"data":"done adabn__binary__gope__j4ckdev_colombia__efficientnet_b0__s1 test bal acc base 0.6875 adabn 0.4732\n"}
+,{"stream_name":"stdout","time":453.798265229,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__efficientnet_b0__s1 test bal acc base 0.4974 adabn 0.6234\n"}
+,{"stream_name":"stdout","time":476.741946291,"data":"done adabn__binary__j4ckdev_colombia__gope__efficientnet_b0__s1 test bal acc base 0.6521 adabn 0.5353\n"}
+,{"stream_name":"stdout","time":543.256783119,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__efficientnet_b0__s1 test bal acc base 0.5184 adabn 0.5335\n"}
+,{"stream_name":"stdout","time":562.979423157,"data":"done adabn__binary__usk_coffee__gope__efficientnet_b0__s1 test bal acc base 0.7488 adabn 0.5926\n"}
+,{"stream_name":"stdout","time":629.47807853,"data":"done adabn__binary__usk_coffee__ws_green_beans__efficientnet_b0__s1 test bal acc base 0.5017 adabn 0.5212\n"}
+,{"stream_name":"stdout","time":631.72752266,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__efficientnet_b0__s1 test bal acc base 0.7857 adabn 0.8482\n"}
+,{"stream_name":"stdout","time":661.266503962,"data":"done adabn__binary__ws_green_beans__usk_coffee__efficientnet_b0__s1 test bal acc base 0.5551 adabn 0.6315\n"}
+,{"stream_name":"stdout","time":680.634746144,"data":"done adabn__binary__ws_green_beans__gope__efficientnet_b0__s1 test bal acc base 0.6216 adabn 0.628\n"}
+,{"stream_name":"stdout","time":682.892869099,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__efficientnet_b0__s1 test bal acc base 0.625 adabn 0.6786\n"}
+,{"stream_name":"stdout","time":774.928955028,"data":"done adabn__binary__gope__usk_coffee__resnet50__s1 test bal acc base 0.5832 adabn 0.5163\n"}
+,{"stream_name":"stdout","time":947.314733102,"data":"done adabn__binary__gope__ws_green_beans__resnet50__s1 test bal acc base 0.4932 adabn 0.512\n"}
+,{"stream_name":"stdout","time":966.224948009,"data":"done adabn__binary__gope__j4ckdev_colombia__resnet50__s1 test bal acc base 0.4732 adabn 0.4821\n"}
+,{"stream_name":"stdout","time":1034.459986493,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__resnet50__s1 test bal acc base 0.5 adabn 0.5978\n"}
+,{"stream_name":"stdout","time":1101.29690561,"data":"done adabn__binary__j4ckdev_colombia__gope__resnet50__s1 test bal acc base 0.5 adabn 0.7092\n"}
+,{"stream_name":"stdout","time":1254.042313528,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__resnet50__s1 test bal acc base 0.5005 adabn 0.5174\n"}
+,{"stream_name":"stdout","time":1300.623781564,"data":"done adabn__binary__usk_coffee__gope__resnet50__s1 test bal acc base 0.5062 adabn 0.6942\n"}
+,{"stream_name":"stdout","time":1455.848942803,"data":"done adabn__binary__usk_coffee__ws_green_beans__resnet50__s1 test bal acc base 0.5381 adabn 0.535\n"}
+,{"stream_name":"stdout","time":1461.192278664,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__resnet50__s1 test bal acc base 0.7143 adabn 0.875\n"}
+,{"stream_name":"stdout","time":1529.36567873,"data":"done adabn__binary__ws_green_beans__usk_coffee__resnet50__s1 test bal acc base 0.5483 adabn 0.6626\n"}
+,{"stream_name":"stdout","time":1573.888937168,"data":"done adabn__binary__ws_green_beans__gope__resnet50__s1 test bal acc base 0.6661 adabn 0.5348\n"}
+,{"stream_name":"stdout","time":1579.18311178,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__resnet50__s1 test bal acc base 0.5893 adabn 0.6964\n"}
+,{"stream_name":"stdout","time":1607.326840694,"data":"done adabn__binary__gope__usk_coffee__efficientnet_b0__s2 test bal acc base 0.4992 adabn 0.5215\n"}
+,{"stream_name":"stdout","time":1670.687985023,"data":"done adabn__binary__gope__ws_green_beans__efficientnet_b0__s2 test bal acc base 0.4882 adabn 0.4965\n"}
+,{"stream_name":"stdout","time":1672.855656448,"data":"done adabn__binary__gope__j4ckdev_colombia__efficientnet_b0__s2 test bal acc base 0.8393 adabn 0.5\n"}
+,{"stream_name":"stdout","time":1700.951610247,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__efficientnet_b0__s2 test bal acc base 0.4962 adabn 0.5873\n"}
+,{"stream_name":"stdout","time":1719.419164225,"data":"done adabn__binary__j4ckdev_colombia__gope__efficientnet_b0__s2 test bal acc base 0.4996 adabn 0.4888\n"}
+,{"stream_name":"stdout","time":1782.736904152,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__efficientnet_b0__s2 test bal acc base 0.5036 adabn 0.4953\n"}
+,{"stream_name":"stdout","time":1801.34553099,"data":"done adabn__binary__usk_coffee__gope__efficientnet_b0__s2 test bal acc base 0.9126 adabn 0.6148\n"}
+,{"stream_name":"stdout","time":1864.708506304,"data":"done adabn__binary__usk_coffee__ws_green_beans__efficientnet_b0__s2 test bal acc base 0.4746 adabn 0.5045\n"}
+,{"stream_name":"stdout","time":1866.864402149,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__efficientnet_b0__s2 test bal acc base 0.9018 adabn 0.8839\n"}
+,{"stream_name":"stdout","time":1894.9259427,"data":"done adabn__binary__ws_green_beans__usk_coffee__efficientnet_b0__s2 test bal acc base 0.5238 adabn 0.6287\n"}
+,{"stream_name":"stdout","time":1913.3590055,"data":"done adabn__binary__ws_green_beans__gope__efficientnet_b0__s2 test bal acc base 0.5928 adabn 0.62\n"}
+,{"stream_name":"stdout","time":1915.510413766,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__efficientnet_b0__s2 test bal acc base 0.5268 adabn 0.7679\n"}
+,{"stream_name":"stdout","time":1983.538526745,"data":"done adabn__binary__gope__usk_coffee__resnet50__s2 test bal acc base 0.5064 adabn 0.5093\n"}
+,{"stream_name":"stdout","time":2135.793499198,"data":"done adabn__binary__gope__ws_green_beans__resnet50__s2 test bal acc base 0.5153 adabn 0.5044\n"}
+,{"stream_name":"stdout","time":2141.035082374,"data":"done adabn__binary__gope__j4ckdev_colombia__resnet50__s2 test bal acc base 0.6964 adabn 0.5179\n"}
+,{"stream_name":"stdout","time":2210.27394865,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__resnet50__s2 test bal acc base 0.5 adabn 0.6567\n"}
+,{"stream_name":"stdout","time":2255.60935992,"data":"done adabn__binary__j4ckdev_colombia__gope__resnet50__s2 test bal acc base 0.4993 adabn 0.7366\n"}
+,{"stream_name":"stdout","time":2410.894091408,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__resnet50__s2 test bal acc base 0.5055 adabn 0.5266\n"}
+,{"stream_name":"stdout","time":2456.459937012,"data":"done adabn__binary__usk_coffee__gope__resnet50__s2 test bal acc base 0.7743 adabn 0.6699\n"}
+,{"stream_name":"stdout","time":2609.091178232,"data":"done adabn__binary__usk_coffee__ws_green_beans__resnet50__s2 test bal acc base 0.4866 adabn 0.5043\n"}
+,{"stream_name":"stdout","time":2614.354117036,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__resnet50__s2 test bal acc base 0.875 adabn 0.8571\n"}
+,{"stream_name":"stdout","time":2683.524934409,"data":"done adabn__binary__ws_green_beans__usk_coffee__resnet50__s2 test bal acc base 0.5122 adabn 0.6201\n"}
+,{"stream_name":"stdout","time":2728.724577841,"data":"done adabn__binary__ws_green_beans__gope__resnet50__s2 test bal acc base 0.6604 adabn 0.5435\n"}
+,{"stream_name":"stdout","time":2734.064932326,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__resnet50__s2 test bal acc base 0.5893 adabn 0.6875\n"}
+,{"stream_name":"stdout","time":2762.239393771,"data":"done adabn__binary__gope__usk_coffee__efficientnet_b0__s3 test bal acc base 0.5023 adabn 0.5315\n"}
+,{"stream_name":"stdout","time":2825.377160761,"data":"done adabn__binary__gope__ws_green_beans__efficientnet_b0__s3 test bal acc base 0.4985 adabn 0.5053\n"}
+,{"stream_name":"stdout","time":2827.527002666,"data":"done adabn__binary__gope__j4ckdev_colombia__efficientnet_b0__s3 test bal acc base 0.8214 adabn 0.4821\n"}
+,{"stream_name":"stdout","time":2855.563017127,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__efficientnet_b0__s3 test bal acc base 0.5011 adabn 0.5885\n"}
+,{"stream_name":"stdout","time":2873.987944735,"data":"done adabn__binary__j4ckdev_colombia__gope__efficientnet_b0__s3 test bal acc base 0.5516 adabn 0.5086\n"}
+,{"stream_name":"stdout","time":2937.339988639,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__efficientnet_b0__s3 test bal acc base 0.4991 adabn 0.515\n"}
+,{"stream_name":"stdout","time":2956.01915552,"data":"done adabn__binary__usk_coffee__gope__efficientnet_b0__s3 test bal acc base 0.7647 adabn 0.6248\n"}
+,{"stream_name":"stdout","time":3019.385995766,"data":"done adabn__binary__usk_coffee__ws_green_beans__efficientnet_b0__s3 test bal acc base 0.5223 adabn 0.5106\n"}
+,{"stream_name":"stdout","time":3021.559767593,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__efficientnet_b0__s3 test bal acc base 0.8929 adabn 0.8929\n"}
+,{"stream_name":"stdout","time":3049.797059226,"data":"done adabn__binary__ws_green_beans__usk_coffee__efficientnet_b0__s3 test bal acc base 0.6168 adabn 0.6297\n"}
+,{"stream_name":"stdout","time":3068.280240214,"data":"done adabn__binary__ws_green_beans__gope__efficientnet_b0__s3 test bal acc base 0.6191 adabn 0.5846\n"}
+,{"stream_name":"stdout","time":3070.444608974,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__efficientnet_b0__s3 test bal acc base 0.625 adabn 0.7857\n"}
+,{"stream_name":"stdout","time":3138.459562553,"data":"done adabn__binary__gope__usk_coffee__resnet50__s3 test bal acc base 0.5145 adabn 0.5057\n"}
+,{"stream_name":"stdout","time":3291.07703966,"data":"done adabn__binary__gope__ws_green_beans__resnet50__s3 test bal acc base 0.4871 adabn 0.5202\n"}
+,{"stream_name":"stdout","time":3296.380897762,"data":"done adabn__binary__gope__j4ckdev_colombia__resnet50__s3 test bal acc base 0.7054 adabn 0.5089\n"}
+,{"stream_name":"stdout","time":3365.784385326,"data":"done adabn__binary__j4ckdev_colombia__usk_coffee__resnet50__s3 test bal acc base 0.5 adabn 0.6287\n"}
+,{"stream_name":"stdout","time":3410.918368328,"data":"done adabn__binary__j4ckdev_colombia__gope__resnet50__s3 test bal acc base 0.5 adabn 0.6728\n"}
+,{"stream_name":"stdout","time":3566.326953817,"data":"done adabn__binary__j4ckdev_colombia__ws_green_beans__resnet50__s3 test bal acc base 0.5019 adabn 0.5397\n"}
+,{"stream_name":"stdout","time":3611.944149663,"data":"done adabn__binary__usk_coffee__gope__resnet50__s3 test bal acc base 0.7961 adabn 0.6703\n"}
+,{"stream_name":"stdout","time":3764.509920954,"data":"done adabn__binary__usk_coffee__ws_green_beans__resnet50__s3 test bal acc base 0.5693 adabn 0.5152\n"}
+,{"stream_name":"stdout","time":3769.745480002,"data":"done adabn__binary__usk_coffee__j4ckdev_colombia__resnet50__s3 test bal acc base 0.8929 adabn 0.8839\n"}
+,{"stream_name":"stdout","time":3838.93197191,"data":"done adabn__binary__ws_green_beans__usk_coffee__resnet50__s3 test bal acc base 0.5093 adabn 0.6469\n"}
+,{"stream_name":"stdout","time":3884.191458285,"data":"done adabn__binary__ws_green_beans__gope__resnet50__s3 test bal acc base 0.611 adabn 0.5493\n"}
+,{"stream_name":"stdout","time":3889.552359439,"data":"done adabn__binary__ws_green_beans__j4ckdev_colombia__resnet50__s3 test bal acc base 0.5357 adabn 0.75\n"}
+,{"stream_name":"stdout","time":3889.576128265,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":3897.770958025,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":3897.770994053,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":3898.043359115,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":3898.043395971,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":3898.981897621,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":3900.153384575,"data":"[NbConvertApp] Writing 352211 bytes to __results__.html\n"}
+]

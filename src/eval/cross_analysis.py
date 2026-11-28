@@ -76,7 +76,7 @@ def load_preds():
                    key=lambda p: 2 if "cs-bin-fp32" in p else 1 if "cs-repredict" in p else 0)
     # load order: original runs, then fp32 re-predictions, then CNN retrains with fp32 validation (replace both)
     for p in files:
-        if "smoke" in p:
+        if "smoke" in p or "/cs-sf-" in p:  # cs-sf-*: shift-fix experiments (results/shift_fixes), not the grid
             continue
         m = re.match(r"binary__(.+?)__(.+?)__s(\d+)\.csv\.gz$", pathlib.Path(p).name)
         if not m:  # factor variants have an extra suffix

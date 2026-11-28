@@ -1,0 +1,94 @@
+{
+ "run": "binary__lodo-j4ckdev_colombia__dinov2_b14__s1",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "lodo-j4ckdev_colombia",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 8,
+ "best_val_macro_f1": 0.9005,
+ "train_s": 2284,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8741,
+   "loss": 0.1839
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8788,
+   "loss": 0.2743
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8742,
+   "loss": 0.1994
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.8907,
+   "loss": 0.3016
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9005,
+   "loss": 0.2145
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8883,
+   "loss": 0.1726
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.8862,
+   "loss": 0.1152
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.8969,
+   "loss": 0.1075
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9375,
+   "bal_acc": 0.9504,
+   "acc": 0.9519
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.8753,
+   "bal_acc": 0.885,
+   "acc": 0.9763
+  },
+  "ws_green_beans": {
+   "role": "in_dataset_test",
+   "n": 2606,
+   "macro_f1": 0.7788,
+   "bal_acc": 0.7597,
+   "acc": 0.8396
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.795,
+   "bal_acc": 0.7805,
+   "acc": 0.8282,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.6898,
+    "bal_acc": 0.6786
+   }
+  }
+ }
+}

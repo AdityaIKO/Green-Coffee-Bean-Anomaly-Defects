@@ -1,0 +1,9 @@
+{
+ "e1": "done",
+ "e2": "done",
+ "e3": "72 AdaBN files",
+ "e4": "114180 PatchCore score rows",
+ "e5": "frozen pooled done; 12 fine-tuned pooled files",
+ "e6": "12 bean-only files (factor test); 12 strong-augmentation files",
+ "summary": "6244 rows, 22 summary rows, 764 CI cells"
+}

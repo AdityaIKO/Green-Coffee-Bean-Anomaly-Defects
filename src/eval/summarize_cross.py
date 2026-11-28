@@ -23,7 +23,8 @@ def main(task, seed=None):
     # training runs only (few-shot, factor variants and re-prediction metrics have other formats); when a run
     # exists twice, the CNN retrain with fp32 validation (cs-bin-fp32) replaces the original, as in cross_analysis
     files = sorted((p for p in ROOT.glob("results/runs/*/metrics/*.json")
-                    if "smoke" not in p.parts[-3] and not p.name.startswith("._")),
+                    if "smoke" not in p.parts[-3] and not p.parts[-3].startswith("cs-sf-")  # shift-fix runs
+                    and not p.name.startswith("._")),
                    key=lambda p: 1 if p.parts[-3].startswith("cs-bin-fp32") else 0)
     keep = {}
     for p in files:

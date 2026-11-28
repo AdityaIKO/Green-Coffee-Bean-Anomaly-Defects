@@ -1,0 +1,124 @@
+{
+ "run": "binary__lodo-j4ckdev_colombia__dinov2_b14__s2",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "lodo-j4ckdev_colombia",
+ "seed": 2,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 14,
+ "best_val_macro_f1": 0.9068,
+ "train_s": 4716,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.7487,
+   "loss": 0.4492
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.8906,
+   "loss": 0.144
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8649,
+   "loss": 0.1992
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.8868,
+   "loss": 0.0848
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.8911,
+   "loss": 0.1
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8849,
+   "loss": 0.122
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.8926,
+   "loss": 0.1407
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.8977,
+   "loss": 0.0919
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.8907,
+   "loss": 0.2185
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.8986,
+   "loss": 0.1557
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9068,
+   "loss": 0.2239
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9065,
+   "loss": 0.0179
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.903,
+   "loss": 0.2461
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.9012,
+   "loss": 0.1368
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9543,
+   "bal_acc": 0.9527,
+   "acc": 0.9659
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 758,
+   "macro_f1": 0.8768,
+   "bal_acc": 0.8479,
+   "acc": 0.9789
+  },
+  "ws_green_beans": {
+   "role": "in_dataset_test",
+   "n": 2606,
+   "macro_f1": 0.7873,
+   "bal_acc": 0.761,
+   "acc": 0.8507
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.8054,
+   "bal_acc": 0.8198,
+   "acc": 0.8196,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.7702,
+    "bal_acc": 0.7679
+   }
+  }
+ }
+}

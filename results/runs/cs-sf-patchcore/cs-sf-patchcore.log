@@ -1,0 +1,40 @@
+[{"stream_name":"stdout","time":19.113661471,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":21.709118699,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":68.194156346,"data":"loaded gope: 5295 crops, 0.80 GB\n"}
+,{"stream_name":"stdout","time":73.065270555,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":139.978934247,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":292.12180971,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":292.121982644,"data":"data in RAM after 270 s\n"}
+,{"stream_name":"stderr","time":293.246133808,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":444.536309604,"data":"done wrn50 usk_coffee draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":582.152257632,"data":"done wrn50 usk_coffee draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":720.856856773,"data":"done wrn50 usk_coffee draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":788.20545084,"data":"done wrn50 gope draw 1 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":849.710931103,"data":"done wrn50 gope draw 2 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":911.318984203,"data":"done wrn50 gope draw 3 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1219.129368595,"data":"done wrn50 ws_green_beans draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1526.936860435,"data":"done wrn50 ws_green_beans draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1833.981549002,"data":"done wrn50 ws_green_beans draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1844.106881634,"data":"done wrn50 j4ckdev_colombia draw 1 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1851.389021117,"data":"done wrn50 j4ckdev_colombia draw 2 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1858.67902517,"data":"done wrn50 j4ckdev_colombia draw 3 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1880.742054395,"data":"done dinov2_b14 usk_coffee draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1895.122438075,"data":"done dinov2_b14 usk_coffee draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1909.394527129,"data":"done dinov2_b14 usk_coffee draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1917.598058199,"data":"done dinov2_b14 gope draw 1 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1924.945080977,"data":"done dinov2_b14 gope draw 2 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1932.256337327,"data":"done dinov2_b14 gope draw 3 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1961.872363567,"data":"done dinov2_b14 ws_green_beans draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1991.676962095,"data":"done dinov2_b14 ws_green_beans draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":2021.484285278,"data":"done dinov2_b14 ws_green_beans draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":2023.189292866,"data":"done dinov2_b14 j4ckdev_colombia draw 1 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":2024.494379991,"data":"done dinov2_b14 j4ckdev_colombia draw 2 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":2025.795118654,"data":"done dinov2_b14 j4ckdev_colombia draw 3 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":2026.621183658,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":2034.386979115,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":2034.387019601,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":2034.655065246,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":2034.655094542,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":2035.475782687,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":2036.599241499,"data":"[NbConvertApp] Writing 364038 bytes to __results__.html\n"}
+]
