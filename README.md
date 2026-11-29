@@ -4,7 +4,7 @@
 
 Published defect models report accuracies close to 100%, but almost always on test beans from their own training dataset. We train on one public dataset, test on the others, measure how much accuracy is lost and why, and test what a new user can do about it.
 
-Author: Aditya Wahyu Wijanarko, Universitas Gadjah Mada · Status: experiments complete, paper in revision, team experiments in progress (see [Status](#status)).
+Status: experiments complete, paper in revision, team experiments in progress (see [Status](#status)).
 
 ---
 
@@ -419,7 +419,7 @@ flowchart LR
     D --> E["Full runs<br/>(within your quota)"]
     E --> F["Download outputs to<br/>results/teamruns/task/"]
     F --> G["Push your branch,<br/>share kernels with the group"]
-    G --> H["Aditya reviews<br/>and merges"]
+    G --> H["Team review,<br/>then merge into main"]
 ```
 
 1. **Get access.** Accept the GitHub collaborator invite and join the Kaggle group `pmml-project`. The crops dataset `adityawahyuwijanarko/coffee-shift-crops` is shared there.
@@ -427,7 +427,7 @@ flowchart LR
 3. **Pick your task.** Use the team task sheet (task IDs T1–T5) and follow the common setup plus your task instructions.
 4. **Work on your own branch:** `exp/<task>-<name>`. Never push to `main`.
 5. **Run a smoke kernel first,** then the full runs within your weekly GPU quota, keeping 4 hours spare.
-6. **Report back:** push your branch, share your kernels with `pmml-project`, and send Aditya the branch name, kernel names and GPU hours used.
+6. **Report back:** push your branch, share your kernels with `pmml-project`, and post the branch name, kernel names and GPU hours used in the team chat.
 
 **Rules**
 - Same splits, label map and seeds 1–3 as the paper.
@@ -504,14 +504,9 @@ python src/figures/check_numbers.py           # every number in the text must tr
 
 ---
 
-## Citation
+## Dataset credits
 
-Paper in preparation. Until then, please cite the repository:
-```
-Wijanarko, A. W. (2026). Green coffee defect models under dataset shift [Code and data splits].
-https://github.com/AdityaIKO/green-coffee-bean-anomaly-defects
-```
-Please also cite the original dataset authors listed in `docs/datasets.md`.
+The datasets belong to their original authors, listed in `docs/datasets.md`. Please cite them when using any of the data.
 
 ## Licence
 
