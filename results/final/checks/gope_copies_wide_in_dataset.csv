@@ -1,0 +1,17 @@
+task,model,score_all,score_no_copy,n_no_copy
+binary,clip_b16_linear,0.947,0.9297,272.0
+binary,dinov2_b14,0.9323,0.9133,272.0
+binary,dinov2_b14_linear,0.9186,0.8984,272.0
+binary,dinov2_s14,0.8438,0.8422,272.0
+binary,dinov2_s14_linear,0.8815,0.8685,272.0
+binary,efficientnet_b0,0.8877,0.874,272.0
+binary,resnet50,0.9426,0.9334,272.0
+binary,swin_t,0.9546,0.9415,272.0
+defect type (chance-corrected),clip_b16_linear,0.6835,0.5711,272.0
+defect type (chance-corrected),dinov2_b14,0.6213,0.5135,272.0
+defect type (chance-corrected),dinov2_b14_linear,0.7142,0.6086,272.0
+defect type (chance-corrected),dinov2_s14,0.6637,0.5803,272.0
+defect type (chance-corrected),dinov2_s14_linear,0.7701,0.6376,272.0
+defect type (chance-corrected),efficientnet_b0,0.7994,0.6993,272.0
+defect type (chance-corrected),resnet50,0.7601,0.6668,272.0
+defect type (chance-corrected),swin_t,0.6537,0.527,272.0

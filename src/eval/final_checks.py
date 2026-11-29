@@ -1,9 +1,10 @@
 """Final checks on saved results (task A1-checks). CPU only; reads saved predictions, changes no existing file.
 
-Usage: .venv/bin/python src/eval/final_checks.py [overlap] [gope] [gap] [black] [table]      (default: all)
+Usage: .venv/bin/python src/eval/final_checks.py [overlap] [gope] [gopewide] [gap] [black] [table]      (default: all)
 Writes results/final/checks/*.csv and, for "black", private crop grids in _private/checks/ (not released).
   overlap  bank / threshold / test beans: bean, split-group and near-duplicate overlap; disjoint recomputation
   gope     rotated and flipped copies in the Gope defect project (file names __rot90, __fliph, ...) across splits
+  gopewide Gope copies without a marker in the file name
   gap      share of the gap recovered with the source or the target in-dataset balanced accuracy as the ceiling
   black    black beans per dataset, split and original label; where j4ckdev models send GCB's black beans
   table    dataset_table.csv/.md from the data inventory (docs/datasets.md, docs/licences.md, data/manifest.csv)
@@ -259,6 +260,70 @@ def gope():
     save(pd.DataFrame(fs).groupby("k", as_index=False).mean().drop(columns="seed"), "gope_copies_fewshot.csv")
 
 
+def gope_wide():
+    """Copies without a marker in the file name: every Gope pair with DINOv2-B cosine >= 0.85, shape >= 0.90 and
+    texture >= 0.90 (no hash pre-filter), joined with the file-name copies (cosine >= 0.80) and the audit groups.
+    45 degree copies are only found through their names, so this is a lower bound."""
+    I = gope_meta()
+    E = sf.embeddings("dinov2_b14").loc[I.crop_id].to_numpy()
+    t = np.load(ROOT / "data/crops/_thumbs.npz")
+    pos = {c: k for k, c in enumerate(t["ids"].tolist())}
+    X = t["thumbs"][[pos[c] for c in I.crop_id]].astype(np.float32)
+    z, zh = la.standardise(X), la.standardise(X - ndimage.gaussian_filter(X, sigma=(0, 2, 2)))
+    par = list(range(len(I)))
+
+    def fd(x):
+        while par[x] != x:
+            par[x] = par[par[x]]
+            x = par[x]
+        return x
+
+    for _, h in I.groupby("group"):
+        for b in h.index[1:]:
+            par[fd(h.index[0])] = fd(b)
+    for _, h in I.groupby("bean"):
+        for a, i in enumerate(h.index):
+            for j in h.index[a + 1:]:
+                if E[i] @ E[j] >= 0.80:
+                    par[fd(i)] = fd(j)
+    i, j = np.where(np.triu(E @ E.T, 1) >= 0.85)
+    P = list(zip(i.tolist(), j.tolist()))
+    ok = (la.verify(zh, P) >= 0.90) & (la.verify(z, P) >= 0.90)
+    keep = [q for q, k in zip(P, ok) if k]
+    extra = sum(I.bean[a] != I.bean[b] and I.group[a] != I.group[b] for a, b in keep)
+    for a, b in keep:
+        par[fd(a)] = fd(b)
+    I["cluster"] = [fd(k) for k in range(len(I))]
+    d, n = I[I.binary == 1], I[I.binary == 0]
+    tr = set(I.cluster[I.split == "train"])
+    te = d[d.split == "test"]
+    one = d.sort_values("copy", key=lambda c: c != "plain name", kind="stable").drop_duplicates("cluster").fine.value_counts()
+    save(pd.DataFrame([("verified pairs", len(keep)), ("pairs found by neither file name nor audit", extra),
+                       ("defect crops", len(d)), ("defect beans (clusters)", d.cluster.nunique()), ("largest cluster", int(d.cluster.value_counts().max())),
+                       ("test defects with a copy in train", int(te.cluster.isin(tr).sum())), ("test defects", len(te)),
+                       ("test normals with a copy in train", int(n[n.split == "test"].cluster.isin(tr).sum())),
+                       ("normal beans (clusters)", n.cluster.nunique()), ("normal crops in a cluster with defects", int(n.cluster.isin(d.cluster).sum())),
+                       ("defect clusters with more than one fine label", int((d.groupby("cluster").fine.nunique() > 1).sum())),
+                       *[(f"one crop per bean: {c}", int(v)) for c, v in one.items()]], columns=["fact", "value"]), "gope_copies_wide_facts.csv")
+    sib = set(te.crop_id[te.cluster.isin(tr)])
+    rows = []
+    for (bb, seed, src), dd in ea.load_binary().items():
+        if src == "gope":
+            h = dd[dd.dataset == "gope"]
+            y, p, s = (h.y == 1).to_numpy(), (h.score > 0).to_numpy(), h.crop_id.isin(sib).to_numpy()
+            nr = (~p[~y]).mean()
+            rows.append({"task": "binary", "model": bb, "score_all": (p[y].mean() + nr) / 2, "score_no_copy": (p[y & ~s].mean() + nr) / 2, "n_no_copy": int((~s).sum())})
+    for (bb, seed, src), (cls, dd) in fa.load().items():
+        if src == "gope":
+            h = dd[dd.dataset == "gope"]
+            y, s = h.y.to_numpy(), h.crop_id.isin(sib).to_numpy()
+            p = np.array(cls)[h[[c for c in h.columns if c.startswith("logit_")]].to_numpy().argmax(1)]
+            sh = [c for c in cls if (y == c).any()]
+            cc = lambda m: (fa.bal_acc(y[m], p[m], sh) - 1 / len(sh)) / (1 - 1 / len(sh))  # noqa: E731
+            rows.append({"task": "defect type (chance-corrected)", "model": bb, "score_all": cc(np.ones(len(y), bool)), "score_no_copy": cc(~s), "n_no_copy": int((~s).sum())})
+    save(pd.DataFrame(rows).groupby(["task", "model"], as_index=False).mean(), "gope_copies_wide_in_dataset.csv")
+
+
 # ------------------------------------------------------------------ 2 gap reference
 def gap():
     runs = ea.load_binary()
@@ -461,6 +526,6 @@ def table():
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    for k in sys.argv[1:] or ["overlap", "gope", "gap", "black", "table"]:
+    for k in sys.argv[1:] or ["overlap", "gope", "gopewide", "gap", "black", "table"]:
         print("\n########", k)
-        {"overlap": overlap, "gope": gope, "gap": gap, "black": black, "table": table}[k]()
+        {"overlap": overlap, "gope": gope, "gopewide": gope_wide, "gap": gap, "black": black, "table": table}[k]()

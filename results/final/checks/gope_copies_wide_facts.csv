@@ -1,0 +1,15 @@
+fact,value
+verified pairs,5997
+pairs found by neither file name nor audit,3157
+defect crops,5043
+defect beans (clusters),2116
+largest cluster,16
+test defects with a copy in train,486
+test defects,721
+test normals with a copy in train,0
+normal beans (clusters),245
+normal crops in a cluster with defects,8
+defect clusters with more than one fine label,51
+one crop per bean: sour_brown,1620
+one crop per bean: black,435
+one crop per bean: broken,61
