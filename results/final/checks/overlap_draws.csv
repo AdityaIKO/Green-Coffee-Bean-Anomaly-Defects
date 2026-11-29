@@ -1,0 +1,206 @@
+rows,target,draw,n,beans_bank_and_threshold,beans_bank_and_test,beans_threshold_and_test,groups_bank_and_test,groups_threshold_and_test,threshold_beans_with_twin_or_photo_in_bank,n_threshold,threshold_beans_with_twin_in_test
+PatchCore,usk_coffee,1,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,1,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,1,100,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,1,200,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,2,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,2,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,2,100,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,2,200,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,3,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,3,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,3,100,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,3,200,0.0,0.0,0,0.0,0,0.0,50,
+normal-only cut-off,usk_coffee,0,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,1,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,2,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,3,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,4,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,5,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,6,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,7,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,8,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,9,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,0,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,1,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,2,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,3,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,4,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,5,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,6,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,7,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,8,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,9,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,0,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,1,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,2,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,3,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,4,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,5,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,6,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,7,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,8,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,9,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,0,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,1,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,2,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,3,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,4,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,5,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,6,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,7,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,8,200,,,0,,0,,200,0.0
+normal-only cut-off,usk_coffee,9,200,,,0,,0,,200,0.0
+PatchCore,gope,1,25,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,1,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,1,100,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,1,129,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,gope,2,25,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,2,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,2,100,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,gope,2,129,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,gope,3,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,gope,3,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,3,100,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,3,129,0.0,0.0,0,0.0,0,1.0,50,
+normal-only cut-off,gope,0,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,1,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,2,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,3,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,4,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,5,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,6,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,7,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,8,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,9,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,0,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,1,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,2,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,3,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,4,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,5,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,6,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,7,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,8,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,9,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,0,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,1,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,2,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,3,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,4,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,5,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,6,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,7,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,8,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,9,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,0,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,1,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,2,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,3,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,4,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,5,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,6,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,7,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,8,200,,,0,,0,,179,0.0
+normal-only cut-off,gope,9,200,,,0,,0,,179,0.0
+PatchCore,ws_green_beans,1,25,0.0,0.0,0,0.0,0,11.0,50,
+PatchCore,ws_green_beans,1,50,0.0,0.0,0,0.0,0,16.0,50,
+PatchCore,ws_green_beans,1,100,0.0,0.0,0,0.0,0,26.0,50,
+PatchCore,ws_green_beans,1,200,0.0,0.0,0,0.0,0,39.0,50,
+PatchCore,ws_green_beans,2,25,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,ws_green_beans,2,50,0.0,0.0,0,0.0,0,16.0,50,
+PatchCore,ws_green_beans,2,100,0.0,0.0,0,0.0,0,25.0,50,
+PatchCore,ws_green_beans,2,200,0.0,0.0,0,0.0,0,36.0,50,
+PatchCore,ws_green_beans,3,25,0.0,0.0,0,0.0,0,10.0,50,
+PatchCore,ws_green_beans,3,50,0.0,0.0,0,0.0,0,21.0,50,
+PatchCore,ws_green_beans,3,100,0.0,0.0,0,0.0,0,30.0,50,
+PatchCore,ws_green_beans,3,200,0.0,0.0,0,0.0,0,40.0,50,
+normal-only cut-off,ws_green_beans,0,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,1,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,2,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,3,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,4,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,5,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,6,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,7,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,8,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,9,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,0,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,1,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,2,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,3,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,4,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,5,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,6,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,7,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,8,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,9,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,0,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,1,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,2,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,3,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,4,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,5,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,6,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,7,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,8,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,9,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,0,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,1,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,2,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,3,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,4,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,5,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,6,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,7,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,8,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,9,200,,,0,,0,,200,0.0
+PatchCore,j4ckdev_colombia,1,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,j4ckdev_colombia,1,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,j4ckdev_colombia,1,89,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,j4ckdev_colombia,2,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,j4ckdev_colombia,2,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,j4ckdev_colombia,2,89,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,j4ckdev_colombia,3,25,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,j4ckdev_colombia,3,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,j4ckdev_colombia,3,89,0.0,0.0,0,0.0,0,1.0,50,
+normal-only cut-off,j4ckdev_colombia,0,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,1,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,2,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,3,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,4,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,5,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,6,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,7,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,8,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,9,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,0,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,1,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,2,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,3,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,4,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,5,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,6,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,7,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,8,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,9,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,0,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,1,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,2,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,3,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,4,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,5,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,6,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,7,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,8,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,9,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,0,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,1,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,2,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,3,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,4,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,5,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,6,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,7,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,8,200,,,0,,0,,139,0.0
+normal-only cut-off,j4ckdev_colombia,9,200,,,0,,0,,139,0.0

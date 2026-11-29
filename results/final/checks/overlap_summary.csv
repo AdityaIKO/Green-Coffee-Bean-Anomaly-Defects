@@ -1,0 +1,32 @@
+rows,target,n,beans_bank_and_threshold,beans_bank_and_test,beans_threshold_and_test,groups_bank_and_test,groups_threshold_and_test,threshold_beans_with_twin_or_photo_in_bank,n_threshold,threshold_beans_with_twin_in_test
+PatchCore,gope,25,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,gope,100,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,gope,129,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,j4ckdev_colombia,25,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,j4ckdev_colombia,50,0.0,0.0,0,0.0,0,1.0,50,
+PatchCore,j4ckdev_colombia,89,0.0,0.0,0,0.0,0,2.0,50,
+PatchCore,usk_coffee,25,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,50,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,100,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,usk_coffee,200,0.0,0.0,0,0.0,0,0.0,50,
+PatchCore,ws_green_beans,25,0.0,0.0,0,0.0,0,11.0,50,
+PatchCore,ws_green_beans,50,0.0,0.0,0,0.0,0,21.0,50,
+PatchCore,ws_green_beans,100,0.0,0.0,0,0.0,0,30.0,50,
+PatchCore,ws_green_beans,200,0.0,0.0,0,0.0,0,40.0,50,
+normal-only cut-off,gope,25,,,0,,0,,25,0.0
+normal-only cut-off,gope,50,,,0,,0,,50,0.0
+normal-only cut-off,gope,100,,,0,,0,,100,0.0
+normal-only cut-off,gope,200,,,0,,0,,179,0.0
+normal-only cut-off,j4ckdev_colombia,25,,,0,,0,,25,0.0
+normal-only cut-off,j4ckdev_colombia,50,,,0,,0,,50,0.0
+normal-only cut-off,j4ckdev_colombia,100,,,0,,0,,100,0.0
+normal-only cut-off,j4ckdev_colombia,200,,,0,,0,,139,0.0
+normal-only cut-off,usk_coffee,25,,,0,,0,,25,0.0
+normal-only cut-off,usk_coffee,50,,,0,,0,,50,0.0
+normal-only cut-off,usk_coffee,100,,,0,,0,,100,0.0
+normal-only cut-off,usk_coffee,200,,,0,,0,,200,0.0
+normal-only cut-off,ws_green_beans,25,,,0,,0,,25,0.0
+normal-only cut-off,ws_green_beans,50,,,0,,0,,50,0.0
+normal-only cut-off,ws_green_beans,100,,,0,,0,,100,0.0
+normal-only cut-off,ws_green_beans,200,,,0,,0,,200,0.0

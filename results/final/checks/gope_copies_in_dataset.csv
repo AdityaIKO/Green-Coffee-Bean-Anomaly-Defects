@@ -1,0 +1,17 @@
+task,model,defect_recall_copy_in_train,defect_recall_no_copy,score_all,score_no_copy,n_test,n_no_copy
+binary,clip_b16_linear,0.9935,0.9612,0.947,0.94,758.0,449.0
+binary,dinov2_b14,0.9978,0.9539,0.9323,0.9229,758.0,449.0
+binary,dinov2_b14_linear,0.9935,0.9563,0.9186,0.9106,758.0,449.0
+binary,dinov2_s14,0.9806,0.9409,0.8438,0.8353,758.0,449.0
+binary,dinov2_s14_linear,1.0,0.9636,0.8815,0.8737,758.0,449.0
+binary,efficientnet_b0,0.9903,0.9612,0.8877,0.8815,758.0,449.0
+binary,resnet50,0.9924,0.9782,0.9426,0.9395,758.0,449.0
+binary,swin_t,0.9924,0.9571,0.9546,0.947,758.0,449.0
+defect type (chance-corrected),clip_b16_linear,,,0.6835,0.6091,758.0,449.0
+defect type (chance-corrected),dinov2_b14,,,0.6213,0.527,758.0,449.0
+defect type (chance-corrected),dinov2_b14_linear,,,0.7142,0.6549,758.0,449.0
+defect type (chance-corrected),dinov2_s14,,,0.6637,0.5995,758.0,449.0
+defect type (chance-corrected),dinov2_s14_linear,,,0.7701,0.6913,758.0,449.0
+defect type (chance-corrected),efficientnet_b0,,,0.7994,0.7284,758.0,449.0
+defect type (chance-corrected),resnet50,,,0.7601,0.6951,758.0,449.0
+defect type (chance-corrected),swin_t,,,0.6537,0.5659,758.0,449.0

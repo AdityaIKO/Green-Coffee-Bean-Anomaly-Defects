@@ -1,0 +1,23 @@
+fact,value
+crops in the Gope defect project,5043.0
+crops whose file name marks a rotated or flipped copy,1944.0
+base file names,3256.0
+base names with more than one crop,512.0
+crops under those names,2299.0
+base names in more than one of our splits,379.0
+base names kept in one split group by the audit,0.0
+our test defects,721.0
+our test defects with a copy in our train split,309.0
+published test crops,506.0
+published test crops with a copy in published train,224.0
+copy pairs,4577.0
+copy pairs at multiples of 90 deg or flips: median texture correlation,0.992
+copy pairs at multiples of 90 deg or flips: share with texture >= 0.85,0.9933
+copy pairs 45 deg apart: median texture correlation (rule cannot see them),0.127
+copy pairs: median DINOv2-B cosine,0.9189
+copy pairs: 5th percentile DINOv2-B cosine,0.8352
+random pairs: median texture correlation,0.142
+random pairs: share with texture >= 0.85,0.0002
+random pairs: median DINOv2-B cosine,0.5922
+random pairs: 95th percentile DINOv2-B cosine,0.7749
+normal and peaberry crops with a copy marker,0.0

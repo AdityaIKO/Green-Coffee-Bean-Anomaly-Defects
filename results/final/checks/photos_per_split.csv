@@ -1,0 +1,9 @@
+target,class,photos_test,photos_train,photos_val,photos_in_train_and_test
+usk_coffee,normal,858,4285,857,0
+usk_coffee,defect,285,1429,286,0
+gope,normal,37,179,36,0
+gope,defect,721,3602,720,0
+ws_green_beans,normal,48,237,43,0
+ws_green_beans,defect,48,260,44,0
+j4ckdev_colombia,normal,1,1,1,1
+j4ckdev_colombia,defect,10,10,10,10

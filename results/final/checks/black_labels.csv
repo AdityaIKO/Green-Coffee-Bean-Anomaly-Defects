@@ -1,0 +1,12 @@
+dataset,original_label,train,val,test,total,median_bean_grey_level,grey_p10,grey_p90
+gope,black,603,119,114,836,52.4399,46.7179,109.8512
+gope,black|broken,25,5,6,36,51.5487,45.1708,138.596
+gope,black|broken|fade,16,0,0,16,135.6042,129.8209,141.2731
+gope,black|broken|fade|sour,14,1,4,19,133.2889,120.8711,143.6807
+gope,black|broken|sour,58,16,20,94,117.5074,92.8903,136.9743
+gope,black|fade,10,2,1,13,125.4946,108.7675,127.4944
+gope,black|fade|sour,11,4,3,18,126.4495,108.8371,135.2701
+gope,black|sour,52,10,10,72,108.4871,91.0009,126.8636
+gcb_sca,Full Black,28,6,7,41,71.7995,56.3293,101.7683
+gcb_sca,Partial Black,48,9,8,65,134.3864,98.2505,157.7982
+j4ckdev_colombia,Negros,72,14,14,100,35.4987,28.3781,43.4993
