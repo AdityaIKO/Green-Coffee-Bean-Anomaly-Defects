@@ -20,15 +20,111 @@ Author: Aditya Wahyu Wijanarko, Universitas Gadjah Mada.
   - Few-shot fine-tuning with 25 good and 25 defective beans reaches 87% and 82%.
   - These numbers are still being checked (see Status).
 
-## Research questions
+## Research questions and results
 
-| RQ | Question | Main results |
-|---|---|---|
-| RQ1 | How much do defect models lose on beans from another dataset? | `results/cross/` |
-| RQ2 | How many labelled target beans per class win the loss back? | `results/fewshot/rq2_table.md` |
-| RQ3 | What causes the drop (background, label definitions, resolution)? | `results/factor/` |
-| RQ4 | Do lot-level SNI grade intervals stay valid under shift? Field check on real lot grades | `results/conformal/` |
-| RQ5 (in progress) | What can a new user do with no or few labels? | `results/shift_fixes/`, `results/error_analysis/` |
+The study asks four questions (RQ1 to RQ4). Two further analyses explain the results, and a fifth question on practical fixes is in progress. All numbers come from the files named under each question. "In-dataset" means tested on the held-out test split of the training dataset. "Unseen" means tested on the other datasets.
+
+### Before the RQs: data audit
+**Why.** If test beans also appear in training, in-dataset accuracy rewards memorisation, and every later comparison is inflated.
+
+**How.** Near-duplicate audit of all 37,766 crops, using perceptual hashes confirmed by greyscale and high-pass correlation over eight rotations and flips (`src/prep/leakage_audit.py`).
+
+**Results** (`results/leakage/`, `docs/leakage_summary.md`)
+- **Two published splits leak.**
+  - Gope: 22 of 555 published test beans (4.0%) have a duplicate in training.
+  - WS green_beans: 44 of 406 source photos sit in more than one split, putting 1,060 crops in both train and test.
+- **Smaller leaks:** Himawan 1.7%, USK-Coffee 0.19%. The Thai SCA and Colombian sets have none.
+- **No duplicate crosses from one dataset to another.**
+- **Duplicates expose label noise.** In Gope, 28 of 230 duplicate pairs carry different labels. In WS, 37 of 167 disagree on normal vs defect.
+- **All splits were rebuilt** so that every photo and duplicate cluster falls on one side only. The published USK-Coffee split and a cleaned version are included in `splits/` for comparison with earlier papers.
+
+### RQ1. How much accuracy does a defect model lose on a dataset it has not seen?
+**Why.** Published models report 95 to 100%, but almost always on test beans from the same dataset. A farm, cooperative or roaster will use them on its own beans.
+
+**How.** Each of eight backbone settings is trained on one dataset and tested on every other: 12 source-target pairs for the binary task (normal vs defect), 3 seeds, group-bootstrap CIs.
+
+**Results** (`results/cross/`)
+- **Binary task.** Balanced accuracy falls from 87.7–92.0% in-dataset to 58.0–68.6% on unseen datasets, a drop of 20.8 to 31.5 points. Seed-to-seed variation is small (SD 0.4 to 2.3 points).
+- **WS is the hardest target** (mean 53.1%). Without WS the drop is still 15.2 to 31.6 points, so WS does not drive the result.
+- **The threshold is not the main problem.** Re-tuning it on 25 labelled target beans per class recovers a median 14% of the drop. Even the best possible threshold, chosen on the test split itself, recovers only 33%.
+- **Defect types (fine-grained task) lose more.** Chance-corrected scores fall from 0.76–0.85 to 0.22–0.46.
+
+### RQ2. How many labelled beans from the new dataset recover the loss?
+**Why.** If a model cannot be used as-is, the practical question is how much labelling a new user must do.
+
+**How.** Fine-tune (or retrain the linear head) on k = 10, 25, 50, 100 and 200 labelled target beans per class. Then find the smallest k that reaches 95% of in-dataset accuracy on that target (k95), with bootstrap CIs.
+
+**Results** (`results/fewshot/rq2_table.md`)
+- **Fine-tuned models recover most of the loss.** From 57.9–68.1% with no labels, they reach 79.3–80.9% with 10 beans per class and 87.8–90.1% with 200.
+- **Frozen probes start at the same level but gain less from few labels** (70.0–72.8% at 10 beans per class).
+- **Median k95 is 25 beans per class for all three fine-tuned backbones** (per-backbone 95% CIs 10 to 50). Frozen probes need 37.5 to 112.5.
+- **The target matters more than the model.**
+  - Gope and j4ckdev: 25 beans per class.
+  - USK-Coffee: 150.
+  - WS green_beans: 200, and only 22% of its cells reach the mark at all.
+- **So "about 25 beans per class" holds where adaptation works, not for every target.**
+
+### RQ3. Do foundation backbones transfer better than CNNs and a supervised transformer?
+**Why.** Large self-supervised models (DINOv2, CLIP) are often claimed to generalise better. If so, choosing the backbone would be enough.
+
+**How.** Compare ResNet-50, EfficientNet-B0, Swin-T and DINOv2 (fine-tuned) with frozen DINOv2 and CLIP plus a linear head. Wilcoxon tests on the 12 cells with Holm correction.
+
+**Results** (`results/cross/binary_backbone_tests*.csv`)
+- **CNNs lose the most:** ResNet-50 31.5 points, EfficientNet-B0 29.1.
+- **The others lose less:** Swin-T 23.5, fine-tuned DINOv2 26.6–26.7, frozen probes 20.8–22.9.
+- **Only one difference survives correction:** Swin-T over EfficientNet-B0 (6.7 points). Swin-T, fine-tuned DINOv2-B and the frozen probes cannot be told apart.
+- **Fine-tuning DINOv2 does not improve transfer over its frozen features.** It gains 0.5 to 1.3 points in-dataset and loses 2.4 to 5.4 points on unseen data.
+- **Defect types:** Swin-T transfers best (0.46 chance-corrected), then the CLIP probe (0.40).
+- **No backbone removes the drop.**
+
+### What drives the drop
+**How.** Train and test on images with parts removed: background only, bean outline only, outer 7% frame only, bean only. Shrink test beans to WS size. Compare capture settings of Gope's two source projects. Grad-CAM maps.
+
+**Results** (`results/factor/`)
+- **Background cue in USK-Coffee.** A model that sees only the outer frame still scores 71–73% on USK-Coffee, but chance on j4ckdev and Gope. None of these cues transfer.
+- **Label definitions in Gope.** The same beans appear in both Gope projects, labelled good or peaberry in one and sour or fade in the other. Gope models fail everywhere, even with backgrounds removed.
+- **Resolution matters for CNNs.** Shrinking beans to the WS median size (39 px) costs ResNet-50 19.7 points and EfficientNet-B0 17.2, but DINOv2-B only 1.7.
+- **The models mostly look at the bean.** In Grad-CAM, 86–88% of the map lies on the bean area.
+
+### Errors per class (`results/error_analysis/`)
+- **On unseen datasets the models keep finding defects but reject good beans.** Defect recall stays at 78–88%, while normal recall falls from 89–95% to 35–58%. Models call 65–82% of unseen beans defective, against a true 53%.
+- **Confidence does not warn you.** Calibration error rises from 2.5–4.5% in-dataset to 24–39% unseen.
+- **Defect types:** dried cherry survives a change of dataset best (65% recall) and broken beans worst (42%).
+- **Black is defined differently across datasets.** From j4ckdev to GCB, black beans are almost never called black.
+
+### RQ4. Can per-bean predictions give a lot-level SNI defect value and grade with a valid interval after the shift?
+**Why.** Traders grade lots, not single beans. A grade interval that is valid only on the training dataset gives false confidence.
+
+**How.** Simulate 300 g lots (about 1,800 beans) from single-bean test sets, sum SNI defect values, and build bias-corrected split-conformal 90% intervals. Field check on 900 Amadea photos with real lot grades, never used for training.
+
+**Results** (`results/conformal/`)
+- **In-domain, intervals hold coverage:** 89.6–90.7% of lots fall inside the 90% interval, and the true grade is in the grade set for about 99% of lots.
+- **On a new dataset, coverage collapses to 0–21.6%.** The lot error reaches 110 to 722 points per 300 g, more than any SNI grade band. Most models overestimate defects.
+- **Recalibrating on 25 labelled target beans per class helps but does not restore coverage** (43–77%, at most 81% with 50 per class).
+- **Field check:**
+  - A frozen DINOv2-B probe ranks Amadea lots by grade almost as well as the annotated defect counts (Spearman 0.87 vs 0.91).
+  - But it overestimates the defect level (mean tile probability 0.43 vs 3.7% defective tiles).
+  - A score-to-grade mapping fitted on 40% of the photos gives 90% coverage with about 2 of 5 grades per set.
+
+### RQ5 (in progress). What can a new user do with no or few labels?
+**Why.** RQ2 needs labelled defects. Good beans are much easier to collect.
+
+**How.** Each dataset in turn plays "the new user's beans". Fixes tested:
+- **Need nothing:** bean-only images, stronger augmentation.
+- **Need unlabelled target beans:** feature centring, AdaBN.
+- **Need good beans only:** a cut-off set on about 100 good beans, PatchCore, pooled training on three datasets plus the cut-off.
+- **Need labelled beans:** few-shot fine-tuning on 25 + 25.
+
+**Results so far** (`results/shift_fixes/`, still being checked)
+
+| What the user has | Best option | Good beans kept | Defects found |
+|---|---|---|---|
+| Nothing | Published model as-is | 45% | 84% |
+| About 100 good beans | Pooled training + cut-off from good beans | 87% | 67% |
+| 25 good + 25 defective labelled beans | Few-shot fine-tuning | 87% | 82% |
+
+- **Without defect labels**, the problem is solved for Gope (91% good beans kept, 89% defects found) and nearly for USK-Coffee. It isn't solved for j4ckdev (small test set) or WS (quality-based labels, near chance under every fix).
+- **These made things worse or changed nothing:** AdaBN, feature centring, bean-only images, stronger augmentation.
 
 ## Datasets
 
