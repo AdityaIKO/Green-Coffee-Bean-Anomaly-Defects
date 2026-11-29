@@ -10,7 +10,7 @@ At least 486 of 721 Gope test defects (67%) have a rotated or flipped copy in tr
    - Alternative: keep all crops and group copies into one split. Crop counts stay the same, but test beans still count several times.
 2. **Keep the normals in their current split** (179 / 36 / 37). PatchCore banks and normal-only cut-offs stay the same.
 3. **Keep each bean's split if all its copies share one.** Otherwise assign the cluster once, seed 0, to restore about 5:1:1 per class.
-4. **Seven groups of normals and defects share a bean (8 normals).** Keep both crops in one split, as now, and report it. 51 defect clusters carry more than one fine label: the kept crop's label counts.
+4. **8 normal crops share a cluster with defect crops.** Keep both crops in one split, as now, and report it. 51 defect clusters carry more than one fine label: the kept crop's label counts.
 5. New files, old ones kept: `splits/gope_v2.csv`, `data/crops/index_gope_v2.csv`.
 
 ## Gates
@@ -30,8 +30,8 @@ Measured from old logs, run time on a T4, before kernel start-up.
 |---|---|---|
 | Binary grid, Gope source (5 backbones x 3 seeds; CNNs in fp32) | 15 | 1.2 |
 | Defect-type grid, Gope source | 15 | 0.9 |
-| Few-shot, Gope as source or target (binary and defect type, 3 backbones x 3 seeds) | 576 cells | 6.2 |
-| Background, border and degrade-train factor tests, Gope source | 26 | 2.0 |
+| Few-shot, Gope as source or target (binary and defect type, 3 backbones x 3 seeds) | 540 cells | 6.2 |
+| Background, border and degrade-train factor tests, Gope source | 24 | 2.0 |
 | Degrade test on Gope checkpoints | 15 | about 0.4 |
 | **Core** | | **10.7** |
 | Shift fixes: pooled training with Gope in the pool (3 targets x 3 seeds) | 9 | 6.0 |
