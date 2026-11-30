@@ -1,0 +1,4 @@
+backbone,median_k95,share_reached,rel_k0,rel_k200
+clip_b16_linear,37.5,0.667,0.809,0.976
+dinov2_b14_linear,50.0,1.0,0.807,1.016
+dinov2_s14_linear,25.0,1.0,0.851,1.018
