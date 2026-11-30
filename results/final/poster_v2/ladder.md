@@ -32,7 +32,7 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | 90.7 | 69.2 | 80.0 | pending |
 | 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | 93.3 | 86.9 | 90.1 | pending (partial) |
 | 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | 94.2 | 84.4 | 89.3 | pending (partial) |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending (partial) |
 
 ## USK
 
@@ -47,7 +47,7 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | 93.9 | 45.1 | 69.5 | pending |
 | 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | 85.6 | 80.3 | 83.0 | pending (partial) |
 | 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | 85.2 | 75.4 | 80.3 | pending (partial) |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending (partial) |
 
 ## Gope
 
@@ -60,9 +60,9 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | good beans only | Cut-off on 100 good beans, DINOv2-B fine-tuned | 91.0 | 78.5 | 84.7 | 91.0 | 82.7 | 86.8 | final |
 | good beans only | Pooled DINOv2-B + cut-off on 100 good beans | pending | pending | pending | 90.5 | 88.9 | 89.7 | pending |
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | 93.7 | 75.6 | 84.6 | pending |
-| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | 94.9 | 87.2 | 91.1 | pending |
-| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | 97.3 | 84.9 | 91.1 | pending |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending |
+| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | 94.9 | 87.2 | 91.1 | pending (partial) |
+| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | 97.3 | 84.9 | 91.1 | pending (partial) |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending (partial) |
 
 ## j4ckdev (same photo)
 
@@ -77,7 +77,7 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | 84.5 | 86.9 | 85.7 | pending |
 | 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | 99.4 | 93.2 | 96.3 | pending (partial) |
 | 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | 100.0 | 92.9 | 96.4 | pending (partial) |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending |  |  |  | pending (partial) |
 
 ## WS
 
@@ -119,6 +119,6 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | good beans only | Cut-off on 100 good beans, DINOv2-B fine-tuned | 91.0 [83.7, 97.0] | 78.5 [74.7, 82.1] | 84.7 [80.6, 88.4] | final |
 | good beans only | Pooled DINOv2-B + cut-off on 100 good beans | pending | pending | pending | pending |
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending | pending |
+| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | pending (partial) |
+| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | pending (partial) |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending | pending (partial) |

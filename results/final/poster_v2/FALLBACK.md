@@ -1,6 +1,6 @@
 # Poster fallback, v2
 
-Built 2026-12-01 02:35 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
+Built 2026-12-01 03:19 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
 
 Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS
 (v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.
@@ -111,21 +111,21 @@ Training: 179 good and 1,278 defect beans.
 | good beans only | Cut-off on 100 good beans, DINOv2-B fine-tuned | 91.0 [83.7, 97.0] | 78.5 [74.7, 82.1] | 84.7 [80.6, 88.4] | final |
 | good beans only | Pooled DINOv2-B + cut-off on 100 good beans | pending | pending | pending | pending |
 | good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | pending |
-| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending | pending |
+| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | pending (partial) |
+| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | pending (partial) |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending | pending (partial) |
 
 ### k95 on Gope v2 (labelled beans per class)
 
 | Models | k95 [95% CI] | Test beans | Status |
 |---|---|---|---|
-| fine-tuned | pending | 37 good, 255 defect | pending (0 of 3 few-shot kernels) |
+| fine-tuned | pending | 37 good, 255 defect | pending (1 of 3 few-shot kernels) |
 | frozen | 25 [5, 50] | 37 good, 255 defect | final |
-| all | pending | 37 good, 255 defect | pending (0 of 3 few-shot kernels) |
+| all | pending | 37 good, 255 defect | pending (1 of 3 few-shot kernels) |
 
 ## 5. Still pending
 
-- **Kernels, account A:** `cs2-fs-bin-s1` (running), `cs2-fs-bin-s2` (queued), `cs2-fs-bin-s3` (not pushed), `cs2-fs-fine-s2` (not pushed), `cs2-fs-fine-s3` (not pushed), `cs2-fac-border` (not pushed), `cs2-fac-degrade-train` (not pushed), `cs2-fac-degrade-test` (not pushed), `cs2-sf-adabn` (not pushed)
+- **Kernels, account A:** `cs2-fs-bin-s2` (running), `cs2-fs-bin-s3` (queued), `cs2-fs-fine-s2` (not pushed), `cs2-fs-fine-s3` (not pushed), `cs2-fac-border` (not pushed), `cs2-fac-degrade-train` (not pushed), `cs2-fac-degrade-test` (not pushed), `cs2-sf-adabn` (not pushed)
 - **Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) pending; `cs2-sf-patchcore` pending; `cs2-sf-aug` pending, `cs2-fac-masked` pending, `cs2-fac-bgonly` pending
 - **Drop table:** nothing pending
 - **k95:** Gope, fine-tuned models; USK, fine-tuned models; j4ckdev (same photo), fine-tuned models; Gope, all models; USK, all models; j4ckdev (same photo), all models

@@ -6,6 +6,6 @@ good beans only,"Cut-off on 100 good beans, all 8 models",final,37.0,255.0,0.898
 good beans only,"Cut-off on 100 good beans, DINOv2-B fine-tuned",final,37.0,255.0,0.9099,0.8369,0.9695,0.7847,0.7474,0.8214,0.8473,0.8063,0.8836
 good beans only,Pooled DINOv2-B + cut-off on 100 good beans,pending,,,,,,,,,,,
 good beans only,"PatchCore DINOv2-B, 100 + 50 good beans",pending,,,,,,,,,,,
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",pending,,,,,,,,,,,
-25 + 25 labelled,"Few-shot, DINOv2-B",pending,,,,,,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),pending,,,,,,,,,,,
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",pending (partial),,,,,,,,,,,
+25 + 25 labelled,"Few-shot, DINOv2-B",pending (partial),,,,,,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),pending (partial),,,,,,,,,,,

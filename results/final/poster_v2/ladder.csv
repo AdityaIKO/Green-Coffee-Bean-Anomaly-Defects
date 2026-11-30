@@ -51,21 +51,21 @@ good beans only,"PatchCore DINOv2-B, 100 + 50 good beans","WS, all 18,223 crops"
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",all targets,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",without WS,pending (partial),,,,,0.9331,0.869,0.901
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",USK,pending (partial),,,,,0.8562,0.8031,0.8297
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",Gope,pending,,,,,0.9489,0.8723,0.9106
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",Gope,pending (partial),,,,,0.9489,0.8723,0.9106
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",j4ckdev (same photo),pending (partial),,,,,0.9941,0.9315,0.9628
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, 3 fine-tuned models","WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, DINOv2-B",all targets,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, DINOv2-B",without WS,pending (partial),,,,,0.9416,0.8438,0.8927
 25 + 25 labelled,"Few-shot, DINOv2-B",USK,pending (partial),,,,,0.852,0.7538,0.8029
-25 + 25 labelled,"Few-shot, DINOv2-B",Gope,pending,,,,,0.973,0.849,0.911
+25 + 25 labelled,"Few-shot, DINOv2-B",Gope,pending (partial),,,,,0.973,0.849,0.911
 25 + 25 labelled,"Few-shot, DINOv2-B",j4ckdev (same photo),pending (partial),,,,,1.0,0.9286,0.9643
 25 + 25 labelled,"Few-shot, DINOv2-B",WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, DINOv2-B","WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),all targets,not run (WS is an unseen target only),,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),without WS,pending,,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),USK,pending,,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),Gope,pending,,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),j4ckdev (same photo),pending,,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),without WS,pending (partial),,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),USK,pending (partial),,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),Gope,pending (partial),,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),j4ckdev (same photo),pending (partial),,,,,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),"WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,
