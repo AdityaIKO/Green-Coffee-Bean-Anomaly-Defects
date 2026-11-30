@@ -13,20 +13,20 @@ tell', not 'precise'.
 
 | Model | Beans per class, >= 30 [95% CI] | Reached, >= 30 | Beans per class, all cells [95% CI] | Reached, all | Score k=0 / 50 / 200 |
 | --- | --- | --- | --- | --- | --- |
-| ResNet-50 fine-tuned | 17.5 [10, 37.5] | 100% of 6 | 17.5 [10, 37.5] | 100% of 6 | 58.5 / 91.5 / 93.4 |
-| Swin-T fine-tuned | 25 [10, 25] | 83% of 6 | 25 [10, 25] | 83% of 6 | 76.7 / 92.6 / 95.1 |
-| DINOv2-B fine-tuned | 75 [25, 100] | 100% of 6 | 75 [25, 100] | 100% of 6 | 67.6 / 91.5 / 94.7 |
+| ResNet-50 fine-tuned | 10 [10, 37.5] | 100% of 6 | 10 [10, 37.5] | 100% of 6 | 57.9 / 91.4 / 93.6 |
+| Swin-T fine-tuned | 25 [10, 25] | 100% of 6 | 25 [10, 25] | 100% of 6 | 77.1 / 92.6 / 95.1 |
+| DINOv2-B fine-tuned | 37.5 [25, 100] | 100% of 6 | 37.5 [25, 100] | 100% of 6 | 67.8 / 91.6 / 95.0 |
 | DINOv2-S frozen + linear | 25 [17.5, 62.5] | 100% of 6 | 25 [17.5, 62.5] | 100% of 6 | 77.9 / 90.5 / 93.4 |
 | DINOv2-B frozen + linear | 50 [25, 75] | 100% of 6 | 50 [25, 75] | 100% of 6 | 74.5 / 90.7 / 93.9 |
 | CLIP B/16 frozen + linear | 37.5 [37.5, 100] | 67% of 6 | 37.5 [37.5, 100] | 67% of 6 | 75.8 / 87.9 / 91.3 |
-| fine-tuned (pooled) | 25 [10, 37.5] | 94% of 18 | 25 [10, 37.5] | 94% of 18 |  |
+| fine-tuned (pooled) | 25 [17.5, 25] | 100% of 18 | 25 [17.5, 25] | 100% of 18 |  |
 | frozen + linear (pooled) | 37.5 [25, 50] | 89% of 18 | 37.5 [25, 50] | 89% of 18 |  |
 
 | Target | Beans per class, >= 30 [95% CI] | Reached, >= 30 | Beans per class, all cells [95% CI] | Reached, all | Smallest test set |
 | --- | --- | --- | --- | --- | --- |
-| gope | 25 [10, 37.5] | 100% of 12 | 25 [10, 37.5] | 100% of 12 | 292 |
-| j4ckdev_colombia | 25 [17.5, 25] | 100% of 12 | 25 [17.5, 25] | 100% of 12 | 84 |
-| usk_coffee | 200 [100, 200] | 75% of 12 | 200 [100, 200] | 75% of 12 | 1143 |
+| gope | 17.5 [10, 37.5] | 100% of 12 | 17.5 [10, 37.5] | 100% of 12 | 292 |
+| j4ckdev_colombia | 25 [25, 25] | 100% of 12 | 25 [25, 25] | 100% of 12 | 84 |
+| usk_coffee | 150 [100, 200] | 83% of 12 | 150 [100, 200] | 83% of 12 | 1143 |
 
 Cells with fewer than 100 test beans (per-cell k95 and its CI; below 30 = left out of the paper medians):
 
@@ -34,13 +34,13 @@ Cells with fewer than 100 test beans (per-cell k95 and its CI; below 30 = left o
 | --- | --- | --- | --- |
 | CLIP B/16 frozen + linear | gope -> j4ckdev_colombia | 84 | 25 [0, not reached] |
 | CLIP B/16 frozen + linear | usk_coffee -> j4ckdev_colombia | 84 | 25 [25, 200] |
-| DINOv2-B fine-tuned | gope -> j4ckdev_colombia | 84 | 10 [10, 50] |
+| DINOv2-B fine-tuned | gope -> j4ckdev_colombia | 84 | 25 [10, 25] |
 | DINOv2-B fine-tuned | usk_coffee -> j4ckdev_colombia | 84 | 10 [0, 25] |
 | DINOv2-B frozen + linear | gope -> j4ckdev_colombia | 84 | 50 [25, 100] |
 | DINOv2-B frozen + linear | usk_coffee -> j4ckdev_colombia | 84 | 50 [25, 100] |
 | DINOv2-S frozen + linear | gope -> j4ckdev_colombia | 84 | 25 [10, 50] |
 | DINOv2-S frozen + linear | usk_coffee -> j4ckdev_colombia | 84 | 25 [10, 50] |
-| ResNet-50 fine-tuned | gope -> j4ckdev_colombia | 84 | 10 [10, 10] |
+| ResNet-50 fine-tuned | gope -> j4ckdev_colombia | 84 | 10 [10, 25] |
 | ResNet-50 fine-tuned | usk_coffee -> j4ckdev_colombia | 84 | 10 [0, 10] |
 | Swin-T fine-tuned | gope -> j4ckdev_colombia | 84 | 25 [10, 25] |
 | Swin-T fine-tuned | usk_coffee -> j4ckdev_colombia | 84 | 25 [10, 50] |

@@ -49,23 +49,23 @@ good beans only,"PatchCore DINOv2-B, 100 + 50 good beans",j4ckdev (same photo),p
 good beans only,"PatchCore DINOv2-B, 100 + 50 good beans",WS,pending,,,,,0.9157,0.2076,0.5617
 good beans only,"PatchCore DINOv2-B, 100 + 50 good beans","WS, all 18,223 crops",not run (PatchCore scores the WS test split only),,,,,,,
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",all targets,not run (WS is an unseen target only),,,,,,,
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",without WS,pending (partial),,,,,0.9331,0.869,0.901
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",USK,pending (partial),,,,,0.8562,0.8031,0.8297
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",Gope,pending (partial),,,,,0.9489,0.8723,0.9106
-25 + 25 labelled,"Few-shot, 3 fine-tuned models",j4ckdev (same photo),pending (partial),,,,,0.9941,0.9315,0.9628
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",without WS,final,0.9342,0.8713,0.9028,0.9589,0.9331,0.869,0.901
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",USK,final,0.8682,0.7943,0.8313,0.9147,0.8562,0.8031,0.8297
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",Gope,final,0.9384,0.8911,0.9148,0.9663,0.9489,0.8723,0.9106
+25 + 25 labelled,"Few-shot, 3 fine-tuned models",j4ckdev (same photo),final,0.996,0.9286,0.9623,0.9956,0.9941,0.9315,0.9628
 25 + 25 labelled,"Few-shot, 3 fine-tuned models",WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, 3 fine-tuned models","WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, DINOv2-B",all targets,not run (WS is an unseen target only),,,,,,,
-25 + 25 labelled,"Few-shot, DINOv2-B",without WS,pending (partial),,,,,0.9416,0.8438,0.8927
-25 + 25 labelled,"Few-shot, DINOv2-B",USK,pending (partial),,,,,0.852,0.7538,0.8029
-25 + 25 labelled,"Few-shot, DINOv2-B",Gope,pending (partial),,,,,0.973,0.849,0.911
-25 + 25 labelled,"Few-shot, DINOv2-B",j4ckdev (same photo),pending (partial),,,,,1.0,0.9286,0.9643
+25 + 25 labelled,"Few-shot, DINOv2-B",without WS,final,0.9324,0.8512,0.8918,0.9559,0.9416,0.8438,0.8927
+25 + 25 labelled,"Few-shot, DINOv2-B",USK,final,0.8782,0.7643,0.8213,0.9079,0.852,0.7538,0.8029
+25 + 25 labelled,"Few-shot, DINOv2-B",Gope,final,0.9189,0.8784,0.8987,0.9621,0.973,0.849,0.911
+25 + 25 labelled,"Few-shot, DINOv2-B",j4ckdev (same photo),final,1.0,0.9107,0.9554,0.9977,1.0,0.9286,0.9643
 25 + 25 labelled,"Few-shot, DINOv2-B",WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,"Few-shot, DINOv2-B","WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),all targets,not run (WS is an unseen target only),,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),without WS,pending (partial),,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),USK,pending (partial),,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),Gope,pending (partial),,,,,,,
-25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),j4ckdev (same photo),pending (partial),,,,,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),without WS,final,0.8865,0.8734,0.8799,0.9567,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),USK,final,0.8991,0.7382,0.8187,0.9105,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),Gope,final,0.8977,0.8967,0.8972,0.9621,,,
+25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),j4ckdev (same photo),final,0.8625,0.9851,0.9238,0.9977,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),WS,not run (WS is an unseen target only),,,,,,,
 25 + 25 labelled,Few-shot DINOv2-B + cut-off on 100 more good beans (A2),"WS, all 18,223 crops",not run (WS is an unseen target only),,,,,,,

@@ -1,0 +1,1 @@
+{"run": "fs__binary__usk_coffee__gope__resnet50__k25__s3", "backbone": "resnet50", "task": "binary", "source": "usk_coffee", "target": "gope", "k": 25, "seed": 3, "n_labelled": 50, "shared_classes": ["normal", "defect"], "secs": 12.1, "n_test": 292, "bal_acc": 0.9104, "macro_f1": 0.8255, "auroc": 0.9587}
