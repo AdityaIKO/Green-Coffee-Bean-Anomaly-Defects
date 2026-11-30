@@ -1,0 +1,94 @@
+{
+ "run": "binary__gope__resnet50__s1__border",
+ "backbone": "resnet50",
+ "task": "binary",
+ "source": "gope",
+ "seed": 1,
+ "variant": "border",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 6,
+ "best_val_macro_f1": 0.4865,
+ "train_s": 36,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.1053,
+   "loss": 0.7519
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.1053,
+   "loss": 0.6857
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.4865,
+   "loss": 0.6877
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.4688,
+   "loss": 0.6383
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.4688,
+   "loss": 0.6997
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.1053,
+   "loss": 0.6926
+  }
+ ],
+ "lr": 0.0002,
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.2144,
+   "bal_acc": 0.5054,
+   "acc": 0.2594,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.2126,
+    "bal_acc": 0.5029
+   }
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 292,
+   "macro_f1": 0.5257,
+   "bal_acc": 0.5268,
+   "acc": 0.8596
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.2222,
+   "bal_acc": 0.4997,
+   "acc": 0.2742,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.2942,
+    "bal_acc": 0.4922
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.419,
+   "bal_acc": 0.5064,
+   "acc": 0.6667,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.4374,
+    "bal_acc": 0.5179
+   }
+  }
+ }
+}
