@@ -495,6 +495,46 @@ nothing,no fix,swin_t,gope,ws_green_beans,1,test,1661,0.5361,0.8862,0.1859,0.540
 nothing,no fix,swin_t,gope,ws_green_beans,1,all,18223,0.5485,0.8952,0.2019,0.5941
 good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,1,test,1661,0.5358,0.8895,0.1821,0.5408
 good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,1,all,18123,0.5478,0.8948,0.2008,0.5942
+nothing,no fix,dinov2_b14,gope,usk_coffee,2,test,1143,0.5338,0.0851,0.9825,0.8387
+good beans only,cut-off on 100 good beans,dinov2_b14,gope,usk_coffee,2,test,1143,0.7319,0.9031,0.5607,0.8387
+nothing,no fix,dinov2_b14,gope,j4ckdev_colombia,2,test,84,0.5536,0.1429,0.9643,0.8501
+good beans only,cut-off on 100 good beans,dinov2_b14,gope,j4ckdev_colombia,2,test,84,0.783,0.8643,0.7018,0.8501
+nothing,no fix,dinov2_b14,gope,ws_green_beans,2,test,1661,0.5016,0.0031,1.0,0.4857
+nothing,no fix,dinov2_b14,gope,ws_green_beans,2,all,18223,0.5017,0.0045,0.999,0.6094
+good beans only,cut-off on 100 good beans,dinov2_b14,gope,ws_green_beans,2,test,1661,0.4705,0.7633,0.1778,0.4857
+good beans only,cut-off on 100 good beans,dinov2_b14,gope,ws_green_beans,2,all,18123,0.5464,0.8721,0.2208,0.6093
+nothing,no fix,dinov2_s14,gope,usk_coffee,2,test,1143,0.6123,0.3228,0.9018,0.7866
+good beans only,cut-off on 100 good beans,dinov2_s14,gope,usk_coffee,2,test,1143,0.7113,0.91,0.5126,0.7866
+nothing,no fix,dinov2_s14,gope,j4ckdev_colombia,2,test,84,0.6339,0.6786,0.5893,0.7302
+good beans only,cut-off on 100 good beans,dinov2_s14,gope,j4ckdev_colombia,2,test,84,0.6821,0.8429,0.5214,0.7302
+nothing,no fix,dinov2_s14,gope,ws_green_beans,2,test,1661,0.487,0.0879,0.8862,0.4583
+nothing,no fix,dinov2_s14,gope,ws_green_beans,2,all,18223,0.5685,0.34,0.7969,0.6003
+good beans only,cut-off on 100 good beans,dinov2_s14,gope,ws_green_beans,2,test,1661,0.4743,0.7982,0.1504,0.4583
+good beans only,cut-off on 100 good beans,dinov2_s14,gope,ws_green_beans,2,all,18123,0.5259,0.881,0.1708,0.6002
+nothing,no fix,efficientnet_b0,gope,usk_coffee,2,test,1143,0.4953,0.0396,0.9509,0.5161
+good beans only,cut-off on 100 good beans,efficientnet_b0,gope,usk_coffee,2,test,1143,0.5116,0.8752,0.1481,0.5161
+nothing,no fix,efficientnet_b0,gope,j4ckdev_colombia,2,test,84,0.75,0.8929,0.6071,0.808
+good beans only,cut-off on 100 good beans,efficientnet_b0,gope,j4ckdev_colombia,2,test,84,0.7143,0.9714,0.4571,0.808
+nothing,no fix,efficientnet_b0,gope,ws_green_beans,2,test,1661,0.4825,0.0745,0.8905,0.4364
+nothing,no fix,efficientnet_b0,gope,ws_green_beans,2,all,18223,0.4956,0.0913,0.8998,0.5135
+good beans only,cut-off on 100 good beans,efficientnet_b0,gope,ws_green_beans,2,test,1661,0.4966,0.8456,0.1476,0.4364
+good beans only,cut-off on 100 good beans,efficientnet_b0,gope,ws_green_beans,2,all,18123,0.5067,0.884,0.1295,0.5135
+nothing,no fix,resnet50,gope,usk_coffee,2,test,1143,0.5157,0.0734,0.9579,0.5193
+good beans only,cut-off on 100 good beans,resnet50,gope,usk_coffee,2,test,1143,0.4919,0.8634,0.1204,0.5193
+nothing,no fix,resnet50,gope,j4ckdev_colombia,2,test,84,0.5714,0.4286,0.7143,0.5045
+good beans only,cut-off on 100 good beans,resnet50,gope,j4ckdev_colombia,2,test,84,0.4357,0.8714,0.0,0.5045
+nothing,no fix,resnet50,gope,ws_green_beans,2,test,1661,0.5398,0.4023,0.6772,0.5868
+nothing,no fix,resnet50,gope,ws_green_beans,2,all,18223,0.5538,0.4407,0.6669,0.5539
+good beans only,cut-off on 100 good beans,resnet50,gope,ws_green_beans,2,test,1661,0.5531,0.9972,0.1091,0.5868
+good beans only,cut-off on 100 good beans,resnet50,gope,ws_green_beans,2,all,18123,0.4961,0.9047,0.0876,0.5539
+nothing,no fix,swin_t,gope,usk_coffee,2,test,1143,0.8191,0.7541,0.8842,0.9144
+good beans only,cut-off on 100 good beans,swin_t,gope,usk_coffee,2,test,1143,0.8353,0.8958,0.7747,0.9144
+nothing,no fix,swin_t,gope,j4ckdev_colombia,2,test,84,0.8839,1.0,0.7679,0.9037
+good beans only,cut-off on 100 good beans,swin_t,gope,j4ckdev_colombia,2,test,84,0.8804,0.9857,0.775,0.9037
+nothing,no fix,swin_t,gope,ws_green_beans,2,test,1661,0.5454,0.1686,0.9222,0.6163
+nothing,no fix,swin_t,gope,ws_green_beans,2,all,18223,0.533,0.1109,0.9552,0.6571
+good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,2,test,1661,0.5149,0.9442,0.0857,0.6163
+good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,2,all,18123,0.5575,0.9082,0.2068,0.6573
 25 + 25 labelled,few-shot k = 25,resnet50,j4ckdev_colombia,usk_coffee,1,test,1143,0.7975,0.7354,0.8596,0.8991
 25 + 25 labelled,few-shot k = 25,resnet50,usk_coffee,j4ckdev_colombia,1,test,84,0.9732,1.0,0.9464,0.9914
 25 + 25 labelled,few-shot k = 25,swin_t,j4ckdev_colombia,usk_coffee,1,test,1143,0.8346,0.9429,0.7263,0.9271

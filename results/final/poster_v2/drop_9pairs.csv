@@ -15,35 +15,35 @@ table,backbone,seeds_complete,in_dataset,unseen,drop,drop_seed_sd,status
 "old, 9 pairs (no WS source)",dinov2_s14_linear,3,0.9219,0.6906,0.2312,0.0,final
 "old, 9 pairs (no WS source)",dinov2_b14_linear,3,0.9425,0.6795,0.263,0.0,final
 "old, 9 pairs (no WS source)",clip_b16_linear,3,0.9406,0.6883,0.2523,0.0,final
-"v2, 9 pairs, WS main",resnet50,1,0.9029,0.5085,0.3943,0.0,pending
-"v2, 9 pairs, WS main",efficientnet_b0,1,0.9519,0.6207,0.3313,0.0,pending
-"v2, 9 pairs, WS main",swin_t,1,0.959,0.6852,0.2738,0.0,pending
-"v2, 9 pairs, WS main",dinov2_s14,1,0.946,0.592,0.354,0.0,pending
-"v2, 9 pairs, WS main",dinov2_b14,1,0.953,0.6455,0.3075,0.0,pending
+"v2, 9 pairs, WS main",resnet50,2,0.9234,0.5446,0.3788,0.0155,pending
+"v2, 9 pairs, WS main",efficientnet_b0,2,0.9434,0.6122,0.3312,0.0001,pending
+"v2, 9 pairs, WS main",swin_t,2,0.9542,0.6857,0.2685,0.0053,pending
+"v2, 9 pairs, WS main",dinov2_s14,2,0.9498,0.584,0.3658,0.0118,pending
+"v2, 9 pairs, WS main",dinov2_b14,2,0.9493,0.6158,0.3335,0.0259,pending
 "v2, 9 pairs, WS main",dinov2_s14_linear,3,0.9181,0.6874,0.2307,0.0,final
 "v2, 9 pairs, WS main",dinov2_b14_linear,3,0.9258,0.6871,0.2387,0.0,final
 "v2, 9 pairs, WS main",clip_b16_linear,3,0.9355,0.6924,0.2431,0.0,final
-"v2, 9 pairs, WS all crops",resnet50,1,0.9029,0.5148,0.3881,0.0,pending
-"v2, 9 pairs, WS all crops",efficientnet_b0,1,0.9519,0.6111,0.3408,0.0,pending
-"v2, 9 pairs, WS all crops",swin_t,1,0.959,0.698,0.261,0.0,pending
-"v2, 9 pairs, WS all crops",dinov2_s14,1,0.946,0.5992,0.3468,0.0,pending
-"v2, 9 pairs, WS all crops",dinov2_b14,1,0.953,0.6522,0.3008,0.0,pending
+"v2, 9 pairs, WS all crops",resnet50,2,0.9234,0.547,0.3764,0.0117,pending
+"v2, 9 pairs, WS all crops",efficientnet_b0,2,0.9434,0.6085,0.3349,0.0059,pending
+"v2, 9 pairs, WS all crops",swin_t,2,0.9542,0.6957,0.2585,0.0025,pending
+"v2, 9 pairs, WS all crops",dinov2_s14,2,0.9498,0.5952,0.3546,0.0078,pending
+"v2, 9 pairs, WS all crops",dinov2_b14,2,0.9493,0.623,0.3262,0.0254,pending
 "v2, 9 pairs, WS all crops",dinov2_s14_linear,3,0.9181,0.6902,0.2279,0.0,final
 "v2, 9 pairs, WS all crops",dinov2_b14_linear,3,0.9258,0.6824,0.2434,0.0,final
 "v2, 9 pairs, WS all crops",clip_b16_linear,3,0.9355,0.6968,0.2388,0.0,final
-"v2, 9 pairs, target test splits only",resnet50,1,0.9029,0.5068,0.396,0.0,pending
-"v2, 9 pairs, target test splits only",efficientnet_b0,1,0.9519,0.6242,0.3277,0.0,pending
-"v2, 9 pairs, target test splits only",swin_t,1,0.959,0.6866,0.2724,0.0,pending
-"v2, 9 pairs, target test splits only",dinov2_s14,1,0.946,0.5891,0.3569,0.0,pending
-"v2, 9 pairs, target test splits only",dinov2_b14,1,0.953,0.6388,0.3143,0.0,pending
+"v2, 9 pairs, target test splits only",resnet50,2,0.9234,0.5452,0.3783,0.0178,pending
+"v2, 9 pairs, target test splits only",efficientnet_b0,2,0.9434,0.6154,0.328,0.0003,pending
+"v2, 9 pairs, target test splits only",swin_t,2,0.9542,0.6871,0.2671,0.0054,pending
+"v2, 9 pairs, target test splits only",dinov2_s14,2,0.9498,0.5799,0.3699,0.013,pending
+"v2, 9 pairs, target test splits only",dinov2_b14,2,0.9493,0.6106,0.3387,0.0244,pending
 "v2, 9 pairs, target test splits only",dinov2_s14_linear,3,0.9181,0.695,0.2232,0.0,final
 "v2, 9 pairs, target test splits only",dinov2_b14_linear,3,0.9258,0.6788,0.247,0.0,final
 "v2, 9 pairs, target test splits only",clip_b16_linear,3,0.9355,0.6813,0.2543,0.0,final
-"v2, 6 pairs, without WS",resnet50,1,0.9029,0.5181,0.3847,0.0,pending
-"v2, 6 pairs, without WS",efficientnet_b0,1,0.9519,0.6607,0.2912,0.0,pending
-"v2, 6 pairs, without WS",swin_t,1,0.959,0.7795,0.1795,0.0,pending
-"v2, 6 pairs, without WS",dinov2_s14,1,0.946,0.6446,0.3014,0.0,pending
-"v2, 6 pairs, without WS",dinov2_b14,1,0.953,0.6963,0.2568,0.0,pending
+"v2, 6 pairs, without WS",resnet50,2,0.9234,0.5657,0.3577,0.027,pending
+"v2, 6 pairs, without WS",efficientnet_b0,2,0.9434,0.6621,0.2813,0.0099,pending
+"v2, 6 pairs, without WS",swin_t,2,0.9542,0.7731,0.1811,0.0015,pending
+"v2, 6 pairs, without WS",dinov2_s14,2,0.9498,0.6331,0.3167,0.0153,pending
+"v2, 6 pairs, without WS",dinov2_b14,2,0.9493,0.6617,0.2876,0.0308,pending
 "v2, 6 pairs, without WS",dinov2_s14_linear,3,0.9181,0.7676,0.1505,0.0,final
 "v2, 6 pairs, without WS",dinov2_b14_linear,3,0.9258,0.7573,0.1684,0.0,final
 "v2, 6 pairs, without WS",clip_b16_linear,3,0.9355,0.7744,0.1611,0.0,final

@@ -1,17 +1,17 @@
 # Overnight log, v2 rerun
 
-Status at 2026-12-01 01:03 WIB (rewritten by `kaggle/overnight_v2.py`).
+Status at 2026-12-01 01:12 WIB (rewritten by `kaggle/overnight_v2.py`).
 
-GPU quota, account A: 13.53 h used, **16.47 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
+GPU quota, account A: 13.71 h used, **16.29 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
 
 | Wave | Kernel | Status | Output check | GPU h (estimate) |
 |---|---|---|---|---|
 | 0 | cs2-smoke | complete | passed (gate G-C) | 0.16 |
 | 1 | cs2-bin-s1 | complete | passed | 0.46 |
-| 1 | cs2-bin-s2 | running |  | 0.46 |
-| 1 | cs2-bin-s3 | not pushed |  | 0.46 |
+| 1 | cs2-bin-s2 | complete | passed | 0.46 |
+| 1 | cs2-bin-s3 | queued |  | 0.46 |
 | 1 | cs2-fine-s1 | complete | passed | 0.36 |
-| 1 | cs2-fine-s2 | running |  | 0.36 |
+| 1 | cs2-fine-s2 | complete | passed | 0.36 |
 | 1 | cs2-fine-s3 | not pushed |  | 0.36 |
 | 2 | cs2-fs-bin-s1 | not pushed |  | 0.81 |
 | 2 | cs2-fs-bin-s2 | not pushed |  | 0.81 |
@@ -48,3 +48,6 @@ No `exp/*` branch on GitHub yet.
 - 12-01 00:52 watcher started
 - 12-01 00:52 cs2-bin-s1 complete, check passed
 - 12-01 00:53 cs2-fine-s1 complete, check passed
+- 12-01 01:10 cs2-bin-s2 complete, check passed
+- 12-01 01:11 cs2-fine-s2 complete, check passed
+- 12-01 01:11 cs2-bin-s3 pushed
