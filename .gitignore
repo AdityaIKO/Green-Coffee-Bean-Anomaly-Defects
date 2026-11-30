@@ -51,3 +51,6 @@ results/runs/cs-smoke/
 # thesis build logs
 paper/thesis/*.log
 paper/thesis/*.blg
+
+# teammate packages (built by src/train/make_account_packages.py)
+results/final/resplit/account_b*.zip
