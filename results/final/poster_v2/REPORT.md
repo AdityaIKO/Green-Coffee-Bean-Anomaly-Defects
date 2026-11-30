@@ -1,11 +1,11 @@
 # Morning report, v2 rerun
 
-Built 2026-12-01 01:38 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
+Built 2026-12-01 02:35 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
 
 ## Kernels
 
-- Account A, 16 kernels: 6 done, 2 queued or running, 8 not pushed yet.
-- Run time from the logs: A (author) 1.47 h in 6 kernels.
+- Account A, 16 kernels: 7 done, 2 queued or running, 7 not pushed yet.
+- Run time from the logs: A (author) 2.40 h in 7 kernels.
 - Teammates: pooled files 0 of 12, PatchCore pending. Their GPU hours are known only after their logs arrive.
 
 ## Old against new

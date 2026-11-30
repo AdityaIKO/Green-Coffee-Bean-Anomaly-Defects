@@ -1,8 +1,8 @@
 # Overnight log, v2 rerun
 
-Status at 2026-12-01 01:39 WIB (rewritten by `kaggle/overnight_v2.py`).
+Status at 2026-12-01 02:35 WIB (rewritten by `kaggle/overnight_v2.py`).
 
-GPU quota, account A: 14.23 h used, **15.77 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
+GPU quota, account A: 15.13 h used, **14.87 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
 
 | Wave | Kernel | Status | Output check | GPU h (estimate) |
 |---|---|---|---|---|
@@ -13,9 +13,9 @@ GPU quota, account A: 14.23 h used, **15.77 h left** until 2026-12-05 00:00 UTC.
 | 1 | cs2-fine-s2 | complete | passed | 0.36 |
 | 1 | cs2-bin-s3 | complete | passed | 0.46 |
 | 1 | cs2-fine-s3 | complete | passed | 0.36 |
-| 2 | cs2-fs-bin-s1 | queued |  | 0.81 |
-| 2 | cs2-fs-fine-s1 | running |  | 1.00 |
-| 2 | cs2-fs-bin-s2 | not pushed |  | 0.81 |
+| 2 | cs2-fs-bin-s1 | running |  | 0.81 |
+| 2 | cs2-fs-fine-s1 | complete | passed | 1.00 |
+| 2 | cs2-fs-bin-s2 | queued |  | 0.81 |
 | 2 | cs2-fs-bin-s3 | not pushed |  | 0.81 |
 | 2 | cs2-fs-fine-s2 | not pushed |  | 1.00 |
 | 2 | cs2-fs-fine-s3 | not pushed |  | 1.00 |
@@ -26,11 +26,11 @@ GPU quota, account A: 14.23 h used, **15.77 h left** until 2026-12-05 00:00 UTC.
 
 **Pusher:** running, process 15208. **Pushing:** on
 
-**Order of the kernels not pushed yet:** cs2-fs-bin-s2, cs2-fs-bin-s3, cs2-fs-fine-s2, cs2-fs-fine-s3, cs2-fac-border, cs2-fac-degrade-train, cs2-fac-degrade-test, cs2-sf-adabn
+**Order of the kernels not pushed yet:** cs2-fs-bin-s3, cs2-fs-fine-s2, cs2-fs-fine-s3, cs2-fac-border, cs2-fac-degrade-train, cs2-fac-degrade-test, cs2-sf-adabn
 
 ## Teammate branches
 
-Last fetch 12-01 01:30: ok. Merges go to `integrate/team-runs` only.
+Last fetch 12-01 02:34: ok. Merges go to `integrate/team-runs` only.
 
 No `exp/*` branch on GitHub yet.
 
@@ -78,3 +78,5 @@ No `exp/*` branch on GitHub yet.
 - 12-01 01:30 cs2-fine-s3 complete, check passed
 - 12-01 01:30 cs2-fs-bin-s1 pushed
 - 12-01 01:34 cs2-fs-fine-s1 pushed
+- 12-01 02:33 cs2-fs-fine-s1 complete, check passed
+- 12-01 02:33 cs2-fs-bin-s2 pushed

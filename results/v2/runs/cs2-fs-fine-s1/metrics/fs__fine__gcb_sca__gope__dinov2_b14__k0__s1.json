@@ -1,0 +1,1 @@
+{"run": "fs__fine__gcb_sca__gope__dinov2_b14__k0__s1", "backbone": "dinov2_b14", "task": "fine", "source": "gcb_sca", "target": "gope", "k": 0, "seed": 1, "n_labelled": 0, "shared_classes": ["black", "sour_brown", "broken"], "secs": 2.8, "n_test": 255, "bal_acc": 0.6991, "macro_f1": 0.5688}
