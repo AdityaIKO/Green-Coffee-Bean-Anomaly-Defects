@@ -1,0 +1,4 @@
+split,old_crops,old_normal,old_defect,v2_crops,v2_normal,v2_defect,v2_scenes,v2_photos,largest_scene_share_of_normals,largest_scene_share_of_defects
+train,13036,9521,3515,13524,10409,3115,6,224,0.992,0.458
+val,2581,1887,694,3038,1938,1100,13,123,0.817,0.898
+test,2606,1906,700,1661,967,694,12,59,0.474,0.245

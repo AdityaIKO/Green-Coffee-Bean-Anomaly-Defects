@@ -1,0 +1,20 @@
+check,value
+scenes in more than one split,0
+photos in more than one split,0
+"bean links across splits, >= 4 beans",0
+"bean links across splits, >= 5 beans",0
+"bean links across splits, >= 6 beans",0
+"bean links across splits, >= 8 beans",0
+"keypoint links across splits, >= 5",204
+"keypoint links across splits, >= 6",16
+"keypoint links across splits, >= 7",0
+"keypoint links across splits, >= 8",0
+"layout links across splits, >= 4 beans",12
+"layout links across splits, >= 5 beans",0
+"layout links across splits, >= 6 beans",0
+"keypoint links in all, exactly 5 / 6 / 7",551/166/101
+bean pairs across splits with surface score >= 0.7: old / v2,13445 / 1122
+bean pairs across splits with surface score >= 0.8: old / v2,6681 / 18
+bean pairs across splits with surface score >= 0.85: old / v2,4351 / 6
+bean pairs across splits with surface score >= 0.9: old / v2,1836 / 1
+v2 test crops that were in old train or val,1469

@@ -1,0 +1,49 @@
+scope,family,runs,gpu_h
+Gope only,cs-bin-dinov2-b14,3,0.463
+Gope only,cs-bin-dinov24,3,0.145
+Gope only,cs-bin-fp32-efficientnet-b0,3,0.124
+Gope only,cs-bin-fp32-resnet50,3,0.178
+Gope only,cs-bin-swin-t,3,0.255
+Gope only,cs-fac-bgonly,6,0.598
+Gope only,cs-fac-border,6,0.416
+Gope only,cs-fac-degrade-test,15,0.336
+Gope only,cs-fac-degrade-train,6,0.503
+Gope only,cs-fac-masked,6,0.617
+Gope only,cs-fine-dinov2-b14,3,0.247
+Gope only,cs-fine-dinov24,3,0.153
+Gope only,cs-fine-efficientnet-b0,3,0.173
+Gope only,cs-fine-resnet50,3,0.147
+Gope only,cs-fine-swin-t,3,0.19
+Gope only,cs-fs-bin-dinov2-b14,108,1.869
+Gope only,cs-fs-bin-resnet50,108,0.541
+Gope only,cs-fs-bin-swin-t,108,0.97
+Gope only,cs-fs-fine-dinov2-b14,72,1.578
+Gope only,cs-fs-fine-resnet50,72,0.441
+Gope only,cs-fs-fine-swin-t,72,0.815
+Gope only,cs-sf-adabn,36,0.454
+Gope only,cs-sf-aug,3,0.348
+Gope only,cs-sf-lodo,9,5.982
+Gope and WS,cs-bin-dinov2-b14,6,2.091
+Gope and WS,cs-bin-dinov24,6,0.605
+Gope and WS,cs-bin-fp32-efficientnet-b0,6,0.441
+Gope and WS,cs-bin-fp32-resnet50,6,0.764
+Gope and WS,cs-bin-swin-t,6,0.916
+Gope and WS,cs-fac-bgonly,12,2.476
+Gope and WS,cs-fac-border,6,0.416
+Gope and WS,cs-fac-degrade-test,30,0.795
+Gope and WS,cs-fac-degrade-train,6,0.503
+Gope and WS,cs-fac-masked,12,2.753
+Gope and WS,cs-fine-dinov2-b14,3,0.247
+Gope and WS,cs-fine-dinov24,3,0.153
+Gope and WS,cs-fine-efficientnet-b0,3,0.173
+Gope and WS,cs-fine-resnet50,3,0.147
+Gope and WS,cs-fine-swin-t,3,0.19
+Gope and WS,cs-fs-bin-dinov2-b14,180,3.169
+Gope and WS,cs-fs-bin-resnet50,180,0.912
+Gope and WS,cs-fs-bin-swin-t,180,1.649
+Gope and WS,cs-fs-fine-dinov2-b14,72,1.578
+Gope and WS,cs-fs-fine-resnet50,72,0.441
+Gope and WS,cs-fs-fine-swin-t,72,0.815
+Gope and WS,cs-sf-adabn,60,0.906
+Gope and WS,cs-sf-aug,6,1.852
+Gope and WS,cs-sf-lodo,12,7.773

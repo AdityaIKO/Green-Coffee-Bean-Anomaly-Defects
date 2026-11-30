@@ -90,3 +90,5 @@ No mask was found for 478 Himawan and 183 WS crops; the whole crop was compared.
 Note: `data/crops/gope_v2_index.csv` is named so that `index_*.csv` loaders skip it (the plan's name would have been
 picked up as a seventh dataset). `paper_summaries.py` and `pack_crops.py` read every file in `splits/`, so a rerun of
 either will include `gope_v2.csv`.
+
+Update: the author chose to re-split WS too. See `WS_V2_REPORT.md`. Its scene counts (31 scenes) replace the 126 above.
