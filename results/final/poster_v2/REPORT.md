@@ -1,6 +1,6 @@
 # Morning report, v2 rerun
 
-Built 2026-12-01 06:07 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
+Built 2026-12-01 06:09 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
 
 ## Kernels
 
@@ -21,7 +21,7 @@ Built 2026-12-01 06:07 WIB. Numbers: `poster_numbers.md`. Kernel list: `../respl
 | Few-shot, 3 fine-tuned models, without WS (good kept / defects found / bal. acc.) | 93.3 / 86.9 / 90.1 | 93.4 / 87.1 / 90.3 |
 | Few-shot DINOv2-B + cut-off on 100 more good beans (A2), without WS (good kept / defects found / bal. acc.) | - | 88.6 / 87.3 / 88.0 |
 
-## Findings (written 2026-12-01 04:20; wave 1 and binary few-shot complete, pooled and PatchCore not in)
+## Findings (written 2026-12-01 06:15; all 16 account A kernels complete, pooled and PatchCore not in)
 
 - **Drop, final (9 pairs, 3 seeds, WS main):** 23.1 to 37.0 points. Compare with 23.1 to 35.1 from the old runs on the same 9 pairs. The paper's 20.8 to 31.5 uses 12 pairs with WS as a source, so part of the rise comes from removing WS as a source, not from the new split.
 - **The headline stands and is larger.** Frozen probes lose 23 to 24 points, fine-tuned models 27 to 37.
@@ -38,6 +38,9 @@ Built 2026-12-01 06:07 WIB. Numbers: `poster_numbers.md`. Kernel list: `../respl
 - **A2 (25 + 25 plus a cut-off from 100 more good beans) does not help DINOv2-B on average:** balanced accuracy 88.0 against 89.2 without the cut-off. It trades good beans (93.2 to 88.6) for defects (85.1 to 87.3). By target: Gope and USK about equal, j4ckdev 92.4 against 95.5.
 - **Good beans only, interim headline while pooled is pending:** a cut-off on 100 good beans keeps 88.6% and finds 62.9% (all 8 models, without WS). Pooled plus cut-off was 87.0 / 79.3 in the old runs, whose pools included WS, so this row may change.
 - **On WS the cut-off finds 21.9% of defects** (all 8 models) and keeps 85.8% of good beans. WS stays unsolved without labels, as before.
+- **A conclusion that may change: AdaBN.** The old text says AdaBN made things worse (balanced accuracy 59.6 to 59.0 on the same 9 pairs, AUROC 67.4 to 68.4). In v2 it gains a little: 58.3 to 60.8 (AUROC 64.5 to 70.5; without WS 61.6 to 64.5). It still trades defects for good beans (normal recall 34.3 to 48.1, defect recall 82.2 to 73.5), and Gope AUROC falls (79.6 to 77.3). The held-out rule and the Gope models also changed, and no interval is computed yet.
+- **Factor tests, Gope source (3 seeds):** border-only images stay at chance in-dataset (50.0 DINOv2-B, 51.3 ResNet-50), as before. Training on degraded images costs ResNet-50 a lot in-dataset (92.5 to 78.8) and DINOv2-B little (94.6 to 92.3); it does not lift either model on WS much (50.6 to 53.8 and 50.3 to 52.3, all crops). ResNet-50 falls from 92.6 clean to 66.3 at 27 px.
+- **GPU time, account A:** 8.48 h of quota for 17 kernels including the smoke run (12.59 to 21.07 h). 8.93 h left.
 
 ## Poster headlines
 
