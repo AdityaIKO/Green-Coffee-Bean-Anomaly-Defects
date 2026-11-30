@@ -1,0 +1,21 @@
+{
+  "id": "adityawahyuwijanarko/cs2-fac-degrade-test",
+  "title": "cs2-fac-degrade-test",
+  "code_file": "cs2-fac-degrade-test.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "adityawahyuwijanarko/cs2-bin-s1",
+    "adityawahyuwijanarko/cs2-bin-s2",
+    "adityawahyuwijanarko/cs2-bin-s3"
+  ]
+}

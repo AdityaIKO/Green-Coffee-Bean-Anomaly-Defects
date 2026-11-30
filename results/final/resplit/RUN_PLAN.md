@@ -46,12 +46,12 @@ Nothing has been uploaded, pushed or run. Old splits, numbers and paper files ar
 
 Run times are from the old logs; only the pooled row is scaled by crop count, and it could reach 7.8 if early stopping
 does not shorten it. Gope train is 61% smaller (3,781 to 1,457), which should cut the other rows. With runs merged into
-about 16 kernels, start-up adds about 1 h. It fits one 30 h week.
+24 kernels, start-up adds about 1.5 h. 17.4 h are left until 5 December, so the pooled runs may have to wait for the reset.
 
 ## Order and gates
-1. **G-B1, upload: needs a yes.** A small private Kaggle dataset with `gope_v2.csv` and `ws_green_beans_v2.csv` only.
+1. **G-B1, upload: done 2026-11-30** (`coffee-shift-splits-v2`, private). A small private Kaggle dataset with `gope_v2.csv` and `ws_green_beans_v2.csv` only.
    No images.
-2. **G-B2, kernel pushes: needs a yes.** Generators patched to read the v2 files and to drop WS as a source.
+2. **G-B2, kernel pushes: needs a yes.** 24 kernels are built by `src/train/make_v2_kernels.py` (list: `kaggle/runs/cs2_kernels.csv`). Estimate 14.6 h: all 9 AdaBN pairs are rerun so they share one rule.
 3. **G-C, smoke run:** one Gope ResNet-50 seed. Pass if the log shows 2,038 Gope crops (1,457 train, 289 val, 292 test) and no WS in train.
 4. Wave 1: grids, defect-type grid. Wave 2: few-shot (needs the new Gope checkpoints; USK and j4ckdev checkpoints come
    from the old kernels, so first check that those outputs are still there). Wave 3: factor tests. Wave 4: shift fixes.

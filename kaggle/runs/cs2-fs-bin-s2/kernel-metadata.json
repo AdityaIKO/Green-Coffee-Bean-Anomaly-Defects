@@ -1,0 +1,22 @@
+{
+  "id": "adityawahyuwijanarko/cs2-fs-bin-s2",
+  "title": "cs2-fs-bin-s2",
+  "code_file": "cs2-fs-bin-s2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "adityawahyuwijanarko/cs2-bin-s2",
+    "adityawahyuwijanarko/cs-bin-fp32-s2-resnet50",
+    "adityawahyuwijanarko/cs-bin-s2-swin-t",
+    "adityawahyuwijanarko/cs-bin-s2-dinov2-b14"
+  ]
+}

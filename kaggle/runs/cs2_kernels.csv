@@ -1,0 +1,25 @@
+wave,slug,what,est_gpu_h,needs_outputs_of
+0,cs2-smoke,"gate G-C: one Gope ResNet-50 run, seed 1",0.1,cs-bin-fp32-s1-resnet50
+1,cs2-bin-s1,"binary grid, Gope source, 5 backbones",0.4,
+1,cs2-fine-s1,"defect-type grid, Gope source, 5 backbones",0.3,
+1,cs2-bin-s2,"binary grid, Gope source, 5 backbones",0.4,
+1,cs2-fine-s2,"defect-type grid, Gope source, 5 backbones",0.3,
+1,cs2-bin-s3,"binary grid, Gope source, 5 backbones",0.4,
+1,cs2-fine-s3,"defect-type grid, Gope source, 5 backbones",0.3,
+2,cs2-fs-bin-s1,"few-shot binary, pairs with Gope, 3 backbones",0.73,cs2-bin-s1 cs-bin-fp32-s1-resnet50 cs-bin-s1-swin-t cs-bin-s1-dinov2-b14
+2,cs2-fs-fine-s1,"few-shot fine, pairs with Gope, 3 backbones",0.94,cs2-fine-s1 cs-fine-s1-resnet50 cs-fine-s1-swin-t cs-fine-s1-dinov2-b14
+2,cs2-fs-bin-s2,"few-shot binary, pairs with Gope, 3 backbones",0.73,cs2-bin-s2 cs-bin-fp32-s2-resnet50 cs-bin-s2-swin-t cs-bin-s2-dinov2-b14
+2,cs2-fs-fine-s2,"few-shot fine, pairs with Gope, 3 backbones",0.94,cs2-fine-s2 cs-fine-s2-resnet50 cs-fine-s2-swin-t cs-fine-s2-dinov2-b14
+2,cs2-fs-bin-s3,"few-shot binary, pairs with Gope, 3 backbones",0.73,cs2-bin-s3 cs-bin-fp32-s3-resnet50 cs-bin-s3-swin-t cs-bin-s3-dinov2-b14
+2,cs2-fs-fine-s3,"few-shot fine, pairs with Gope, 3 backbones",0.94,cs2-fine-s3 cs-fine-s3-resnet50 cs-fine-s3-swin-t cs-fine-s3-dinov2-b14
+3,cs2-fac-masked,"factor test masked, Gope source, 2 backbones x 3 seeds",0.62,
+3,cs2-fac-bgonly,"factor test bgonly, Gope source, 2 backbones x 3 seeds",0.6,
+3,cs2-fac-border,"factor test border, Gope source, 2 backbones x 3 seeds",0.42,
+3,cs2-fac-degrade-train,"factor test degrade_train, Gope source, 2 backbones x 3 seeds",0.5,
+3,cs2-fac-degrade-test,"degrade test, 15 new Gope models",0.34,cs2-bin-s1 cs2-bin-s2 cs2-bin-s3
+4,cs2-sf-aug,"strong augmentation, Gope source, 3 seeds",0.35,
+4,cs2-sf-adabn,"AdaBN, 9 pairs, cut-off beans not adapted on",1.0,cs2-bin-s1 cs2-bin-s2 cs2-bin-s3 cs-bin-fp32-s1-resnet50 cs-bin-fp32-s1-efficientnet-b0 cs-bin-fp32-s2-resnet50 cs-bin-fp32-s2-efficientnet-b0 cs-bin-fp32-s3-resnet50 cs-bin-fp32-s3-efficientnet-b0
+4,cs2-sf-patchcore,"PatchCore, 4 targets",0.57,
+4,cs2-sf-lodo-s1,"pooled training without WS, 4 targets",1.0,
+4,cs2-sf-lodo-s2,"pooled training without WS, 4 targets",1.0,
+4,cs2-sf-lodo-s3,"pooled training without WS, 4 targets",1.0,

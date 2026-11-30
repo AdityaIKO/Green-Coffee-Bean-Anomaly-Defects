@@ -1,0 +1,17 @@
+{
+  "id": "adityawahyuwijanarko/cs2-sf-aug",
+  "title": "cs2-sf-aug",
+  "code_file": "cs2-sf-aug.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}

@@ -1,0 +1,22 @@
+{
+  "id": "adityawahyuwijanarko/cs2-fs-fine-s3",
+  "title": "cs2-fs-fine-s3",
+  "code_file": "cs2-fs-fine-s3.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "adityawahyuwijanarko/cs2-fine-s3",
+    "adityawahyuwijanarko/cs-fine-s3-resnet50",
+    "adityawahyuwijanarko/cs-fine-s3-swin-t",
+    "adityawahyuwijanarko/cs-fine-s3-dinov2-b14"
+  ]
+}
