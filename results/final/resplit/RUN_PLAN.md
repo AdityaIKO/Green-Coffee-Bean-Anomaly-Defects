@@ -1,7 +1,7 @@
 # Run plan: Gope retrained, WS as an unseen target only
 
 Author's choice, 2026-11-30: WS is kept as an unseen target only. This plan replaces `../GOPE_RESPLIT_PLAN.md`.
-Nothing has been uploaded, pushed or run. Old splits, numbers and paper files are unchanged.
+The split dataset is uploaded and the smoke run is done. No other kernel has been pushed. Old splits, numbers and paper files are unchanged.
 
 ## What changes in the study
 | | Before | After |
@@ -53,6 +53,7 @@ does not shorten it. Gope train is 61% smaller (3,781 to 1,457), which should cu
    No images.
 2. **G-B2, kernel pushes: needs a yes.** 24 kernels are built by `src/train/make_v2_kernels.py` (list: `kaggle/runs/cs2_kernels.csv`). Estimate 14.6 h: all 9 AdaBN pairs are rerun so they share one rule.
 3. **G-C, smoke run:** one Gope ResNet-50 seed. Pass if the log shows 2,038 Gope crops (1,457 train, 289 val, 292 test) and no WS in train.
+   **Passed 2026-11-30**, files in `smoke/`. Kaggle quota use 0.09 h. The smoke run is one seed and one backbone: no claim from its scores.
 4. Wave 1: grids, defect-type grid. Wave 2: few-shot (needs the new Gope checkpoints; USK and j4ckdev checkpoints come
    from the old kernels, so first check that those outputs are still there). Wave 3: factor tests. Wave 4: shift fixes.
 5. CPU: all tables and figures into `results/v2/`; one old-against-new table for every paper number that moves.

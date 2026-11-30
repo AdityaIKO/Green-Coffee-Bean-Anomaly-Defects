@@ -1,0 +1,33 @@
+[{"stream_name":"stdout","time":17.270247789,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":20.67607271,"data":"v2 split for gope 2038 rows\n"}
+,{"stream_name":"stdout","time":21.285229539,"data":"v2 split for ws_green_beans 18223 rows\n"}
+,{"stream_name":"stdout","time":21.285465916,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":21.316853975,"data":"v2 split for gope 2038 rows\n"}
+,{"stream_name":"stdout","time":39.547577218,"data":"loaded gope: 2038 crops, 0.31 GB\n"}
+,{"stream_name":"stdout","time":44.385452945,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":106.630362965,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":106.703795975,"data":"v2 split for ws_green_beans 18223 rows\n"}
+,{"stream_name":"stdout","time":235.190999271,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":235.191059021,"data":"data in RAM after 214 s\n"}
+,{"stream_name":"stderr","time":235.724163526,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":243.373383509,"data":"/kaggle/src/script.py:300: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate\n"}
+,{"stream_name":"stderr","time":243.373447475,"data":"  sched.step()\n"}
+,{"stream_name":"stdout","time":250.126817702,"data":"binary__gope__resnet50__s1 ep1 loss 0.343 val F1 0.7903 (12 s)\n"}
+,{"stream_name":"stdout","time":255.135123357,"data":"binary__gope__resnet50__s1 ep2 loss 0.153 val F1 0.7682 (17 s)\n"}
+,{"stream_name":"stdout","time":260.088252245,"data":"binary__gope__resnet50__s1 ep3 loss 0.049 val F1 0.9311 (22 s)\n"}
+,{"stream_name":"stdout","time":265.140424484,"data":"binary__gope__resnet50__s1 ep4 loss 0.091 val F1 0.9464 (27 s)\n"}
+,{"stream_name":"stdout","time":270.165398204,"data":"binary__gope__resnet50__s1 ep5 loss 0.193 val F1 0.9130 (32 s)\n"}
+,{"stream_name":"stdout","time":275.195134266,"data":"binary__gope__resnet50__s1 ep6 loss 0.119 val F1 0.9578 (37 s)\n"}
+,{"stream_name":"stdout","time":280.273245019,"data":"binary__gope__resnet50__s1 ep7 loss 0.106 val F1 0.9326 (42 s)\n"}
+,{"stream_name":"stdout","time":285.382535899,"data":"binary__gope__resnet50__s1 ep8 loss 0.108 val F1 0.9524 (47 s)\n"}
+,{"stream_name":"stdout","time":290.50882682,"data":"binary__gope__resnet50__s1 ep9 loss 0.161 val F1 0.9487 (52 s)\n"}
+,{"stream_name":"stdout","time":326.958497907,"data":"done binary__gope__resnet50__s1 {\"usk_coffee\": [0.241, 0.512], \"gope\": [0.9049, 0.9283], \"ws_green_beans\": [0.4204, 0.4862], \"j4ckdev_colombia\": [0.338, 0.3616]}\n"}
+,{"stream_name":"stdout","time":326.970092355,"data":"ALL DONE\n"}
+,{"stream_name":"stdout","time":327.520633167,"data":"checkpoint paths ['/kaggle/input/notebooks/adityawahyuwijanarko/cs-bin-fp32-s1-resnet50/ckpt/binary__gope__resnet50__s1.pt', '/kaggle/input/notebooks/adityawahyuwijanarko/cs-bin-fp32-s1-resnet50/ckpt/binary__j4ckdev_colombia__resnet50__s1.pt', '/kaggle/input/notebooks/adityawahyuwijanarko/cs-bin-fp32-s1-resnet50/ckpt/binary__usk_coffee__resnet50__s1.pt', '/kaggle/input/notebooks/adityawahyuwijanarko/cs-bin-fp32-s1-resnet50/ckpt/binary__ws_green_beans__resnet50__s1.pt']\n"}
+,{"stream_name":"stderr","time":334.119117443,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":334.11915769,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":334.335911605,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":334.335937169,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":335.10783961,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":336.110138157,"data":"[NbConvertApp] Writing 380635 bytes to __results__.html\n"}
+]
