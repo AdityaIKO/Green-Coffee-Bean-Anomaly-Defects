@@ -1,8 +1,8 @@
 # Overnight log, v2 rerun
 
-Status at 2026-12-01 05:27 WIB (rewritten by `kaggle/overnight_v2.py`).
+Status at 2026-12-01 06:07 WIB (rewritten by `kaggle/overnight_v2.py`).
 
-GPU quota, account A: 20.46 h used, **9.54 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
+GPU quota, account A: 21.07 h used, **8.93 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
 
 | Wave | Kernel | Status | Output check | GPU h (estimate) |
 |---|---|---|---|---|
@@ -22,7 +22,7 @@ GPU quota, account A: 20.46 h used, **9.54 h left** until 2026-12-05 00:00 UTC. 
 | 3 | cs2-fac-border | complete | passed | 0.48 |
 | 3 | cs2-fac-degrade-train | complete | passed | 0.56 |
 | 3 | cs2-fac-degrade-test | complete | passed | 0.40 |
-| 4 | cs2-sf-adabn | running |  | 1.06 |
+| 4 | cs2-sf-adabn | complete | passed | 1.06 |
 
 **Pusher:** running, process 15208. **Pushing:** on
 
@@ -30,7 +30,7 @@ GPU quota, account A: 20.46 h used, **9.54 h left** until 2026-12-05 00:00 UTC. 
 
 ## Teammate branches
 
-Last fetch 12-01 05:12: ok. Merges go to `integrate/team-runs` only.
+Last fetch 12-01 05:43: ok. Merges go to `integrate/team-runs` only.
 
 No `exp/*` branch on GitHub yet.
 
@@ -95,3 +95,4 @@ No `exp/*` branch on GitHub yet.
 - 12-01 05:06 cs2-fs-fine-s3 complete, check passed
 - 12-01 05:07 cs2-sf-adabn pushed
 - 12-01 05:26 cs2-fac-degrade-test complete, check passed
+- 12-01 06:05 cs2-sf-adabn complete, check passed
