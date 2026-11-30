@@ -1,6 +1,6 @@
 # Poster fallback, v2
 
-Built 2026-12-01 03:19 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
+Built 2026-12-01 03:25 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
 
 Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS
 (v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.
@@ -119,13 +119,13 @@ Training: 179 good and 1,278 defect beans.
 
 | Models | k95 [95% CI] | Test beans | Status |
 |---|---|---|---|
-| fine-tuned | pending | 37 good, 255 defect | pending (1 of 3 few-shot kernels) |
+| fine-tuned | pending | 37 good, 255 defect | pending (2 of 3 few-shot kernels) |
 | frozen | 25 [5, 50] | 37 good, 255 defect | final |
-| all | pending | 37 good, 255 defect | pending (1 of 3 few-shot kernels) |
+| all | pending | 37 good, 255 defect | pending (2 of 3 few-shot kernels) |
 
 ## 5. Still pending
 
-- **Kernels, account A:** `cs2-fs-bin-s2` (running), `cs2-fs-bin-s3` (queued), `cs2-fs-fine-s2` (not pushed), `cs2-fs-fine-s3` (not pushed), `cs2-fac-border` (not pushed), `cs2-fac-degrade-train` (not pushed), `cs2-fac-degrade-test` (not pushed), `cs2-sf-adabn` (not pushed)
+- **Kernels, account A:** `cs2-fs-bin-s3` (running), `cs2-fs-fine-s2` (queued), `cs2-fs-fine-s3` (not pushed), `cs2-fac-border` (not pushed), `cs2-fac-degrade-train` (not pushed), `cs2-fac-degrade-test` (not pushed), `cs2-sf-adabn` (not pushed)
 - **Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) pending; `cs2-sf-patchcore` pending; `cs2-sf-aug` pending, `cs2-fac-masked` pending, `cs2-fac-bgonly` pending
 - **Drop table:** nothing pending
 - **k95:** Gope, fine-tuned models; USK, fine-tuned models; j4ckdev (same photo), fine-tuned models; Gope, all models; USK, all models; j4ckdev (same photo), all models

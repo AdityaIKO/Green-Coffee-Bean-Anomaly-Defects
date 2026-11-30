@@ -1,0 +1,1 @@
+{"run": "fs__binary__j4ckdev_colombia__gope__dinov2_b14__k100__s2", "backbone": "dinov2_b14", "task": "binary", "source": "j4ckdev_colombia", "target": "gope", "k": 100, "seed": 2, "n_labelled": 200, "shared_classes": ["normal", "defect"], "secs": 82.3, "n_test": 292, "bal_acc": 0.9181, "macro_f1": 0.819, "auroc": 0.9656}

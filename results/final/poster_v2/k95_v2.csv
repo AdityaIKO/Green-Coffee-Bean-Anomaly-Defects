@@ -1,10 +1,10 @@
 target,models,k95_v2,k95_lo,k95_hi,reached_v2,cells_v2,k95_old_same_sources,reached_old,cells_old,k95_old_paper_3_sources,status
-gope,fine-tuned,,,,,,25.0,6,6,25.0,pending (1 of 3 few-shot kernels)
-usk_coffee,fine-tuned,,,,,,200.0,6,6,150.0,pending (1 of 3 few-shot kernels)
-j4ckdev_colombia,fine-tuned,,,,,,10.0,6,6,10.0,pending (1 of 3 few-shot kernels)
+gope,fine-tuned,,,,,,25.0,6,6,25.0,pending (2 of 3 few-shot kernels)
+usk_coffee,fine-tuned,,,,,,200.0,6,6,150.0,pending (2 of 3 few-shot kernels)
+j4ckdev_colombia,fine-tuned,,,,,,10.0,6,6,10.0,pending (2 of 3 few-shot kernels)
 gope,frozen,25.0,5.0,50.0,6.0,6.0,50.0,6,6,50.0,final
 usk_coffee,frozen,150.0,100.0,200.0,4.0,6.0,150.0,4,6,150.0,final
 j4ckdev_colombia,frozen,25.0,25.0,50.0,6.0,6.0,25.0,6,6,25.0,final
-gope,all,,,,,,25.0,12,12,25.0,pending (1 of 3 few-shot kernels)
-usk_coffee,all,,,,,,200.0,10,12,150.0,pending (1 of 3 few-shot kernels)
-j4ckdev_colombia,all,,,,,,25.0,12,12,25.0,pending (1 of 3 few-shot kernels)
+gope,all,,,,,,25.0,12,12,25.0,pending (2 of 3 few-shot kernels)
+usk_coffee,all,,,,,,200.0,10,12,150.0,pending (2 of 3 few-shot kernels)
+j4ckdev_colombia,all,,,,,,25.0,12,12,25.0,pending (2 of 3 few-shot kernels)
