@@ -1,6 +1,6 @@
 # Morning report, v2 rerun
 
-Built 2026-12-01 04:14 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
+Built 2026-12-01 04:16 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
 
 ## Kernels
 
@@ -21,7 +21,7 @@ Built 2026-12-01 04:14 WIB. Numbers: `poster_numbers.md`. Kernel list: `../respl
 | Few-shot, 3 fine-tuned models, without WS (good kept / defects found / bal. acc.) | 93.3 / 86.9 / 90.1 | 93.4 / 87.1 / 90.3 |
 | Few-shot DINOv2-B + cut-off on 100 more good beans (A2), without WS (good kept / defects found / bal. acc.) | - | 88.6 / 87.3 / 88.0 |
 
-## Findings (written 2026-12-01 01:45; wave 1 complete, no few-shot, pooled or PatchCore result yet)
+## Findings (written 2026-12-01 04:20; wave 1 and binary few-shot complete, pooled and PatchCore not in)
 
 - **Drop, final (9 pairs, 3 seeds, WS main):** 23.1 to 37.0 points. Compare with 23.1 to 35.1 from the old runs on the same 9 pairs. The paper's 20.8 to 31.5 uses 12 pairs with WS as a source, so part of the rise comes from removing WS as a source, not from the new split.
 - **The headline stands and is larger.** Frozen probes lose 23 to 24 points, fine-tuned models 27 to 37.
@@ -33,6 +33,11 @@ Built 2026-12-01 04:14 WIB. Numbers: `poster_numbers.md`. Kernel list: `../respl
 - **Looks wrong but is real:** Gope ResNet-50 seed 1 (see OVERNIGHT.md). Single-seed ResNet-50 cells can move by tens of points.
 - **WS has no 25 + 25 row** (unseen target only). Use "without WS" for that comparison. Old pooled models trained on WS, the new ones do not.
 - **WS main has only 12 scenes,** so its intervals are wide. WS main and all crops agree within 1.3 points of drop for every model.
+- **k95, fine-tuned, 3 seeds:** Gope 10 [10, 30] (old 25), USK 150 [100, 200] (old, same sources, 200). Both old values are inside the new intervals, so this is not an improvement claim. The message holds: Gope needs few labels, USK needs many. j4ckdev (same photo) 17.5 [10, 25] (old 10).
+- **25 + 25 labelled, without WS, 3 fine-tuned models:** 93.4% good kept, 87.1% defects found (old 93.3 and 86.9). Unchanged. Per target: USK 86.8 / 79.4, Gope 93.8 / 89.1, j4ckdev 99.6 / 92.9.
+- **A2 (25 + 25 plus a cut-off from 100 more good beans) does not help DINOv2-B on average:** balanced accuracy 88.0 against 89.2 without the cut-off. It trades good beans (93.2 to 88.6) for defects (85.1 to 87.3). By target: Gope and USK about equal, j4ckdev 92.4 against 95.5.
+- **Good beans only, interim headline while pooled is pending:** a cut-off on 100 good beans keeps 88.6% and finds 62.9% (all 8 models, without WS). Pooled plus cut-off was 87.0 / 79.3 in the old runs, whose pools included WS, so this row may change.
+- **On WS the cut-off finds 21.9% of defects** (all 8 models) and keeps 85.8% of good beans. WS stays unsolved without labels, as before.
 
 ## Poster headlines
 
