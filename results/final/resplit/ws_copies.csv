@@ -1,0 +1,49 @@
+min_beans_on_one_motion,fact,value
+6,photo pairs that show the same beans,1211
+6,photos,406
+6,photos that share beans with another photo,346
+6,separate scenes (linked photos count once),109
+6,photos in the largest scene,142
+6,linked photo pairs that our splits put on different sides,539
+6,scenes in more than one of our splits,30
+6,crops,18223
+6,distinct beans (copies matched by position),6341
+6,crops whose bean is in another photo,14942
+6,test crops,2606
+6,test crops with the same bean in train,2294
+6,test crops from a scene that is also in train,2453
+6,"test crops, distinct beans",1424
+6,beans seen more than once,3060
+6,"of these, labelled normal in one photo and defect in another",801
+8,photo pairs that show the same beans,1048
+8,photos,406
+8,photos that share beans with another photo,330
+8,separate scenes (linked photos count once),126
+8,photos in the largest scene,138
+8,linked photo pairs that our splits put on different sides,463
+8,scenes in more than one of our splits,30
+8,crops,18223
+8,distinct beans (copies matched by position),6769
+8,crops whose bean is in another photo,14465
+8,test crops,2606
+8,test crops with the same bean in train,2239
+8,test crops from a scene that is also in train,2362
+8,"test crops, distinct beans",1458
+8,beans seen more than once,3011
+8,"of these, labelled normal in one photo and defect in another",801
+15,photo pairs that show the same beans,643
+15,photos,406
+15,photos that share beans with another photo,260
+15,separate scenes (linked photos count once),197
+15,photos in the largest scene,108
+15,linked photo pairs that our splits put on different sides,279
+15,scenes in more than one of our splits,22
+15,crops,18223
+15,distinct beans (copies matched by position),8437
+15,crops whose bean is in another photo,12832
+15,test crops,2606
+15,test crops with the same bean in train,1941
+15,test crops from a scene that is also in train,2027
+15,"test crops, distinct beans",1583
+15,beans seen more than once,3046
+15,"of these, labelled normal in one photo and defect in another",739

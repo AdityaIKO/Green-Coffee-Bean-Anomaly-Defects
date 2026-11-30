@@ -1,0 +1,5 @@
+fact,value
+same-bean pairs,35745.0
+pairs with the same binary label,29352.0
+share,0.8211498111624004
+share expected if labels were independent,0.6708992867896093

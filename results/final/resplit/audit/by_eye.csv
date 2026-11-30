@@ -1,0 +1,253 @@
+dataset,batch,crop_a,crop_b,score,verdict,split_a,split_b
+gcb_sca,score >= 0.68,gcb_0nu2DqKjgWSTVrlDGvIS,gcb_Xi94xRMHWGhFzyy800Qt,0.9858,same bean,train,train
+gcb_sca,score >= 0.68,gcb_CYh2zA1kZ8Ssw3JRS7aD,gcb_spphIf7uzLlmwjjFghNh,0.9716,same bean,train,train
+gcb_sca,score >= 0.68,gcb_Dfr9L8xcMa2F7WAtgsSe,gcb_u1NYwWc4nmhSPXAFmqF1,0.969,same bean,test,train
+gcb_sca,score >= 0.68,gcb_AnN3YaHVSO6I2A51rodd,gcb_NpM7VxS3ApOkuXfq50p5,0.9674,same bean,train,train
+gcb_sca,score >= 0.68,gcb_H6wKjpunaOxGIOM2Il5p,gcb_cKaGG98qU3v53ldj4WDg,0.9672,same bean,train,train
+gcb_sca,score >= 0.68,gcb_Rob5L0Bar0HJUpTnUqbh,gcb_v909oBCBnNMPnqQ0VJzH,0.9521,same bean,test,val
+gcb_sca,score >= 0.68,gcb_TiElB38L4djECH2RL4Yl,gcb_TtwzjFLKoBmMZrxzJgWC,0.9477,same bean,train,train
+gcb_sca,score >= 0.68,gcb_REXbjwHZMs8Cp4ehzlsC,gcb_WeOTkqRo3bilCI9yotsm,0.9343,same bean,test,test
+gcb_sca,score >= 0.68,gcb_1TcuCKuEVgamLwuXL1jM,gcb_2Yy7jRJJW9wmZGPZE2hL,0.9143,same bean,train,train
+gcb_sca,score >= 0.68,gcb_K7gppx6UdOlfXGZyCrVj,gcb_jcLuZXCkYI2OUSUfZcIv,0.9113,same bean,train,train
+gcb_sca,score >= 0.68,gcb_9kmqOgNwOnPFp0U8ej53,gcb_RtdJPS3RNf9YxE0cK4Du,0.9051,same bean,train,test
+gcb_sca,score >= 0.68,gcb_p66KYyAMxVRQtsksFgVA,gcb_pubrQbAKyrgHudxlOHWy,0.8678,same bean,train,train
+gcb_sca,score >= 0.68,gcb_4nqDKtS3XYY5poRqJK4F,gcb_Xdejdu53VREx9TDz8FDO,0.8568,same bean,val,train
+gcb_sca,score >= 0.68,gcb_X9icN4OEx2Wf3phVSFqK,gcb_gmVFHRwSFNVicIBrDPKp,0.8321,same bean,train,train
+gcb_sca,score >= 0.68,gcb_MEVSq8sq715YZiIYNojy,gcb_Qm4aV7EHXwQgUdIiOPnW,0.8307,same bean,test,train
+gcb_sca,score >= 0.68,gcb_LRz5GVMxA1gVwDsvRIQu,gcb_wF0UDyUGCZCH5Kx7auhJ,0.816,same bean,train,test
+gcb_sca,score >= 0.68,gcb_JclLMAFvHpMwJhvdWemT,gcb_vAY27sPtaUo9qijcwzR0,0.7966,same bean,train,train
+gcb_sca,score >= 0.68,gcb_MEVSq8sq715YZiIYNojy,gcb_azumj3o3Cue2vqUqh88g,0.7915,same bean,test,test
+gcb_sca,score >= 0.68,gcb_f6KKHBUPtUYhBh4IO6oW,gcb_mEMG44n4u47U5wlp9H1L,0.7664,same bean,val,train
+gcb_sca,score >= 0.68,gcb_02Rv60vrxBDNH5C4Gxje,gcb_6XmM053QWQBaYGF9bgtQ,0.7565,different,train,train
+gcb_sca,score >= 0.68,gcb_02Rv60vrxBDNH5C4Gxje,gcb_WRcGu9EI7JUc6vpYqigx,0.7507,different,train,train
+gcb_sca,score >= 0.68,gcb_ES5nuPTitu72b257W2WX,gcb_nkT5yaLutmtkPcdB89tg,0.7286,same bean,train,train
+gcb_sca,score >= 0.68,gcb_He6sFSpaMsSxsMcWKAXi,gcb_rQozGTybcu52VlyLqAoF,0.7148,same bean,train,train
+gcb_sca,score >= 0.68,gcb_e6lA5KZ6VvLZnSmG3745,gcb_z6lQCBtNgXxzugRsr1dV,0.712,same bean,train,test
+gcb_sca,score >= 0.68,gcb_zJ5GHu9wORPJIIyfqXAr,gcb_zvf9CrjYF3Xh2lqqYTZ1,0.7022,different,train,train
+gcb_sca,score >= 0.68,gcb_F9pqeiXOFUfLgl7FAPW6,gcb_zJ5GHu9wORPJIIyfqXAr,0.6908,different,train,train
+gcb_sca,score >= 0.68,gcb_F9pqeiXOFUfLgl7FAPW6,gcb_WRcGu9EI7JUc6vpYqigx,0.6903,different,train,train
+gcb_sca,score >= 0.68,gcb_6XmM053QWQBaYGF9bgtQ,gcb_WRcGu9EI7JUc6vpYqigx,0.6897,different,train,train
+gcb_sca,score >= 0.68,gcb_H9TiZWWptK1MolgHPKnV,gcb_Pub7yMSgVUbTin4npQsT,0.6858,unsure,train,train
+gcb_sca,score >= 0.68,gcb_PRTdeuqE3FTJLoiVaiLO,gcb_XZlYE6BlGj1HrTzmPYYb,0.6813,same bean,train,train
+gcb_sca,score >= 0.68,gcb_1NuOpSn7l8bhqWYTR4ba,gcb_6RFrVeugjzn4O1JhzgoO,0.6805,same bean,train,train
+gcb_sca,0.61 to 0.68,gcb_TtYlxfvNmR1Q6bYTnKiU,gcb_ljzVhIANlMj420ExeFrp,0.6796,same bean,val,train
+gcb_sca,0.61 to 0.68,gcb_AnN3YaHVSO6I2A51rodd,gcb_tVueESCC1KcskMOPmY8C,0.6773,same bean,train,train
+gcb_sca,0.61 to 0.68,gcb_loplvmFbydNX89gWjTpx,gcb_nbX8y7rGdSlotCBVQFBB,0.6764,unsure,train,train
+gcb_sca,0.61 to 0.68,gcb_sPilDyO2MIDgfMtRfIlb,gcb_t29MQvtijvFEcAMi1iEJ,0.6756,unsure,train,train
+gcb_sca,0.61 to 0.68,gcb_WRcGu9EI7JUc6vpYqigx,gcb_zJ5GHu9wORPJIIyfqXAr,0.6735,different,train,train
+gcb_sca,0.61 to 0.68,gcb_Pub7yMSgVUbTin4npQsT,gcb_WRcGu9EI7JUc6vpYqigx,0.671,different,train,train
+gcb_sca,0.61 to 0.68,gcb_NihsR2vbTAz80BOo3YKG,gcb_Pub7yMSgVUbTin4npQsT,0.6687,different,test,train
+gcb_sca,0.61 to 0.68,gcb_Pub7yMSgVUbTin4npQsT,gcb_zJ5GHu9wORPJIIyfqXAr,0.6626,different,train,train
+gcb_sca,0.61 to 0.68,gcb_H9TiZWWptK1MolgHPKnV,gcb_NihsR2vbTAz80BOo3YKG,0.6581,different,train,test
+gcb_sca,0.61 to 0.68,gcb_5ZPCRdlSTk7xlcgshTxH,gcb_cC38Jq4GPOyXv1ZMdNaq,0.6572,different,train,train
+gcb_sca,0.61 to 0.68,gcb_06yMPkhjci1bT56MgFa1,gcb_fizfOukGzmuGRHOsk86N,0.648,different,train,val
+gcb_sca,0.61 to 0.68,gcb_Pub7yMSgVUbTin4npQsT,gcb_zvf9CrjYF3Xh2lqqYTZ1,0.6471,different,train,train
+gcb_sca,0.61 to 0.68,gcb_H9TiZWWptK1MolgHPKnV,gcb_gysSoh3s2CGCRIBVurWm,0.6463,different,train,test
+gcb_sca,0.61 to 0.68,gcb_n2v3exIqfWSYjlFkK8u7,gcb_xZBonj4iab8BPd87ZYRe,0.645,different,train,val
+gcb_sca,0.61 to 0.68,gcb_02Rv60vrxBDNH5C4Gxje,gcb_F9pqeiXOFUfLgl7FAPW6,0.6433,different,train,train
+gcb_sca,0.61 to 0.68,gcb_JQYpHjjEKkH4TWWdqtx2,gcb_WRcGu9EI7JUc6vpYqigx,0.6398,different,train,train
+gcb_sca,0.61 to 0.68,gcb_HWeszK9FtZImS6pCdvyq,gcb_zvf9CrjYF3Xh2lqqYTZ1,0.6397,different,train,train
+gcb_sca,0.61 to 0.68,gcb_4KJYcPjqZ2DyA2FQEcQP,gcb_xdGsfPlmZO0HuNrpe0tJ,0.6387,same bean,train,test
+gcb_sca,0.61 to 0.68,gcb_IFKiWYBkabEaVcCd2hKH,gcb_fizfOukGzmuGRHOsk86N,0.6304,different,test,val
+gcb_sca,0.61 to 0.68,gcb_4KJYcPjqZ2DyA2FQEcQP,gcb_Pub7yMSgVUbTin4npQsT,0.6301,different,train,train
+gcb_sca,0.61 to 0.68,gcb_02Rv60vrxBDNH5C4Gxje,gcb_JQYpHjjEKkH4TWWdqtx2,0.6297,different,train,train
+gcb_sca,0.61 to 0.68,gcb_NihsR2vbTAz80BOo3YKG,gcb_WRcGu9EI7JUc6vpYqigx,0.6291,different,test,train
+gcb_sca,0.61 to 0.68,gcb_BN8n1CttgFEt4WowjphR,gcb_sPilDyO2MIDgfMtRfIlb,0.6278,unsure,test,train
+gcb_sca,0.61 to 0.68,gcb_kcPClcmIkhRZhrnF0QRQ,gcb_oQ2XXbZ43TLypsjEOXuk,0.6263,different,train,train
+gcb_sca,0.61 to 0.68,gcb_NpM7VxS3ApOkuXfq50p5,gcb_tVueESCC1KcskMOPmY8C,0.6258,same bean,train,train
+gcb_sca,0.61 to 0.68,gcb_lmvtUElcF4SaGCbpocHW,gcb_z8eloDmnzEvlfeyPiBDV,0.6257,same bean,train,val
+gcb_sca,0.61 to 0.68,gcb_JQYpHjjEKkH4TWWdqtx2,gcb_YiS8FVT6DgY66p3IND9V,0.6253,different,train,train
+gcb_sca,0.61 to 0.68,gcb_Ac3pBVac3EpOvSFTLxlZ,gcb_MSzVE6SennACCfmmDWI9,0.625,same bean,train,train
+gcb_sca,0.61 to 0.68,gcb_2UuZL1eOZ95lYo0Lxtbc,gcb_S5ODpjWN9APLDytav0D8,0.6249,different,train,train
+gcb_sca,0.61 to 0.68,gcb_6XmM053QWQBaYGF9bgtQ,gcb_gysSoh3s2CGCRIBVurWm,0.6226,different,train,test
+gcb_sca,0.61 to 0.68,gcb_K7Qz6FCB82NjMONb7u5o,gcb_h0jENN6rGXg3cl90lXnd,0.6223,different,train,val
+gcb_sca,0.61 to 0.68,gcb_02Rv60vrxBDNH5C4Gxje,gcb_rIC6jXuguZFA9Fqe1rJD,0.622,different,train,train
+gcb_sca,0.61 to 0.68,gcb_QDqYfr6k8PXYy0I1jbV7,gcb_y3Ot8gm4xBIaK0t16bg4,0.6212,different,train,train
+gcb_sca,0.61 to 0.68,gcb_NihsR2vbTAz80BOo3YKG,gcb_uRq49gkUfUpWMV0SoBwQ,0.6212,different,test,train
+gcb_sca,0.61 to 0.68,gcb_PCmfYg9ABYJIEYWDUTqj,gcb_dJW6BOmZax5zU1GJ0LSh,0.6209,same bean,test,train
+gcb_sca,0.61 to 0.68,gcb_WRcGu9EI7JUc6vpYqigx,gcb_tHu8QmPoFqxjggrBFJt7,0.6186,different,train,train
+gcb_sca,0.61 to 0.68,gcb_fizfOukGzmuGRHOsk86N,gcb_zvf9CrjYF3Xh2lqqYTZ1,0.6186,different,val,train
+gcb_sca,0.61 to 0.68,gcb_H9TiZWWptK1MolgHPKnV,gcb_IFKiWYBkabEaVcCd2hKH,0.6176,different,train,test
+gcb_sca,0.61 to 0.68,gcb_qibWMfK2wGImLLd5X3oF,gcb_t29MQvtijvFEcAMi1iEJ,0.6166,different,train,train
+gcb_sca,0.61 to 0.68,gcb_H9TiZWWptK1MolgHPKnV,gcb_zvf9CrjYF3Xh2lqqYTZ1,0.6165,different,train,train
+gcb_sca,0.61 to 0.68,gcb_BVCMajEQ47To2F6lhWuY,gcb_HVbg4JYRPmA9GXFemjUf,0.6157,different,train,train
+gcb_sca,0.61 to 0.68,gcb_UbWpQMB9Jg6JdzYydhtg,gcb_nEousnQizGckzAZEMRaA,0.6121,different,train,train
+gcb_sca,0.61 to 0.68,gcb_0otkR6ZUd9NSosC3eY0c,gcb_gfMfP0ojxweqGWP4ZhQR,0.6117,different,train,test
+gcb_sca,0.61 to 0.68,gcb_HWeszK9FtZImS6pCdvyq,gcb_Pub7yMSgVUbTin4npQsT,0.6098,different,train,train
+gcb_sca,0.61 to 0.68,gcb_NihsR2vbTAz80BOo3YKG,gcb_zJ5GHu9wORPJIIyfqXAr,0.6091,different,test,train
+gcb_sca,0.61 to 0.68,gcb_F9pqeiXOFUfLgl7FAPW6,gcb_tHu8QmPoFqxjggrBFJt7,0.6088,different,train,train
+gcb_sca,0.61 to 0.68,gcb_tPcSdiIcnxiv99Mbe4zs,gcb_uCS4WGPZ3lMmk45Zvl3O,0.6085,different,val,test
+gcb_sca,0.61 to 0.68,gcb_WRcGu9EI7JUc6vpYqigx,gcb_gysSoh3s2CGCRIBVurWm,0.6077,different,train,test
+himawan_sni,score >= 0.72,himawan_sni_DSC00079_JPG_rf_42ab5f0ef61504b1f79aa31048ea6038_1,himawan_sni_DSC00080_JPG_rf_337caf5a79b5da094a3cd5b7ba303668_3,0.9053,unsure,test,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00533_JPG_rf_73676c8dc72e4695b520ede54bc0752f_14,himawan_sni_DSC00196_JPG_rf_47f288bd93a7e8172d77956347a478c8_0,0.8742,same bean,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00434_JPG_rf_3c1d8ca07c8fb4f5c604c20161c64e65_4,himawan_sni_DSC00534_JPG_rf_bb98fc20966975759d226742bbbdd285_9,0.8204,same bean,train,val
+himawan_sni,score >= 0.72,himawan_sni_DSC01100_JPG_rf_d6769a64496545b3615f3cc98e14b426_8,himawan_sni_DSC00455_JPG_rf_d96b4ee750a623b9c9a89f9279ee0fad_0,0.8039,same bean,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00266_JPG_rf_18c2881ab1fbbbc5c5f3bd0af4cb05a2_5,himawan_sni_DSC00960_JPG_rf_a8cfc4c54c6178f958a0ed25e79308dd_7,0.7983,same bean,val,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00611_JPG_rf_530a6817e0b76ee553e61c203267dfe9_2,himawan_sni_DSC00382_JPG_rf_168a71683053b3431244ab36b7a73688_3,0.787,same bean,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00256_JPG_rf_45dd986aaedf60a9086ce4115fa05f46_1,himawan_sni_DSC00351_JPG_rf_61af192f3c3289229bb5cbb38d6deee5_2,0.7722,same bean,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC01035_JPG_rf_64d5625f0d838d58090b365369064faa_3,himawan_sni_DSC01037_JPG_rf_ecab645576938ee1d765cb97d995e21f_13,0.7707,same bean,val,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00786_JPG_rf_adcd2929ebc9132c839fd7eb1b701422_16,himawan_sni_DSC00355_JPG_rf_a912af101fe6266b33f09b06270be7b9_3,0.7613,unsure,val,test
+himawan_sni,score >= 0.72,himawan_sni_DSC00674_JPG_rf_ea0fa6e8ece5ac2b5881d922e6dae25b_4,himawan_sni_DSC00723_JPG_rf_8a531abe056a12837adc50b75596753e_5,0.7598,same bean,train,val
+himawan_sni,score >= 0.72,himawan_sni_DSC00730_JPG_rf_39c0392adaea49676b7ee209312466cb_2,himawan_sni_DSC00351_JPG_rf_61af192f3c3289229bb5cbb38d6deee5_2,0.7578,same bean,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00616_JPG_rf_704c0f59b386bc21d2eef129c32236ef_6,himawan_sni_DSC00737_JPG_rf_121c6a868c6e56bf1abb919668e61145_7,0.757,unsure,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00373_JPG_rf_3c3718958534b158f0e49c669b652936_0,himawan_sni_DSC00532_JPG_rf_373847c09a06c710d1c733ec5c0b83f8_13,0.7558,different,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC01133_JPG_rf_9b3f9b755e0c1b0b061bcae7519d0251_8,himawan_sni_DSC00469_JPG_rf_50d21a0576d94dd1a75047fac01b8be2_2,0.7556,different,test,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00780_JPG_rf_7e804af5cb1d37ba6fa3205eee594225_15,himawan_sni_DSC00386_JPG_rf_cd3423fe4d070c71533d1180be736031_1,0.7526,unsure,train,test
+himawan_sni,score >= 0.72,himawan_sni_DSC00496_JPG_rf_ae28fe3b33718ab1f8e2ae057a92f6b3_12,himawan_sni_DSC01148_JPG_rf_d548c601b96fb6cf9bb44fc1facecee9_1,0.7515,unsure,test,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00681_JPG_rf_0d00468d03dfc91591af9e2692975456_0,himawan_sni_DSC00453F_JPG_rf_c521e06226eaef60b706a092510313a6_7,0.7424,different,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00915_JPG_rf_0648b8316f52301264488a3ad43b81a4_9,himawan_sni_DSC00834_JPG_rf_071ae8a5bb0e0f993d5b12ceadb02101_0,0.7418,unsure,test,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00532_JPG_rf_373847c09a06c710d1c733ec5c0b83f8_13,himawan_sni_DSC01009_JPG_rf_928e92866c21194abf61b4f235742fb5_2,0.7397,different,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00244_JPG_rf_8f951205f0e456d374a81e8619fb4da8_3,himawan_sni_DSC00266_JPG_rf_18c2881ab1fbbbc5c5f3bd0af4cb05a2_5,0.739,unsure,train,val
+himawan_sni,score >= 0.72,himawan_sni_DSC00666_JPG_rf_c1273c3781d8e1e6893b1e95863ee502_12,himawan_sni_DSC00355_JPG_rf_a912af101fe6266b33f09b06270be7b9_3,0.7369,unsure,train,test
+himawan_sni,score >= 0.72,himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_15,himawan_sni_DSC01161_JPG_rf_fda133fc06f178a310bb1388190e64e7_0,0.7315,different,train,test
+himawan_sni,score >= 0.72,himawan_sni_DSC00666_JPG_rf_c1273c3781d8e1e6893b1e95863ee502_12,himawan_sni_DSC00786_JPG_rf_adcd2929ebc9132c839fd7eb1b701422_16,0.7273,unsure,train,val
+himawan_sni,score >= 0.72,himawan_sni_DSC00737_JPG_rf_121c6a868c6e56bf1abb919668e61145_7,himawan_sni_DSC00244_JPG_rf_8f951205f0e456d374a81e8619fb4da8_3,0.7272,unsure,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00482F_JPG_rf_5e987b2313d171b75e762dfe130e54ac_1,himawan_sni_DSC00359_JPG_rf_d82f10219556dc54e27f5a8426c2ddf3_2,0.7262,different,val,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00359_JPG_rf_d82f10219556dc54e27f5a8426c2ddf3_3,himawan_sni_DSC00471_JPG_rf_d813fa4e365ce7b47b07a8c924e55753_11,0.7247,different,train,train
+himawan_sni,score >= 0.72,himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_15,himawan_sni_DSC00971_JPG_rf_f2c53b7b73f8403a7857240793c53b98_0,0.7246,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00647_JPG_rf_83dc3e985fb314f7f60c7a1c1aad6277_1,himawan_sni_DSC00646_JPG_rf_5e56470baeac5093424a10d417ea3e3a_5,0.6796,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00469F_JPG_rf_81a9f5981b396e31f05e1c1a85aafc26_8,himawan_sni_DSC00469_JPG_rf_50d21a0576d94dd1a75047fac01b8be2_2,0.6571,same bean,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00532_JPG_rf_373847c09a06c710d1c733ec5c0b83f8_13,himawan_sni_DSC00531_JPG_rf_396149c7b3a6ce201ff0f46db7282eb5_13,0.6125,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00533_JPG_rf_73676c8dc72e4695b520ede54bc0752f_14,himawan_sni_DSC00534_JPG_rf_bb98fc20966975759d226742bbbdd285_9,0.6112,same bean,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00503_JPG_rf_b19835a5f7c57e59019e035043342f50_12,himawan_sni_DSC00503_JPG_rf_9c609d44bb1caf13fd0ba6c7c1496321_2,0.5955,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00569_JPG_rf_bcccac55bf17795f3efbdc71350b6097_3,himawan_sni_DSC00570_JPG_rf_76aaaf2f41d0ed437d9ef51e5c4ffe47_3,0.5892,different,test,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00504_JPG_rf_46645d68999d1fa7dd1a3774ebc6eace_10,himawan_sni_DSC00506_JPG_rf_f98b34038892e66b78fcbf57fb714f1e_7,0.5593,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_15,himawan_sni_DSC00503_JPG_rf_9c609d44bb1caf13fd0ba6c7c1496321_2,0.5565,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00290_JPG_rf_52586ecb4e67a5dabdbee9a5f6527453_5,himawan_sni_DSC00292_JPG_rf_79c5e8cc435e621e9cc4732c2a5920e6_5,0.5545,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC01035_JPG_rf_64d5625f0d838d58090b365369064faa_12,himawan_sni_DSC01037_JPG_rf_ecab645576938ee1d765cb97d995e21f_11,0.5543,unsure,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00434_JPG_rf_3c1d8ca07c8fb4f5c604c20161c64e65_7,himawan_sni_DSC00435_JPG_rf_e0befeb0a439026d8bb54c2500a6b4fa_2,0.5383,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00532_JPG_rf_373847c09a06c710d1c733ec5c0b83f8_13,himawan_sni_DSC00534_JPG_rf_bb98fc20966975759d226742bbbdd285_13,0.5372,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00355_JPG_rf_586d3607903005202e30e6f8ef1eec93_5,himawan_sni_DSC00354_JPG_rf_045ba864381c139355cbac42567aadca_2,0.5371,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00355_JPG_rf_586d3607903005202e30e6f8ef1eec93_1,himawan_sni_DSC00357_JPG_rf_b1655e0dc8dfbd6f9d37f66e3980c27c_6,0.5368,unsure,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_15,himawan_sni_DSC00504_JPG_rf_46645d68999d1fa7dd1a3774ebc6eace_10,0.5351,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00334_JPG_rf_38bf00e62eae7e59347ad0acb086d4cc_3,himawan_sni_DSC00334F_JPG_rf_a0c3e0d07e4c83588081fd71e375642a_2,0.5267,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00616_JPG_rf_704c0f59b386bc21d2eef129c32236ef_2,himawan_sni_DSC00618_JPG_rf_b1563f3b0f99fb9cbf1c73c09b773e1f_2,0.5251,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00466_JPG_rf_d657dc684049fd9fd66f2e75a8cc2c60_11,himawan_sni_DSC00467_JPG_rf_54bb25291512d3654aa1a5384cebb44c_6,0.518,different,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00504_JPG_rf_46645d68999d1fa7dd1a3774ebc6eace_10,himawan_sni_DSC00503_JPG_rf_9c609d44bb1caf13fd0ba6c7c1496321_2,0.5161,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00482F_JPG_rf_5e987b2313d171b75e762dfe130e54ac_1,himawan_sni_DSC00482_JPG_rf_4a09bf74cb2bee8473ac6995a088eb3f_1,0.5156,different,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00613_JPG_rf_b8241919f26b672f23830d2b06fe821d_3,himawan_sni_DSC00614_JPG_rf_3b634269e0d35921eaf186b9b1ae556c_4,0.5078,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00388_JPG_rf_5798967730c6dffd0fcc4a4d3a9c34bd_1,himawan_sni_DSC00386_JPG_rf_cd3423fe4d070c71533d1180be736031_1,0.5068,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00034_JPG_rf_90ace357bcf9fda1ed3aee27fb8d8cfd_0,himawan_sni_DSC00035F_JPG_rf_c1bf1a1718f8fa040f5b4ed2e57b4cf0_5,0.5066,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00519_JPG_rf_c07dfecfbd4e01f60f836257494b9e61_5,himawan_sni_DSC00521_JPG_rf_fa51c771e49498f646c40c2a0e250e28_14,0.5057,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00469F_JPG_rf_81a9f5981b396e31f05e1c1a85aafc26_7,himawan_sni_DSC00470_JPG_rf_2afdbb3900eb48341336d019f5267297_5,0.5057,different,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00533_JPG_rf_73676c8dc72e4695b520ede54bc0752f_14,himawan_sni_DSC00534_JPG_rf_bb98fc20966975759d226742bbbdd285_16,0.4986,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00445_JPG_rf_02a6f8a7b9dc3354b42c00948043cec7_4,himawan_sni_DSC00447_JPG_rf_db3a7e9d85f102de839255f9e9f6f2aa_4,0.4979,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00491_JPG_rf_adf63d9e1511110246fbc07520a037a1_11,himawan_sni_DSC00492_JPG_rf_b34417d5e3c585af93bfea35519e63ba_5,0.497,different,test,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00243_JPG_rf_c179d10738d974a54f500ac667060a19_4,himawan_sni_DSC00245_JPG_rf_80b44f8ba65c26a0de63dba1f38e1615_3,0.4967,different,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00747_JPG_rf_d1e41c3fd937fd188f32b1f515872d39_12,himawan_sni_DSC00746_JPG_rf_a4118562866c64c6ed2ff8b7d9ab354c_5,0.4951,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00329_JPG_rf_4c560cb1136d49107e8d6ee5b7b7661a_1,himawan_sni_DSC00327_JPG_rf_fd71c584187a45930669ea08037eade8_1,0.495,different,test,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_3,himawan_sni_DSC00504F_JPG_rf_5fa96a1c54a9219ea0a33ffb1c2fc3a1_3,0.4938,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00038_JPG_rf_6538bd8fd0d1d7f747d9800808db9e23_8,himawan_sni_DSC00039_JPG_rf_68022a5cc2d34621dd43b2a63ef40764_8,0.4935,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00038_JPG_rf_6538bd8fd0d1d7f747d9800808db9e23_9,himawan_sni_DSC00036_JPG_rf_3139c24823ba26f4c9ed78a316d94055_8,0.4927,different,train,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00482F_JPG_rf_5e987b2313d171b75e762dfe130e54ac_2,himawan_sni_DSC00482_JPG_rf_4a09bf74cb2bee8473ac6995a088eb3f_1,0.4926,different,val,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00584_JPG_rf_8e3003a029961c4fc3e217287ba307f3_1,himawan_sni_DSC00582_JPG_rf_41b225c6749372d215409a7625a876dd_3,0.4905,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00346_JPG_rf_38226a2ce7b716fc26e9c9fa4f4849fe_1,himawan_sni_DSC00348_JPG_rf_266532d242e882c7c2402571d503157c_1,0.4878,unsure,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00535_JPG_rf_7ad5fd6a7ec2217485404d0499c67e32_2,himawan_sni_DSC00534_JPG_rf_bb98fc20966975759d226742bbbdd285_8,0.4877,unsure,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00505_JPG_rf_caf01ef596bab37127d1a7d996a9ab74_12,himawan_sni_DSC00504_JPG_rf_46645d68999d1fa7dd1a3774ebc6eace_10,0.4858,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00248_JPG_rf_988105a0c65bfd015199372ca1322f68_1,himawan_sni_DSC00246_JPG_rf_c3cb34e634655bd7374505beb4e35727_1,0.4853,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00035_JPG_rf_da2fadf50d987340fc4713e7baac441d_3,himawan_sni_DSC00035F_JPG_rf_c1bf1a1718f8fa040f5b4ed2e57b4cf0_3,0.4846,unsure,val,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00683_JPG_rf_192b1d073d29acd592ceaf1ea3319a44_4,himawan_sni_DSC00684_JPG_rf_db23a866ec2ba21913bc82c7129c9249_4,0.4839,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00519_JPG_rf_c07dfecfbd4e01f60f836257494b9e61_13,himawan_sni_DSC00517_JPG_rf_c3d07267f4756e3ad360765816c24e26_12,0.4828,different,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00455_JPG_rf_d96b4ee750a623b9c9a89f9279ee0fad_4,himawan_sni_DSC00453F_JPG_rf_c521e06226eaef60b706a092510313a6_8,0.482,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00745_JPG_rf_9c2a2e31b180439485d15c8eba970ac3_3,himawan_sni_DSC00746_JPG_rf_a4118562866c64c6ed2ff8b7d9ab354c_2,0.4803,different,val,test
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00780_JPG_rf_7e804af5cb1d37ba6fa3205eee594225_15,himawan_sni_DSC00782_JPG_rf_5cd4aa87e6b95b0592d091da2eadb65d_16,0.4795,unsure,train,val
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00594_JPG_rf_f9fb37dc6087c6b471856310db791e37_6,himawan_sni_DSC00596_JPG_rf_7ea542782f5db293cce79cecce7245da_2,0.4782,different,train,train
+himawan_sni,"below 0.72, photo numbers at most 2 apart",himawan_sni_DSC00121_JPG_rf_fb572e73ba9fa4c0e0257c3e2c39c2d1_1,himawan_sni_DSC00122_JPG_rf_f6dc2da9db538a372dfaa86f21367ae0_2,0.4775,unsure,train,val
+usk_coffee,42 highest,usk_val_defect_1367,usk_val_defect_1422,0.9768,same bean,train,train
+usk_coffee,42 highest,usk_val_defect_1386,usk_val_defect_1441,0.9541,same bean,val,train
+usk_coffee,42 highest,usk_train_premium_842,usk_train_premium_952,0.9531,same bean,train,train
+usk_coffee,42 highest,usk_train_premium_843,usk_train_premium_953,0.9484,same bean,train,train
+usk_coffee,42 highest,usk_train_premium_861,usk_train_premium_973,0.9479,same bean,val,train
+usk_coffee,42 highest,usk_train_premium_869,usk_train_premium_982,0.937,same bean,train,train
+usk_coffee,42 highest,usk_test_defect_1675,usk_test_defect_1841,0.9316,same bean,train,train
+usk_coffee,42 highest,usk_train_peaberry_33,usk_train_peaberry_585,0.9082,same bean,test,train
+usk_coffee,42 highest,usk_val_defect_1369,usk_val_defect_1424,0.8998,same bean,train,train
+usk_coffee,42 highest,usk_train_premium_860,usk_train_premium_972,0.8914,same bean,train,train
+usk_coffee,42 highest,usk_train_premium_412,usk_val_premium_1577,0.8723,same bean,val,val
+usk_coffee,42 highest,usk_test_premium_1801,usk_test_premium_1831,0.869,same bean,test,train
+usk_coffee,42 highest,usk_train_peaberry_32,usk_train_peaberry_584,0.8681,same bean,val,train
+usk_coffee,42 highest,usk_test_premium_1699,usk_train_premium_257,0.868,same bean,train,val
+usk_coffee,42 highest,usk_test_peaberry_1798,usk_test_premium_1826,0.8656,different,train,train
+usk_coffee,42 highest,usk_test_premium_1758,usk_train_premium_483,0.8634,different,train,val
+usk_coffee,42 highest,usk_test_peaberry_1945,usk_train_peaberry_1244,0.8586,different,train,train
+usk_coffee,42 highest,usk_test_premium_1826,usk_train_premium_1169,0.8572,different,train,test
+usk_coffee,42 highest,usk_train_peaberry_1226,usk_train_peaberry_1244,0.8561,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1792,usk_test_peaberry_1878,0.8546,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1943,usk_test_peaberry_1946,0.8531,different,val,train
+usk_coffee,42 highest,usk_train_peaberry_1244,usk_train_peaberry_13,0.8514,different,train,train
+usk_coffee,42 highest,usk_train_premium_1036,usk_train_premium_954,0.8499,unsure,train,train
+usk_coffee,42 highest,usk_train_premium_1036,usk_train_premium_836,0.8494,unsure,train,train
+usk_coffee,42 highest,usk_train_peaberry_1242,usk_val_peaberry_1353,0.8471,different,train,val
+usk_coffee,42 highest,usk_test_defect_1885,usk_train_defect_1046,0.8466,different,train,train
+usk_coffee,42 highest,usk_train_peaberry_1136,usk_train_peaberry_1278,0.8418,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1856,usk_train_peaberry_1252,0.8404,different,train,train
+usk_coffee,42 highest,usk_train_peaberry_7,usk_val_peaberry_1584,0.84,same bean,train,train
+usk_coffee,42 highest,usk_test_peaberry_1791,usk_val_peaberry_1375,0.8389,different,train,train
+usk_coffee,42 highest,usk_train_defect_1072,usk_train_defect_1077,0.8388,different,train,train
+usk_coffee,42 highest,usk_train_peaberry_901,usk_train_peaberry_912,0.8385,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1791,usk_train_peaberry_1139,0.8382,different,train,val
+usk_coffee,42 highest,usk_train_peaberry_1067,usk_train_peaberry_1253,0.8382,different,val,train
+usk_coffee,42 highest,usk_test_peaberry_1838,usk_test_premium_1826,0.8376,different,train,train
+usk_coffee,42 highest,usk_train_defect_1063,usk_train_defect_1065,0.8374,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1735,usk_train_peaberry_665,0.8369,different,train,train
+usk_coffee,42 highest,usk_train_peaberry_945,usk_train_premium_801,0.8357,different,val,train
+usk_coffee,42 highest,usk_test_peaberry_1843,usk_val_peaberry_90,0.8357,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1741,usk_train_peaberry_912,0.8347,different,train,train
+usk_coffee,42 highest,usk_test_peaberry_1931,usk_train_peaberry_856,0.8344,different,train,train
+usk_coffee,42 highest,usk_train_peaberry_1134,usk_train_peaberry_912,0.8343,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00127_fliph_jpg_rf_3bdccef5bd0dce6c5a6aea60594c9e0e_1,gope_coffeebean_cb00690_jpg_rf_0813965b57719778d9659efbf4545375_1,0.7565,same bean,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00127_rot45_jpg_rf_fa91b14e94b8d9b318542b28847f6117_1,gope_coffeebean_cb00690_jpg_rf_0813965b57719778d9659efbf4545375_1,0.7553,same bean,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_cb00690_jpg_rf_0813965b57719778d9659efbf4545375_1,gope_coffeebean_ma00127_flipv_jpg_rf_2f88844294f2e04c9e83f6a9d0c55936_1,0.7543,same bean,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00127_rot45_jpg_rf_fa91b14e94b8d9b318542b28847f6117_1,gope_coffeebean_b05853_rot180_png_rf_13505b8817ccde145f887a2dc3f2ea07_1,0.7498,same bean,train,test
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00127_rot90_jpg_rf_380443f5720c052e748a290a8c0a87b4_1,gope_coffeebean_cb00690_jpg_rf_0813965b57719778d9659efbf4545375_1,0.7497,same bean,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00127_jpg_rf_5265eed69c2830b6834be32bc20b05a8_1,gope_coffeebean_b05853_rot180_png_rf_13505b8817ccde145f887a2dc3f2ea07_1,0.7441,same bean,val,test
+gope,all from 0.70 to 0.76,gope_coffeebean_cb00690_jpg_rf_0813965b57719778d9659efbf4545375_1,gope_coffeebean_ma00127_rot180_jpg_rf_0fc456f76be7d7fd4c0a167df6021df7_1,0.7393,same bean,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,0.7275,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,0.7272,different,train,val
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,0.7268,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,0.7262,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7261,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,0.7257,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7249,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,0.7248,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7248,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,0.7242,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,0.7239,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,0.7239,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,0.7238,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7238,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,0.7235,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_b01559_png_rf_ead5830d9a6adfc87b3574ace899db3e_1,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,0.7232,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7231,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,0.7213,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,0.7205,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_flipv_jpg_rf_e6ea3c4fa82742d7429b526097f6c611_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7195,different,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_flipv_jpg_rf_e6ea3c4fa82742d7429b526097f6c611_1,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,0.718,different,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,0.7179,different,val,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00125_flipv_jpg_rf_f6d523fd4fb14ff483d9b2305f738b91_1,0.7177,different,val,test
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,0.7176,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_flipv_jpg_rf_e6ea3c4fa82742d7429b526097f6c611_1,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,0.7174,different,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,gope_coffeebean_ma00102_jpg_rf_69638a7c465831b9c2c71e2f29c42208_1,0.7172,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,0.7159,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,0.7156,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,0.7149,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00125_rot90_jpg_rf_e027dd341022411f91b2fd75c4bfbb99_1,0.714,different,val,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00102_fliph_jpg_rf_57ad715ba437776d911a7667a044f02b_1,0.7138,different,val,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00125_rot180_jpg_rf_86b01a04e280ee3382c7d88b7d2514bc_1,0.7135,different,val,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot180_jpg_rf_f1b1649693c9ef98e17d7306c06fa568_1,gope_coffeebean_ma00146_flipv_jpg_rf_7614e068680368a12625c0a94d169205_1,0.7123,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot180_jpg_rf_f1b1649693c9ef98e17d7306c06fa568_1,gope_coffeebean_ma00146_rot90_jpg_rf_ed436b833e066ff341553cdae3094a1c_2,0.711,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,0.7108,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00125_rot45_jpg_rf_d762a9b5983d12ceee7915713399005f_1,0.7096,different,val,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00125_flipv_jpg_rf_f6d523fd4fb14ff483d9b2305f738b91_1,0.7094,different,train,test
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot45_jpg_rf_89656b7e96842ab41a820f2c135f1958_1,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,0.709,different,train,val
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,0.7084,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot180_jpg_rf_f1b1649693c9ef98e17d7306c06fa568_1,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,0.7077,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00125_rot90_jpg_rf_e027dd341022411f91b2fd75c4bfbb99_1,0.7062,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00125_rot180_jpg_rf_86b01a04e280ee3382c7d88b7d2514bc_1,0.7062,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot180_jpg_rf_5da67cb34d14f20b4857b713eb86f1d5_1,gope_coffeebean_ma00125_rot180_jpg_rf_86b01a04e280ee3382c7d88b7d2514bc_1,0.7051,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_flipv_jpg_rf_e6ea3c4fa82742d7429b526097f6c611_1,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,0.704,different,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00102_rot90_jpg_rf_313d50c5e8aabc17e7b1f3a318742cbe_1,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,0.7036,different,train,val
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,gope_coffeebean_ma00125_rot180_jpg_rf_86b01a04e280ee3382c7d88b7d2514bc_1,0.7035,different,train,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_fliph_jpg_rf_75d44fca162254493459ffbca05bddf3_1,gope_coffeebean_ma00125_fliph_jpg_rf_b1eea7f040bd2150805ca6d351756a3b_1,0.7032,different,val,test
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00125_flipv_jpg_rf_f6d523fd4fb14ff483d9b2305f738b91_1,gope_coffeebean_ma00146_rot45_jpg_rf_a68fe8e2c741960d05552a81dda27ef1_1,0.7014,different,test,train
+gope,all from 0.70 to 0.76,gope_coffeebean_ma00146_jpg_rf_d7f091401908ccb54048796f280ff580_1,gope_coffeebean_ma00125_rot45_jpg_rf_d762a9b5983d12ceee7915713399005f_1,0.7008,different,train,train

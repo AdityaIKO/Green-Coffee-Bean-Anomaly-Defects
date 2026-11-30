@@ -1,0 +1,22 @@
+fact,value
+cut,0.735
+crops before,5295.0
+crops in v2,2038.0
+defect crops before,5043.0
+defect beans,1788.0
+defect crops dropped,3255.0
+largest defect cluster,13.0
+old test defects,721.0
+old test defects with a copy in old train,533.0
+old test normals with a copy in old train,0.0
+old test defects in distinct beans,533.0
+defect beans that stayed in their old split,1263.0
+defect beans placed anew,525.0
+defect beans with more than one fine label,51.0
+normal crops before,252.0
+normal val crops dropped (bean also in train),2.0
+normal crops in v2,250.0
+normal beans,241.0
+normal beans listed twice inside one split,9.0
+normal crops whose bean is also a defect crop,7.0
+v2 test crops that were in old train or val,65.0

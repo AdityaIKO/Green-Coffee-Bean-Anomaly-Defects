@@ -1,0 +1,11 @@
+check,value
+rows,2038.0
+repeated crop ids,0.0
+beans in more than one split,0.0
+"pairs of v2 crops with rotation score >= cut, all",16.0
+"same, in different splits",0.0
+highest rotation score across splits,0.7275
+"second method (thumbnail correlation, 8 turns): pairs found",25.0
+"same, in different splits",6.0
+normal train crops identical to the old split,1.0
+normal test crops identical to the old split,1.0
