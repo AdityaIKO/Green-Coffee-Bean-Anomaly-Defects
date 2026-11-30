@@ -1,0 +1,145 @@
+number,model,seeds,metric,value,lo,hi,n_good,n_defect
+"in-dataset, Gope v2 test",ResNet-50,seed 1,balanced accuracy,0.9514,0.9058,0.9839,37,255
+"in-dataset, Gope v2 test",ResNet-50,seed 1,normal recall,0.9459,0.8529,1.0,37,255
+"in-dataset, Gope v2 test",ResNet-50,seed 1,defect recall,0.9569,0.93,0.9799,37,255
+"USK to Gope, all 2,038 beans",ResNet-50,seed 1,balanced accuracy,0.5048,0.5025,0.5072,250,1788
+"USK to Gope, all 2,038 beans",ResNet-50,seed 1,normal recall,1.0,1.0,1.0,250,1788
+"USK to Gope, all 2,038 beans",ResNet-50,seed 1,defect recall,0.0095,0.0051,0.0145,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,seed 1,balanced accuracy,0.5,0.5,0.5,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,seed 1,normal recall,0.0,0.0,0.0,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,seed 1,defect recall,1.0,1.0,1.0,250,1788
+"in-dataset, Gope v2 test",ResNet-50,3 seeds,balanced accuracy,0.925,0.8739,0.9648,37,255
+"in-dataset, Gope v2 test",ResNet-50,3 seeds,normal recall,0.8919,0.7967,0.9655,37,255
+"in-dataset, Gope v2 test",ResNet-50,3 seeds,defect recall,0.9582,0.9357,0.9775,37,255
+"USK to Gope, all 2,038 beans",ResNet-50,3 seeds,balanced accuracy,0.682,0.674,0.6894,250,1788
+"USK to Gope, all 2,038 beans",ResNet-50,3 seeds,normal recall,0.9933,0.9852,0.9987,250,1788
+"USK to Gope, all 2,038 beans",ResNet-50,3 seeds,defect recall,0.3706,0.3568,0.3845,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,3 seeds,balanced accuracy,0.4998,0.4995,0.5,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,3 seeds,normal recall,0.0,0.0,0.0,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",ResNet-50,3 seeds,defect recall,0.9996,0.9991,1.0,250,1788
+"in-dataset, Gope v2 test",EfficientNet-B0,seed 1,balanced accuracy,0.9052,0.8381,0.963,37,255
+"in-dataset, Gope v2 test",EfficientNet-B0,seed 1,normal recall,0.8378,0.7045,0.9545,37,255
+"in-dataset, Gope v2 test",EfficientNet-B0,seed 1,defect recall,0.9725,0.9494,0.992,37,255
+"USK to Gope, all 2,038 beans",EfficientNet-B0,seed 1,balanced accuracy,0.7216,0.6899,0.7537,250,1788
+"USK to Gope, all 2,038 beans",EfficientNet-B0,seed 1,normal recall,0.484,0.4208,0.5472,250,1788
+"USK to Gope, all 2,038 beans",EfficientNet-B0,seed 1,defect recall,0.9592,0.9498,0.9679,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,seed 1,balanced accuracy,0.6202,0.5902,0.6515,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,seed 1,normal recall,0.36,0.3007,0.4208,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,seed 1,defect recall,0.8803,0.8657,0.8954,250,1788
+"in-dataset, Gope v2 test",EfficientNet-B0,3 seeds,balanced accuracy,0.9056,0.8625,0.9431,37,255
+"in-dataset, Gope v2 test",EfficientNet-B0,3 seeds,normal recall,0.8649,0.781,0.9355,37,255
+"in-dataset, Gope v2 test",EfficientNet-B0,3 seeds,defect recall,0.9464,0.922,0.9672,37,255
+"USK to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,balanced accuracy,0.7762,0.7565,0.7949,250,1788
+"USK to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,normal recall,0.6867,0.6504,0.7222,250,1788
+"USK to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,defect recall,0.8658,0.8539,0.8767,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,balanced accuracy,0.5758,0.5592,0.5915,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,normal recall,0.2453,0.2137,0.2763,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",EfficientNet-B0,3 seeds,defect recall,0.9062,0.8981,0.9145,250,1788
+"in-dataset, Gope v2 test",Swin-T,seed 1,balanced accuracy,0.9109,0.8469,0.9628,37,255
+"in-dataset, Gope v2 test",Swin-T,seed 1,normal recall,0.8649,0.74,0.9697,37,255
+"in-dataset, Gope v2 test",Swin-T,seed 1,defect recall,0.9569,0.9312,0.9805,37,255
+"USK to Gope, all 2,038 beans",Swin-T,seed 1,balanced accuracy,0.8552,0.8404,0.8695,250,1788
+"USK to Gope, all 2,038 beans",Swin-T,seed 1,normal recall,0.976,0.9555,0.9923,250,1788
+"USK to Gope, all 2,038 beans",Swin-T,seed 1,defect recall,0.7343,0.714,0.7544,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,seed 1,balanced accuracy,0.6362,0.6086,0.6633,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,seed 1,normal recall,0.288,0.2336,0.3435,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,seed 1,defect recall,0.9843,0.9786,0.9895,250,1788
+"in-dataset, Gope v2 test",Swin-T,3 seeds,balanced accuracy,0.9096,0.8588,0.9517,37,255
+"in-dataset, Gope v2 test",Swin-T,3 seeds,normal recall,0.8649,0.7659,0.9487,37,255
+"in-dataset, Gope v2 test",Swin-T,3 seeds,defect recall,0.9542,0.9309,0.9751,37,255
+"USK to Gope, all 2,038 beans",Swin-T,3 seeds,balanced accuracy,0.8598,0.848,0.871,250,1788
+"USK to Gope, all 2,038 beans",Swin-T,3 seeds,normal recall,0.984,0.9702,0.9948,250,1788
+"USK to Gope, all 2,038 beans",Swin-T,3 seeds,defect recall,0.7356,0.7167,0.7545,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,3 seeds,balanced accuracy,0.6016,0.5817,0.6231,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,3 seeds,normal recall,0.2173,0.1777,0.2606,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",Swin-T,3 seeds,defect recall,0.9858,0.9811,0.9902,250,1788
+"in-dataset, Gope v2 test",DINOv2-S,seed 1,balanced accuracy,0.9261,0.8719,0.9686,37,255
+"in-dataset, Gope v2 test",DINOv2-S,seed 1,normal recall,0.9189,0.8158,1.0,37,255
+"in-dataset, Gope v2 test",DINOv2-S,seed 1,defect recall,0.9333,0.9008,0.9633,37,255
+"USK to Gope, all 2,038 beans",DINOv2-S,seed 1,balanced accuracy,0.8613,0.8443,0.8769,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S,seed 1,normal recall,0.952,0.9237,0.9747,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S,seed 1,defect recall,0.7707,0.751,0.7898,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,seed 1,balanced accuracy,0.5,0.5,0.5,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,seed 1,normal recall,0.0,0.0,0.0,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,seed 1,defect recall,1.0,1.0,1.0,250,1788
+"in-dataset, Gope v2 test",DINOv2-S,3 seeds,balanced accuracy,0.9008,0.8549,0.9396,37,255
+"in-dataset, Gope v2 test",DINOv2-S,3 seeds,normal recall,0.8919,0.807,0.9608,37,255
+"in-dataset, Gope v2 test",DINOv2-S,3 seeds,defect recall,0.9098,0.8769,0.9394,37,255
+"USK to Gope, all 2,038 beans",DINOv2-S,3 seeds,balanced accuracy,0.7505,0.7367,0.7641,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S,3 seeds,normal recall,0.6307,0.6062,0.6552,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S,3 seeds,defect recall,0.8704,0.8589,0.8822,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,3 seeds,balanced accuracy,0.5,0.5,0.5,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,3 seeds,normal recall,0.0,0.0,0.0,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S,3 seeds,defect recall,1.0,1.0,1.0,250,1788
+"in-dataset, Gope v2 test",DINOv2-B,seed 1,balanced accuracy,0.9455,0.8995,0.9785,37,255
+"in-dataset, Gope v2 test",DINOv2-B,seed 1,normal recall,0.9459,0.8571,1.0,37,255
+"in-dataset, Gope v2 test",DINOv2-B,seed 1,defect recall,0.9451,0.9146,0.9692,37,255
+"USK to Gope, all 2,038 beans",DINOv2-B,seed 1,balanced accuracy,0.7673,0.7556,0.7792,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B,seed 1,normal recall,1.0,1.0,1.0,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B,seed 1,defect recall,0.5347,0.5112,0.5584,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,seed 1,balanced accuracy,0.8085,0.7777,0.8391,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,seed 1,normal recall,0.72,0.6594,0.7786,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,seed 1,defect recall,0.8971,0.8824,0.9114,250,1788
+"in-dataset, Gope v2 test",DINOv2-B,3 seeds,balanced accuracy,0.9455,0.9081,0.9723,37,255
+"in-dataset, Gope v2 test",DINOv2-B,3 seeds,normal recall,0.9459,0.875,0.991,37,255
+"in-dataset, Gope v2 test",DINOv2-B,3 seeds,defect recall,0.9451,0.9167,0.9681,37,255
+"USK to Gope, all 2,038 beans",DINOv2-B,3 seeds,balanced accuracy,0.7766,0.7654,0.7872,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B,3 seeds,normal recall,0.996,0.991,1.0,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B,3 seeds,defect recall,0.5572,0.5358,0.5777,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,3 seeds,balanced accuracy,0.7096,0.6915,0.7273,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,3 seeds,normal recall,0.4853,0.4506,0.52,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B,3 seeds,defect recall,0.9338,0.9254,0.9423,250,1788
+"in-dataset, Gope v2 test",DINOv2-S probe,seed 1,balanced accuracy,0.8703,0.8016,0.9335,37,255
+"in-dataset, Gope v2 test",DINOv2-S probe,seed 1,normal recall,0.7838,0.6451,0.9062,37,255
+"in-dataset, Gope v2 test",DINOv2-S probe,seed 1,defect recall,0.9569,0.93,0.9805,37,255
+"USK to Gope, all 2,038 beans",DINOv2-S probe,seed 1,balanced accuracy,0.8206,0.797,0.8422,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S probe,seed 1,normal recall,0.88,0.8372,0.9187,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S probe,seed 1,defect recall,0.7612,0.7418,0.7814,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,seed 1,balanced accuracy,0.7914,0.7668,0.8157,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,seed 1,normal recall,0.84,0.7936,0.8821,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,seed 1,defect recall,0.7427,0.7233,0.7636,250,1788
+"in-dataset, Gope v2 test",DINOv2-S probe,3 seeds,balanced accuracy,0.8703,0.8016,0.9335,37,255
+"in-dataset, Gope v2 test",DINOv2-S probe,3 seeds,normal recall,0.7838,0.6451,0.9062,37,255
+"in-dataset, Gope v2 test",DINOv2-S probe,3 seeds,defect recall,0.9569,0.93,0.9805,37,255
+"USK to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,balanced accuracy,0.8206,0.797,0.8422,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,normal recall,0.88,0.8372,0.9187,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,defect recall,0.7612,0.7418,0.7814,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,balanced accuracy,0.7914,0.7668,0.8157,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,normal recall,0.84,0.7936,0.8821,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-S probe,3 seeds,defect recall,0.7427,0.7233,0.7636,250,1788
+"in-dataset, Gope v2 test",DINOv2-B probe,seed 1,balanced accuracy,0.8684,0.7914,0.9317,37,255
+"in-dataset, Gope v2 test",DINOv2-B probe,seed 1,normal recall,0.7838,0.6333,0.9091,37,255
+"in-dataset, Gope v2 test",DINOv2-B probe,seed 1,defect recall,0.9529,0.9255,0.9773,37,255
+"USK to Gope, all 2,038 beans",DINOv2-B probe,seed 1,balanced accuracy,0.7883,0.7728,0.8032,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B probe,seed 1,normal recall,0.972,0.9492,0.9905,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B probe,seed 1,defect recall,0.6046,0.5811,0.6269,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,seed 1,balanced accuracy,0.7829,0.7507,0.8135,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,seed 1,normal recall,0.7,0.6382,0.7588,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,seed 1,defect recall,0.8658,0.8507,0.8815,250,1788
+"in-dataset, Gope v2 test",DINOv2-B probe,3 seeds,balanced accuracy,0.8684,0.7914,0.9317,37,255
+"in-dataset, Gope v2 test",DINOv2-B probe,3 seeds,normal recall,0.7838,0.6333,0.9091,37,255
+"in-dataset, Gope v2 test",DINOv2-B probe,3 seeds,defect recall,0.9529,0.9255,0.9773,37,255
+"USK to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,balanced accuracy,0.7883,0.7728,0.8032,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,normal recall,0.972,0.9492,0.9905,250,1788
+"USK to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,defect recall,0.6046,0.5811,0.6269,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,balanced accuracy,0.7829,0.7507,0.8135,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,normal recall,0.7,0.6382,0.7588,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",DINOv2-B probe,3 seeds,defect recall,0.8658,0.8507,0.8815,250,1788
+"in-dataset, Gope v2 test",CLIP probe,seed 1,balanced accuracy,0.9318,0.8846,0.9671,37,255
+"in-dataset, Gope v2 test",CLIP probe,seed 1,normal recall,0.9459,0.861,1.0,37,255
+"in-dataset, Gope v2 test",CLIP probe,seed 1,defect recall,0.9176,0.8803,0.9494,37,255
+"USK to Gope, all 2,038 beans",CLIP probe,seed 1,balanced accuracy,0.7403,0.7079,0.7718,250,1788
+"USK to Gope, all 2,038 beans",CLIP probe,seed 1,normal recall,0.692,0.6303,0.75,250,1788
+"USK to Gope, all 2,038 beans",CLIP probe,seed 1,defect recall,0.7886,0.7701,0.8075,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,seed 1,balanced accuracy,0.7738,0.7461,0.802,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,seed 1,normal recall,0.792,0.7391,0.8462,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,seed 1,defect recall,0.7556,0.7348,0.776,250,1788
+"in-dataset, Gope v2 test",CLIP probe,3 seeds,balanced accuracy,0.9318,0.8846,0.9671,37,255
+"in-dataset, Gope v2 test",CLIP probe,3 seeds,normal recall,0.9459,0.861,1.0,37,255
+"in-dataset, Gope v2 test",CLIP probe,3 seeds,defect recall,0.9176,0.8803,0.9494,37,255
+"USK to Gope, all 2,038 beans",CLIP probe,3 seeds,balanced accuracy,0.7403,0.7079,0.7718,250,1788
+"USK to Gope, all 2,038 beans",CLIP probe,3 seeds,normal recall,0.692,0.6303,0.75,250,1788
+"USK to Gope, all 2,038 beans",CLIP probe,3 seeds,defect recall,0.7886,0.7701,0.8075,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,3 seeds,balanced accuracy,0.7738,0.7461,0.802,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,3 seeds,normal recall,0.792,0.7391,0.8462,250,1788
+"j4ckdev (same photo) to Gope, all 2,038 beans",CLIP probe,3 seeds,defect recall,0.7556,0.7348,0.776,250,1788

@@ -1,6 +1,6 @@
 # Poster numbers, v2
 
-Built 2026-12-01 01:31 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
+Built 2026-12-01 01:38 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
 `results/cross/binary_drop_all.csv`, `results/fewshot/k95_ci_binary.csv` and `results/shift_fixes/summary.csv`.
 `pending` = waits on a kernel. Old ladder values use the old splits without WS as a source.
 
@@ -12,13 +12,13 @@ Built 2026-12-01 01:31 by `src/eval/poster_v2.py`. Source files are in `results/
 | In-dataset balanced accuracy over 8 models | 91.8 to 95.4 | 87.7 to 92.1 | `drop_9pairs.csv` |
 | Unseen balanced accuracy over 8 models | 55.8 to 69.2 | 58.0 to 68.6 | `drop_9pairs.csv` |
 | k95 Gope, fine-tuned models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
-| k95 Gope, frozen models (beans per class) | 25 | 50 (same sources), 50 (with WS source) | `k95_v2.csv` |
+| k95 Gope, frozen models (beans per class) | 25 [5, 50] | 50 (same sources), 50 (with WS source) | `k95_v2.csv` |
 | k95 Gope, all models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
 | k95 USK, fine-tuned models (beans per class) | pending | 200 (same sources), 150 (with WS source) | `k95_v2.csv` |
-| k95 USK, frozen models (beans per class) | 150 | 150 (same sources), 150 (with WS source) | `k95_v2.csv` |
+| k95 USK, frozen models (beans per class) | 150 [100, 200] | 150 (same sources), 150 (with WS source) | `k95_v2.csv` |
 | k95 USK, all models (beans per class) | pending | 200 (same sources), 150 (with WS source) | `k95_v2.csv` |
 | k95 j4ckdev (same photo), fine-tuned models (beans per class) | pending | 10 (same sources), 10 (with WS source) | `k95_v2.csv` |
-| k95 j4ckdev (same photo), frozen models (beans per class) | 25 | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
+| k95 j4ckdev (same photo), frozen models (beans per class) | 25 [25, 50] | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
 | k95 j4ckdev (same photo), all models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
 | without WS: No fix, all 8 models (good kept / defects found / balanced acc.) | 57.5 / 82.4 / 69.9 | 55.9 / 85.3 / 70.6 | `ladder.csv` |
 | without WS: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 50.1 / 85.4 / 67.7 | 47.0 / 88.7 / 67.9 | `ladder.csv` |
@@ -47,11 +47,11 @@ Built 2026-12-01 01:31 by `src/eval/poster_v2.py`. Source files are in `results/
 | USK: Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 85.6 / 80.3 / 83.0 | `ladder.csv` |
 | USK: Few-shot, DINOv2-B (good kept / defects found / balanced acc.) | pending | 85.2 / 75.4 / 80.3 | `ladder.csv` |
 | USK: Few-shot DINOv2-B + cut-off on 100 more good beans (A2) (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| Gope: No fix, all 8 models (good kept / defects found / balanced acc.) | 63.1 / 79.4 / 71.2 | 63.1 / 82.1 / 72.6 | `ladder.csv` |
-| Gope: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 74.8 / 73.3 / 74.0 | 74.8 / 80.9 / 77.8 | `ladder.csv` |
+| Gope: No fix, all 8 models (good kept / defects found / balanced acc.) | 63.1 [59.5, 66.4] / 79.4 [77.0, 81.8] / 71.2 [69.1, 73.3] (n = 37 good, 255 defects) | 63.1 / 82.1 / 72.6 | `ladder.csv` |
+| Gope: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 74.8 [70.4, 78.9] / 73.3 [70.1, 76.6] / 74.0 [71.3, 76.6] (n = 37 good, 255 defects) | 74.8 / 80.9 / 77.8 | `ladder.csv` |
 | Gope: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 98.2 / 65.6 / 81.9 | `ladder.csv` |
-| Gope: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 89.9 / 65.5 / 77.7 | 89.9 / 67.7 / 78.8 | `ladder.csv` |
-| Gope: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 91.0 / 78.5 / 84.7 | 91.0 / 82.7 / 86.8 | `ladder.csv` |
+| Gope: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 89.9 [85.3, 93.5] / 65.5 [62.6, 68.4] / 77.7 [75.1, 80.2] (n = 37 good, 255 defects) | 89.9 / 67.7 / 78.8 | `ladder.csv` |
+| Gope: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 91.0 [83.7, 97.0] / 78.5 [74.7, 82.1] / 84.7 [80.6, 88.4] (n = 37 good, 255 defects) | 91.0 / 82.7 / 86.8 | `ladder.csv` |
 | Gope: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 90.5 / 88.9 / 89.7 | `ladder.csv` |
 | Gope: PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 93.7 / 75.6 / 84.6 | `ladder.csv` |
 | Gope: Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 94.9 / 87.2 / 91.1 | `ladder.csv` |

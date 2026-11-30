@@ -3,7 +3,7 @@
 Usage: .venv/bin/python src/eval/v2_check.py <slug>
 Exit 0: all checks pass. Exit 1: a check failed (the reason is printed). Checks: run ended, v2 split lines in the log,
 number of result files, finite numbers, split labels against the v2 split files, the existing loaders read the files,
-and every in-dataset balanced accuracy is at least 0.5 (clean images only for the degrade test).
+and every clean in-dataset balanced accuracy is at least 0.5 (main grid and few-shot runs; factor tests are exempt).
 """
 import glob
 import json
@@ -98,6 +98,8 @@ def check(slug, d=None):
     if slug.startswith("cs2-fs-bin"):
         assert len(files(d, "train_normals/*.csv.gz")) == 6, "A2 train-normal scores missing"
     loaders(slug, d)
+    if slug.startswith("cs2-fac-"):  # factor tests may be near chance by design (author, 2026-12-01)
+        low = []
     assert not low, f"in-dataset balanced accuracy below 0.5: {low}"
     return f"{len(M)} metrics, {len(P)} prediction files"
 

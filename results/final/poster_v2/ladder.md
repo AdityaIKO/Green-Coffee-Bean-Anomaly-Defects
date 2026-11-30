@@ -108,3 +108,17 @@ Good kept = normal recall. Cut-off = rejects 10% of 100 good target train beans 
 | 25 + 25 labelled | Few-shot, 3 fine-tuned models | - | - | - |  |  |  | not run (WS is an unseen target only) |
 | 25 + 25 labelled | Few-shot, DINOv2-B | - | - | - |  |  |  | not run (WS is an unseen target only) |
 | 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | - | - | - |  |  |  | not run (WS is an unseen target only) |
+## Gope with 95% intervals (group bootstrap, test split)
+
+| Option | Method | Good kept (n = 37) | Defects found (n = 255) | Balanced acc. | Status |
+|---|---|---|---|---|---|
+| nothing | No fix, all 8 models | 63.1 [59.5, 66.4] | 79.4 [77.0, 81.8] | 71.2 [69.1, 73.3] | final |
+| nothing | No fix, DINOv2-B fine-tuned | 74.8 [70.4, 78.9] | 73.3 [70.1, 76.6] | 74.0 [71.3, 76.6] | final |
+| nothing | Pooled training, DINOv2-B | pending | pending | pending | pending |
+| good beans only | Cut-off on 100 good beans, all 8 models | 89.9 [85.3, 93.5] | 65.5 [62.6, 68.4] | 77.7 [75.1, 80.2] | final |
+| good beans only | Cut-off on 100 good beans, DINOv2-B fine-tuned | 91.0 [83.7, 97.0] | 78.5 [74.7, 82.1] | 84.7 [80.6, 88.4] | final |
+| good beans only | Pooled DINOv2-B + cut-off on 100 good beans | pending | pending | pending | pending |
+| good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | pending |
+| 25 + 25 labelled | Few-shot, 3 fine-tuned models | pending | pending | pending | pending |
+| 25 + 25 labelled | Few-shot, DINOv2-B | pending | pending | pending | pending |
+| 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | pending | pending | pending | pending |

@@ -1,10 +1,10 @@
 # Morning report, v2 rerun
 
-Built 2026-12-01 01:31 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
+Built 2026-12-01 01:38 WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.
 
 ## Kernels
 
-- Account A, 16 kernels: 6 done, 1 queued or running, 9 not pushed yet.
+- Account A, 16 kernels: 6 done, 2 queued or running, 8 not pushed yet.
 - Run time from the logs: A (author) 1.47 h in 6 kernels.
 - Teammates: pooled files 0 of 12, PatchCore pending. Their GPU hours are known only after their logs arrive.
 
@@ -21,15 +21,18 @@ Built 2026-12-01 01:31 WIB. Numbers: `poster_numbers.md`. Kernel list: `../respl
 | Few-shot, 3 fine-tuned models, without WS (good kept / defects found / bal. acc.) | 93.3 / 86.9 / 90.1 | pending / pending / pending |
 | Few-shot DINOv2-B + cut-off on 100 more good beans (A2), without WS (good kept / defects found / bal. acc.) | - | pending / pending / pending |
 
-## Findings (interim, written 2026-12-01 01:05, with seed 1 only for the new Gope models)
+## Findings (written 2026-12-01 01:45; wave 1 complete, no few-shot, pooled or PatchCore result yet)
 
-- **Compare like with like.** Removing WS as a source changes the old range by itself: 20.8 to 31.5 points (12 pairs, paper) becomes 23.1 to 35.1 (9 pairs, same old runs). Only the second range is comparable with v2.
-- **Frozen probes are final.** Drop 23.1, 23.9 and 24.3 points (old, same pairs: 23.1, 26.3, 25.2). The conclusion holds. WS main against all crops differs by at most 0.4 points.
-- **k95 on Gope, frozen probes: 50 falls to 25.** On USK it stays at 150 (4 of 6 cells reach 95%). The Gope v2 test has only 37 good beans, so this change needs its interval before any claim.
-- **No-fix models on Gope v2:** all 8 models keep 63.1% of good beans (unchanged: the 37 good test beans are the same) and find 79.4% of defects (old 82.1).
-- **WS has no 25 + 25 row**, because WS is an unseen target only. "All targets" therefore has no 25 + 25 value; use "without WS" for that comparison.
-- **Old pooled models trained on WS,** the new ones do not. Old and new pooled rows differ in training data, not only in the split.
-- **To watch:** new Gope ResNet-50, seed 1, is at or below chance on every unseen dataset (USK 50.1, j4ckdev 36.9, WS 46.5, all crops, balanced accuracy). Seeds 2 and 3 will show if that is one seed.
+- **Drop, final (9 pairs, 3 seeds, WS main):** 23.1 to 37.0 points. Compare with 23.1 to 35.1 from the old runs on the same 9 pairs. The paper's 20.8 to 31.5 uses 12 pairs with WS as a source, so part of the rise comes from removing WS as a source, not from the new split.
+- **The headline stands and is larger.** Frozen probes lose 23 to 24 points, fine-tuned models 27 to 37.
+- **A conclusion that changes: "CNNs lose most".** Fine-tuned DINOv2-S now loses 35.6 points, more than EfficientNet-B0 (33.9). ResNet-50 is still worst (37.0). Do not write "CNNs lose most" without a test. Among fine-tuned models Swin-T loses least (26.8). In the old 12-pair table it was 23.5.
+- **In-dataset Gope is not hurt much by removing the copies:** ResNet-50 92.5 [87.4, 96.5], DINOv2-B 94.6 [90.8, 97.2]. The intervals are wide, because the test has 37 good beans.
+- **k95 on Gope, frozen probes: 25 [5, 50], old 50.** The old value is inside the new interval: not a finding. Frozen k95 on USK is unchanged (150; 4 of 6 cells reach 95%).
+- **Good beans only, without WS, all 8 models:** cut-off on 100 good beans keeps 88.6% and finds 62.9% (old 88.4 and 64.8). No change of conclusion.
+- **No fix, without WS, all 8 models:** 57.5 / 82.4 (old 55.9 / 85.3).
+- **Looks wrong but is real:** Gope ResNet-50 seed 1 (see OVERNIGHT.md). Single-seed ResNet-50 cells can move by tens of points.
+- **WS has no 25 + 25 row** (unseen target only). Use "without WS" for that comparison. Old pooled models trained on WS, the new ones do not.
+- **WS main has only 12 scenes,** so its intervals are wide. WS main and all crops agree within 1.3 points of drop for every model.
 
 ## Poster headlines
 

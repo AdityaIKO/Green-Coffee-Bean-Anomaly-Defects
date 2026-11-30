@@ -12,6 +12,7 @@ Writes results/final/resplit/OVERNIGHT.md and _private/overnight/state.json, log
 import csv
 import datetime as dt
 import json
+import os
 import pathlib
 import re
 import shutil
@@ -41,8 +42,10 @@ def say(*a):
 
 def kernels():
     L = [r for r in csv.DictReader(open(ROOT / "kaggle/runs/cs2_kernels.csv")) if r["account"].startswith("A") and r["slug"] != "cs2-smoke"]
-    order = {"cs2-bin": 0, "cs2-fine": 1, "cs2-fs-bin": 2, "cs2-fs-fine": 3, "cs2-fac-border": 4, "cs2-fac-degrade-train": 5, "cs2-fac-degrade-test": 6, "cs2-sf-adabn": 7}
-    L.sort(key=lambda r: (order[re.sub(r"-s\d$", "", r["slug"])], r["slug"]))
+    # author, 2026-12-01: the few-shot seed-1 kernels first (poster), then the remaining seeds, then waves 3 and 4
+    order = ["cs2-bin-s1", "cs2-fine-s1", "cs2-bin-s2", "cs2-fine-s2", "cs2-bin-s3", "cs2-fine-s3", "cs2-fs-bin-s1", "cs2-fs-fine-s1", "cs2-fs-bin-s2", "cs2-fs-bin-s3",
+             "cs2-fs-fine-s2", "cs2-fs-fine-s3", "cs2-fac-border", "cs2-fac-degrade-train", "cs2-fac-degrade-test", "cs2-sf-adabn"]
+    L.sort(key=lambda r: order.index(r["slug"]))
     assert len(L) == 16, len(L)
     for r in L:
         r["est"] = float(r["est_gpu_h"]) + float(r["startup_h"])
@@ -111,7 +114,8 @@ def report(L, st, q, branches):
     for r in L:
         s = st["k"].get(r["slug"], {})
         lines.append(f"| {r['wave']} | {r['slug']} | {s.get('status', '?')} | {s.get('check', '')} | {r['est']:.2f} |")
-    lines += ["", f"**Pushing:** {'STOPPED: ' + st['stop'] if st.get('stop') else 'on'}", ""]
+    lines += ["", f"**Pusher:** running, process {os.getpid()}. **Pushing:** {'STOPPED: ' + st['stop'] if st.get('stop') else 'on'}",
+              "", "**Order of the kernels not pushed yet:** " + (", ".join(r["slug"] for r in L if not st["k"].get(r["slug"], {}).get("pushed")) or "none"), ""]
     for f in (branches, W / "notes.md"):
         if f.exists():
             lines += [f.read_text().strip(), ""]
@@ -128,7 +132,12 @@ def main():
     save = lambda: STATE.write_text(json.dumps(st, indent=1))  # noqa: E731
     ev = lambda m: (st["events"].append(f"{dt.datetime.now():%m-%d %H:%M} {m}"), say(m))  # noqa: E731
     branches, last_fetch, fails = W / "branches.md", 0.0, {}
-    ev("watcher started")
+    s0 = {r["slug"]: status(r["slug"]) for r in L}  # read the server before anything else; seen kernels are marked as pushed
+    for k, x in s0.items():
+        if x in ("queued", "running", "complete", "error") or x.startswith("cancel"):
+            st["k"].setdefault(k, {})["pushed"] = True
+    ev("watcher started; Kaggle status read first: " + ", ".join(f"{sum(v == x for v in s0.values())} {x}" for x in sorted(set(s0.values()))))
+    ev("order: " + ", ".join(r["slug"] for r in L if not st["k"].get(r["slug"], {}).get("pushed")))
     while not (W / "STOP").exists():
         changed = False
         for r in L:

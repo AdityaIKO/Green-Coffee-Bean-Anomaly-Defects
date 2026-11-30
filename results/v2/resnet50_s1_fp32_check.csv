@@ -1,0 +1,5 @@
+dataset,n,decisions_agree,rank_corr,normal_recall_cpu,defect_recall_cpu,normal_recall_kaggle,defect_recall_kaggle,auroc_cpu,auroc_kaggle
+gope,292,0.9897,0.9888,0.9189,0.949,0.9459,0.9569,0.9866,0.9865
+j4ckdev_colombia,582,0.9897,0.9986,0.0359,0.7003,0.041,0.6977,0.0716,0.0753
+usk_coffee,500,1.0,0.9999,0.0,1.0,0.0,1.0,0.4874,0.4875
+ws_green_beans,500,0.978,0.9978,0.273,0.6462,0.2757,0.6308,0.4639,0.4626

@@ -8,6 +8,7 @@ Usage: .venv/bin/python src/eval/poster_v2.py
 3. k95_v2.csv/.md        labelled beans per class to reach 95% of the in-dataset score (paper code, v2 splits).
 4. ladder.csv/.md        nothing / good beans only / 25 + 25 labelled: all targets, without WS, per target.
 5. fig_options_by_target.pdf/.png, poster_numbers.md, REPORT.md.
+6. gope_ci.csv/.md (every Gope-target number with its 95% CI and n), drop_ci.csv, FALLBACK.md.
 Old numbers are read from results/ and never changed.
 """
 import contextlib
@@ -19,6 +20,7 @@ import pathlib
 import re
 import sys
 import tempfile
+import warnings
 
 import numpy as np
 import pandas as pd
@@ -255,6 +257,23 @@ def k95(runs):
             for x in glob.glob(str(t / "results/runs/cs-fs-*/*/*")):
                 pathlib.Path(x).unlink()
         fr.main("binary")
+        rng_, KK = np.random.default_rng(0), {}  # same draws as fewshot_ci.main; medians per target and model family
+        cc = {**fc.cells_probe("binary"), **fc.cells_finetuned("binary")}
+        for key in sorted(cc):
+            if cc[key][1]:
+                KK[key] = fc.run_cell(*cc[key], "binary", rng_, 1000, key[2])[1]
+        fam_rows = []
+        for tg in SRC:
+            for fam in ("fine-tuned", "frozen", "all"):
+                ks = [k for k in KK if k[2] == tg and (fam == "all" or k[0].endswith("_linear") == (fam == "frozen"))]
+                if not ks:
+                    continue
+                M = np.stack([KK[k] for k in ks])
+                with np.errstate(all="ignore"), warnings.catch_warnings():
+                    warnings.simplefilter("ignore", RuntimeWarning)
+                    med = np.nanmedian(np.where(np.isfinite(M), M, np.nan), 0)
+                fam_rows.append({"target": tg, "models": fam, "n_cells": len(ks), "k95": med[0], "lo": fc.pct(med[1:], 2.5), "hi": fc.pct(med[1:], 97.5)})
+        pd.DataFrame(fam_rows).to_csv(dst / "k95_family_ci.csv", index=False)
         for f in o.glob("*"):
             if "preds" not in f.name:
                 (dst / f.name).write_bytes(f.read_bytes())
@@ -264,6 +283,13 @@ def k95(runs):
     C["family"] = np.where(C.backbone.str.endswith("_linear"), "frozen", "fine-tuned")
     OLD = pd.read_csv(ROOT / "results/fewshot/k95_ci_binary.csv")
     OLD["family"] = np.where(OLD.backbone.str.endswith("_linear"), "frozen", "fine-tuned")
+    F = pd.read_csv(dst / "k95_family_ci.csv").set_index(["target", "models"])
+
+    def ci(tg, fam, ok):
+        if not ok or (tg, fam) not in F.index:
+            return {"k95_lo": np.nan, "k95_hi": np.nan}
+        return {"k95_lo": F.loc[(tg, fam), "lo"], "k95_hi": F.loc[(tg, fam), "hi"]}
+
     rows = []
     for fam in ("fine-tuned", "frozen", "all"):
         for tg in ("gope", "usk_coffee", "j4ckdev_colombia"):
@@ -278,7 +304,7 @@ def k95(runs):
             want = 6 if fam != "all" else 12  # 2 sources x 3 models, or x 6
             assert n <= want, (tg, fam, n)
             ok = n == want and (fam == "frozen" or final)
-            rows.append({"target": tg, "models": fam, "k95_v2": m if ok else np.nan, "reached_v2": r if ok else np.nan, "cells_v2": n if ok else np.nan,
+            rows.append({"target": tg, "models": fam, "k95_v2": m if ok else np.nan, **ci(tg, fam, ok), "reached_v2": r if ok else np.nan, "cells_v2": n if ok else np.nan,
                          "k95_old_same_sources": mo, "reached_old": ro, "cells_old": no, "k95_old_paper_3_sources": mw, "status": "final" if ok else f"pending ({len(seeds)} of 3 few-shot kernels)"})
     K = pd.DataFrame(rows)
     K.to_csv(OUT / "k95_v2.csv", index=False)
@@ -286,10 +312,10 @@ def k95(runs):
          "Balanced accuracy, target test split, median over source x model cells (cells that never reach 95% by k = 200 are left out and counted).",
          "Fine-tuned = ResNet-50, Swin-T, DINOv2-B (3 seeds). Frozen = 3 linear probes. Sources: USK, Gope, j4ckdev; the old columns use the same sources.",
          "WS is not a few-shot target in v2. **j4ckdev is a same-photo test: every class comes from one photo, shared by train and test.**", "",
-         "| Target | Models | k95 v2 | Cells reached | k95 old, same sources | Reached | k95 old, with WS as source | Status |", "|---|---|---|---|---|---|---|---|"]
+         "| Target | Models | k95 v2 [95% CI] | Cells reached | k95 old, same sources | Reached | k95 old, with WS as source | Status |", "|---|---|---|---|---|---|---|---|"]
     f = lambda v: "pending" if pd.isna(v) else f"{v:g}"  # noqa: E731
     for r in K.itertuples():
-        L.append(f"| {NAME[r.target]} | {r.models} | {f(r.k95_v2)} | {"pending" if pd.isna(r.cells_v2) else f"{r.reached_v2:g} of {r.cells_v2:g}"} | {r.k95_old_same_sources:g} | {r.reached_old} of {r.cells_old} | {r.k95_old_paper_3_sources:g} | {r.status} |")
+        L.append(f"| {NAME[r.target]} | {r.models} | {f(r.k95_v2)}{"" if pd.isna(r.k95_v2) else f" [{r.k95_lo:g}, {r.k95_hi:g}]"} | {"pending" if pd.isna(r.cells_v2) else f"{r.reached_v2:g} of {r.cells_v2:g}"} | {r.k95_old_same_sources:g} | {r.reached_old} of {r.cells_old} | {r.k95_old_paper_3_sources:g} | {r.status} |")
     L += ["", f"Intervals per cell: `fewshot/k95_ci_binary.csv`. Gope v2 test has 37 good beans and 255 defects, so one good bean is 2.7 points of normal recall."]
     (OUT / "k95_v2.md").write_text("\n".join(L) + "\n")
     return K
@@ -297,6 +323,7 @@ def k95(runs):
 
 # ------------------------------------------------------------------ 4. options ladder
 NB = 10
+GB = []  # per-bean scores of every Gope-target row: (method, model, source, seed, ids, y, [(scores, threshold)])
 
 
 def pool_normals(t):
@@ -311,10 +338,13 @@ def draws(t, n=100):
 def ladder(runs):
     sf.SPLITS = S
     R = []
+    GB.clear()
 
     def put(option, method, model, src, t, seed, te, thr=None, scored="test"):
         y, sc = te.y.to_numpy(), te.score.to_numpy()
         ms = [sf.metrics(y, sc, th) for th in (thr if thr is not None else [0.0])]
+        if t == "gope":
+            GB.append((method, model, src, seed, te.crop_id.to_numpy(), y, [(sc, th) for th in (thr if thr is not None else [0.0])]))
         R.append({"option": option, "method": method, "model": model, "source": src, "target": t, "seed": seed, "scored_on": scored, "n": len(te),
                   **{k: float(np.mean([m[k] for m in ms])) for k in ("bal_acc", "normal_recall", "defect_recall", "auroc")}})
 
@@ -358,6 +388,8 @@ def ladder(runs):
             for draw, h in gt[gt.n_bank == n].groupby("draw"):
                 th = np.quantile(h[h.role == "held_normal"].score, 0.9)
                 te = h[h.role == "test"].assign(split="test")
+                if t == "gope":
+                    GB.append(("PatchCore", f"patchcore_{feat}", "none", int(draw), te.crop_id.to_numpy(), te.y.to_numpy(), [(te.score.to_numpy(), th)]))
                 R.append({"option": "good beans only", "method": "PatchCore", "model": f"patchcore_{feat}", "source": "none", "target": t, "seed": int(draw), "scored_on": "test", "n": len(te),
                           **{k: v for k, v in sf.metrics(te.y.to_numpy(), te.score.to_numpy(), th).items() if k in ("bal_acc", "normal_recall", "defect_recall", "auroc")}})
     # labelled beans
@@ -502,6 +534,161 @@ def figure(T):
     plt.close(fig)
 
 
+# ------------------------------------------------------------------ 6. intervals and the fallback page
+BOOT = 2000
+
+
+def weights(ds, split, seed=0):
+    """Group bootstrap weights (draws x beans) over one split of one dataset; the groups are those of the v2 split file."""
+    x = S[ds][S[ds].split == split].reset_index(drop=True)
+    gid = pd.factorize(x.group)[0]
+    n = gid.max() + 1
+    cnt = np.random.default_rng([seed, sorted(S).index(ds), ("train", "val", "test").index(split)]).multinomial(n, np.full(n, 1 / n), size=BOOT)
+    return x.crop_id.to_numpy(), np.vstack([np.ones(len(x)), cnt[:, gid]])  # row 0 = all beans
+
+
+def boot_rec(ids, y, pred, W):
+    """(normal recall, defect recall) per draw. W: {split: (ids, weights)} over the splits that are scored."""
+    num, den = np.zeros((2, BOOT + 1)), np.zeros((2, BOOT + 1))
+    pos = pd.Series(np.arange(len(ids)), index=ids)
+    for wid, w in W:
+        ix = pos.reindex(wid).to_numpy()
+        ok = ~np.isnan(ix)
+        j = ix[ok].astype(int)
+        for c in (0, 1):
+            m = (y[j] == c).astype(float)
+            num[c] += w[:, ok] @ (m * (pred[j] == c))
+            den[c] += w[:, ok] @ m
+    return num / np.maximum(den, 1)
+
+
+def ci(a):
+    return a[0], np.percentile(a[1:], 2.5), np.percentile(a[1:], 97.5)
+
+
+def intervals(runs, L):
+    W = {(d, sp): weights(d, sp) for d in TGT for sp in ("train", "val", "test")}
+    rows, drops, cellrec = [], [], {}
+    for (bb, seed, src), d in runs.items():
+        for t in TGT:
+            g = d[d.dataset == t]
+            spl = ["test"] if t == src or t == WS else ["train", "val", "test"]
+            w = [W[(t, x)] for x in spl]
+            cellrec[(bb, seed, src, t)] = boot_rec(g.crop_id.to_numpy(), g.y.to_numpy(), (g.score > 0).to_numpy().astype(int), w)
+    seeds_of = lambda bb: sorted({k[1] for k in runs if k[0] == bb and k[2] == "gope"})  # noqa: E731
+    for bb in ca.ORDER:
+        for lab, use in (("seed 1", [1]), ("3 seeds", [1, 2, 3])):
+            if not set(use) <= set(seeds_of(bb)):
+                continue
+            ins, un = [], []
+            for src in SRC:
+                for s in use:
+                    ins.append(cellrec[(bb, s, src, src)].mean(0))
+                    un.append(np.mean([cellrec[(bb, s, src, t)].mean(0) for t in TGT if t != src], 0))
+            i, u = np.mean(ins, 0), np.mean(un, 0)
+            r = {"backbone": bb, "seeds": lab}
+            for n, a in (("in_dataset", i), ("unseen", u), ("drop", i - u)):
+                r[n], r[n + "_lo"], r[n + "_hi"] = ci(a)
+            drops.append(r)
+            # Gope numbers of this model
+            def add(name, A, n0, n1):
+                for k, a in (("balanced accuracy", A.mean(0)), ("normal recall", A[0]), ("defect recall", A[1])):
+                    v, lo, hi = ci(a)
+                    rows.append({"number": name, "model": NICE[bb], "seeds": lab, "metric": k, "value": v, "lo": lo, "hi": hi, "n_good": n0, "n_defect": n1})
+            add("in-dataset, Gope v2 test", np.mean([cellrec[(bb, s, "gope", "gope")] for s in use], 0), 37, 255)
+            for src in ("usk_coffee", "j4ckdev_colombia"):
+                add(f"{NAME[src]} to Gope, all 2,038 beans", np.mean([cellrec[(bb, s, src, "gope")] for s in use], 0), 250, 1788)
+    D = pd.DataFrame(drops)
+    D.round(4).to_csv(OUT / "drop_ci.csv", index=False)
+    # options ladder on the Gope test split
+    lad = []
+    wt = [W[("gope", "test")]]
+    for opt, lab, meth, mod, _ in LADDER:
+        r0 = L[(L.row == lab) & (L.scope == "Gope")].iloc[0]
+        ent = [e for e in GB if e[0] == meth and (mod is None or e[1] == mod)]
+        if r0.status != "final" or not ent:
+            lad.append({"option": opt, "row": lab, "status": r0.status})
+            continue
+        A = np.mean([np.mean([boot_rec(e[4], e[5], (sc > th).astype(int), wt) for sc, th in e[6]], 0) for e in ent], 0)
+        r = {"option": opt, "row": lab, "status": "final", "n_good": 37, "n_defect": 255}
+        for k, a in (("normal_recall", A[0]), ("defect_recall", A[1]), ("bal_acc", A.mean(0))):
+            r[k], r[k + "_lo"], r[k + "_hi"] = ci(a)
+            assert abs(r[k] - r0[k]) < 1e-3, (lab, k, r[k], r0[k])
+        lad.append(r)
+    G, LG = pd.DataFrame(rows), pd.DataFrame(lad)
+    G.round(4).to_csv(OUT / "gope_ci.csv", index=False)
+    LG.round(4).to_csv(OUT / "gope_ladder_ci.csv", index=False)
+    return D, G, LG
+
+
+def f3(v, lo, hi):
+    return "pending" if pd.isna(v) else f"{100 * v:.1f} [{100 * lo:.1f}, {100 * hi:.1f}]"
+
+
+def ladder_gope_lines(LG):
+    L = ["| Option | Method | Good kept (n = 37) | Defects found (n = 255) | Balanced acc. | Status |", "|---|---|---|---|---|---|"]
+    for r in LG.itertuples():
+        v = [f3(getattr(r, k), getattr(r, k + "_lo"), getattr(r, k + "_hi")) if r.status == "final" else "pending" for k in ("normal_recall", "defect_recall", "bal_acc")]
+        L.append(f"| {r.option} | {r.row} | {' | '.join(v)} | {r.status} |")
+    return L
+
+
+def pending_list(T, K, LT):
+    st = json.load(open(ROOT / "_private/overnight/state.json"))["k"] if (ROOT / "_private/overnight/state.json").exists() else {}
+    out = [f"`{k}` ({v.get('status')})" for k, v in st.items() if v.get("check") != "passed"]
+    P = ["**Kernels, account A:** " + (", ".join(out) or "none"),
+         f"**Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) {'in' if len(team('binary__lodo-*__dinov2_b14__s*.csv.gz')) >= 12 else 'pending'}; `cs2-sf-patchcore` {'in' if team('patchcore_scores.csv.gz') else 'pending'}; "
+         + ", ".join(f"`{k}` {'in' if team(q) else 'pending'}" for k, q in (("cs2-sf-aug", "binary__gope__*__strongaug.csv.gz"), ("cs2-fac-masked", "binary__gope__*__masked.csv.gz"), ("cs2-fac-bgonly", "binary__gope__*__bgonly.csv.gz")))]
+    d = T[(T.table == "v2, 9 pairs, WS main") & (T.status != "final")]
+    P.append("**Drop table:** " + (", ".join(NICE[b] for b in d.backbone) + " pending" if len(d) else "nothing pending"))
+    k = K[K.k95_v2.isna()]
+    P.append("**k95:** " + ("; ".join(f"{NAME[r.target]}, {r.models} models" for r in k.itertuples()) or "nothing pending"))
+    x = LT[LT.status.str.startswith("pending")]
+    P.append("**Options ladder:** " + ("; ".join(f"{row} ({', '.join(g.scope)})" for row, g in x.groupby("row", sort=False)) or "nothing pending"))
+    P.append("**Not planned:** 25 + 25 labelled on WS (unseen target only); PatchCore on all 18,223 WS crops")
+    return P
+
+
+def fallback(T, K, LT, D, G, LG):
+    fz, ft = D[D.backbone.isin(PROBE) & (D.seeds == "3 seeds")], D[D.backbone.isin(FT)]
+    three = ft[ft.seeds == "3 seeds"]
+    row = lambda r, tag: f"| {NICE[r.backbone]} | {tag} | {f3(r.in_dataset, r.in_dataset_lo, r.in_dataset_hi)} | {f3(r.unseen, r.unseen_lo, r.unseen_hi)} | {f3(r.drop, r.drop_lo, r.drop_hi)} |"  # noqa: E731
+    head = ["| Model | Runs | In-dataset | Unseen | Drop (points) |", "|---|---|---|---|---|"]
+    B = ["# Poster fallback, v2", "", f"Built {dt.datetime.now():%Y-%m-%d %H:%M} WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.", "",
+         "Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS",
+         "(v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.", "",
+         "## 1. Main drop result: frozen probes (final)", "", *head, *[row(r, "deterministic, final") for r in fz.itertuples()], "",
+         f"**Headline:** frozen models lose {100 * fz['drop'].min():.0f} to {100 * fz['drop'].max():.0f} points on a dataset they have not seen.", "",
+         "## 2. Fine-tuned models, 1 seed, preliminary", "", *head, *[row(r, "**1 seed, preliminary**") for r in ft[ft.seeds == "seed 1"].itertuples()], ""]
+    if len(three) == 5:
+        B += ["## 3. Fine-tuned models, 3 seeds, final", "", "Wave 1 is complete, so these replace section 2 wherever possible.", "", *head, *[row(r, "3 seeds, final") for r in three.itertuples()], "",
+              f"Over all 8 models the drop is {100 * D[D.seeds == '3 seeds']['drop'].min():.1f} to {100 * D[D.seeds == '3 seeds']['drop'].max():.1f} points.", ""]
+    else:
+        B += ["## 3. Fine-tuned models, 3 seeds", "", "Pending.", ""]
+    B += ["The intervals cover the sampling of test beans, not training seeds. The seed spread is in `drop_9pairs.md`.", "",
+          "## 4. Gope numbers with 95% CI and n", "", "Gope v2 test has **37 good beans and 255 defects** (292 beans, 290 groups). One good bean is 2.7 points of normal recall.",
+          "Training: 179 good and 1,278 defect beans.", "", "### In-dataset on Gope v2 test", "", "| Model | Runs | Balanced accuracy | Normal recall (n = 37) | Defect recall (n = 255) |", "|---|---|---|---|---|"]
+
+    def gtab(name):
+        out = []
+        for (m, s), g in G[G.number == name].groupby(["model", "seeds"], sort=False):
+            if s == "seed 1" and "probe" in m:
+                continue
+            v = {r.metric: f3(r.value, r.lo, r.hi) for r in g.itertuples()}
+            tag = "deterministic" if "probe" in m else "1 seed, preliminary" if s == "seed 1" else "3 seeds, final"
+            out.append(f"| {m} | {tag} | {v['balanced accuracy']} | {v['normal recall']} | {v['defect recall']} |")
+        return out
+    B += gtab("in-dataset, Gope v2 test")
+    for src in ("usk_coffee", "j4ckdev_colombia"):
+        n = f"{NAME[src]} to Gope, all 2,038 beans"
+        B += ["", f"### {n}", "", "| Model | Runs | Balanced accuracy | Normal recall (n = 250) | Defect recall (n = 1,788) |", "|---|---|---|---|---|", *gtab(n)]
+    B += ["", "### Options ladder on Gope v2 test", "", *ladder_gope_lines(LG), "", "### k95 on Gope v2 (labelled beans per class)", "", "| Models | k95 [95% CI] | Test beans | Status |", "|---|---|---|---|"]
+    for r in K[K.target == "gope"].itertuples():
+        B.append(f"| {r.models} | {'pending' if pd.isna(r.k95_v2) else f'{r.k95_v2:g} [{r.k95_lo:g}, {r.k95_hi:g}]'} | 37 good, 255 defect | {r.status} |")
+    B += ["", "## 5. Still pending", "", *[f"- {p}" for p in pending_list(T, K, LT)]]
+    (OUT / "FALLBACK.md").write_text("\n".join(B) + "\n")
+
+
 # ------------------------------------------------------------------ text
 def hours():
     """Run time from the kernel logs (last time stamp); the Kaggle quota counts a little more."""
@@ -529,7 +716,8 @@ def rng(T, lab):
     return f"{100 * x['drop'].min():.1f} to {100 * x['drop'].max():.1f}"
 
 
-def texts(T, K, L):
+def texts(T, K, L, LG):
+    gci = {r.row: r for r in LG.itertuples() if r.status == 'final'}
     g = lambda row, scope, c: (lambda r: r[c] if r.status == "final" else np.nan)(L[(L.row == row) & (L.scope == scope)].iloc[0])  # noqa: E731
     old = lambda row, scope, c: L[(L.row == row) & (L.scope == scope)].iloc[0].get("old_" + c)  # noqa: E731
     k = lambda fam, t, c="k95_v2": K[(K.models == fam) & (K.target == t)].iloc[0][c]  # noqa: E731
@@ -542,13 +730,16 @@ def texts(T, K, L):
         N.append((n, f"{100 * a[c].min():.1f} to {100 * a[c].max():.1f}" if (a.status == "final").all() else "pending", f"{100 * b[c].min():.1f} to {100 * b[c].max():.1f}", "drop_9pairs.csv"))
     for t in ("gope", "usk_coffee", "j4ckdev_colombia"):
         for fam in ("fine-tuned", "frozen", "all"):
-            N.append((f"k95 {NAME[t]}, {fam} models (beans per class)", kk(k(fam, t)), f"{kk(k(fam, t, 'k95_old_same_sources'))} (same sources), {kk(k(fam, t, 'k95_old_paper_3_sources'))} (with WS source)", "k95_v2.csv"))
+            N.append((f"k95 {NAME[t]}, {fam} models (beans per class)", kk(k(fam, t)) + ("" if pd.isna(k(fam, t)) else f" [{k(fam, t, 'k95_lo'):g}, {k(fam, t, 'k95_hi'):g}]"), f"{kk(k(fam, t, 'k95_old_same_sources'))} (same sources), {kk(k(fam, t, 'k95_old_paper_3_sources'))} (with WS source)", "k95_v2.csv"))
     for scope in ["without WS", "all targets"] + [NAME[t] for t in TGT] + ["WS, all 18,223 crops"]:
         for _, row, _, _, _ in LADDER:
             r = L[(L.row == row) & (L.scope == scope)].iloc[0]
             if r.status.startswith("not run"):
                 continue
             v = f"{pc(r.normal_recall)} / {pc(r.defect_recall)} / {pc(r.bal_acc)}" if r.status == "final" else "pending"
+            if scope == "Gope" and row in gci:
+                q = gci[row]
+                v = " / ".join(f3(getattr(q, k), getattr(q, k + "_lo"), getattr(q, k + "_hi")) for k in MET) + " (n = 37 good, 255 defects)"
             o = f"{pc(r.old_normal_recall)} / {pc(r.old_defect_recall)} / {pc(r.old_bal_acc)}" if pd.notna(r.old_bal_acc) else ""
             N.append((f"{scope}: {row} (good kept / defects found / balanced acc.)", v, o, "ladder.csv"))
     P = ["# Poster numbers, v2", "", f"Built {dt.datetime.now():%Y-%m-%d %H:%M} by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from",
@@ -595,7 +786,11 @@ def main():
     L = ladder_table(R)
     print("ladder done", flush=True)
     figure(L)
-    texts(T, K, L)
+    D, G, LG = intervals(runs, L)
+    with open(OUT / "ladder.md", "a") as fh:
+        fh.write("## Gope with 95% intervals (group bootstrap, test split)\n\n" + "\n".join(ladder_gope_lines(LG)) + "\n")
+    fallback(T, K, L, D, G, LG)
+    texts(T, K, L, LG)
     print("written", OUT)
 
 
