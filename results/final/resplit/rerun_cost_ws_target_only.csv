@@ -1,0 +1,6 @@
+part,runs,gpu_h,basis
+Gope-source runs and few-shot between Gope and USK / j4ckdev / fine sets,501,9.57,old logs
+"Shift fixes: strong augmentation, Gope source",3,0.35,old logs
+"Shift fixes: AdaBN pairs with Gope or WS as target, WS source dropped",42,0.77,old logs
+"Shift fixes: pooled training without WS, 4 targets x 3 seeds",12,2.96,old time x new / old train crops
+"Shift fixes: PatchCore, all targets",1,0.57,old kernel total

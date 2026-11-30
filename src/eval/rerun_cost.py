@@ -37,3 +37,23 @@ out=[]
 for n,m in(("Gope only",g),("Gope and WS",aff)):
     y=D[m&~(D.kernel.str.match(r"cs-bin-s\d-(resnet50|efficientnet)"))].groupby(["fam"]).h.agg(["size","sum"]).reset_index();y.insert(0,"scope",n);out.append(y)
 pd.concat(out).rename(columns={"size":"runs","sum":"gpu_h","fam":"family"}).round(3).to_csv("results/final/resplit/rerun_cost_old_logs.csv",index=False)
+
+# WS as an unseen target only: no WS training, no few-shot on WS, pools without WS
+ws = "ws_green_beans"
+A = D[~D.kernel.str.match(r"cs-bin-s\d-(resnet50|efficientnet)")]
+part = [("Gope-source runs and few-shot between Gope and USK / j4ckdev / fine sets", A[(A.source.eq("gope") | A.target.eq("gope")) & ~A.source.eq(ws) & ~A.target.eq(ws) & ~A.fam.str.startswith("cs-sf")]),
+        ("Shift fixes: strong augmentation, Gope source", A[(A.fam == "cs-sf-aug") & A.source.eq("gope")]),
+        ("Shift fixes: AdaBN pairs with Gope or WS as target, WS source dropped", A[(A.kind == "adabn") & ~A.source.eq(ws) & (A.source.eq("gope") | A.target.isin(["gope", ws]))])]
+z = [{"part": n, "runs": len(x), "gpu_h": x.h.sum(), "basis": "old logs"} for n, x in part]
+n = {d: int((pd.read_csv(f"splits/{f}.csv").split == "train").sum()) for d, f in (("gope", "gope_v2"), ("usk_coffee", "usk_coffee"), ("j4ckdev_colombia", "j4ckdev_colombia"))}
+nold = {d: int((pd.read_csv(f"splits/{d}.csv").split == "train").sum()) for d in list(n) + [ws]}
+L = A[A.kind.eq("train") & A.source.str.startswith("lodo")].groupby("source").h.sum()
+est = sum(h * sum(v for d, v in n.items() if d != s[5:]) / sum(v for d, v in nold.items() if d != s[5:]) for s, h in L.items())
+z.append({"part": "Shift fixes: pooled training without WS, 4 targets x 3 seeds", "runs": 12, "gpu_h": est, "basis": "old time x new / old train crops"})
+z.append({"part": "Shift fixes: PatchCore, all targets", "runs": 1, "gpu_h": 0.57, "basis": "old kernel total"})
+z = pd.DataFrame(z)
+z.round(2).to_csv("results/final/resplit/rerun_cost_ws_target_only.csv", index=False)
+print(z.round(2).to_string(index=False), "\ntotal", round(z.gpu_h.sum(), 1))
+print("by family", part[0][1].groupby("fam").h.agg(["size", "sum"]).round(2).to_string())
+print("kernels in the old layout", pd.concat([x for _, x in part]).kernel.nunique() + 4)
+print("lodo upper bound", round(L.sum(), 2))

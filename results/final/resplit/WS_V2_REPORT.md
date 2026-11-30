@@ -76,3 +76,5 @@ WS can stay as a target (test only) without trouble. As a **source and in-datase
   on WS leave the main tables, with the reason stated. Close to the Gope-only cost, but pooled training without WS
   must be rerun as well. The 12-pair grid becomes 9 pairs, and the in-dataset ceiling for WS is lost.
 - (c) Retrain nothing for WS and state the leak. Not recommended: the old WS numbers rest on 85% copied test crops.
+
+Decision (2026-11-30): (b), WS as an unseen target only. See `RUN_PLAN.md`. The cost there is 14.2 GPU h, below the Gope-only figure, because pools lose WS.

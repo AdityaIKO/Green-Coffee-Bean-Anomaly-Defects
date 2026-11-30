@@ -1,0 +1,75 @@
+# Run plan: Gope retrained, WS as an unseen target only
+
+Author's choice, 2026-11-30: WS is kept as an unseen target only. This plan replaces `../GOPE_RESPLIT_PLAN.md`.
+Nothing has been uploaded, pushed or run. Old splits, numbers and paper files are unchanged.
+
+## What changes in the study
+| | Before | After |
+|---|---|---|
+| Binary sources | USK, Gope, WS, j4ckdev | USK, Gope, j4ckdev |
+| Unseen pairs | 12 | 9 |
+| In-dataset scores | 4 | 3 (no WS) |
+| Few-shot on WS, WS as few-shot source | yes | removed |
+| Gap recovered on WS | yes | removed (no in-dataset ceiling for WS) |
+| Pooled models | 3 other datasets, WS in 3 of 4 pools | WS in no pool; WS is scored as a target |
+| Gope | old split | `splits/gope_v2.csv` |
+
+## WS test set
+- **Main:** the v2 test split, 1,661 crops in 12 scenes. Intervals resample scenes.
+- **Sensitivity:** all 18,223 crops in 31 scenes. One scene is 64% of them.
+- WS cut-off and PatchCore beans come from v2 train, so no scene is shared with the test set.
+- The set is fixed now, before any retrained model is scored. It was made without model scores. The frozen-probe
+  preview has been seen since.
+- The old grid saved predictions for all 18,223 WS crops, so USK and j4ckdev models need no new run on WS.
+- The same bean can appear more than once in the WS test set, and 18% of same-bean pairs have conflicting labels. Both go into the text.
+
+## Preview on frozen probes (`probe_preview.csv`, without WS as a source)
+| | Old | v2 |
+|---|---|---|
+| In-dataset, 3 datasets | 93.5 | 92.7 |
+| Unseen, 9 pairs | 68.4 | 68.5 |
+| Drop | 25.1 | 24.2 |
+
+## GPU time (`rerun_cost_ws_target_only.csv`)
+| Part | Runs | GPU h |
+|---|---|---|
+| Gope binary grid, 5 backbones x 3 seeds | 15 | 1.2 |
+| Gope defect-type grid | 15 | 0.9 |
+| Few-shot binary, Gope with USK and j4ckdev | 216 | 2.2 |
+| Few-shot defect type, Gope as source or target | 216 | 2.8 |
+| Factor tests, Gope source (background, bean-only, border, degrade) | 39 | 2.5 |
+| Strong augmentation, Gope | 3 | 0.4 |
+| AdaBN, Gope or WS as target, and Gope as source | 42 | 0.8 |
+| Pooled without WS, 4 targets x 3 seeds (estimate) | 12 | 3.0 |
+| PatchCore, all targets | 1 | 0.6 |
+| **Total** | | **14.2** |
+
+Run times are from the old logs; only the pooled row is scaled by crop count, and it could reach 7.8 if early stopping
+does not shorten it. Gope train is 61% smaller (3,781 to 1,457), which should cut the other rows. With runs merged into
+about 16 kernels, start-up adds about 1 h. It fits one 30 h week.
+
+## Order and gates
+1. **G-B1, upload: needs a yes.** A small private Kaggle dataset with `gope_v2.csv` and `ws_green_beans_v2.csv` only.
+   No images.
+2. **G-B2, kernel pushes: needs a yes.** Generators patched to read the v2 files and to drop WS as a source.
+3. **G-C, smoke run:** one Gope ResNet-50 seed. Pass if the log shows 2,038 Gope crops (1,457 train, 289 val, 292 test) and no WS in train.
+4. Wave 1: grids, defect-type grid. Wave 2: few-shot (needs the new Gope checkpoints; USK and j4ckdev checkpoints come
+   from the old kernels, so first check that those outputs are still there). Wave 3: factor tests. Wave 4: shift fixes.
+5. CPU: all tables and figures into `results/v2/`; one old-against-new table for every paper number that moves.
+   **Stop and show the author before any text changes.**
+6. **GitHub push: needs a yes.** Pull the 4 remote README commits first, and fix the README claims.
+
+## Also fixed in the same pass
+- One ceiling (the target's in-dataset score) for every share of the gap recovered.
+- AdaBN cut-off beans outside the adaptation set.
+- `shift_fixes/REPORT.md` errors, since every number there changes.
+
+## Text that must change
+Abstract, dataset table and crop counts, Methods (splits, audit rule, scene intervals for WS), Results 4.1 to 4.5,
+Limitations (WS video frames, WS labels, Gope copies), README. GCB: 7 of 139 test crops have a train copy; state it.
+
+## Risks
+- Gope broken has 7 test beans: no per-class claim.
+- Gope and WS numbers in the old tables must not be mixed with new ones.
+- Old Gope checkpoints must not be scored on v2 test: 65 of its 292 crops were in their train or val.
+- New weights: some Gope-source results may move by more than the preview shows.

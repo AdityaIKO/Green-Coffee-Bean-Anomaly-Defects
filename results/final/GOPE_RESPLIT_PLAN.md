@@ -1,6 +1,6 @@
 # Plan: Gope re-split and retrain
 
-Status: G-A is done, see `resplit/GATE_A_REPORT.md`. It replaces the bean counts below (1,788 defect beans, 2,038 crops, 533 of 721 test defects) and adds a WS problem to decide first. Nothing has run on Kaggle; no old split, number or paper file has changed.
+Status: replaced by `resplit/RUN_PLAN.md` (Gope retrained, WS as an unseen target only). Kept for the record.
 
 ## Why
 At least 486 of 721 Gope test defects (67%) have a rotated or flipped copy in train (`checks/gope_copies_wide_facts.csv`). The duplicate audit missed them because hash distance does not survive rotation, so Gope in-dataset numbers are too high and Gope CIs too narrow.
