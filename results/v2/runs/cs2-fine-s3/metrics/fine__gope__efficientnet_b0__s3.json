@@ -1,0 +1,137 @@
+{
+ "run": "fine__gope__efficientnet_b0__s3",
+ "backbone": "efficientnet_b0",
+ "task": "fine",
+ "source": "gope",
+ "seed": 3,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "peaberry",
+  "black",
+  "sour_brown",
+  "broken"
+ ],
+ "epochs_run": 14,
+ "best_val_macro_f1": 0.6931,
+ "train_s": 80,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.4501,
+   "loss": 0.8169
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.4931,
+   "loss": 0.5926
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.4838,
+   "loss": 0.8364
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.4932,
+   "loss": 0.4477
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.5835,
+   "loss": 0.4387
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.6121,
+   "loss": 0.2741
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.5982,
+   "loss": 0.4327
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.6222,
+   "loss": 0.1674
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.6818,
+   "loss": 0.2029
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.6283,
+   "loss": 0.3625
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.6931,
+   "loss": 0.2785
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.6689,
+   "loss": 0.4694
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.6834,
+   "loss": 0.1583
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.6587,
+   "loss": 0.1412
+  }
+ ],
+ "lr": 0.0003,
+ "timm_id": "efficientnet_b0.ra_in1k",
+ "eval": {
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 292,
+   "macro_f1": 0.6408,
+   "bal_acc": 0.7183,
+   "acc": 0.774
+  },
+  "gcb_sca": {
+   "role": "cross_all",
+   "n": 393,
+   "macro_f1": 0.3161,
+   "bal_acc": 0.34,
+   "acc": 0.3537,
+   "test_split": {
+    "n": 57,
+    "macro_f1": 0.2688,
+    "bal_acc": 0.2642
+   }
+  },
+  "himawan_sni": {
+   "role": "cross_all",
+   "n": 2350,
+   "macro_f1": 0.1489,
+   "bal_acc": 0.0804,
+   "acc": 0.0804,
+   "test_split": {
+    "n": 339,
+    "macro_f1": 0.1823,
+    "bal_acc": 0.1003
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 367,
+   "macro_f1": 0.3424,
+   "bal_acc": 0.3682,
+   "acc": 0.4223,
+   "test_split": {
+    "n": 53,
+    "macro_f1": 0.2676,
+    "bal_acc": 0.2613
+   }
+  }
+ }
+}

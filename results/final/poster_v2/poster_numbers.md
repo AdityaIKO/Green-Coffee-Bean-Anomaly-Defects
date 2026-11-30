@@ -1,16 +1,16 @@
 # Poster numbers, v2
 
-Built 2026-12-01 01:12 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
+Built 2026-12-01 01:31 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
 `results/cross/binary_drop_all.csv`, `results/fewshot/k95_ci_binary.csv` and `results/shift_fixes/summary.csv`.
 `pending` = waits on a kernel. Old ladder values use the old splits without WS as a source.
 
 | Number | v2 | Old | Source file |
 |---|---|---|---|
-| Drop over 8 models, 9 pairs, WS main (points) | pending (5 of 8 models not complete; the 3 finished models: 23.1 to 24.3) | 20.8 to 31.5 | `drop_9pairs.csv` |
-| Drop, 9 pairs, WS all crops (sensitivity) | pending (5 of 8 models not complete; the 3 finished models: 22.8 to 24.3) | 23.1 to 35.1 | `drop_9pairs.csv` |
-| Drop, 6 pairs without WS | pending (5 of 8 models not complete; the 3 finished models: 15.0 to 16.8) |  | `drop_9pairs.csv` |
-| In-dataset balanced accuracy over 8 models | pending | 87.7 to 92.1 | `drop_9pairs.csv` |
-| Unseen balanced accuracy over 8 models | pending | 58.0 to 68.6 | `drop_9pairs.csv` |
+| Drop over 8 models, 9 pairs, WS main (points) | 23.1 to 37.0 | 20.8 to 31.5 | `drop_9pairs.csv` |
+| Drop, 9 pairs, WS all crops (sensitivity) | 22.8 to 36.9 | 23.1 to 35.1 | `drop_9pairs.csv` |
+| Drop, 6 pairs without WS | 15.0 to 34.8 |  | `drop_9pairs.csv` |
+| In-dataset balanced accuracy over 8 models | 91.8 to 95.4 | 87.7 to 92.1 | `drop_9pairs.csv` |
+| Unseen balanced accuracy over 8 models | 55.8 to 69.2 | 58.0 to 68.6 | `drop_9pairs.csv` |
 | k95 Gope, fine-tuned models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
 | k95 Gope, frozen models (beans per class) | 25 | 50 (same sources), 50 (with WS source) | `k95_v2.csv` |
 | k95 Gope, all models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
@@ -20,28 +20,28 @@ Built 2026-12-01 01:12 by `src/eval/poster_v2.py`. Source files are in `results/
 | k95 j4ckdev (same photo), fine-tuned models (beans per class) | pending | 10 (same sources), 10 (with WS source) | `k95_v2.csv` |
 | k95 j4ckdev (same photo), frozen models (beans per class) | 25 | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
 | k95 j4ckdev (same photo), all models (beans per class) | pending | 25 (same sources), 25 (with WS source) | `k95_v2.csv` |
-| without WS: No fix, all 8 models (good kept / defects found / balanced acc.) | pending | 55.9 / 85.3 / 70.6 | `ladder.csv` |
-| without WS: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 47.0 / 88.7 / 67.9 | `ladder.csv` |
+| without WS: No fix, all 8 models (good kept / defects found / balanced acc.) | 57.5 / 82.4 / 69.9 | 55.9 / 85.3 / 70.6 | `ladder.csv` |
+| without WS: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 50.1 / 85.4 / 67.7 | 47.0 / 88.7 / 67.9 | `ladder.csv` |
 | without WS: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 58.8 / 83.6 / 71.2 | `ladder.csv` |
-| without WS: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending | 88.4 / 64.8 / 76.6 | `ladder.csv` |
-| without WS: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 89.0 / 73.5 / 81.2 | `ladder.csv` |
+| without WS: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 88.6 / 62.9 / 75.8 | 88.4 / 64.8 / 76.6 | `ladder.csv` |
+| without WS: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 89.2 / 72.1 / 80.7 | 89.0 / 73.5 / 81.2 | `ladder.csv` |
 | without WS: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 87.0 / 79.3 / 83.1 | `ladder.csv` |
 | without WS: PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 90.7 / 69.2 / 80.0 | `ladder.csv` |
 | without WS: Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 93.3 / 86.9 / 90.1 | `ladder.csv` |
 | without WS: Few-shot, DINOv2-B (good kept / defects found / balanced acc.) | pending | 94.2 / 84.4 / 89.3 | `ladder.csv` |
 | without WS: Few-shot DINOv2-B + cut-off on 100 more good beans (A2) (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| all targets: No fix, all 8 models (good kept / defects found / balanced acc.) | pending | 44.6 / 84.7 / 64.6 | `ladder.csv` |
-| all targets: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 38.9 / 88.0 / 63.5 | `ladder.csv` |
+| all targets: No fix, all 8 models (good kept / defects found / balanced acc.) | 46.1 / 81.7 / 63.9 | 44.6 / 84.7 / 64.6 | `ladder.csv` |
+| all targets: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 38.6 / 86.5 / 62.5 | 38.9 / 88.0 / 63.5 | `ladder.csv` |
 | all targets: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 46.2 / 86.8 / 66.5 | `ladder.csv` |
-| all targets: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending | 88.9 / 49.5 / 69.2 | `ladder.csv` |
-| all targets: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 89.0 / 57.3 / 73.1 | `ladder.csv` |
+| all targets: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 87.7 / 49.3 / 68.5 | 88.9 / 49.5 / 69.2 | `ladder.csv` |
+| all targets: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 86.3 / 58.2 / 72.3 | 89.0 / 57.3 / 73.1 | `ladder.csv` |
 | all targets: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 86.8 / 67.4 / 77.1 | `ladder.csv` |
 | all targets: PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 90.9 / 57.1 / 74.0 | `ladder.csv` |
-| USK: No fix, all 8 models (good kept / defects found / balanced acc.) | pending | 27.8 / 94.1 / 60.9 | `ladder.csv` |
-| USK: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 16.9 / 96.3 / 56.6 | `ladder.csv` |
+| USK: No fix, all 8 models (good kept / defects found / balanced acc.) | 31.4 / 92.3 / 61.8 | 27.8 / 94.1 / 60.9 | `ladder.csv` |
+| USK: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 22.0 / 95.4 / 58.7 | 16.9 / 96.3 / 56.6 | `ladder.csv` |
 | USK: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 16.4 / 99.0 / 57.6 | `ladder.csv` |
-| USK: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending | 89.1 / 50.6 / 69.9 | `ladder.csv` |
-| USK: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 90.2 / 58.8 / 74.5 | `ladder.csv` |
+| USK: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 89.2 / 49.3 / 69.3 | 89.1 / 50.6 / 69.9 | `ladder.csv` |
+| USK: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 89.8 / 58.1 / 74.0 | 90.2 / 58.8 / 74.5 | `ladder.csv` |
 | USK: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 89.2 / 71.6 / 80.4 | `ladder.csv` |
 | USK: PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 93.9 / 45.1 / 69.5 | `ladder.csv` |
 | USK: Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 85.6 / 80.3 / 83.0 | `ladder.csv` |
@@ -57,26 +57,26 @@ Built 2026-12-01 01:12 by `src/eval/poster_v2.py`. Source files are in `results/
 | Gope: Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 94.9 / 87.2 / 91.1 | `ladder.csv` |
 | Gope: Few-shot, DINOv2-B (good kept / defects found / balanced acc.) | pending | 97.3 / 84.9 / 91.1 | `ladder.csv` |
 | Gope: Few-shot DINOv2-B + cut-off on 100 more good beans (A2) (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| j4ckdev (same photo): No fix, all 8 models (good kept / defects found / balanced acc.) | pending | 76.7 / 79.7 / 78.2 | `ladder.csv` |
-| j4ckdev (same photo): No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 49.4 / 89.0 / 69.2 | `ladder.csv` |
+| j4ckdev (same photo): No fix, all 8 models (good kept / defects found / balanced acc.) | 78.0 / 75.5 / 76.7 | 76.7 / 79.7 / 78.2 | `ladder.csv` |
+| j4ckdev (same photo): No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 53.6 / 87.5 / 70.5 | 49.4 / 89.0 / 69.2 | `ladder.csv` |
 | j4ckdev (same photo): Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 61.9 / 86.3 / 74.1 | `ladder.csv` |
-| j4ckdev (same photo): Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending | 86.2 / 76.0 / 81.1 | `ladder.csv` |
-| j4ckdev (same photo): Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 85.9 / 78.9 / 82.4 | `ladder.csv` |
+| j4ckdev (same photo): Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 86.7 / 74.0 / 80.4 | 86.2 / 76.0 / 81.1 | `ladder.csv` |
+| j4ckdev (same photo): Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 86.8 / 79.8 / 83.3 | 85.9 / 78.9 / 82.4 | `ladder.csv` |
 | j4ckdev (same photo): Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 81.3 / 77.3 / 79.3 | `ladder.csv` |
 | j4ckdev (same photo): PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 84.5 / 86.9 / 85.7 | `ladder.csv` |
 | j4ckdev (same photo): Few-shot, 3 fine-tuned models (good kept / defects found / balanced acc.) | pending | 99.4 / 93.2 / 96.3 | `ladder.csv` |
 | j4ckdev (same photo): Few-shot, DINOv2-B (good kept / defects found / balanced acc.) | pending | 100.0 / 92.9 / 96.4 | `ladder.csv` |
 | j4ckdev (same photo): Few-shot DINOv2-B + cut-off on 100 more good beans (A2) (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| WS: No fix, all 8 models (good kept / defects found / balanced acc.) | pending | 22.0 / 83.6 / 52.8 | `ladder.csv` |
-| WS: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 22.7 / 86.6 / 54.6 | `ladder.csv` |
+| WS: No fix, all 8 models (good kept / defects found / balanced acc.) | 23.3 / 80.4 / 51.8 | 22.0 / 83.6 / 52.8 | `ladder.csv` |
+| WS: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 15.5 / 88.8 / 52.1 | 22.7 / 86.6 / 54.6 | `ladder.csv` |
 | WS: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending | 8.4 / 96.5 / 52.5 | `ladder.csv` |
-| WS: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending | 89.9 / 18.9 / 54.4 | `ladder.csv` |
-| WS: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending | 89.1 / 24.8 / 56.9 | `ladder.csv` |
+| WS: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 85.8 / 21.9 / 53.9 | 89.9 / 18.9 / 54.4 | `ladder.csv` |
+| WS: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 80.4 / 30.4 / 55.4 | 89.1 / 24.8 / 56.9 | `ladder.csv` |
 | WS: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending | 86.3 / 31.9 / 59.1 | `ladder.csv` |
 | WS: PatchCore DINOv2-B, 100 + 50 good beans (good kept / defects found / balanced acc.) | pending | 91.6 / 20.8 / 56.2 | `ladder.csv` |
-| WS, all 18,223 crops: No fix, all 8 models (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| WS, all 18,223 crops: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
+| WS, all 18,223 crops: No fix, all 8 models (good kept / defects found / balanced acc.) | 25.5 / 80.7 / 53.1 |  | `ladder.csv` |
+| WS, all 18,223 crops: No fix, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 21.6 / 88.8 / 55.2 |  | `ladder.csv` |
 | WS, all 18,223 crops: Pooled training, DINOv2-B (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| WS, all 18,223 crops: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
-| WS, all 18,223 crops: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
+| WS, all 18,223 crops: Cut-off on 100 good beans, all 8 models (good kept / defects found / balanced acc.) | 88.9 / 20.5 / 54.7 |  | `ladder.csv` |
+| WS, all 18,223 crops: Cut-off on 100 good beans, DINOv2-B fine-tuned (good kept / defects found / balanced acc.) | 88.6 / 29.8 / 59.2 |  | `ladder.csv` |
 | WS, all 18,223 crops: Pooled DINOv2-B + cut-off on 100 good beans (good kept / defects found / balanced acc.) | pending |  | `ladder.csv` |
