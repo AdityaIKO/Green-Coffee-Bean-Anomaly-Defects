@@ -2,8 +2,9 @@
 
 Usage: .venv/bin/python src/train/make_v2_kernels.py
 Writes kaggle/runs/cs2-*/ and kaggle/runs/cs2_kernels.csv. Pushes nothing. The old generators and templates are read,
-not changed. Every edit below must match exactly once, else the build stops. Slugs start with cs2- so that loaders of
-the old results (cs-*) never read them, and new Gope checkpoints cannot be confused with old ones.
+not changed. Every edit below must match exactly once, else the build stops. Slugs start with cs2- so
+that new Gope checkpoints cannot be confused with old ones. Save the outputs in results/v2/runs/, never in results/runs/:
+several old loaders read every folder there (results/runs/*).
 """
 import ast
 import json
