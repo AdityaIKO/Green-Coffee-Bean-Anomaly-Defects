@@ -1,6 +1,6 @@
 # Poster numbers, v2
 
-Built 2026-12-01 05:03 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
+Built 2026-12-01 05:08 by `src/eval/poster_v2.py`. Source files are in `results/final/poster_v2/`; old values come from
 `results/cross/binary_drop_all.csv`, `results/fewshot/k95_ci_binary.csv` and `results/shift_fixes/summary.csv`.
 `pending` = waits on a kernel. Old ladder values use the old splits without WS as a source.
 

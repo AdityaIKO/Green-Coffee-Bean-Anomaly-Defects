@@ -1,8 +1,8 @@
 # Overnight log, v2 rerun
 
-Status at 2026-12-01 05:03 WIB (rewritten by `kaggle/overnight_v2.py`).
+Status at 2026-12-01 05:08 WIB (rewritten by `kaggle/overnight_v2.py`).
 
-GPU quota, account A: 19.77 h used, **10.23 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
+GPU quota, account A: 19.85 h used, **10.15 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
 
 | Wave | Kernel | Status | Output check | GPU h (estimate) |
 |---|---|---|---|---|
@@ -18,15 +18,15 @@ GPU quota, account A: 19.77 h used, **10.23 h left** until 2026-12-05 00:00 UTC.
 | 2 | cs2-fs-bin-s2 | complete | passed | 0.81 |
 | 2 | cs2-fs-bin-s3 | complete | passed | 0.81 |
 | 2 | cs2-fs-fine-s2 | complete | passed | 1.00 |
-| 2 | cs2-fs-fine-s3 | running |  | 1.00 |
+| 2 | cs2-fs-fine-s3 | complete | passed | 1.00 |
 | 3 | cs2-fac-border | complete | passed | 0.48 |
 | 3 | cs2-fac-degrade-train | complete | passed | 0.56 |
-| 3 | cs2-fac-degrade-test | queued |  | 0.40 |
-| 4 | cs2-sf-adabn | not pushed |  | 1.06 |
+| 3 | cs2-fac-degrade-test | running |  | 0.40 |
+| 4 | cs2-sf-adabn | queued |  | 1.06 |
 
 **Pusher:** running, process 15208. **Pushing:** on
 
-**Order of the kernels not pushed yet:** cs2-sf-adabn
+**Order of the kernels not pushed yet:** none
 
 ## Teammate branches
 
@@ -92,3 +92,5 @@ No `exp/*` branch on GitHub yet.
 - 12-01 04:38 cs2-fac-degrade-train pushed
 - 12-01 05:01 cs2-fac-degrade-train complete, check passed
 - 12-01 05:01 cs2-fac-degrade-test pushed
+- 12-01 05:06 cs2-fs-fine-s3 complete, check passed
+- 12-01 05:07 cs2-sf-adabn pushed
