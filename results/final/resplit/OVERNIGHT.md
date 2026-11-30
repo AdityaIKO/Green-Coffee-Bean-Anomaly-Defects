@@ -1,8 +1,8 @@
 # Overnight log, v2 rerun
 
-Status at 2026-12-01 04:39 WIB (rewritten by `kaggle/overnight_v2.py`).
+Status at 2026-12-01 05:03 WIB (rewritten by `kaggle/overnight_v2.py`).
 
-GPU quota, account A: 19.03 h used, **10.97 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
+GPU quota, account A: 19.77 h used, **10.23 h left** until 2026-12-05 00:00 UTC. At least 3.0 h is kept.
 
 | Wave | Kernel | Status | Output check | GPU h (estimate) |
 |---|---|---|---|---|
@@ -20,17 +20,17 @@ GPU quota, account A: 19.03 h used, **10.97 h left** until 2026-12-05 00:00 UTC.
 | 2 | cs2-fs-fine-s2 | complete | passed | 1.00 |
 | 2 | cs2-fs-fine-s3 | running |  | 1.00 |
 | 3 | cs2-fac-border | complete | passed | 0.48 |
-| 3 | cs2-fac-degrade-train | queued |  | 0.56 |
-| 3 | cs2-fac-degrade-test | not pushed |  | 0.40 |
+| 3 | cs2-fac-degrade-train | complete | passed | 0.56 |
+| 3 | cs2-fac-degrade-test | queued |  | 0.40 |
 | 4 | cs2-sf-adabn | not pushed |  | 1.06 |
 
 **Pusher:** running, process 15208. **Pushing:** on
 
-**Order of the kernels not pushed yet:** cs2-fac-degrade-test, cs2-sf-adabn
+**Order of the kernels not pushed yet:** cs2-sf-adabn
 
 ## Teammate branches
 
-Last fetch 12-01 04:08: ok. Merges go to `integrate/team-runs` only.
+Last fetch 12-01 04:41: ok. Merges go to `integrate/team-runs` only.
 
 No `exp/*` branch on GitHub yet.
 
@@ -90,3 +90,5 @@ No `exp/*` branch on GitHub yet.
 - 12-01 04:18 cs2-fac-border pushed
 - 12-01 04:38 cs2-fac-border complete, check passed
 - 12-01 04:38 cs2-fac-degrade-train pushed
+- 12-01 05:01 cs2-fac-degrade-train complete, check passed
+- 12-01 05:01 cs2-fac-degrade-test pushed

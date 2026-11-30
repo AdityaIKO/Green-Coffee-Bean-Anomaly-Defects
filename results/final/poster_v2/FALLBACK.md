@@ -1,6 +1,6 @@
 # Poster fallback, v2
 
-Built 2026-12-01 04:39 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
+Built 2026-12-01 05:03 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
 
 Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS
 (v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.
@@ -125,7 +125,7 @@ Training: 179 good and 1,278 defect beans.
 
 ## 5. Still pending
 
-- **Kernels, account A:** `cs2-fs-fine-s3` (running), `cs2-fac-degrade-train` (queued), `cs2-fac-degrade-test` (not pushed), `cs2-sf-adabn` (not pushed)
+- **Kernels, account A:** `cs2-fs-fine-s3` (running), `cs2-fac-degrade-test` (queued), `cs2-sf-adabn` (not pushed)
 - **Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) pending; `cs2-sf-patchcore` pending; `cs2-sf-aug` pending, `cs2-fac-masked` pending, `cs2-fac-bgonly` pending
 - **Drop table:** nothing pending
 - **k95:** nothing pending
