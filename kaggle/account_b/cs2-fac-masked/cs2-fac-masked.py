@@ -22,9 +22,9 @@ import torch.nn.functional as F
 import timm
 from PIL import Image
 
-RUNS = [{"task": "binary"}]          # list of {"backbone", "task", "source", "seed"}
+RUNS = [{"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 3}]          # list of {"backbone", "task", "source", "seed"}
 SMOKE = False        # True: few steps, small subsets (pipeline check)
-VARIANT = "none"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+VARIANT = "masked"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
 BORDER_FRAC = 0.07       # border-only: keep the outer 7% frame (16 px); bean never enters it (0-1% of crops)
 
 # ---- inlined from src/prep/bean_mask.py ----
@@ -120,6 +120,10 @@ def split_file(ds):
     assert n == V2[ds], (ds, n)
     print("v2 split for", ds, n, "rows", flush=True)
     return f[0]
+
+
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
 
 
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)
@@ -242,102 +246,108 @@ def bal_acc(y, p):
     return float(np.mean([(p[y == c] == c).mean() for c in np.unique(y)]))
 
 
-
-# ---------- E4: PatchCore on normal target train beans ----------
-import hashlib
-
-NS, HELD, DRAWS = (25, 50, 100, 200), 50, (1, 2, 3)
-
-
-class WRN:
-    def __init__(self):
-        self.m = timm.create_model("wide_resnet50_2.tv_in1k", pretrained=True, features_only=True,
-                                   out_indices=(2, 3)).to(dev).eval()
-        self.mean, self.std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
-
-    def __call__(self, x):
-        f2, f3 = self.m(x)
-        f2 = F.avg_pool2d(f2, 3, 1, 1)
-        f3 = F.interpolate(F.avg_pool2d(f3, 3, 1, 1), size=f2.shape[-2:], mode="bilinear", align_corners=False)
-        f = torch.cat([f2, f3], 1)
-        return f.flatten(2).transpose(1, 2)  # B x P x C
-
-
-class DINO:
-    def __init__(self):
-        self.m = timm.create_model("vit_base_patch14_dinov2.lvd142m", pretrained=True, num_classes=0,
-                                   img_size=SIZE).to(dev).eval()
-        self.mean, self.std = (0.485, 0.456, 0.406), (0.229, 0.224, 0.225)
-
-    def __call__(self, x):
-        t = self.m.forward_features(x)
-        return t[:, self.m.num_prefix_tokens:]
-
-
-def feats(net, ds, idx):
-    mean = torch.tensor(net.mean, device=dev).view(1, 3, 1, 1)
-    std = torch.tensor(net.std, device=dev).view(1, 3, 1, 1)
-    out = []
-    with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
-        for _, x in batches(DATA[ds]["X"], idx, mean, std, False):
-            out.append(net(x).half())
-    return out  # list of batches on the GPU
-
-
-def score(net, ds, idx, bank, per_img, ns):
-    """Image score = max over patches of the distance to the nearest bank patch, for each nested bank size."""
-    mean = torch.tensor(net.mean, device=dev).view(1, 3, 1, 1)
-    std = torch.tensor(net.std, device=dev).view(1, 3, 1, 1)
-    res = {n: [] for n in ns}
-    chunk = 25 * per_img
-    with torch.no_grad():
-        for _, x in batches(DATA[ds]["X"], idx, mean, std, False):
+# ---------- one run ----------
+def run(spec):
+    name = f"{spec['task']}__{spec['source']}__{spec['backbone']}__s{spec['seed']}"
+    if VARIANT != "none":
+        name += f"__{VARIANT}"
+    if os.path.exists(f"{OUT}/metrics/{name}.json"):
+        print("skip (done)", name, flush=True)
+        return
+    seed = spec["seed"]
+    random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
+    src, task = spec["source"], spec["task"]
+    D, y = DATA[src], labels(src, task)
+    classes = [0, 1] if task == "binary" else sorted({int(c) for c in y[(D["split"] == "train") & (y >= 0)]})
+    remap = {c: i for i, c in enumerate(classes)}
+    k = len(classes)
+    tr = np.where((D["split"] == "train") & np.isin(y, classes))[0]
+    va = np.where((D["split"] == "val") & np.isin(y, classes))[0]
+    ytr = torch.tensor([remap[int(c)] for c in y[tr]])
+    mid, lr = BACKBONES[spec["backbone"]]
+    kw = {"img_size": SIZE} if "dinov2" in mid else {}
+    m = timm.create_model(mid, pretrained=True, num_classes=k, **kw).to(dev).to(memory_format=torch.channels_last)
+    cfg = m.pretrained_cfg
+    mean = torch.tensor(cfg["mean"], device=dev).view(1, 3, 1, 1)
+    std = torch.tensor(cfg["std"], device=dev).view(1, 3, 1, 1)
+    head = set(id(p) for p in m.get_classifier().parameters())
+    opt = torch.optim.AdamW([{"params": [p for p in m.parameters() if id(p) not in head], "lr": lr},
+                             {"params": [p for p in m.parameters() if id(p) in head], "lr": lr * 10}],
+                            weight_decay=WD)
+    steps_ep = max(1, len(tr) // BS)
+    epochs = 1 if SMOKE else EPOCHS
+    total = steps_ep * epochs
+    sched = torch.optim.lr_scheduler.LambdaLR(
+        opt, lambda s: min(1.0, (s + 1) / steps_ep) * 0.5 * (1 + math.cos(math.pi * min(s, total) / total)))
+    counts = torch.bincount(ytr, minlength=k).float()
+    wts = (counts.sum() / (k * counts.clamp(min=1))).to(dev)
+    scaler = torch.amp.GradScaler("cuda")
+    best, best_state, bad, hist = -1.0, None, 0, []
+    t_start = time.time()
+    g = torch.Generator().manual_seed(seed)
+    ymap = dict(zip(tr.tolist(), ytr.tolist()))
+    for ep in range(epochs):
+        m.train()
+        perm = tr[torch.randperm(len(tr), generator=g).numpy()][: steps_ep * BS]
+        for n, (j, x) in enumerate(batches(D["X"], perm, mean, std, True)):
+            yy = torch.tensor([ymap[int(i)] for i in j], device=dev)
             with torch.autocast("cuda", dtype=torch.float16):
-                q = net(x).half()
-            B, P, C = q.shape
-            qf = q.reshape(-1, C).float()
-            best = torch.full((qf.shape[0],), float("inf"), device=dev)
-            done = 0
-            for n in ns:
-                stop = n * per_img
-                while done < stop:
-                    b = bank[done:min(done + chunk, stop)].float()
-                    for r in range(0, qf.shape[0], 16384):  # query chunks keep the distance matrix near 1 GB
-                        best[r:r + 16384] = torch.minimum(best[r:r + 16384], torch.cdist(qf[r:r + 16384], b).min(1).values)
-                    done += b.shape[0]
-                res[n].append(best.view(B, P).max(1).values.cpu())
-    return {n: torch.cat(v).numpy() for n, v in res.items()}
-
-
-rows = []
-for name, Net in (("wrn50", WRN), ("dinov2_b14", DINO)):
-    net = Net()
-    for tgt in TASKS["binary"]:
-        D = DATA[tgt]
-        normals = np.where((D["split"] == "train") & (D["binary"] == 0))[0]
-        test = np.where(D["split"] == "test")[0]
-        for draw in DRAWS:
-            h = int(hashlib.md5(f"{tgt}|patchcore|{draw}".encode()).hexdigest()[:8], 16)
-            perm = np.random.default_rng(h).permutation(normals)
-            held, pool = perm[:HELD], perm[HELD:]
-            ns = [n for n in NS if n <= len(pool)] + ([len(pool)] if len(pool) < max(NS) else [])
-            nmax = max(ns)
-            fb = torch.cat(feats(net, tgt, pool[:nmax]))  # nmax x P x C
-            per_img = fb.shape[1]
-            bank = fb.reshape(-1, fb.shape[2])
-            for role, idx in (("held_normal", held), ("test", test)):
-                sc = score(net, tgt, idx, bank, per_img, ns)
-                for n in ns:
-                    for i, v in zip(idx, sc[n]):
-                        rows.append([name, tgt, draw, n, role, D["ids"][i], int(D["binary"][i]), f"{v:.5f}"])
-            print("done", name, tgt, "draw", draw, "banks", ns, flush=True)
-            del fb, bank
-            torch.cuda.empty_cache()
-    del net
+                loss = F.cross_entropy(m(x.contiguous(memory_format=torch.channels_last)), yy, weight=wts)
+            opt.zero_grad(set_to_none=True)
+            scaler.scale(loss).backward()
+            scaler.step(opt)
+            scaler.update()
+            sched.step()
+            if SMOKE and n >= 3:
+                break
+        pv = predict(m, src, va, mean, std).argmax(1)
+        yv = np.array([remap[int(c)] for c in y[va]])
+        f1 = macro_f1(yv, pv, k)
+        hist.append({"epoch": ep + 1, "val_macro_f1": round(f1, 4), "loss": round(loss.item(), 4)})
+        print(f"{name} ep{ep + 1} loss {loss.item():.3f} val F1 {f1:.4f} ({time.time() - t_start:.0f} s)", flush=True)
+        if f1 > best:
+            best, bad = f1, 0
+            best_state = {kk: v.detach().to("cpu", copy=True) for kk, v in m.state_dict().items()}
+        else:
+            bad += 1
+            if bad >= PATIENCE:
+                break
+    m.load_state_dict(best_state)
+    os.makedirs(f"{OUT}/ckpt", exist_ok=True)
+    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
+               f"{OUT}/ckpt/{name}.pt")
+    # predictions: source test split, and every crop of every other dataset in the task
+    os.makedirs(f"{OUT}/preds", exist_ok=True)
+    res = {"run": name, **spec, "variant": VARIANT, "classes": [FINE[c] for c in classes] if task == "fine" else ["normal", "defect"],
+           "epochs_run": len(hist), "best_val_macro_f1": round(best, 4), "train_s": round(time.time() - t_start),
+           "history": hist, "lr": lr, "timm_id": mid, "eval": {}}
+    with gzip.open(f"{OUT}/preds/{name}.csv.gz", "wt", newline="") as f:
+        w = csv.writer(f)
+        w.writerow(["crop_id", "dataset", "split", "y"] + [f"logit_{c}" for c in range(k)])
+        for ds in TASKS[task]:
+            Dd, yd = DATA[ds], labels(ds, task)
+            idx = np.where(Dd["split"] == "test")[0] if ds == src else np.arange(len(Dd["ids"]))
+            lg = predict(m, ds, idx, mean, std)
+            for i, row in zip(idx, lg):
+                w.writerow([Dd["ids"][i], ds, Dd["split"][i], int(yd[i])] + [f"{v:.4f}" for v in row])
+            ok = np.isin(yd[idx], classes)
+            if ok.sum():
+                yt = np.array([remap[int(c)] for c in yd[idx][ok]])
+                pt = lg[ok].argmax(1)
+                res["eval"][ds] = {"role": "in_dataset_test" if ds == src else "cross_all",
+                                   "n": int(ok.sum()), "macro_f1": round(macro_f1(yt, pt, k), 4),
+                                   "bal_acc": round(bal_acc(yt, pt), 4), "acc": round(float((yt == pt).mean()), 4)}
+                if ds != src:  # same numbers on the target's held-out test split only
+                    te = Dd["split"][idx][ok] == "test"
+                    res["eval"][ds]["test_split"] = {"n": int(te.sum()), "macro_f1": round(macro_f1(yt[te], pt[te], k), 4),
+                                                     "bal_acc": round(bal_acc(yt[te], pt[te]), 4)}
+    os.makedirs(f"{OUT}/metrics", exist_ok=True)
+    json.dump(res, open(f"{OUT}/metrics/{name}.json", "w"), indent=1)
+    print("done", name, json.dumps({d: (v["macro_f1"], v["bal_acc"]) for d, v in res["eval"].items()}), flush=True)
+    del m, opt, best_state
     torch.cuda.empty_cache()
-os.makedirs(f"{OUT}/preds", exist_ok=True)
-with gzip.open(f"{OUT}/preds/patchcore_scores.csv.gz", "wt", newline="") as f:
-    w = csv.writer(f)
-    w.writerow(["features", "target", "draw", "n_bank", "role", "crop_id", "y", "score"])
-    w.writerows(rows)
+
+
+for spec in RUNS:
+    run(spec)
 print("ALL DONE", flush=True)

@@ -22,7 +22,7 @@ import torch.nn.functional as F
 import timm
 from PIL import Image
 
-RUNS = [{"backbone": "dinov2_b14", "task": "binary", "source": "lodo-usk_coffee", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-ws_green_beans", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-j4ckdev_colombia", "seed": 2}]          # list of {"backbone", "task", "source", "seed"}
+RUNS = [{"backbone": "dinov2_b14", "task": "binary", "source": "lodo-usk_coffee", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-gope", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-ws_green_beans", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-j4ckdev_colombia", "seed": 3}]          # list of {"backbone", "task", "source", "seed"}
 SMOKE = False        # True: few steps, small subsets (pipeline check)
 VARIANT = "none"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
 BORDER_FRAC = 0.07       # border-only: keep the outer 7% frame (16 px); bean never enters it (0-1% of crops)
@@ -120,6 +120,10 @@ def split_file(ds):
     assert n == V2[ds], (ds, n)
     print("v2 split for", ds, n, "rows", flush=True)
     return f[0]
+
+
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
 
 
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)

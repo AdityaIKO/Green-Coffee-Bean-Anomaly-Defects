@@ -122,6 +122,10 @@ def split_file(ds):
     return f[0]
 
 
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
+
+
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)
 
 needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})  # pooled runs: built later

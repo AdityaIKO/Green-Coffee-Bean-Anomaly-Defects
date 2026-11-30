@@ -43,6 +43,10 @@ def split_file(ds):
     return f[0]
 
 
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
+
+
 ckpts = sorted(glob.glob("/kaggle/input/**/ckpt/binary__gope__*.pt", recursive=True))
 print(len(ckpts), "checkpoints", flush=True)
 assert len(ckpts) == 15 and all("/cs2-" in c for c in ckpts), ckpts

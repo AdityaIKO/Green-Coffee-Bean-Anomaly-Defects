@@ -22,9 +22,9 @@ import torch.nn.functional as F
 import timm
 from PIL import Image
 
-RUNS = [{"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 3}]          # list of {"backbone", "task", "source", "seed"}
+RUNS = [{"backbone": "dinov2_b14", "task": "binary", "source": "lodo-usk_coffee", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-ws_green_beans", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "lodo-j4ckdev_colombia", "seed": 2}]          # list of {"backbone", "task", "source", "seed"}
 SMOKE = False        # True: few steps, small subsets (pipeline check)
-VARIANT = "bgonly"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+VARIANT = "none"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
 BORDER_FRAC = 0.07       # border-only: keep the outer 7% frame (16 px); bean never enters it (0-1% of crops)
 
 # ---- inlined from src/prep/bean_mask.py ----
@@ -122,9 +122,13 @@ def split_file(ds):
     return f[0]
 
 
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
+
+
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)
 
-needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})
+needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})  # pooled runs: built later
 DATA = {}
 
 
@@ -242,6 +246,22 @@ def bal_acc(y, p):
     return float(np.mean([(p[y == c] == c).mean() for c in np.unique(y)]))
 
 
+
+POOLS = {"lodo-usk_coffee": ["gope", "j4ckdev_colombia"], "lodo-gope": ["usk_coffee", "j4ckdev_colombia"], "lodo-ws_green_beans": ["usk_coffee", "gope", "j4ckdev_colombia"], "lodo-j4ckdev_colombia": ["usk_coffee", "gope"]}  # pseudo-source name -> the 3 datasets whose train and val splits are pooled
+
+
+def build_pool(name):
+    """Concatenate the train and val splits of the pooled datasets (the held-out dataset is never read)."""
+    parts = POOLS[name]
+    sel = [np.where(np.isin(DATA[p]["split"], ["train", "val"]))[0] for p in parts]
+    DATA[name] = {"X": torch.cat([DATA[p]["X"][i] for p, i in zip(parts, sel)]),
+                  "ids": sum([[DATA[p]["ids"][j] for j in i] for p, i in zip(parts, sel)], []),
+                  "split": np.concatenate([DATA[p]["split"][i] for p, i in zip(parts, sel)]),
+                  "binary": np.concatenate([DATA[p]["binary"][i] for p, i in zip(parts, sel)]),
+                  "fine": np.concatenate([DATA[p]["fine"][i] for p, i in zip(parts, sel)])}
+    print(f"pool {name}: {len(DATA[name]['ids'])} crops from {parts}", flush=True)
+
+
 # ---------- one run ----------
 def run(spec):
     name = f"{spec['task']}__{spec['source']}__{spec['backbone']}__s{spec['seed']}"
@@ -251,6 +271,8 @@ def run(spec):
         print("skip (done)", name, flush=True)
         return
     seed = spec["seed"]
+    if spec["source"] in POOLS:
+        build_pool(spec["source"])
     random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
     src, task = spec["source"], spec["task"]
     D, y = DATA[src], labels(src, task)
@@ -310,7 +332,7 @@ def run(spec):
                 break
     m.load_state_dict(best_state)
     os.makedirs(f"{OUT}/ckpt", exist_ok=True)
-    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
+    0 and torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
                f"{OUT}/ckpt/{name}.pt")
     # predictions: source test split, and every crop of every other dataset in the task
     os.makedirs(f"{OUT}/preds", exist_ok=True)
@@ -322,7 +344,7 @@ def run(spec):
         w.writerow(["crop_id", "dataset", "split", "y"] + [f"logit_{c}" for c in range(k)])
         for ds in TASKS[task]:
             Dd, yd = DATA[ds], labels(ds, task)
-            idx = np.where(Dd["split"] == "test")[0] if ds == src else np.arange(len(Dd["ids"]))
+            idx = np.where(Dd["split"] == "test")[0] if ds in POOLS.get(src, [src]) else np.arange(len(Dd["ids"]))
             lg = predict(m, ds, idx, mean, std)
             for i, row in zip(idx, lg):
                 w.writerow([Dd["ids"][i], ds, Dd["split"][i], int(yd[i])] + [f"{v:.4f}" for v in row])
@@ -330,10 +352,10 @@ def run(spec):
             if ok.sum():
                 yt = np.array([remap[int(c)] for c in yd[idx][ok]])
                 pt = lg[ok].argmax(1)
-                res["eval"][ds] = {"role": "in_dataset_test" if ds == src else "cross_all",
+                res["eval"][ds] = {"role": "in_dataset_test" if ds in POOLS.get(src, [src]) else "cross_all",
                                    "n": int(ok.sum()), "macro_f1": round(macro_f1(yt, pt, k), 4),
                                    "bal_acc": round(bal_acc(yt, pt), 4), "acc": round(float((yt == pt).mean()), 4)}
-                if ds != src:  # same numbers on the target's held-out test split only
+                if ds not in POOLS.get(src, [src]):  # same numbers on the target's held-out test split only
                     te = Dd["split"][idx][ok] == "test"
                     res["eval"][ds]["test_split"] = {"n": int(te.sum()), "macro_f1": round(macro_f1(yt[te], pt[te], k), 4),
                                                      "bal_acc": round(bal_acc(yt[te], pt[te]), 4)}
@@ -341,6 +363,7 @@ def run(spec):
     json.dump(res, open(f"{OUT}/metrics/{name}.json", "w"), indent=1)
     print("done", name, json.dumps({d: (v["macro_f1"], v["bal_acc"]) for d, v in res["eval"].items()}), flush=True)
     del m, opt, best_state
+    DATA.pop(src, None) if src in POOLS else None
     torch.cuda.empty_cache()
 
 

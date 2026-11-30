@@ -49,6 +49,9 @@ def split_file(ds):
     print("v2 split for", ds, n, "rows", flush=True)
     return f[0]
 
+
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
 '''
 
 
@@ -60,26 +63,60 @@ def v2(s):
 
 
 LOG = []
+# Overflow kernels for a teammate's account: none of them needs the output of another kernel (those are private).
+ACCOUNT_B = {"cs2-sf-lodo-s1", "cs2-sf-lodo-s2", "cs2-sf-lodo-s3", "cs2-sf-aug", "cs2-sf-patchcore", "cs2-fac-masked", "cs2-fac-bgonly"}
+OWNER_B = "YOUR_KAGGLE_USERNAME"
 
 
 def write(slug, code, kernels=(), note="", hours=None, wave=None):
     ast.parse(code)
     for t in ("__RUNS__", "__SMOKE__", "__VARIANT__", "__BEAN_MASK__", "__KS__", "__POOLS__"):
         assert t not in code, (slug, t)
-    d = ROOT / "kaggle/runs" / slug
+    b = slug in ACCOUNT_B
+    assert not (b and kernels), slug
+    d = ROOT / ("kaggle/account_b" if b else "kaggle/runs") / slug
     d.mkdir(parents=True, exist_ok=True)
     (d / f"{slug}.py").write_text(code)
     (d / "kernel-metadata.json").write_text(json.dumps({
-        "id": f"{OWNER}/{slug}", "title": slug, "code_file": f"{slug}.py", "language": "python",
+        "id": f"{OWNER_B if b else OWNER}/{slug}", "title": slug, "code_file": f"{slug}.py", "language": "python",
         "kernel_type": "script", "is_private": True, "enable_gpu": True, "enable_internet": True,
         "machine_shape": "NvidiaTeslaT4", "dataset_sources": DATASETS,
         "competition_sources": [], "kernel_sources": list(kernels)}, indent=2))
-    LOG.append({"wave": wave, "slug": slug, "what": note, "est_gpu_h": hours, "needs_outputs_of": " ".join(k.split("/")[1] for k in kernels)})
+    # what the kernel reads: the split of every dataset it loads
+    if slug.startswith("cs2-fine") or slug.startswith("cs2-fs-fine"):
+        used = "gope_v2; GCB, Himawan, j4ckdev unchanged; WS not in this task"
+    elif slug.startswith("cs2-fs-bin") or slug == "cs2-fac-degrade-test":
+        used = "gope_v2; USK, j4ckdev unchanged; WS not loaded"
+    else:
+        used = "gope_v2, ws_green_beans_v2 (WS never trained on); USK, j4ckdev unchanged"
+    if slug == "cs2-sf-patchcore":
+        used = "gope_v2, ws_green_beans_v2 (WS normal train beans fill the WS bank); USK, j4ckdev unchanged"
+    if slug == "cs2-sf-adabn":
+        used = "gope_v2, ws_green_beans_v2 (WS train images adapt BN statistics only); USK, j4ckdev unchanged"
+    LOG.append({"wave": wave, "slug": slug, "account": "B (teammate)" if b else "A (author)", "what": note, "split": used, "est_gpu_h": hours, "startup_h": 0.06, "needs_outputs_of": " ".join(k.split("/")[1] for k in kernels)})
 
 
 def train(task, bbs, seeds, variant="none"):
     runs = [{"backbone": b, "task": task, "source": "gope", "seed": s} for s in seeds for b in bbs]
     return v2(msk.base(runs, variant=variant))
+
+
+A2 = '''                if a2 and k == 25:
+                    used = set(int(i) for i in tr)
+                    nt = np.where((Dt["split"] == "train") & (Dt["binary"] == 0))[0]
+                    ls = predict(m, tgt, nt, mean, std)
+                    os.makedirs(f"{OUT}/train_normals", exist_ok=True)
+                    os.makedirs(f"{OUT}/ckpt_fs", exist_ok=True)
+                    with gzip.open(f"{OUT}/train_normals/{name}.csv.gz", "wt", newline="") as fh:
+                        w = csv.writer(fh)
+                        w.writerow(["crop_id", "logit_0", "logit_1", "in_fewshot_draw"])
+                        for i, row in zip(nt, ls):
+                            w.writerow([Dt["ids"][i]] + [f"{v:.4f}" for v in row] + [int(int(i) in used)])
+                    free = int(sum(int(i) not in used for i in nt))
+                    assert free >= 100, (name, free)
+                    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in m.state_dict().items()}, f"{OUT}/ckpt_fs/{name}.pt")
+                    print("A2 kept", name, "free normal train beans", free, flush=True)
+'''
 
 
 def fewshot(task, seed):
@@ -90,7 +127,11 @@ def fewshot(task, seed):
     part = once(part, '        if len(cks) != 1:\n            print("checkpoint not found or ambiguous:", src, bb, seed, cks, flush=True)\n            continue\n',
                 '        cks = [p for p in cks if ("/cs2-" in p) == (src == "gope")]  # new Gope models, old models of the other sets\n'
                 '        assert len(cks) == 1, (src, bb, seed, cks)\n')
-    part = once(part, "            if tgt == src:\n                continue\n", '            if tgt == src or "gope" not in (src, tgt):\n                continue\n')
+    part = once(part, "            if tgt == src:\n                continue\n",
+                '            a2 = task == "binary" and bb == "dinov2_b14"  # k = 25 models kept, with scores on the target normal train beans\n'
+                '            if tgt == src or ("gope" not in (src, tgt) and not a2):\n                continue\n')
+    part = once(part, "            for k in KS:\n", '            for k in (KS if "gope" in (src, tgt) else [25]):\n')
+    part = once(part, '                print(name, res["bal_acc"]', A2 + '                print(name, res["bal_acc"]')
     b = lambda x: x.replace("_", "-")  # noqa: E731
     old = [fsk.ckpt_kernel(task, x, seed) for x in bbs]
     new = [f"{OWNER}/cs2-{'bin' if task == 'binary' else 'fine'}-s{seed}"]
@@ -144,9 +185,9 @@ def main():
         write(f"cs2-bin-s{s}", train("binary", BBS, [s]), note="binary grid, Gope source, 5 backbones", hours=0.4, wave=1)
         write(f"cs2-fine-s{s}", train("fine", BBS, [s]), note="defect-type grid, Gope source, 5 backbones", hours=0.3, wave=1)
     for s in SEEDS:
-        for task, n, h in (("binary", "bin", 0.73), ("fine", "fine", 0.94)):
+        for task, n, h in (("binary", "bin", 0.75), ("fine", "fine", 0.94)):
             code, k = fewshot(task, s)
-            write(f"cs2-fs-{n}-s{s}", code, k, note=f"few-shot {task}, pairs with Gope, 3 backbones", hours=h, wave=2)
+            write(f"cs2-fs-{n}-s{s}", code, k, note=f"few-shot {task}, pairs with Gope, 3 backbones" + (" + A2: DINOv2-B k = 25 on all 6 pairs, checkpoints and train-normal scores" if task == "binary" else ""), hours=h, wave=2)
     for var, h in (("masked", 0.62), ("bgonly", 0.60), ("border", 0.42), ("degrade_train", 0.50)):
         write(f"cs2-fac-{var.replace('_', '-')}", train("binary", ["resnet50", "dinov2_b14"], SEEDS, var), note=f"factor test {var}, Gope source, 2 backbones x 3 seeds", hours=h, wave=3)
     write("cs2-fac-degrade-test", degrade_test(), [f"{OWNER}/cs2-bin-s{s}" for s in SEEDS], note="degrade test, 15 new Gope models", hours=0.34, wave=3)
@@ -158,7 +199,10 @@ def main():
         write(f"cs2-sf-lodo-s{s}", lodo(s), note="pooled training without WS, 4 targets", hours=1.0, wave=4)
     L = pd.DataFrame(LOG)
     L.to_csv(ROOT / "kaggle/runs/cs2_kernels.csv", index=False)
-    print(L.drop(columns="needs_outputs_of").to_string(index=False), "\nkernels", len(L), "est GPU h", round(L.est_gpu_h.sum(), 1))
+    t = L.groupby("account").agg(kernels=("slug", "size"), gpu_h=("est_gpu_h", "sum"), startup_h=("startup_h", "sum"))
+    t["total_h"] = t.gpu_h + t.startup_h
+    t["plus_20pct"] = 1.2 * t.total_h
+    print(L.drop(columns=["needs_outputs_of", "what"]).to_string(index=False), "\n", t.round(2).to_string())
 
 
 if __name__ == "__main__":

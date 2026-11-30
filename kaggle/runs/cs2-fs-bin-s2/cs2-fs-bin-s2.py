@@ -122,6 +122,10 @@ def split_file(ds):
     return f[0]
 
 
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
+
+
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)
 
 needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})
@@ -300,7 +304,8 @@ def fewshot(spec):
         src_classes = [0, 1] if task == "binary" else sorted({int(c) for c in ys[(DATA[src]["split"] == "train") & (ys >= 0)]})
         k_out = len(src_classes)
         for tgt in TASKS[task]:
-            if tgt == src or "gope" not in (src, tgt):
+            a2 = task == "binary" and bb == "dinov2_b14"  # k = 25 models kept, with scores on the target normal train beans
+            if tgt == src or ("gope" not in (src, tgt) and not a2):
                 continue
             Dt, yt_all = DATA[tgt], labels(tgt, task)
             tgt_classes = sorted({int(c) for c in yt_all[yt_all >= 0]})
@@ -312,7 +317,7 @@ def fewshot(spec):
             te = np.where((Dt["split"] == "test") & np.isin(yt_all, shared))[0]
             yte = np.array([src_classes.index(int(c)) for c in yt_all[te]])
             order = draw(tgt, task, shared, seed)
-            for k in KS:
+            for k in (KS if "gope" in (src, tgt) else [25]):
                 name = f"fs__{task}__{src}__{tgt}__{bb}__k{k}__s{seed}"
                 t0 = time.time()
                 random.seed(seed); np.random.seed(seed); torch.manual_seed(seed); torch.cuda.manual_seed_all(seed)
@@ -371,6 +376,21 @@ def fewshot(spec):
                     w.writerow(["crop_id", "y"] + [f"logit_{c}" for c in range(k_out)])
                     for i, yy, row in zip(te, yte, lg):
                         w.writerow([Dt["ids"][i], int(yy)] + [f"{v:.4f}" for v in row])
+                if a2 and k == 25:
+                    used = set(int(i) for i in tr)
+                    nt = np.where((Dt["split"] == "train") & (Dt["binary"] == 0))[0]
+                    ls = predict(m, tgt, nt, mean, std)
+                    os.makedirs(f"{OUT}/train_normals", exist_ok=True)
+                    os.makedirs(f"{OUT}/ckpt_fs", exist_ok=True)
+                    with gzip.open(f"{OUT}/train_normals/{name}.csv.gz", "wt", newline="") as fh:
+                        w = csv.writer(fh)
+                        w.writerow(["crop_id", "logit_0", "logit_1", "in_fewshot_draw"])
+                        for i, row in zip(nt, ls):
+                            w.writerow([Dt["ids"][i]] + [f"{v:.4f}" for v in row] + [int(int(i) in used)])
+                    free = int(sum(int(i) not in used for i in nt))
+                    assert free >= 100, (name, free)
+                    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in m.state_dict().items()}, f"{OUT}/ckpt_fs/{name}.pt")
+                    print("A2 kept", name, "free normal train beans", free, flush=True)
                 print(name, res["bal_acc"], res.get("auroc", ""), f"{res['secs']:.0f}s", flush=True)
                 del m
                 torch.cuda.empty_cache()

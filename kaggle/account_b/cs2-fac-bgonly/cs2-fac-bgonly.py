@@ -22,9 +22,9 @@ import torch.nn.functional as F
 import timm
 from PIL import Image
 
-RUNS = [{"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 3}]          # list of {"backbone", "task", "source", "seed"}
+RUNS = [{"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 1}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 2}, {"backbone": "resnet50", "task": "binary", "source": "gope", "seed": 3}, {"backbone": "dinov2_b14", "task": "binary", "source": "gope", "seed": 3}]          # list of {"backbone", "task", "source", "seed"}
 SMOKE = False        # True: few steps, small subsets (pipeline check)
-VARIANT = "strongaug"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
+VARIANT = "bgonly"    # "none" | "masked" | "bgonly" | "border" | "degrade_train" (factor tests, configs/factor_tests.yaml)
 BORDER_FRAC = 0.07       # border-only: keep the outer 7% frame (16 px); bean never enters it (0-1% of crops)
 
 # ---- inlined from src/prep/bean_mask.py ----
@@ -122,6 +122,10 @@ def split_file(ds):
     return f[0]
 
 
+for _ds in V2:  # every kernel stops here unless both v2 split files are attached
+    split_file(_ds)
+
+
 print("dataset root", root, "| jpgs", len(jpgs), flush=True)
 
 needed = sorted({d for r in RUNS for d in TASKS[r["task"]]})
@@ -202,37 +206,12 @@ def augment(x):
     return ((x - m) * c + m * b).clamp(0, 1)
 
 
-def strong_aug(x):
-    """E6b, on top of augment(): colour (saturation 0.7-1.3, per-channel gain 0.9-1.1), brightness 0.7-1.3,
-    Gaussian blur (sigma 0-1.5, half the batch), downscaling to a 27-56 px bean (30% of batches)."""
-    n = x.shape[0]
-    g = x.mean(1, keepdim=True)
-    sat = 0.7 + 0.6 * torch.rand(n, 1, 1, 1, device=x.device)
-    x = g + (x - g) * sat
-    x = x * (0.9 + 0.2 * torch.rand(n, 3, 1, 1, device=x.device))
-    x = x * (0.7 + 0.6 * torch.rand(n, 1, 1, 1, device=x.device))
-    sigma = random.uniform(0.0, 1.5)
-    if sigma > 0.1:
-        r = torch.arange(-3, 4, device=x.device, dtype=x.dtype)
-        k1 = torch.exp(-r ** 2 / (2 * sigma ** 2))
-        k1 = k1 / k1.sum()
-        k2 = (k1[:, None] * k1[None, :]).expand(3, 1, 7, 7)
-        half = torch.rand(n, device=x.device) < 0.5
-        if half.any():
-            x[half] = F.conv2d(F.pad(x[half], (3, 3, 3, 3), mode="replicate"), k2, groups=3)
-    if random.random() < 0.3:
-        x = degrade_batch(x, random.uniform(27, 56))
-    return x.clamp(0, 1)
-
-
 def batches(X, idx, mean, std, aug):
     for i in range(0, len(idx), BS if aug else 256):
         j = idx[i:i + (BS if aug else 256)]
         x = X[j].to(dev, non_blocking=True).float().div_(255)
         if aug:
             x = augment(x)
-            if VARIANT == "strongaug":
-                x = strong_aug(x)
             if VARIANT == "degrade_train":
                 x = degrade_batch(x, random.uniform(27, 56))  # WS bean size p10-p90
         yield j, (x - mean) / std
@@ -335,7 +314,7 @@ def run(spec):
                 break
     m.load_state_dict(best_state)
     os.makedirs(f"{OUT}/ckpt", exist_ok=True)
-    0 and torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
+    torch.save({kk: (v.half() if v.is_floating_point() else v) for kk, v in best_state.items()},
                f"{OUT}/ckpt/{name}.pt")
     # predictions: source test split, and every crop of every other dataset in the task
     os.makedirs(f"{OUT}/preds", exist_ok=True)

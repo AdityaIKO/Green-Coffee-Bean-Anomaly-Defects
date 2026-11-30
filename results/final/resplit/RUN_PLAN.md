@@ -64,6 +64,24 @@ does not shorten it. Gope train is 61% smaller (3,781 to 1,457), which should cu
 - AdaBN cut-off beans outside the adaptation set.
 - `shift_fixes/REPORT.md` errors, since every number there changes.
 
+## Additions (author, 2026-11-30)
+- **A2 is part of wave 2.** `cs2-fs-bin-s1..3` also run few-shot DINOv2-B at k = 25 on all 6 pairs of USK, Gope and
+  j4ckdev, on gope_v2. They keep the checkpoints (`ckpt_fs/`) and the scores on every normal target train bean
+  (`train_normals/`), with a flag for beans used in fine-tuning. The cut-off uses 100 unflagged good beans, rejecting 10%.
+  Free beans per target: Gope at least 154, j4ckdev at least 114. Extra cost 0.07 h. A2 is not run on WS targets.
+- **Every kernel** stops at start unless both `gope_v2` (2,038 rows) and `ws_green_beans_v2` (18,223 rows) are attached.
+- **Accounts** (`kaggle/runs/cs2_kernels.csv`). The limit is 14.4 h (17.4 left, 3 kept; used so far 12.6). A new check is
+  needed before each wave; a wave waits if it would leave less than 3 h.
+
+| Account | Kernels | GPU h | With start-up | Plus 20% |
+|---|---|---|---|---|
+| A (author) | 17 | 9.5 | 10.6 | 12.7 |
+| B (teammate, `kaggle/account_b/`) | 7 | 5.1 | 5.6 | 6.7, up to 10.3 if pooled runs reach 7.8 |
+
+- B kernels need no other kernel's output, because the checkpoints are in the author's private kernels.
+- **Both WS test sets go in the paper:** v2 test (main) and all 18,223 crops (sensitivity). Recorded in DECISIONS.md.
+- Kaggle group `pmml-project`: to be added to `coffee-shift-splits-v2` as view only, by the author in the browser (the CLI has no group option).
+
 ## Text that must change
 Abstract, dataset table and crop counts, Methods (splits, audit rule, scene intervals for WS), Results 4.1 to 4.5,
 Limitations (WS video frames, WS labels, Gope copies), README. GCB: 7 of 139 test crops have a train copy; state it.
