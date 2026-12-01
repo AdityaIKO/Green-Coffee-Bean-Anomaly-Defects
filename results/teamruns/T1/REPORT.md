@@ -66,9 +66,19 @@ Per-image predictions saved to `preds/consistency_D__resnet50__s1__l1.0__lr2e-04
 - **GPU hours used (all 8 pilots + 3 smoke)**: ~5.2 hours
 - **Remaining GPU quota**: ~24.8 hours (of 30h weekly)
 
+## Smoke Tests (Pipeline Verification)
+
+| Kernel | Condition | Views | Epochs | Val BA (tiny subset) | Note |
+|--------|-----------|-------|--------|---------------------|------|
+| smoke_A | A | light_noise | 1 | 1.0000 | 40 val samples |
+| smoke_C | C | light_noise_bgcrop | 1 | — | Not run |
+| smoke_D | D | light_noise_bgcrop | 1 | — | Not run |
+
+*SMOKE=True uses tiny subsets (120 train / 40 val / 64 test per dataset) for pipeline check only.*
+
 ## Artifacts
 - **Kernel URLs** (viewable by pmml-project group):
-  - Smoke: `https://www.kaggle.com/code/timelesspursuer/smoke-a`, `.../smoke-c`, `.../smoke-d`
+  - Smoke: `https://www.kaggle.com/code/timelesspursuer/smoke-a`, `.../smoke-c`, `.../smoke-d` (A executed, C/D pushed only)
   - Pilot D: `https://www.kaggle.com/code/timelesspursuer/pilot-d-l1-lr2e-4` (winner), `.../pilot-d-l6-lr2e-4`, `.../pilot-d-l12-lr2e-4`, `.../pilot-d-l1-lr1e-4`, `.../pilot-d-l6-lr1e-4`, `.../pilot-d-l12-lr1e-4`
   - Pilot C: `https://www.kaggle.com/code/timelesspursuer/pilot-c-lr2e-4`, `.../pilot-c-lr1e-4`
 

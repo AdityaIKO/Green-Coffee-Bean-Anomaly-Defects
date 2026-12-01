@@ -1,0 +1,13 @@
+[{"stream_name":"stdout","time":21.821697531,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stderr","time":21.822435156,"data":"Traceback (most recent call last):\n"}
+,{"stream_name":"stderr","time":21.822870307,"data":"  File \"/kaggle/src/script.py\", line 91, in \u003cmodule\u003e\n"}
+,{"stream_name":"stderr","time":21.822884726,"data":"    root_crops = os.path.dirname(sorted(glob.glob(\"/kaggle/input/coffee-shift-crops/**/gope.csv\", recursive=True))[0])\n"}
+,{"stream_name":"stderr","time":21.822889147,"data":"                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^\n"}
+,{"stream_name":"stderr","time":21.822902053,"data":"IndexError: list index out of range\n"}
+,{"stream_name":"stderr","time":27.862224114,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":27.862270332,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":28.131825358,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":28.131852981,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":28.957764604,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":30.124388028,"data":"[NbConvertApp] Writing 407887 bytes to __results__.html\n"}
+]

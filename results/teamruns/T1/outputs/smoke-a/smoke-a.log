@@ -1,0 +1,9 @@
+[{"stream_name":"stdout","time":17.896942075,"data":"torch 2.11.0+cpu timm 1.0.30 cuda: False\n"}
+,{"stream_name":"stderr","time":17.897267888000002,"data":"No GPU attached; stopping before any work.\n"}
+,{"stream_name":"stderr","time":21.436837132,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":21.436891133,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":21.731898037,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":21.731928712,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":22.586083474,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":23.8844033,"data":"[NbConvertApp] Writing 407878 bytes to __results__.html\n"}
+]
