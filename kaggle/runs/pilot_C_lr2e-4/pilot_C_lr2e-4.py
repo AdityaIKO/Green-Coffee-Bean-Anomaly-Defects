@@ -30,7 +30,7 @@ LAMBDA = 1.0      # float, used only for condition D
 LR = 0.0002              # float, base learning rate
 VIEWS = "light_noise_bgcrop"        # "light_noise" | "light_noise_bgcrop"
 SEED = 1          # int
-PERTURB = false    # bool, run perturbation evaluation after training
+PERTURB = False    # bool, run perturbation evaluation after training
 OWNER = "adityawahyuwijanarko"        # kaggle username for kernel id
 
 # ---- inlined from src/prep/bean_mask.py ----

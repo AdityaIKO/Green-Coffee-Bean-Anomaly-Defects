@@ -42,7 +42,7 @@ def main(slug, task, backbones, seeds, smoke=False, condition="D", lambdas="1", 
     src = src.replace("__LR__", json.dumps(float(lr)))
     src = src.replace("__VIEWS__", json.dumps(view_list[0] if view_list else "light_noise"))
     src = src.replace("__SEED__", json.dumps(seed_list[0] if seed_list else 1))
-    src = src.replace("__PERTURB__", json.dumps(bool(perturb)))
+    src = src.replace("__PERTURB__", str(bool(perturb)))
     src = src.replace("__OWNER__", json.dumps(owner if owner else DATASET_OWNER))
     mask = (ROOT / "src/prep/bean_mask.py").read_text().split('"""', 2)[2]  # drop the module docstring
     src = src.replace("__BEAN_MASK__", mask.strip())
