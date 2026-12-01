@@ -1,0 +1,10 @@
+owner: adityawahyuwijanarko
+condition: A
+backbone: resnet50
+sources: coffee-shift-crops,coffee-shift-splits-v2
+seeds: 1
+smoke: false
+lambda: 1,6,12
+lr: 2e-4,1e-4,5e-5
+views: light_noise,light_noise_bgcrop
+perturb: true
