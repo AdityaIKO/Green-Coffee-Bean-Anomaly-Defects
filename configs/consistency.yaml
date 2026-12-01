@@ -4,7 +4,7 @@ backbone: resnet50
 sources: [gope, ws_green_beans]
 seeds: [1]
 smoke: false
-lambda: [1, 6, 12]
+lambda: 1
 lr: 2e-4
-views: [light_noise, light_noise_bgcrop]
+views: [light_noise_bgcrop]
 perturb: true

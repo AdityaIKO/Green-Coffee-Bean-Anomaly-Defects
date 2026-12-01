@@ -15,7 +15,6 @@ SIZE = 224
 SEED = 1
 
 # Inlined bean_mask
-import ndimage
 from scipy import ndimage
 
 GREY = 128
