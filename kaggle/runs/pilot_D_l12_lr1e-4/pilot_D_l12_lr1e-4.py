@@ -88,7 +88,7 @@ torch.backends.cudnn.benchmark = True
 # Two dataset sources:
 #   coffee-shift-crops: usk_coffee.csv, j4ckdev_colombia.csv, jpgs
 #   coffee-shift-splits-v2: gope_v2.csv, ws_green_beans_v2.csv, jpgs
-root_crops = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-crops/**/gope.csv", recursive=True))[0])
+root_crops = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-crops/**/usk_coffee.csv", recursive=True))[0])
 root_splits = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-splits-v2/**/gope_v2.csv", recursive=True))[0])
 
 jpgs_crops = {os.path.splitext(os.path.basename(p))[0]: p
