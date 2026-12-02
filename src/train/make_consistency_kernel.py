@@ -2,8 +2,9 @@
 
 Usage: python src/train/make_consistency_kernel.py <slug> <task> <backbone[,backbone]> <seed[,seed]> [--smoke]
        [--condition=A|C|D] [--lambda=1,6,12] [--lr=2e-4] [--views=light_noise|light_noise_bgcrop]
-       [--perturb] [--owner=<kaggle-username>]
-Sources default to every dataset of the task. Writes kaggle/runs/<slug>/. 
+       [--perturb] [--sources=usk_coffee] [--owner=<kaggle-username>]
+Sources default to ["usk_coffee"] (T1/T2/T5 are USK-only; T4 pools usk_coffee,gope,j4ckdev_colombia;
+ws_green_beans is never a training source and is rejected). Writes kaggle/runs/<slug>/. 
 """
 import json
 import pathlib
@@ -12,23 +13,30 @@ import sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 TASKS = {"binary": ["usk_coffee", "gope", "ws_green_beans", "j4ckdev_colombia"]}
 DATASET_OWNER = "adityawahyuwijanarko"  # owner of the dataset sources
+DEFAULT_SOURCES = ["usk_coffee"]
 
 
 def main(slug, task, backbones, seeds, smoke=False, condition="D", lambdas="1", lr="2e-4",
-         views="light_noise_bgcrop", perturb=False, owner=None, lambda_val=None):
+         views="light_noise_bgcrop", perturb=False, sources=None, owner=None, lambda_val=None):
     # Parse comma-separated values
     bb_list = backbones.split(",")
     seed_list = [int(s) for s in seeds.split(",")]
     lambda_list = [float(x) for x in (lambda_val or lambdas).split(",")]
     view_list = views.split(",")
-    
+    srcs = sources.split(",") if sources else DEFAULT_SOURCES
+    if not srcs or srcs == [""]:
+        raise SystemExit("--sources must not be empty.")
+    for s in srcs:
+        if s == "ws_green_beans":
+            raise SystemExit("ws_green_beans is NEVER a training source; refusing to generate the kernel.")
+
     runs = []
     for sd in seed_list:
         for b in bb_list:
             for lam in lambda_list:
                 for v in view_list:
                     runs.append({"backbone": b, "condition": condition, "lambda": lam, "lr": float(lr),
-                                 "views": v, "seed": sd})
+                                 "views": v, "seed": sd, "source": srcs[0]})
     
     if smoke:
         # One run per backbone for smoke test
@@ -42,7 +50,8 @@ def main(slug, task, backbones, seeds, smoke=False, condition="D", lambdas="1", 
     src = src.replace("__LR__", json.dumps(float(lr)))
     src = src.replace("__VIEWS__", json.dumps(view_list[0] if view_list else "light_noise"))
     src = src.replace("__SEED__", json.dumps(seed_list[0] if seed_list else 1))
-    src = src.replace("__PERTURB__", str(bool(perturb)))
+    src = src.replace("__PERTURB__", str(bool(perturb) and not smoke))
+    src = src.replace("__SOURCE__", json.dumps(srcs[0]))
     src = src.replace("__OWNER__", json.dumps(owner if owner else DATASET_OWNER))
     mask = (ROOT / "src/prep/bean_mask.py").read_text().split('"""', 2)[2]  # drop the module docstring
     src = src.replace("__BEAN_MASK__", mask.strip())

@@ -51,3 +51,19 @@ results/runs/cs-smoke/
 # thesis build logs
 paper/thesis/*.log
 paper/thesis/*.blg
+
+# ---- Kaggle credentials & CLI stray files (never commit) ----
+kaggle.json
+.kaggle/
+access_token
+/dataset-metadata.json
+*.token
+credentials*
+secrets*
+
+# ---- large run artifacts: predictions (logits / perturbation) ----
+# Kept local; re-downloadable from Kaggle kernels via `kaggle kernels output`.
+# Rationale: ~209 MB of *.csv.gz; metrics JSONs and reports ARE committed.
+results/teamruns/**/preds/
+results/teamruns/**/*.csv.gz
+*.csv.gz

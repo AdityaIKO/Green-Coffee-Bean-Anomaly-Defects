@@ -1,0 +1,144 @@
+{
+ "run": "consistency_A__resnet50__s2__l1.0__lr2e-04__vlight_noise_bgcrop",
+ "backbone": "resnet50",
+ "condition": "A",
+ "lambda": 1.0,
+ "lr": 0.0002,
+ "views": "light_noise_bgcrop",
+ "seed": 2,
+ "source": "usk_coffee",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 8,
+ "best_val_macro_f1": 0.9581,
+ "best_val_balanced_accuracy": 0.9621,
+ "early_stop_metric": "source validation Macro F1 (patience 3)",
+ "train_s": 166,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8899,
+   "val_balanced_accuracy": 0.9189,
+   "ce_loss": 0.5372,
+   "jsd_loss": 0.0,
+   "total_loss": 0.5372
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9092,
+   "val_balanced_accuracy": 0.9376,
+   "ce_loss": 0.2207,
+   "jsd_loss": 0.0,
+   "total_loss": 0.2207
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9214,
+   "val_balanced_accuracy": 0.9446,
+   "ce_loss": 0.1803,
+   "jsd_loss": 0.0,
+   "total_loss": 0.1803
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9478,
+   "val_balanced_accuracy": 0.9405,
+   "ce_loss": 0.1516,
+   "jsd_loss": 0.0,
+   "total_loss": 0.1516
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9581,
+   "val_balanced_accuracy": 0.9592,
+   "ce_loss": 0.1325,
+   "jsd_loss": 0.0,
+   "total_loss": 0.1325
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9531,
+   "val_balanced_accuracy": 0.9621,
+   "ce_loss": 0.1094,
+   "jsd_loss": 0.0,
+   "total_loss": 0.1094
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.944,
+   "val_balanced_accuracy": 0.9528,
+   "ce_loss": 0.1093,
+   "jsd_loss": 0.0,
+   "total_loss": 0.1093
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9538,
+   "val_balanced_accuracy": 0.958,
+   "ce_loss": 0.0931,
+   "jsd_loss": 0.0,
+   "total_loss": 0.0931
+  }
+ ],
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9425,
+   "bal_acc": 0.9498,
+   "acc": 0.9563
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 2038,
+   "macro_f1": 0.6949,
+   "bal_acc": 0.8721,
+   "acc": 0.7846,
+   "test_split": {
+    "n": 292,
+    "macro_f1": 0.6836,
+    "bal_acc": 0.8667
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.5604,
+   "bal_acc": 0.5607,
+   "acc": 0.6518,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.5381,
+    "bal_acc": 0.5383
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.7748,
+   "bal_acc": 0.827,
+   "acc": 0.7784,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8271,
+    "bal_acc": 0.8661
+   }
+  }
+ },
+ "perturb_levels": [
+  "original",
+  "dark_0.8",
+  "dark_0.6",
+  "dark_0.4",
+  "bright_1.2",
+  "bright_1.4",
+  "bright_1.6",
+  "noise_0.02",
+  "noise_0.05",
+  "noise_0.1"
+ ],
+ "perturb_path": "/kaggle/working/preds/consistency_A__resnet50__s2__l1.0__lr2e-04__vlight_noise_bgcrop_perturb.csv.gz"
+}

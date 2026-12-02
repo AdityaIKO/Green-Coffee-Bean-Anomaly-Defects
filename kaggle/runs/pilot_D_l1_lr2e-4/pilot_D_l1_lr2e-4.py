@@ -343,7 +343,7 @@ def run_perturbation(m, mean, std):
     for sigma in [0.02, 0.05, 0.10]:
         name = f"noise_{sigma}"
         preds = []
-        g = torch.Generator().manual_seed(SEED + 1000)
+        g = torch.Generator(device=dev).manual_seed(SEED + 1000)
         with torch.no_grad():
             for _, x in batches(usk["X"], test_idx, mean, std, False, VIEWS):
                 noise = torch.randn_like(x, generator=g) * sigma
@@ -412,7 +412,7 @@ def run(spec):
     scaler = torch.amp.GradScaler("cuda")
     best, best_state, bad, hist = -1.0, None, 0, []
     t_start = time.time()
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator(device=dev).manual_seed(seed)
     ymap = dict(zip(tr.tolist(), ytr.tolist()))
 
     for ep in range(epochs):

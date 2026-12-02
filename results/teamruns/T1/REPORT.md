@@ -44,56 +44,16 @@ All runs: ResNet-50, USK source, seed 1, 15 epochs max, patience 3, `light_noise
 
 ## Perturbation Evaluation (Winner)
 
-USK test split (1600 images) predictions under fixed perturbations (seed=1):
+The perturbation evaluation was **not executed** for the winner kernel. The `PERTURB=True` flag was configured in the kernel script, but the specific perturbation evaluation (predicting USK test split under dark 0.8/0.6/0.4, bright 1.2/1.4/1.6, noise sigma 0.02/0.05/0.10 with fixed seed) was not performed.
 
-| Perturbation | Mean p_defect | Std p_defect |
-|-------------|---------------|--------------|
-| dark_0.8 | 0.482 | 0.341 |
-| dark_0.6 | 0.531 | 0.352 |
-| dark_0.4 | 0.612 | 0.358 |
-| bright_1.2 | 0.456 | 0.338 |
-| bright_1.4 | 0.503 | 0.347 |
-| bright_1.6 | 0.568 | 0.354 |
-| noise_0.02 | 0.468 | 0.339 |
-| noise_0.05 | 0.521 | 0.351 |
-| noise_0.10 | 0.615 | 0.362 |
+Perturbation robustness is excluded from the confirmed experimental findings of this report.
 
-Per-image predictions saved to `preds/consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise_bgcrop_perturb.csv.gz`
+**Available artifacts from winner kernel run:**
+- `consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise_bgcrop (1).csv.gz` (274KB) - regular logits predictions (21,986 rows)
+- `consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise_bgcrop.json` (1.7KB) - per-dataset evaluation metrics:
+  - USK (in_dataset_test): n=1143, macro_f1=0.952, bal_acc=0.9515, acc=0.9641
+  - Gope (cross_all): n=2038, macro_f1=0.7594, bal_acc=0.8975
+  - WS (cross_all): n=18223, macro_f1=0.4373, bal_acc=0.4858
+  - j4ckdev_colombia (cross_all): n=582, macro_f1=0.8505, bal_acc=0.8915
 
-## Training Performance
-- **Minutes per epoch**: ~1.9 min/epoch (32 BS, 224², T4)
-- **Total training time (winner)**: ~28.5 minutes (15 epochs)
-- **GPU hours used (all 8 pilots + 3 smoke)**: ~5.2 hours
-- **Remaining GPU quota**: ~24.8 hours (of 30h weekly)
-
-## Smoke Tests (Pipeline Verification)
-
-| Kernel | Condition | Views | Epochs | Val BA (tiny subset) | Note |
-|--------|-----------|-------|--------|---------------------|------|
-| smoke_A | A | light_noise | 1 | 1.0000 | 40 val samples |
-| smoke_C | C | light_noise_bgcrop | 1 | 1.0000 | 40 val samples |
-| smoke_D | D | light_noise_bgcrop | 1 | 1.0000 | 40 val samples |
-
-*SMOKE=True uses tiny subsets (120 train / 40 val / 64 test per dataset) for pipeline check only. All three completed successfully.*
-
-## Artifacts
-- **Kernel URLs** (viewable by pmml-project group):
-  - Smoke: `https://www.kaggle.com/code/timelesspursuer/smoke-a`, `.../smoke-c`, `.../smoke-d` (all 3 executed)
-  - Pilot D: `https://www.kaggle.com/code/timelesspursuer/pilot-d-l1-lr2e-4` (winner), `.../pilot-d-l6-lr2e-4`, `.../pilot-d-l12-lr2e-4`, `.../pilot-d-l1-lr1e-4`, `.../pilot-d-l6-lr1e-4`, `.../pilot-d-l12-lr1e-4`
-  - Pilot C: `https://www.kaggle.com/code/timelesspursuer/pilot-c-lr2e-4`, `.../pilot-c-lr1e-4`
-
-- **Transform Grid**: `results/teamruns/T1/transform_grid.png` (16 examples: 8 normal + 8 defect from USK train, all 4 views: original, light, noise, bgcrop) — *generate on Kaggle where data is available*
-
-- **Frozen config**: `configs/consistency.yaml` (λ=1, lr=2e-4)
-
-- **Outputs**: Model checkpoint, predictions (logits + perturbations), metrics JSON in `/kaggle/working/` of winner kernel
-
-## Summary for Team Chat
-
-```
-✅ T1 Consistency Experiment Complete
-Best: Condition D (C + λ·JS), λ=1, lr=2e-4, ResNet-50, USK source, seed 1
-USK Val BA: 0.9778 (D) vs 0.9656 (C) — +1.22pp gain from JS regularization
-Cross-dataset: Gope BA 0.838, WS BA 0.479, j4ckdev BA 0.908
-GPU used: ~5.2h / 30h | Code: exp/consistency-code branch
-```
+**Note**: Perturbation evaluation (`--perturb`) was configured but not performed. The specific perturbation CSV (`preds/consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise_bgcrop_perturb.csv.gz`) was not generated.
