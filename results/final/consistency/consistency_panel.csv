@@ -1,0 +1,5 @@
+condition,status
+A: one view,pending
+C: three views,pending
+D: three views + consistency,pending
+B: AugMix + consistency,pending (runs only if 2.5 h of quota stay)
