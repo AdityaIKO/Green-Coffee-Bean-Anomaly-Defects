@@ -1,0 +1,56 @@
+[{"stream_name":"stderr","time":12.974699384000001,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":12.974750654,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":12.974757809,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":12.974762554,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stderr","time":13.714713679,"data":"0.00s - Debugger warning: It seems that frozen modules are being used, which may\n"}
+,{"stream_name":"stderr","time":13.714744038,"data":"0.00s - make the debugger miss breakpoints. Please pass -Xfrozen_modules=off\n"}
+,{"stream_name":"stderr","time":13.714749094,"data":"0.00s - to python to disable frozen modules.\n"}
+,{"stream_name":"stderr","time":13.714753066,"data":"0.00s - Note: Debugging will proceed. Set PYDEVD_DISABLE_FILE_VALIDATION=1 to disable this validation.\n"}
+,{"stream_name":"stdout","time":40.997594874,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":44.904377915,"data":"v2 split for gope 2038 rows\n"}
+,{"stream_name":"stdout","time":45.498859055,"data":"v2 split for ws_green_beans 18223 rows\n"}
+,{"stream_name":"stdout","time":45.500087532,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":45.532196239,"data":"v2 split for gope 2038 rows\n"}
+,{"stream_name":"stdout","time":67.742388645,"data":"loaded gope: 2038 crops, 0.31 GB\n"}
+,{"stream_name":"stdout","time":73.838727866,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":150.072102992,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":150.138187757,"data":"v2 split for ws_green_beans 18223 rows\n"}
+,{"stream_name":"stdout","time":321.231424697,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":321.243792668,"data":"data in RAM after 276 s\n"}
+,{"stream_name":"stderr","time":322.472038946,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stderr","time":322.472064674,"data":"\n"}
+,{"stream_name":"stderr","time":322.472101906,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":463.619155285,"data":"done wrn50 usk_coffee draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":589.85347252,"data":"done wrn50 usk_coffee draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":719.717689201,"data":"done wrn50 usk_coffee draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":746.773085895,"data":"done wrn50 gope draw 1 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":771.428866243,"data":"done wrn50 gope draw 2 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":796.205828603,"data":"done wrn50 gope draw 3 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":984.43373726,"data":"done wrn50 ws_green_beans draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1170.184355855,"data":"done wrn50 ws_green_beans draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1356.108658838,"data":"done wrn50 ws_green_beans draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1365.497681571,"data":"done wrn50 j4ckdev_colombia draw 1 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1372.391304189,"data":"done wrn50 j4ckdev_colombia draw 2 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1379.348608571,"data":"done wrn50 j4ckdev_colombia draw 3 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1397.959523562,"data":"done dinov2_b14 usk_coffee draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1410.599893616,"data":"done dinov2_b14 usk_coffee draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1423.29623102,"data":"done dinov2_b14 usk_coffee draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1426.78884881,"data":"done dinov2_b14 gope draw 1 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1429.910771182,"data":"done dinov2_b14 gope draw 2 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1433.043786989,"data":"done dinov2_b14 gope draw 3 banks [25, 50, 100, 129]\n"}
+,{"stream_name":"stdout","time":1450.951244668,"data":"done dinov2_b14 ws_green_beans draw 1 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1468.542048606,"data":"done dinov2_b14 ws_green_beans draw 2 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1486.124867585,"data":"done dinov2_b14 ws_green_beans draw 3 banks [25, 50, 100, 200]\n"}
+,{"stream_name":"stdout","time":1487.672750291,"data":"done dinov2_b14 j4ckdev_colombia draw 1 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1488.846980097,"data":"done dinov2_b14 j4ckdev_colombia draw 2 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1490.022237637,"data":"done dinov2_b14 j4ckdev_colombia draw 3 banks [25, 50, 89]\n"}
+,{"stream_name":"stdout","time":1490.579159146,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":1496.425604582,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":1496.425644211,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":1496.651238645,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":1496.651264172,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":1497.584903934,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to notebook\n"}
+,{"stream_name":"stderr","time":1497.667745104,"data":"[NbConvertApp] Writing 69188 bytes to __notebook__.ipynb\n"}
+,{"stream_name":"stderr","time":1500.228649737,"data":"[NbConvertApp] Converting notebook __notebook__.ipynb to html\n"}
+,{"stream_name":"stderr","time":1500.844305237,"data":"[NbConvertApp] Writing 408555 bytes to __results__.html\n"}
+]

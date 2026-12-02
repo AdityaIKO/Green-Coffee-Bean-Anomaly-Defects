@@ -1,0 +1,124 @@
+{
+ "run": "binary__gope__dinov2_b14__s2__strongaug",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "gope",
+ "seed": 2,
+ "variant": "strongaug",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 12,
+ "best_val_macro_f1": 0.9311,
+ "train_s": 227,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.7595,
+   "loss": 0.5972
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.7738,
+   "loss": 0.3888
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.8552,
+   "loss": 0.1124
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.7266,
+   "loss": 0.6005
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.8497,
+   "loss": 0.3461
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.8945,
+   "loss": 0.1529
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.8126,
+   "loss": 0.3279
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.907,
+   "loss": 0.0258
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9311,
+   "loss": 0.0749
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9,
+   "loss": 0.1007
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9243,
+   "loss": 0.1251
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9225,
+   "loss": 0.0749
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.5804,
+   "bal_acc": 0.7028,
+   "acc": 0.5863,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.5746,
+    "bal_acc": 0.6992
+   }
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 292,
+   "macro_f1": 0.8873,
+   "bal_acc": 0.9551,
+   "acc": 0.9418
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.2393,
+   "bal_acc": 0.5101,
+   "acc": 0.2866,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.3079,
+    "bal_acc": 0.5008
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.7306,
+   "bal_acc": 0.7226,
+   "acc": 0.7698,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.6868,
+    "bal_acc": 0.6786
+   }
+  }
+ }
+}

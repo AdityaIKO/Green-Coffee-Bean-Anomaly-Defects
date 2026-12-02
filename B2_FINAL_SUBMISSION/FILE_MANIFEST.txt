@@ -1,0 +1,53 @@
+.gitignore | 162 bytes | 0.0002 MB
+results/teamruns/B2/cs2-fac-bgonly/cs2-fac-bgonly-py.log | 12,495 bytes | 0.0125 MB
+results/teamruns/B2/cs2-fac-bgonly/cs2-fac-bgonly.py | 16,495 bytes | 0.0165 MB
+results/teamruns/B2/cs2-fac-bgonly/kernel-metadata.json | 451 bytes | 0.0005 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__dinov2_b14__s1__bgonly.json | 1,349 bytes | 0.0013 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__dinov2_b14__s2__bgonly.json | 1,515 bytes | 0.0015 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__dinov2_b14__s3__bgonly.json | 1,655 bytes | 0.0017 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__resnet50__s1__bgonly.json | 1,491 bytes | 0.0015 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__resnet50__s2__bgonly.json | 1,964 bytes | 0.0020 MB
+results/teamruns/B2/cs2-fac-bgonly/metrics/binary__gope__resnet50__s3__bgonly.json | 1,704 bytes | 0.0017 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__dinov2_b14__s1__bgonly.csv.gz | 258,350 bytes | 0.2584 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__dinov2_b14__s2__bgonly.csv.gz | 265,374 bytes | 0.2654 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__dinov2_b14__s3__bgonly.csv.gz | 272,590 bytes | 0.2726 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__resnet50__s1__bgonly.csv.gz | 273,679 bytes | 0.2737 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__resnet50__s2__bgonly.csv.gz | 292,933 bytes | 0.2929 MB
+results/teamruns/B2/cs2-fac-bgonly/preds/binary__gope__resnet50__s3__bgonly.csv.gz | 279,483 bytes | 0.2795 MB
+results/teamruns/B2/cs2-fac-masked/cs2-fac-masked-py.log | 13,173 bytes | 0.0132 MB
+results/teamruns/B2/cs2-fac-masked/cs2-fac-masked.py | 16,495 bytes | 0.0165 MB
+results/teamruns/B2/cs2-fac-masked/kernel-metadata.json | 451 bytes | 0.0005 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__dinov2_b14__s1__masked.json | 1,720 bytes | 0.0017 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__dinov2_b14__s2__masked.json | 1,515 bytes | 0.0015 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__dinov2_b14__s3__masked.json | 1,853 bytes | 0.0019 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__resnet50__s1__masked.json | 1,910 bytes | 0.0019 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__resnet50__s2__masked.json | 1,633 bytes | 0.0016 MB
+results/teamruns/B2/cs2-fac-masked/metrics/binary__gope__resnet50__s3__masked.json | 1,429 bytes | 0.0014 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__dinov2_b14__s1__masked.csv.gz | 271,078 bytes | 0.2711 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__dinov2_b14__s2__masked.csv.gz | 282,401 bytes | 0.2824 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__dinov2_b14__s3__masked.csv.gz | 265,388 bytes | 0.2654 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__resnet50__s1__masked.csv.gz | 279,949 bytes | 0.2799 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__resnet50__s2__masked.csv.gz | 275,195 bytes | 0.2752 MB
+results/teamruns/B2/cs2-fac-masked/preds/binary__gope__resnet50__s3__masked.csv.gz | 277,529 bytes | 0.2775 MB
+results/teamruns/B2/cs2-sf-aug/cs2-sf-aug-py.log | 9,170 bytes | 0.0092 MB
+results/teamruns/B2/cs2-sf-aug/cs2-sf-aug.py | 17,394 bytes | 0.0174 MB
+results/teamruns/B2/cs2-sf-aug/kernel-metadata.json | 439 bytes | 0.0004 MB
+results/teamruns/B2/cs2-sf-aug/metrics/binary__gope__dinov2_b14__s1__strongaug.json | 1,519 bytes | 0.0015 MB
+results/teamruns/B2/cs2-sf-aug/metrics/binary__gope__dinov2_b14__s2__strongaug.json | 1,938 bytes | 0.0019 MB
+results/teamruns/B2/cs2-sf-aug/metrics/binary__gope__dinov2_b14__s3__strongaug.json | 1,657 bytes | 0.0017 MB
+results/teamruns/B2/cs2-sf-aug/preds/binary__gope__dinov2_b14__s1__strongaug.csv.gz | 274,430 bytes | 0.2744 MB
+results/teamruns/B2/cs2-sf-aug/preds/binary__gope__dinov2_b14__s2__strongaug.csv.gz | 277,746 bytes | 0.2777 MB
+results/teamruns/B2/cs2-sf-aug/preds/binary__gope__dinov2_b14__s3__strongaug.csv.gz | 269,321 bytes | 0.2693 MB
+results/teamruns/B2/cs2-sf-patchcore/cs2-sf-patchcore-py.log | 6,536 bytes | 0.0065 MB
+results/teamruns/B2/cs2-sf-patchcore/cs2-sf-patchcore.py | 14,531 bytes | 0.0145 MB
+results/teamruns/B2/cs2-sf-patchcore/kernel-metadata.json | 457 bytes | 0.0005 MB
+results/teamruns/B2/cs2-sf-patchcore/preds/patchcore_scores.csv | 6,358,440 bytes | 6.3584 MB
+results/teamruns/B2/REPORT.md | 73,103 bytes | 0.0731 MB
+
+TOTAL FILES: 45
+TOTAL BYTES: 10,680,090
+TOTAL MB: 10.6801
+LIMIT PER FILE: 50 MB
+LIMIT TOTAL: 200 MB
+STATUS: PASS
+Manifest is for review, not a commit candidate.
