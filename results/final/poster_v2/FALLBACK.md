@@ -1,6 +1,6 @@
 # Poster fallback, v2
 
-Built 2026-12-02 08:31 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
+Built 2026-12-02 16:25 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
 
 Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS
 (v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.
@@ -106,11 +106,11 @@ Training: 179 good and 1,278 defect beans.
 |---|---|---|---|---|---|
 | nothing | No fix, all 8 models | 63.1 [59.5, 66.4] | 79.4 [77.0, 81.8] | 71.2 [69.1, 73.3] | final |
 | nothing | No fix, DINOv2-B fine-tuned | 74.8 [70.4, 78.9] | 73.3 [70.1, 76.6] | 74.0 [71.3, 76.6] | final |
-| nothing | Pooled training, DINOv2-B | pending | pending | pending | pending |
+| nothing | Pooled training, DINOv2-B | 91.9 [84.8, 97.4] | 78.2 [73.8, 82.6] | 85.0 [80.8, 88.6] | final |
 | good beans only | Cut-off on 100 good beans, all 8 models | 89.9 [85.3, 93.5] | 65.5 [62.6, 68.4] | 77.7 [75.1, 80.2] | final |
 | good beans only | Cut-off on 100 good beans, DINOv2-B fine-tuned | 91.0 [83.7, 97.0] | 78.5 [74.7, 82.1] | 84.7 [80.6, 88.4] | final |
-| good beans only | Pooled DINOv2-B + cut-off on 100 good beans | pending | pending | pending | pending |
-| good beans only | PatchCore DINOv2-B, 100 + 50 good beans | pending | pending | pending | pending |
+| good beans only | Pooled DINOv2-B + cut-off on 100 good beans | 90.8 [82.6, 97.1] | 83.5 [79.2, 87.6] | 87.1 [82.6, 91.0] | final |
+| good beans only | PatchCore DINOv2-B, largest bank, cut-off on 50 good beans | 98.2 [95.5, 100.0] | 69.8 [65.0, 74.4] | 84.0 [81.3, 86.5] | final |
 | 25 + 25 labelled | Few-shot, 3 fine-tuned models | 93.8 [88.6, 97.4] | 89.1 [85.9, 92.0] | 91.5 [88.4, 93.9] | final |
 | 25 + 25 labelled | Few-shot, DINOv2-B | 91.9 [86.0, 96.5] | 87.8 [84.3, 91.1] | 89.9 [86.4, 92.8] | final |
 | 25 + 25 labelled | Few-shot DINOv2-B + cut-off on 100 more good beans (A2) | 89.8 [82.4, 95.5] | 89.7 [86.3, 92.7] | 89.7 [85.7, 93.1] | final |
@@ -126,8 +126,8 @@ Training: 179 good and 1,278 defect beans.
 ## 5. Still pending
 
 - **Kernels, account A:** none
-- **Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) pending; `cs2-sf-patchcore` pending; `cs2-sf-aug` pending, `cs2-fac-masked` pending, `cs2-fac-bgonly` pending
+- **Kernels, teammates:** pooled (`cs2-sf-lodo-s1..3`) in; `cs2-sf-patchcore` pending; `cs2-sf-aug` in, `cs2-fac-masked` in, `cs2-fac-bgonly` in
 - **Drop table:** nothing pending
 - **k95:** nothing pending
-- **Options ladder:** Pooled training, DINOv2-B (all targets, without WS, USK, Gope, j4ckdev (same photo), WS, WS, all 18,223 crops); Pooled DINOv2-B + cut-off on 100 good beans (all targets, without WS, USK, Gope, j4ckdev (same photo), WS, WS, all 18,223 crops); PatchCore DINOv2-B, 100 + 50 good beans (all targets, without WS, USK, Gope, j4ckdev (same photo), WS)
+- **Options ladder:** nothing pending
 - **Not planned:** 25 + 25 labelled on WS (unseen target only); PatchCore on all 18,223 WS crops

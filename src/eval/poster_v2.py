@@ -32,7 +32,8 @@ import error_analysis as ea  # noqa: E402
 import shift_fixes as sf  # noqa: E402
 
 OUT, RUNS, RES = ROOT / "results/final/poster_v2", ROOT / "results/v2/runs", ROOT / "results/v2/rescored"
-WT = ROOT / ".cache/integrate_wt/results/teamruns"
+WT = ROOT / ".cache/integrate_wt"
+TEAMDIRS = [WT / "results/teamruns", WT / "B2_FINAL_SUBMISSION/results/teamruns"]  # B2 was committed under B2_FINAL_SUBMISSION/
 WS = "ws_green_beans"
 SRC = ["usk_coffee", "gope", "j4ckdev_colombia"]
 TGT = ["usk_coffee", "gope", "j4ckdev_colombia", WS]
@@ -47,7 +48,7 @@ NICE = sf.NICE
 def team(pat):
     """Files of a pattern in the local runs and in the merged teammate branches; the first hit per file name."""
     got = {}
-    for base in (RUNS, WT):
+    for base in [RUNS] + TEAMDIRS:
         for p in sorted(glob.glob(str(base / "**" / pat), recursive=True)):
             if "/._" not in p:
                 got.setdefault(pathlib.Path(p).name, p)
@@ -380,13 +381,13 @@ def ladder(runs):
         if t == WS:
             put("nothing", "pooled", "dinov2_b14", "pooled", t, int(seed), d, scored="all")
         cut("good beans only", "pooled + cut-off on 100 good beans", "dinov2_b14", "pooled", t, int(seed), d)
-    pc = team("patchcore_scores.csv.gz")
+    pc = team("patchcore_scores.csv*")
     if pc:
         P = pd.read_csv(pc[0])
         for (feat, t), gt in P.groupby(["features", "target"]):
-            n = min(100, int(gt.n_bank.max()))
+            n = int(gt.n_bank.max())  # author, 2026-12-02: largest bank, cut-off = 95th percentile of the 50 held-out good beans
             for draw, h in gt[gt.n_bank == n].groupby("draw"):
-                th = np.quantile(h[h.role == "held_normal"].score, 0.9)
+                th = np.quantile(h[h.role == "held_normal"].score, 0.95)
                 te = h[h.role == "test"].assign(split="test")
                 GB.append(("PatchCore", f"patchcore_{feat}", "none", int(draw), te.crop_id.to_numpy(), te.y.to_numpy(), [(te.score.to_numpy(), th)], t))
                 R.append({"option": "good beans only", "method": "PatchCore", "model": f"patchcore_{feat}", "source": "none", "target": t, "seed": int(draw), "scored_on": "test", "n": len(te),
@@ -429,12 +430,12 @@ LADDER = [("nothing", "No fix, all 8 models", "no fix", None, 72), ("nothing", "
           ("good beans only", "Cut-off on 100 good beans, all 8 models", "cut-off on 100 good beans", None, 72),
           ("good beans only", "Cut-off on 100 good beans, DINOv2-B fine-tuned", "cut-off on 100 good beans", "dinov2_b14", 9),
           ("good beans only", "Pooled DINOv2-B + cut-off on 100 good beans", "pooled + cut-off on 100 good beans", "dinov2_b14", 3),
-          ("good beans only", "PatchCore DINOv2-B, 100 + 50 good beans", "PatchCore", "patchcore_dinov2_b14", 1),
+          ("good beans only", "PatchCore DINOv2-B, largest bank, cut-off on 50 good beans", "PatchCore", "patchcore_dinov2_b14", 1),
           ("25 + 25 labelled", "Few-shot, 3 fine-tuned models", "few-shot k = 25", None, 18),
           ("25 + 25 labelled", "Few-shot, DINOv2-B", "few-shot k = 25", "dinov2_b14", 6),
           ("25 + 25 labelled", "Few-shot DINOv2-B + cut-off on 100 more good beans (A2)", "few-shot k = 25 + cut-off on 100 good beans (A2)", "dinov2_b14", 6)]
 OLDM = {"no fix": "No fix (k = 0)", "pooled": "Pooled training, 3 datasets (leave target out)", "cut-off on 100 good beans": "No fix + normal threshold 10% (n=100)",
-        "pooled + cut-off on 100 good beans": "Pooled training + normal threshold 10% (n=100)", "PatchCore": "PatchCore dinov2_b14 (threshold 10% on 50 held-out normals, n=100)",
+        "pooled + cut-off on 100 good beans": "Pooled training + normal threshold 10% (n=100)", "PatchCore": "PatchCore dinov2_b14 (threshold 5% on 50 held-out normals, n=200)",
         "few-shot k = 25": "Few-shot fine-tuning (k = 25)"}
 MET = ("normal_recall", "defect_recall", "bal_acc")
 
@@ -652,11 +653,71 @@ def fallback(T, K, LT, D, G, LG):
     (OUT / "FALLBACK.md").write_text("\n".join(B) + "\n")
 
 
+# ------------------------------------------------------------------ 7. B2 factor runs against the wave-1 Gope baseline
+FACT = [("masked", "Bean-only images", "binary__gope__{bb}__s{s}__masked.csv.gz"), ("bgonly", "Background-only images", "binary__gope__{bb}__s{s}__bgonly.csv.gz"),
+        ("strongaug", "Strong augmentation", "binary__gope__{bb}__s{s}__strongaug.csv.gz")]
+
+
+def factors(runs):
+    """Same model, same seeds, Gope source: variant minus the wave-1 baseline, paired over the same bootstrap draws."""
+    W = {(d, sp): weights(d, sp, seed=7) for d in TGT for sp in ("train", "val", "test")}
+
+    def rec(d):
+        out = {}
+        for t in TGT:
+            g = d[d.dataset == t]
+            spl = ["test"] if t in ("gope", WS) else ["train", "val", "test"]
+            out[t] = boot_rec(g.crop_id.to_numpy(), g.y.to_numpy(), (g.score > 0).to_numpy().astype(int), [W[(t, x)] for x in spl])
+        ins = out["gope"].mean(0)
+        un = np.mean([out[t].mean(0) for t in TGT if t != "gope"], 0)
+        nr = np.mean([out[t][0] for t in TGT if t != "gope"], 0)
+        dr = np.mean([out[t][1] for t in TGT if t != "gope"], 0)
+        return np.stack([ins, un, nr, dr])
+
+    rows = []
+    for var, lab, pat in FACT:
+        for bb in ("dinov2_b14", "resnet50"):
+            files = {s: team(pat.format(bb=bb, s=s)) for s in (1, 2, 3)}
+            if not all(files.values()) or not all((bb, s, "gope") in runs for s in (1, 2, 3)):
+                if var != "strongaug" or bb == "dinov2_b14":
+                    rows.append({"variant": lab, "model": NICE[bb], "status": "pending"})
+                continue
+            V, Bs = [], []
+            for s in (1, 2, 3):
+                d = pd.read_csv(files[s][0])
+                d["score"] = d.logit_1 - d.logit_0
+                V.append(rec(d))
+                Bs.append(rec(runs[(bb, s, "gope")]))
+            V, Bs = np.mean(V, 0), np.mean(Bs, 0)
+            r = {"variant": lab, "model": NICE[bb], "status": "final", "seeds": 3}
+            for i, k in enumerate(("in_dataset", "unseen", "unseen_good_kept", "unseen_defects_found")):
+                r[k], r[k + "_lo"], r[k + "_hi"] = ci(V[i])
+                r["base_" + k] = Bs[i][0]
+                r["diff_" + k], r["diff_" + k + "_lo"], r["diff_" + k + "_hi"] = ci(V[i] - Bs[i])
+            rows.append(r)
+    F_ = pd.DataFrame(rows)
+    F_.round(6).to_csv(OUT / "factor_b2.csv", index=False)
+    L = ["# B2 factor runs against the wave-1 Gope baseline", "",
+         "Gope v2 source, same backbone and seeds (1-3). In-dataset: Gope v2 test (37 good, 255 defects). Unseen: mean over USK and j4ckdev (all beans)",
+         "and WS (v2 test scenes). Differences are paired: both sides use the same 2,000 group-bootstrap draws. Balanced accuracy in %.", "",
+         "| Variant | Model | In-dataset (baseline) | Difference [95% CI] | Unseen (baseline) | Difference [95% CI] | Unseen good kept, change | Unseen defects found, change |",
+         "|---|---|---|---|---|---|---|---|"]
+    for r in F_.itertuples():
+        if r.status != "final":
+            L.append(f"| {r.variant} | {r.model} | pending | | | | | |")
+            continue
+        d = lambda k: f"{100 * getattr(r, 'diff_' + k):+.1f} [{100 * getattr(r, 'diff_' + k + '_lo'):+.1f}, {100 * getattr(r, 'diff_' + k + '_hi'):+.1f}]"  # noqa: E731
+        L.append(f"| {r.variant} | {r.model} | {100 * r.in_dataset:.1f} ({100 * r.base_in_dataset:.1f}) | {d('in_dataset')} | {100 * r.unseen:.1f} ({100 * r.base_unseen:.1f}) | {d('unseen')} | {d('unseen_good_kept')} | {d('unseen_defects_found')} |")
+    L += ["", "The intervals cover test-bean sampling only, not training seeds. Strong augmentation was run for DINOv2-B only."]
+    (OUT / "factor_b2.md").write_text("\n".join(L) + "\n")
+    return F_
+
+
 # ------------------------------------------------------------------ text
 def hours():
     """Run time from the kernel logs (last time stamp); the Kaggle quota counts a little more."""
     rows = []
-    for acc, base in (("A (author)", RUNS), ("B (teammates)", WT)):
+    for acc, base in [("A (author)", RUNS)] + [("B (teammates)", d) for d in TEAMDIRS]:
         for p in sorted(glob.glob(str(base / "**/*.log"), recursive=True)):
             if "/._" in p:
                 continue
@@ -727,8 +788,8 @@ def texts(T, K, L, LG):
     lado = lambda row: " / ".join(pc(old(row, "without WS", c)) for c in MET[:2])  # noqa: E731
     B = ["# Morning report, v2 rerun (one page)", "",
          f"Built {dt.datetime.now():%Y-%m-%d %H:%M} WIB. Account A: " + ", ".join(f"{v} kernels {a}" for a, v in count.items())
-         + "; run time " + ("; ".join(f"{r['sum']:.1f} h" for _, r in Hs.iterrows()) or "0 h")
-         + ". Teammate runs: not fetched. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.", "",
+         + "; run time from the logs " + ("; ".join(f"{a} {r['sum']:.1f} h" for a, r in Hs.iterrows()) or "0 h")
+         + ". Teammate runs: B1 pooled and B2 merged locally after audit. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.", "",
          "## Old against new", "", "| Number | Old (same 9 pairs) | v2 |", "|---|---|---|",
          f"| Drop, 8 models (points) | {r2(T[T.table == 'old, 9 pairs (no WS source)'])} (paper, 12 pairs: {r2(T[T.table == 'old, 12 pairs (paper)'])}) | {rng(T, 'v2, 9 pairs, WS main')} |",
          f"| Drop, frozen probes / fine-tuned | {r2(fo)} / {r2(fto)} | {r2(fz)} / {r2(ftn)} |"]
@@ -736,7 +797,7 @@ def texts(T, K, L, LG):
         B.append(f"| k95 {NAME[t]}, fine-tuned / frozen (beans per class) | {kk(k('fine-tuned', t, 'k95_old_same_sources'))} / {kk(k('frozen', t, 'k95_old_same_sources'))} | "
                  f"{kk(k('fine-tuned', t))} [{kk(k('fine-tuned', t, 'k95_lo'))}, {kk(k('fine-tuned', t, 'k95_hi'))}] / {kk(k('frozen', t))} [{kk(k('frozen', t, 'k95_lo'))}, {kk(k('frozen', t, 'k95_hi'))}] |")
     for row, lab in (("No fix, all 8 models", "Nothing"), ("Cut-off on 100 good beans, all 8 models", "Cut-off on 100 good beans"),
-                     ("Pooled DINOv2-B + cut-off on 100 good beans", "Pooled + cut-off"), ("PatchCore DINOv2-B, 100 + 50 good beans", "PatchCore"),
+                     ("Pooled DINOv2-B + cut-off on 100 good beans", "Pooled + cut-off"), ("PatchCore DINOv2-B, largest bank, cut-off on 50 good beans", "PatchCore"),
                      ("Few-shot, 3 fine-tuned models", "25 + 25 labelled")):
         B.append(f"| {lab}, without WS (good kept / defects found, %) | {lado(row)} | {lad(row) if pd.notna(g(row, 'without WS', 'bal_acc')) else 'pending (teammate run)'} |")
     B += ["", "Old pooled models trained on WS; the new ones do not. Gope v2 test: 37 good and 255 defect beans.", ""]
@@ -745,8 +806,22 @@ def texts(T, K, L, LG):
           f"1. **Models trained on one dataset lose {rng(T, 'v2, 9 pairs, WS main')} points of balanced accuracy on beans from another.** (9 pairs, 8 models; frozen probes {r2(fz)}.)",
           f"2. **To reach 95% of in-dataset accuracy, fine-tuned models need {kk(k('fine-tuned', 'gope'))} labelled beans per class on Gope and {kk(k('fine-tuned', 'usk_coffee'))} on USK.**",
           f"3. **Labelling 25 + 25 beans keeps {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'normal_recall'), 0)}% of good beans and finds {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'defect_recall'), 0)}% of defects; "
-          f"a cut-off on 100 good beans alone keeps {pc(g('Cut-off on 100 good beans, all 8 models', 'without WS', 'normal_recall'), 0)}% but finds only {pc(g('Cut-off on 100 good beans, all 8 models', 'without WS', 'defect_recall'), 0)}%.** "
-          "(USK, Gope, j4ckdev; pooled and PatchCore pending.)", "", "No paper text was changed."]
+          f"with good beans only, the best option (pooled training plus a cut-off on 100 good beans) keeps {pc(g('Pooled DINOv2-B + cut-off on 100 good beans', 'without WS', 'normal_recall'), 0)}% but finds {pc(g('Pooled DINOv2-B + cut-off on 100 good beans', 'without WS', 'defect_recall'), 0)}%.** "
+          "(USK, Gope, j4ckdev; j4ckdev is a same-photo test.)", ""]
+    fb = OUT / "factor_b2.csv"
+    cp = ROOT / "results/final/consistency/consistency_panel.csv"
+    B += ["## Supplements", ""]
+    if fb.exists():
+        Fb = pd.read_csv(fb)
+        Fb = Fb[Fb.status == "final"]
+        B.append("- **B2 factor runs, unseen balanced accuracy against the wave-1 baseline (Gope source):** " + "; ".join(
+            f"{r.variant.lower()} {r.model} {100 * r.diff_unseen:+.1f} [{100 * r.diff_unseen_lo:+.1f}, {100 * r.diff_unseen_hi:+.1f}]" for r in Fb.itertuples()) + ". `factor_b2.md`.")
+    if cp.exists():
+        Cp = pd.read_csv(cp)
+        done = Cp[Cp.status.str.startswith("final")]
+        B.append("- **Consistency supplement (ResNet-50, USK source):** " + ("; ".join(f"{r.condition} unseen {100 * r.unseen:.1f} [{100 * r.unseen_lo:.1f}, {100 * r.unseen_hi:.1f}]" for r in done.itertuples()) if len(done) else "runs in progress")
+                 + ". `../consistency/consistency_panel.md`.")
+    B += ["- **Team audit:** both branches passed; merged into `integrate/team-runs` only. `TEAM_AUDIT.md`.", "", "No paper text was changed."]
     (OUT / "REPORT.md").write_text("\n".join(B) + "\n")
 
 
@@ -767,6 +842,8 @@ def main():
     with open(OUT / "ladder.md", "a") as fh:
         fh.write("## Gope with 95% intervals (group bootstrap, test split)\n\n" + "\n".join(ladder_gope_lines(LG)) + "\n")
     fallback(T, K, L, D, G, LG)
+    factors(runs)
+    print("factors done", flush=True)
     texts(T, K, L, LG)
     print("written", OUT)
 

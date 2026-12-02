@@ -19,9 +19,9 @@ plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": K, "axes.labelc
                      "axes.edgecolor": K, "figure.facecolor": "white", "axes.facecolor": "white", "savefig.facecolor": "white"})
 PANELS = [("Gope", "Gope"), ("USK", "USK"), ("j4ckdev (same photo)", "j4ckdev (same photo)"), ("WS", "WS (test scenes)")]
 RUNGS = [("No fix, all 8 models", "Nothing"), ("Cut-off on 100 good beans, all 8 models", "Cut-off"),
-         ("Pooled DINOv2-B + cut-off on 100 good beans", "Pooled\n+ cut-off"), ("PatchCore DINOv2-B, 100 + 50 good beans", "Patch-\nCore"),
+         ("Pooled DINOv2-B + cut-off on 100 good beans", "Pooled\n+ cut-off"), ("PatchCore DINOv2-B, largest bank, cut-off on 50 good beans", "PatchCore"),
          ("Few-shot, 3 fine-tuned models", "25 + 25\nlabelled")]
-TEAM = {"Pooled DINOv2-B + cut-off on 100 good beans", "PatchCore DINOv2-B, 100 + 50 good beans"}
+TEAM = {"Pooled DINOv2-B + cut-off on 100 good beans", "PatchCore DINOv2-B, largest bank, cut-off on 50 good beans"}
 N = {"Gope": "37 good, 255 defect", "USK": "858 good, 285 defect", "j4ckdev (same photo)": "28 good, 56 defect", "WS": "967 good, 694 defect"}
 
 
@@ -52,10 +52,11 @@ def figure(L):
     h = [Line2D([], [], marker="o", color="none", markerfacecolor=K, markeredgecolor=K, markersize=9, label="Good beans kept"),
          Line2D([], [], marker="s", color="none", markerfacecolor="white", markeredgecolor=K, markersize=9, label="Defects found"),
          Line2D([], [], color=K, lw=0.8, ls=(0, (4, 3)), label="10% of good beans rejected")]
-    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=12, bbox_to_anchor=(0.5, 0.06))
-    fig.text(0.5, 0.015, "Bars: 95% group-bootstrap intervals. Nothing and cut-off: mean of 8 models, 2 or 3 sources, 3 seeds. "
+    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=12, bbox_to_anchor=(0.5, 0.075))
+    fig.text(0.5, 0.012, "Bars: 95% group-bootstrap intervals. Nothing and cut-off (rejects 10% of 100 good target beans): mean of 8 models, 2 or 3 sources, 3 seeds. "
+             "Pooled: DINOv2-B trained on the other datasets (never WS), 3 seeds.\nPatchCore: DINOv2-B features, no source data, cut-off at the 95th percentile of 50 good beans. "
              "25 + 25: ResNet-50, Swin-T, DINOv2-B fine-tuned on 25 good and 25 defect target beans.", ha="center", fontsize=9)
-    fig.tight_layout(rect=(0, 0.12, 1, 1))
+    fig.tight_layout(rect=(0, 0.14, 1, 1))
     for e in ("pdf", "png"):
         fig.savefig(OUT / f"fig_options_by_target.{e}", dpi=300)
     plt.close(fig)
@@ -68,14 +69,14 @@ def cell(r, c):
 def table(L, KT):
     rows = [("Nothing", "No fix, all 8 models"), ("Nothing", "No fix, DINOv2-B fine-tuned"),
             ("Good beans only", "Cut-off on 100 good beans, all 8 models"), ("Good beans only", "Cut-off on 100 good beans, DINOv2-B fine-tuned"),
-            ("Good beans only", "Pooled DINOv2-B + cut-off on 100 good beans"), ("Good beans only", "PatchCore DINOv2-B, 100 + 50 good beans"),
+            ("Good beans only", "Pooled DINOv2-B + cut-off on 100 good beans"), ("Good beans only", "PatchCore DINOv2-B, largest bank, cut-off on 50 good beans"),
             ("25 + 25 labelled", "Few-shot, 3 fine-tuned models"), ("25 + 25 labelled", "Few-shot, DINOv2-B"),
             ("25 + 25 labelled", "Few-shot DINOv2-B + cut-off on 100 more good beans (A2)")]
     A = [["Option", "Method", "Good kept (%)", "Defects found (%)", "Balanced acc. (%)"]]
     for opt, row in rows:
         r = L[(L.row == row) & (L.scope == "without WS")].iloc[0]
         if r.status == "final":
-            A.append([opt, row.replace("cut-off on 100 more good beans (A2)", "cut-off (A2)"), cell(r, "normal_recall"), cell(r, "defect_recall"), cell(r, "bal_acc")])
+            A.append([opt, row.replace("cut-off on 100 more good beans (A2)", "cut-off (A2)").replace("PatchCore DINOv2-B, largest bank, cut-off on 50 good beans", "PatchCore DINOv2-B (cut-off on 50 good beans)"), cell(r, "normal_recall"), cell(r, "defect_recall"), cell(r, "bal_acc")])
         else:
             A.append([opt, row, "PLACEHOLDER: teammate run" if row in TEAM else "pending", "", ""])
     B = [["Target", "Models", "Beans per class [95% CI]", "Cells reaching 95%"]]
@@ -110,8 +111,9 @@ def table(L, KT):
         return y0
 
     y = draw(A, 0.90, 0.42, [0.15, 0.37, 0.16, 0.16, 0.16], "Options for a new site (USK, Gope, j4ckdev; target test splits)",
-         "Mean over models, source datasets and seeds; [95% group-bootstrap interval]. Cut-off: rejects 10% of 100 good target beans. "
-         "j4ckdev is a same-photo test.\nPLACEHOLDER rows are filled from the teammates' runs (cs2-sf-lodo-s1..3, cs2-sf-patchcore).")
+         "Mean over models, source datasets and seeds; [95% group-bootstrap interval]. Cut-off: rejects 10% of 100 good target train beans. "
+         "j4ckdev is a same-photo test.\nPooled: DINOv2-B trained on the two other datasets (never WS), 3 seeds. PatchCore: no source data; largest bank of good "
+         "target beans, cut-off at the 95th percentile\nof 50 held-out good beans, 10 draws." + ("\nPLACEHOLDER rows are filled from the teammates' runs (cs2-sf-lodo-s1..3, cs2-sf-patchcore)." if any("PLACEHOLDER" in a[2] for a in A) else ""))
     draw(B, y - 0.16, 0.26, [0.22, 0.22, 0.30, 0.20], "Labelled target beans per class to reach 95% of in-dataset accuracy (k95)",
          "Median over 2 source datasets x 3 models; [95% bootstrap interval over target test beans]. Gope test: 37 good and 255 defect beans.")
     for e in ("pdf", "png"):

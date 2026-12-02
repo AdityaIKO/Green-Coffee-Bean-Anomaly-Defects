@@ -575,6 +575,60 @@ nothing,no fix,swin_t,gope,ws_green_beans,3,test,1661,0.5193,0.1107,0.928,0.5925
 nothing,no fix,swin_t,gope,ws_green_beans,3,all,18223,0.5246,0.1071,0.9421,0.6462
 good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,3,test,1661,0.5412,0.9567,0.1256,0.5925
 good beans only,cut-off on 100 good beans,swin_t,gope,ws_green_beans,3,all,18123,0.568,0.9096,0.2265,0.6464
+nothing,pooled,dinov2_b14,pooled,gope,1,test,292,0.8651,0.9459,0.7843,0.9346
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,gope,1,test,292,0.8838,0.9459,0.8216,0.9346
+nothing,pooled,dinov2_b14,pooled,j4ckdev_colombia,1,test,84,0.6339,0.4643,0.8036,0.8068
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,j4ckdev_colombia,1,test,84,0.7482,0.8179,0.6786,0.8068
+nothing,pooled,dinov2_b14,pooled,usk_coffee,1,test,1143,0.7162,0.4534,0.9789,0.9087
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,usk_coffee,1,test,1143,0.8098,0.8807,0.7389,0.9087
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,1,test,1661,0.5139,0.2151,0.8127,0.6343
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,1,all,18223,0.5673,0.3018,0.8328,0.6632
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,1,test,1661,0.6206,0.9526,0.2885,0.6343
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,1,all,18123,0.6098,0.9074,0.3122,0.6634
+nothing,pooled,dinov2_b14,pooled,gope,2,test,292,0.8261,0.9189,0.7333,0.9232
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,gope,2,test,292,0.8737,0.9027,0.8447,0.9232
+nothing,pooled,dinov2_b14,pooled,j4ckdev_colombia,2,test,84,0.6071,0.4286,0.7857,0.8099
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,j4ckdev_colombia,2,test,84,0.7946,0.9286,0.6607,0.8099
+nothing,pooled,dinov2_b14,pooled,usk_coffee,2,test,1143,0.7237,0.472,0.9754,0.9192
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,usk_coffee,2,test,1143,0.8193,0.8922,0.7463,0.9192
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,2,test,1661,0.5346,0.2089,0.8602,0.6618
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,2,all,18223,0.5791,0.2758,0.8825,0.6978
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,2,test,1661,0.6332,0.9303,0.336,0.6618
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,2,all,18123,0.6369,0.9008,0.3731,0.698
+nothing,pooled,dinov2_b14,pooled,gope,3,test,292,0.8597,0.8919,0.8275,0.9367
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,gope,3,test,292,0.8567,0.8757,0.8376,0.9367
+nothing,pooled,dinov2_b14,pooled,j4ckdev_colombia,3,test,84,0.7679,0.75,0.7857,0.8661
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,j4ckdev_colombia,3,test,84,0.808,0.9179,0.6982,0.8661
+nothing,pooled,dinov2_b14,pooled,usk_coffee,3,test,1143,0.7248,0.5058,0.9439,0.896
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,usk_coffee,3,test,1143,0.8216,0.905,0.7382,0.896
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,3,test,1661,0.5373,0.1986,0.8761,0.686
+nothing,pooled,dinov2_b14,pooled,ws_green_beans,3,all,18223,0.5536,0.2087,0.8986,0.6872
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,3,test,1661,0.6379,0.9642,0.3115,0.686
+good beans only,pooled + cut-off on 100 good beans,dinov2_b14,pooled,ws_green_beans,3,all,18123,0.6349,0.9017,0.3681,0.6874
+good beans only,PatchCore,patchcore_dinov2_b14,none,gope,1,test,292,0.8392,1.0,0.6784,0.9476
+good beans only,PatchCore,patchcore_dinov2_b14,none,gope,2,test,292,0.8983,0.973,0.8235,0.9507
+good beans only,PatchCore,patchcore_dinov2_b14,none,gope,3,test,292,0.7826,0.973,0.5922,0.9363
+good beans only,PatchCore,patchcore_dinov2_b14,none,j4ckdev_colombia,1,test,84,0.8571,0.9286,0.7857,0.9388
+good beans only,PatchCore,patchcore_dinov2_b14,none,j4ckdev_colombia,2,test,84,0.8661,0.9643,0.7679,0.949
+good beans only,PatchCore,patchcore_dinov2_b14,none,j4ckdev_colombia,3,test,84,0.8929,0.9286,0.8571,0.9509
+good beans only,PatchCore,patchcore_dinov2_b14,none,usk_coffee,1,test,1143,0.5971,0.9802,0.214,0.8512
+good beans only,PatchCore,patchcore_dinov2_b14,none,usk_coffee,2,test,1143,0.6679,0.9639,0.3719,0.8542
+good beans only,PatchCore,patchcore_dinov2_b14,none,usk_coffee,3,test,1143,0.6948,0.9476,0.4421,0.856
+good beans only,PatchCore,patchcore_dinov2_b14,none,ws_green_beans,1,test,1661,0.5891,0.8987,0.2795,0.6652
+good beans only,PatchCore,patchcore_dinov2_b14,none,ws_green_beans,2,test,1661,0.6135,0.8769,0.3501,0.6803
+good beans only,PatchCore,patchcore_dinov2_b14,none,ws_green_beans,3,test,1661,0.5865,0.9121,0.2608,0.6745
+good beans only,PatchCore,patchcore_wrn50,none,gope,1,test,292,0.7431,1.0,0.4863,0.9123
+good beans only,PatchCore,patchcore_wrn50,none,gope,2,test,292,0.8061,0.973,0.6392,0.899
+good beans only,PatchCore,patchcore_wrn50,none,gope,3,test,292,0.7294,1.0,0.4588,0.9019
+good beans only,PatchCore,patchcore_wrn50,none,j4ckdev_colombia,1,test,84,0.8125,0.75,0.875,0.9062
+good beans only,PatchCore,patchcore_wrn50,none,j4ckdev_colombia,2,test,84,0.7857,0.9286,0.6429,0.9088
+good beans only,PatchCore,patchcore_wrn50,none,j4ckdev_colombia,3,test,84,0.8036,0.75,0.8571,0.9101
+good beans only,PatchCore,patchcore_wrn50,none,usk_coffee,1,test,1143,0.6632,0.958,0.3684,0.8037
+good beans only,PatchCore,patchcore_wrn50,none,usk_coffee,2,test,1143,0.6884,0.9522,0.4246,0.809
+good beans only,PatchCore,patchcore_wrn50,none,usk_coffee,3,test,1143,0.6749,0.9639,0.386,0.8101
+good beans only,PatchCore,patchcore_wrn50,none,ws_green_beans,1,test,1661,0.6049,0.8035,0.4063,0.6519
+good beans only,PatchCore,patchcore_wrn50,none,ws_green_beans,2,test,1661,0.5561,0.9235,0.1888,0.6663
+good beans only,PatchCore,patchcore_wrn50,none,ws_green_beans,3,test,1661,0.5878,0.8831,0.2925,0.663
 25 + 25 labelled,few-shot k = 25,resnet50,j4ckdev_colombia,usk_coffee,1,test,1143,0.7975,0.7354,0.8596,0.8991
 25 + 25 labelled,few-shot k = 25,resnet50,usk_coffee,j4ckdev_colombia,1,test,84,0.9732,1.0,0.9464,0.9914
 25 + 25 labelled,few-shot k = 25,swin_t,j4ckdev_colombia,usk_coffee,1,test,1143,0.8346,0.9429,0.7263,0.9271
