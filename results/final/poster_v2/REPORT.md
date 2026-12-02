@@ -1,6 +1,6 @@
 # Morning report, v2 rerun (one page)
 
-Built 2026-12-02 23:58 WIB. Account A: 16 kernels done; run time from the logs A (author) 11.0 h; B (teammates) 2.7 h. Teammate runs: B1 pooled and B2 merged locally after audit. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.
+Built 2026-12-03 00:08 WIB. Account A: 16 kernels done; run time from the logs A (author) 11.0 h; B (teammates) 2.7 h. Teammate runs: B1 pooled and B2 merged locally after audit. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.
 
 ## Old against new
 

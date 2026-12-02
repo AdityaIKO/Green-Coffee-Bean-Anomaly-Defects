@@ -6,6 +6,8 @@ Per condition: in-dataset balanced accuracy (USK test), unseen balanced accuracy
 Gope v2 all beans, j4ckdev all beans, WS v2 test scenes), and the share of USK test predictions that flip under each
 perturbation (against the unperturbed image). 95% intervals: 2,000 group bootstraps of the test beans (the same draws for
 every condition, so differences are paired); the value is the mean over the 3 seeds. Paired differences: D - C, C - A, B - C.
+Per seed: the all-beans value of each seed (consistency_seeds.csv), and differences paired by seed number. The bootstrap
+intervals do not cover seed-to-seed spread, so the per-seed table shows it.
 """
 import glob
 import pathlib
@@ -49,7 +51,11 @@ def stats(c, W):
                      "good": np.mean([r[t][0] for t in UNSEEN], 0), "defect": np.mean([r[t][1] for t in UNSEEN], 0),
                      **{f"flip_{f}": np.mean([flips[k] for k in ks], 0) for f, ks in FAM.items()},
                      "flip_all": np.mean(list(flips.values()), 0), **{f"flip_{k}": v for k, v in flips.items()}})
-    return {k: np.mean([x[k] for x in rows], 0) for k in rows[0]} if rows else None
+    if not rows:
+        return None
+    mean = {k: np.mean([x[k] for x in rows], 0) for k in rows[0]}
+    mean["_seeds"] = [{k: x[k][0] for k in x} for x in rows]  # row 0 = all test beans
+    return mean
 
 
 def main():
@@ -64,6 +70,8 @@ def main():
             continue
         r = {"condition": COND[c], "status": "final, 3 seeds"}
         for k in A[c]:
+            if k == "_seeds":
+                continue
             r[k], r[k + "_lo"], r[k + "_hi"] = pv.ci(A[c][k])
         rows.append(r)
     T = pd.DataFrame(rows)
@@ -79,6 +87,8 @@ def main():
             D.append({"difference": f"{a} - {b}", "status": "pending"})
     D = pd.DataFrame(D)
     D.round(6).to_csv(OUT / "consistency_differences.csv", index=False)
+    S = pd.DataFrame([{"condition": COND[c], "seed": i + 1, **{k: x[k] for k in keys}} for c in COND if c in A for i, x in enumerate(A[c]["_seeds"])])
+    S.round(6).to_csv(OUT / "consistency_seeds.csv", index=False)
     f = lambda r, k: "pending" if k not in r or pd.isna(r[k]) else f"{100 * r[k]:.1f} [{100 * r[k + '_lo']:.1f}, {100 * r[k + '_hi']:.1f}]"  # noqa: E731
     fd = lambda r, k: "pending" if k not in r or pd.isna(r[k]) else f"{100 * r[k]:+.1f} [{100 * r[k + '_lo']:+.1f}, {100 * r[k + '_hi']:+.1f}]"  # noqa: E731
     L = ["# Does a consistency loss help?", "", "ResNet-50 trained on USK, 3 seeds per condition, lr 2e-4, early stopping on USK validation macro F1. Unseen = mean over Gope v2",
@@ -91,12 +101,31 @@ def main():
     L += ["", "## Paired differences (points)", "", "| Difference | In-dataset | Unseen bal. acc. | Unseen good kept | Unseen defects found | Flips, dark | Flips, bright | Flips, noise | Flips, all |", "|---|---|---|---|---|---|---|---|---|"]
     for r in D.to_dict("records"):
         L.append(f"| {r['difference']} | " + " | ".join(fd(r, k) for k in keys) + " |")
+    L += ["", "## Per seed: unseen balanced accuracy (all beans)", "",
+          "Each seed is one training run. The intervals above cover test beans only, so this is the spread they leave out.", "",
+          "| Condition | Seed 1 | Seed 2 | Seed 3 | Mean | Range |", "|---|---|---|---|---|---|"]
+    for c in COND:
+        if c in A:
+            u = [100 * x["unseen"] for x in A[c]["_seeds"]]
+            L.append(f"| {COND[c]} | " + " | ".join(f"{v:.1f}" for v in u) + f" | {np.mean(u):.1f} | {max(u) - min(u):.1f} |")
+        else:
+            L.append(f"| {COND[c]} | pending | pending | pending | pending | pending |")
+    L += ["", "## Per seed: paired differences in unseen balanced accuracy (points)", "",
+          "Same seed number in both conditions. A difference is consistent only if all three seeds share its sign.", "",
+          "| Difference | Seed 1 | Seed 2 | Seed 3 | Same sign in all 3 |", "|---|---|---|---|---|"]
+    for a, b in (("D", "C"), ("C", "A"), ("B", "C"), ("D", "A")):
+        if a in A and b in A:
+            u = [100 * (x["unseen"] - y["unseen"]) for x, y in zip(A[a]["_seeds"], A[b]["_seeds"])]
+            same = "yes" if all(v > 0 for v in u) or all(v < 0 for v in u) else "no"
+            L.append(f"| {a} - {b} | " + " | ".join(f"{v:+.1f}" for v in u) + f" | {same} |")
+        else:
+            L.append(f"| {a} - {b} | pending | pending | pending | pending |")
     (OUT / "consistency_panel.md").write_text("\n".join(L) + "\n")
-    figure(T, D)
+    figure(T, D, S)
     print("\n".join(L))
 
 
-def figure(T, D):
+def figure(T, D, S):
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
@@ -122,6 +151,9 @@ def figure(T, D):
                 v, lo, hi = (100 * T.loc[c, k + s] for s in ("", "_lo", "_hi"))
                 ax.errorbar(x, v, yerr=[[v - lo], [hi - v]], fmt="none", ecolor=K, capsize=3, lw=1)
                 ax.scatter(x, v, marker=m, s=60, facecolor=face, edgecolor=K, zorder=3, label=lab if i == 0 else None)
+                if k == "unseen" and len(S):
+                    sv = 100 * S.loc[S.condition == c, "unseen"].to_numpy()
+                    ax.scatter(np.full(len(sv), x + 0.25), sv, marker="x", s=30, color=K, lw=1, zorder=3, label="Single seeds" if i == 0 else None)
         ax.set_xticks(range(len(conds)), [c.split(": ")[0] for c in conds], fontsize=12)
         ax.set_xlim(-0.6, len(conds) - 0.4)
         if lim:
@@ -130,18 +162,26 @@ def figure(T, D):
             ax.set_ylim(bottom=0)
         ax.set_ylabel(ylab, fontsize=11)
         ax.spines[["top", "right"]].set_visible(False)
-        if n > 1:
+        if n > 1 or ax is axs[0]:
             ax.legend(frameon=False, fontsize=10, loc="best")
     axs[0].set_title("Accuracy on new datasets", loc="left", fontsize=12)
     axs[1].set_title("Good kept and defects found", loc="left", fontsize=12)
     axs[2].set_title("Robustness to light and noise", loc="left", fontsize=12)
-    note = "A: one view. C: three views (light, noise). D: C + consistency loss (JSD, lambda 1). B: AugMix + JSD (lambda 12). ResNet-50 trained on USK, 3 seeds; bars: 95% group-bootstrap intervals."
+    note = "A: one view. C: three views (light, noise). D: C + consistency loss (JSD, lambda 1). B: AugMix + JSD (lambda 12). ResNet-50 trained on USK, 3 seeds; bars: 95% group-bootstrap intervals over test beans (not seeds); x: single seeds."
     ok = D[D.get("unseen").notna()] if "unseen" in D else D.iloc[0:0]
     if len(ok):
         note += "\nPaired differences, unseen balanced accuracy: " + "; ".join(f"{r.difference} {100 * r.unseen:+.1f} [{100 * r.unseen_lo:+.1f}, {100 * r.unseen_hi:+.1f}]" for r in ok.itertuples())
+    if len(S) and len(ok):
+        sg = []
+        for d in ok.difference:
+            a, b = (COND[x] for x in d.split(" - "))
+            u = S[S.condition == a].unseen.to_numpy() - S[S.condition == b].unseen.to_numpy()
+            if len(u) == 3:
+                sg.append(f"{d} {'yes' if (u > 0).all() or (u < 0).all() else 'no'}")
+        note += "\nSame sign in all 3 seeds, paired by seed number: " + "; ".join(sg) + "."
     fig.text(0.01, 0.01, note, fontsize=9, va="bottom")
     fig.suptitle("Does a consistency loss help?", x=0.01, ha="left", fontsize=15, weight="bold")
-    fig.tight_layout(rect=(0, 0.1, 1, 0.95))
+    fig.tight_layout(rect=(0, 0.13, 1, 0.95))
     for e in ("pdf", "png"):
         fig.savefig(OUT / f"poster_consistency.{e}", dpi=300, facecolor="white")
     plt.close(fig)

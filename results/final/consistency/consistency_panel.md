@@ -20,3 +20,25 @@ interval over test beans, mean of 3 seeds.] Seeds are not resampled.
 | C - A | +1.4 [+0.6, +2.3] | +5.3 [+3.1, +7.2] | -8.8 [-13.5, -4.9] | +19.3 [+17.1, +22.5] | +2.4 [+1.4, +3.4] | -5.3 [-6.1, -4.4] | +8.3 [+7.2, +9.3] | +1.8 [+1.2, +2.4] |
 | B - C | +0.0 [-0.9, +0.9] | +5.4 [+3.7, +7.0] | -12.1 [-13.6, -8.7] | +22.9 [+19.7, +25.9] | -11.5 [-12.1, -10.9] | -6.6 [-7.5, -5.7] | -17.4 [-18.8, -16.1] | -11.9 [-12.5, -11.3] |
 | D - A | +1.6 [+0.8, +2.4] | +8.8 [+5.7, +11.6] | -4.4 [-11.5, +0.8] | +22.0 [+19.5, +25.5] | +4.9 [+3.7, +6.1] | -4.3 [-5.2, -3.5] | +6.9 [+5.8, +7.9] | +2.5 [+1.8, +3.1] |
+
+## Per seed: unseen balanced accuracy (all beans)
+
+Each seed is one training run. The intervals above cover test beans only, so this is the spread they leave out.
+
+| Condition | Seed 1 | Seed 2 | Seed 3 | Mean | Range |
+|---|---|---|---|---|---|
+| A: one view | 55.2 | 63.1 | 72.3 | 63.5 | 17.0 |
+| C: three views | 75.6 | 63.1 | 67.7 | 68.8 | 12.5 |
+| D: three views + consistency | 62.8 | 76.1 | 78.1 | 72.3 | 15.3 |
+| B: AugMix + consistency | 74.2 | 75.2 | 73.2 | 74.2 | 2.0 |
+
+## Per seed: paired differences in unseen balanced accuracy (points)
+
+Same seed number in both conditions. A difference is consistent only if all three seeds share its sign.
+
+| Difference | Seed 1 | Seed 2 | Seed 3 | Same sign in all 3 |
+|---|---|---|---|---|
+| D - C | -12.8 | +13.0 | +10.4 | no |
+| C - A | +20.4 | -0.0 | -4.6 | no |
+| B - C | -1.4 | +12.1 | +5.5 | no |
+| D - A | +7.6 | +13.0 | +5.8 | yes |
