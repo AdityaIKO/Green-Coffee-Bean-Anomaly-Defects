@@ -1,5 +1,5 @@
-difference,status
-D - C,pending
-C - A,pending
-B - C,pending
-D - A,pending
+difference,status,in,in_lo,in_hi,unseen,unseen_lo,unseen_hi,good,good_lo,good_hi,defect,defect_lo,defect_hi,flip_dark,flip_dark_lo,flip_dark_hi,flip_bright,flip_bright_lo,flip_bright_hi,flip_noise,flip_noise_lo,flip_noise_hi,flip_all,flip_all_lo,flip_all_hi
+D - C,pending,,,,,,,,,,,,,,,,,,,,,,,,
+C - A,pending,,,,,,,,,,,,,,,,,,,,,,,,
+B - C,pending,,,,,,,,,,,,,,,,,,,,,,,,
+D - A,,0.0158,0.008,0.0243,0.0879,0.0566,0.1158,-0.0444,-0.1155,0.0076,0.2202,0.1952,0.2552,0.0485,0.0371,0.061,-0.0435,-0.0518,-0.0352,0.0689,0.0583,0.0791,0.0247,0.0181,0.0314

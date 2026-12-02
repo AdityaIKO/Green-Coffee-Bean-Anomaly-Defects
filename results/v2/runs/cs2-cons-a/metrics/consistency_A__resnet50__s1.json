@@ -1,0 +1,121 @@
+{
+ "run": "consistency_A__resnet50__s1",
+ "backbone": "resnet50",
+ "condition": "A",
+ "lambda": 0.0,
+ "lr": 0.0002,
+ "views": "base",
+ "seed": 1,
+ "task": "binary",
+ "source": "usk_coffee",
+ "variant": "consistency_A",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 6,
+ "best_val_macro_f1": 0.9442,
+ "train_s": 138,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.7228,
+   "val_bal_acc": 0.8197,
+   "loss": 0.5469,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9053,
+   "val_bal_acc": 0.9248,
+   "loss": 0.2489,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9442,
+   "val_bal_acc": 0.9365,
+   "loss": 0.1946,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9406,
+   "val_bal_acc": 0.9499,
+   "loss": 0.1648,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9142,
+   "val_bal_acc": 0.9469,
+   "loss": 0.1448,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9378,
+   "val_bal_acc": 0.9516,
+   "loss": 0.1215,
+   "jsd": 0.0
+  }
+ ],
+ "timm_id": "resnet50.a1_in1k",
+ "smoke": false,
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9363,
+   "bal_acc": 0.9246,
+   "acc": 0.9536
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 2038,
+   "macro_f1": 0.1711,
+   "bal_acc": 0.5299,
+   "acc": 0.1752,
+   "test_split": {
+    "n": 292,
+    "macro_f1": 0.1849,
+    "bal_acc": 0.5353
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.429,
+   "bal_acc": 0.501,
+   "acc": 0.7285,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.3815,
+    "bal_acc": 0.5055
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.4809,
+   "bal_acc": 0.6214,
+   "acc": 0.4966,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.4712,
+    "bal_acc": 0.6161
+   }
+  }
+ },
+ "perturb_flip": {
+  "dark_0.8": 0.049,
+  "dark_0.6": 0.2248,
+  "dark_0.4": 0.2292,
+  "bright_1.2": 0.0289,
+  "bright_1.4": 0.0709,
+  "bright_1.6": 0.2082,
+  "noise_0.02": 0.0551,
+  "noise_0.05": 0.2598,
+  "noise_0.10": 0.2616
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "run": "consistency_A__resnet50__s2",
+ "backbone": "resnet50",
+ "condition": "A",
+ "lambda": 0.0,
+ "lr": 0.0002,
+ "views": "base",
+ "seed": 2,
+ "task": "binary",
+ "source": "usk_coffee",
+ "variant": "consistency_A",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 7,
+ "best_val_macro_f1": 0.9569,
+ "train_s": 161,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8827,
+   "val_bal_acc": 0.8962,
+   "loss": 0.5491,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9138,
+   "val_bal_acc": 0.9318,
+   "loss": 0.2247,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9455,
+   "val_bal_acc": 0.958,
+   "loss": 0.1825,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9569,
+   "val_bal_acc": 0.9574,
+   "loss": 0.1441,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.941,
+   "val_bal_acc": 0.9534,
+   "loss": 0.137,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9489,
+   "val_bal_acc": 0.9609,
+   "loss": 0.1175,
+   "jsd": 0.0
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9506,
+   "val_bal_acc": 0.9574,
+   "loss": 0.1136,
+   "jsd": 0.0
+  }
+ ],
+ "timm_id": "resnet50.a1_in1k",
+ "smoke": false,
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9379,
+   "bal_acc": 0.9451,
+   "acc": 0.9528
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 2038,
+   "macro_f1": 0.1804,
+   "bal_acc": 0.5347,
+   "acc": 0.1835,
+   "test_split": {
+    "n": 292,
+    "macro_f1": 0.1656,
+    "bal_acc": 0.5255
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.539,
+   "bal_acc": 0.5391,
+   "acc": 0.6737,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.5585,
+    "bal_acc": 0.566
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.7226,
+   "bal_acc": 0.792,
+   "acc": 0.7234,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.7136,
+    "bal_acc": 0.7857
+   }
+  }
+ },
+ "perturb_flip": {
+  "dark_0.8": 0.0525,
+  "dark_0.6": 0.2528,
+  "dark_0.4": 0.2616,
+  "bright_1.2": 0.0464,
+  "bright_1.4": 0.2091,
+  "bright_1.6": 0.4821,
+  "noise_0.02": 0.0262,
+  "noise_0.05": 0.0674,
+  "noise_0.10": 0.1592
+ }
+}
