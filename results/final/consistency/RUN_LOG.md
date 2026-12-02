@@ -1,12 +1,12 @@
 # Consistency supplement: run log
 
-Rewritten 2026-12-02 16:24 WIB by `kaggle/overnight_cons.py`. Account: author. Never pushed to GitHub.
+Rewritten 2026-12-02 17:29 WIB by `kaggle/overnight_cons.py`. Account: author. Never pushed to GitHub.
 
-GPU quota left: **8.83 h**. B (AugMix) runs only if at least 2.5 h stay after it.
+GPU quota left: **8.73 h**. B (AugMix) runs only if at least 2.5 h stay after it.
 
 | Stage | Kernel | Condition | Seeds | Status | Check | Estimate (GPU h) |
 |---|---|---|---|---|---|---|
-| smoke | cs2-cons-smoke-c | C | 1 | queued |  | 0.15 |
+| smoke | cs2-cons-smoke-c | C | 1 | running |  | 0.15 |
 | smoke | cs2-cons-smoke-d | D | 1 | complete | passed: 1 runs, condition D, JSD 0.00037 to 0.00037 | 0.15 |
 | T2 | cs2-cons-c | C | 1 2 3 | not pushed |  | 0.9 |
 | T2 | cs2-cons-d | D | 1 2 3 | not pushed |  | 0.9 |

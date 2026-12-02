@@ -1,0 +1,24 @@
+[{"stream_name":"stdout","time":19.246085632,"data":"torch 2.11.0+cu130 timm 1.0.30 cuda: True\n"}
+,{"stream_name":"stdout","time":22.422203599,"data":"split check usk_coffee: 8000 rows, train/val/test 5714/1143/1143\n"}
+,{"stream_name":"stdout","time":23.027626559,"data":"split check gope: 2038 rows, train/val/test 1457/289/292\n"}
+,{"stream_name":"stdout","time":23.561342238,"data":"split check ws_green_beans: 18223 rows, train/val/test 13524/3038/1661\n"}
+,{"stream_name":"stdout","time":23.638117503,"data":"split check j4ckdev_colombia: 582 rows, train/val/test 415/83/84\n"}
+,{"stream_name":"stdout","time":23.638393122,"data":"dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766\n"}
+,{"stream_name":"stdout","time":95.728256758,"data":"loaded usk_coffee: 8000 crops, 1.20 GB\n"}
+,{"stream_name":"stdout","time":113.754477183,"data":"loaded gope: 2038 crops, 0.31 GB\n"}
+,{"stream_name":"stdout","time":274.979660718,"data":"loaded ws_green_beans: 18223 crops, 2.74 GB\n"}
+,{"stream_name":"stdout","time":280.132534939,"data":"loaded j4ckdev_colombia: 582 crops, 0.09 GB\n"}
+,{"stream_name":"stdout","time":280.132590284,"data":"data in RAM after 256 s\n"}
+,{"stream_name":"stderr","time":280.99415184,"data":"Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.\n"}
+,{"stream_name":"stdout","time":303.773816225,"data":"consistency_C__resnet50__s1 ep1 loss 0.687 jsd 0.00038 val F1 0.6295 (21 s)\n"}
+,{"stream_name":"stdout","time":332.451012147,"data":"test_split sizes {'usk_coffee': 1143, 'gope': 292, 'ws_green_beans': 1661, 'j4ckdev_colombia': 84}\n"}
+,{"stream_name":"stdout","time":391.591609088,"data":"perturb flips {\"dark_0.8\": 0.2931, \"dark_0.6\": 0.3631, \"dark_0.4\": 0.364, \"bright_1.2\": 0.2607, \"bright_1.4\": 0.2651, \"bright_1.6\": 0.3036, \"noise_0.02\": 0.2861, \"noise_0.05\": 0.3386, \"noise_0.10\": 0.364}\n"}
+,{"stream_name":"stdout","time":391.59257066,"data":"done consistency_C__resnet50__s1 {\"usk_coffee\": [0.6348, 0.6619], \"gope\": [0.1093, 0.5], \"ws_green_beans\": [0.4483, 0.5047], \"j4ckdev_colombia\": [0.4683, 0.6137]}\n"}
+,{"stream_name":"stdout","time":391.614152584,"data":"ALL DONE\n"}
+,{"stream_name":"stderr","time":398.872727765,"data":"/usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\\|'\n"}
+,{"stream_name":"stderr","time":398.872760177,"data":"  cells[i][c] = re.sub('\\\\\\\\\\|', '|', cell)\n"}
+,{"stream_name":"stderr","time":399.118686585,"data":"/usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\\_'\n"}
+,{"stream_name":"stderr","time":399.11871334,"data":"  text = re.sub(r'_', '\\_', text) # Escape underscores in display text\n"}
+,{"stream_name":"stderr","time":399.9112729,"data":"[NbConvertApp] Converting notebook __script__.ipynb to html\n"}
+,{"stream_name":"stderr","time":400.994375647,"data":"[NbConvertApp] Writing 390415 bytes to __results__.html\n"}
+]
