@@ -67,7 +67,7 @@ def main():
             r[k], r[k + "_lo"], r[k + "_hi"] = pv.ci(A[c][k])
         rows.append(r)
     T = pd.DataFrame(rows)
-    T.round(4).to_csv(OUT / "consistency_panel.csv", index=False)
+    T.round(6).to_csv(OUT / "consistency_panel.csv", index=False)
     D = []
     for a, b in (("D", "C"), ("C", "A"), ("B", "C"), ("D", "A")):
         if a in A and b in A:
@@ -78,7 +78,7 @@ def main():
         else:
             D.append({"difference": f"{a} - {b}", "status": "pending"})
     D = pd.DataFrame(D)
-    D.round(4).to_csv(OUT / "consistency_differences.csv", index=False)
+    D.round(6).to_csv(OUT / "consistency_differences.csv", index=False)
     f = lambda r, k: "pending" if k not in r or pd.isna(r[k]) else f"{100 * r[k]:.1f} [{100 * r[k + '_lo']:.1f}, {100 * r[k + '_hi']:.1f}]"  # noqa: E731
     fd = lambda r, k: "pending" if k not in r or pd.isna(r[k]) else f"{100 * r[k]:+.1f} [{100 * r[k + '_lo']:+.1f}, {100 * r[k + '_hi']:+.1f}]"  # noqa: E731
     L = ["# Does a consistency loss help?", "", "ResNet-50 trained on USK, 3 seeds per condition, lr 2e-4, early stopping on USK validation macro F1. Unseen = mean over Gope v2",

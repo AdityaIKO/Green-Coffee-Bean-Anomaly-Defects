@@ -1,6 +1,6 @@
 # Morning report, v2 rerun (one page)
 
-Built 2026-12-02 16:25 WIB. Account A: 16 kernels done; run time from the logs A (author) 8.5 h; B (teammates) 2.7 h. Teammate runs: B1 pooled and B2 merged locally after audit. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.
+Built 2026-12-02 23:58 WIB. Account A: 16 kernels done; run time from the logs A (author) 11.0 h; B (teammates) 2.7 h. Teammate runs: B1 pooled and B2 merged locally after audit. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.
 
 ## Old against new
 
@@ -37,7 +37,7 @@ Old pooled models trained on WS; the new ones do not. Gope v2 test: 37 good and 
 ## Supplements
 
 - **B2 factor runs, unseen balanced accuracy against the wave-1 baseline (Gope source):** bean-only images DINOv2-B +6.1 [+5.2, +6.9]; bean-only images ResNet-50 +8.3 [+5.0, +10.0]; background-only images DINOv2-B +2.8 [+1.0, +4.9]; background-only images ResNet-50 +2.1 [-1.4, +3.9]; strong augmentation DINOv2-B +4.2 [+3.5, +4.8]. `factor_b2.md`.
-- **Consistency supplement (ResNet-50, USK source):** runs in progress. `../consistency/consistency_panel.md`.
+- **Consistency supplement (ResNet-50, USK source):** A: one view unseen 63.5 [61.8, 66.4]; C: three views unseen 68.8 [66.7, 72.4]; D: three views + consistency unseen 72.3 [69.4, 76.5]; B: AugMix + consistency unseen 74.2 [72.5, 77.1]. `../consistency/consistency_panel.md`.
 - **Team audit:** both branches passed; merged into `integrate/team-runs` only. `TEAM_AUDIT.md`.
 
 No paper text was changed.
