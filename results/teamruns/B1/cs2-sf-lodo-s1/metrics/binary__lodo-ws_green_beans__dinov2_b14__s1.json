@@ -1,0 +1,129 @@
+{
+ "run": "binary__lodo-ws_green_beans__dinov2_b14__s1",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "lodo-ws_green_beans",
+ "seed": 1,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 15,
+ "best_val_macro_f1": 0.9723,
+ "train_s": 1519,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8975,
+   "loss": 0.1881
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9308,
+   "loss": 0.1394
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9407,
+   "loss": 0.2455
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9576,
+   "loss": 0.0393
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9487,
+   "loss": 0.1572
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9602,
+   "loss": 0.0373
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9545,
+   "loss": 0.0196
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9582,
+   "loss": 0.0889
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9675,
+   "loss": 0.0073
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9667,
+   "loss": 0.0205
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9709,
+   "loss": 0.0005
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9703,
+   "loss": 0.0017
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9717,
+   "loss": 0.0012
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.9709,
+   "loss": 0.0007
+  },
+  {
+   "epoch": 15,
+   "val_macro_f1": 0.9723,
+   "loss": 0.0
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9657,
+   "bal_acc": 0.9608,
+   "acc": 0.9746
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 292,
+   "macro_f1": 0.8826,
+   "bal_acc": 0.8782,
+   "acc": 0.9486
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.4448,
+   "bal_acc": 0.5673,
+   "acc": 0.4448,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.439,
+    "bal_acc": 0.5139
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 1.0,
+   "bal_acc": 1.0,
+   "acc": 1.0
+  }
+ }
+}

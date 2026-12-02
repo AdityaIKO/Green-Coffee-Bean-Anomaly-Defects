@@ -1,0 +1,124 @@
+{
+ "run": "binary__lodo-usk_coffee__dinov2_b14__s3",
+ "backbone": "dinov2_b14",
+ "task": "binary",
+ "source": "lodo-usk_coffee",
+ "seed": 3,
+ "variant": "none",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 13,
+ "best_val_macro_f1": 0.9573,
+ "train_s": 328,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9075,
+   "loss": 0.3309
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9118,
+   "loss": 0.0392
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.909,
+   "loss": 0.0222
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9183,
+   "loss": 0.348
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9454,
+   "loss": 0.0953
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9398,
+   "loss": 0.0239
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.937,
+   "loss": 0.0401
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9457,
+   "loss": 0.0582
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9398,
+   "loss": 0.0443
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9573,
+   "loss": 0.0484
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9567,
+   "loss": 0.0314
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9522,
+   "loss": 0.0035
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9471,
+   "loss": 0.008
+  }
+ ],
+ "lr": 2e-05,
+ "timm_id": "vit_base_patch14_dinov2.lvd142m",
+ "eval": {
+  "usk_coffee": {
+   "role": "cross_all",
+   "n": 8000,
+   "macro_f1": 0.6158,
+   "bal_acc": 0.7339,
+   "acc": 0.6241,
+   "test_split": {
+    "n": 1143,
+    "macro_f1": 0.6069,
+    "bal_acc": 0.7248
+   }
+  },
+  "gope": {
+   "role": "in_dataset_test",
+   "n": 292,
+   "macro_f1": 0.8609,
+   "bal_acc": 0.8819,
+   "acc": 0.9349
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.4304,
+   "bal_acc": 0.5676,
+   "acc": 0.4311,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.3953,
+    "bal_acc": 0.5102
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "in_dataset_test",
+   "n": 84,
+   "macro_f1": 0.9732,
+   "bal_acc": 0.9732,
+   "acc": 0.9762
+  }
+ }
+}

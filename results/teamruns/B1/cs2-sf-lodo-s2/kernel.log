@@ -1,0 +1,81 @@
+19.3s 1 torch 2.11.0+cu130 timm 1.0.30 cuda: True
+22.2s 2 v2 split for gope 2038 rows
+22.6s 3 v2 split for ws_green_beans 18223 rows
+22.6s 4 dataset root /kaggle/input/datasets/adityawahyuwijanarko/coffee-shift-crops | jpgs 37766
+22.6s 5 v2 split for gope 2038 rows
+29.7s 6 loaded gope: 2038 crops, 0.31 GB
+31.7s 7 loaded j4ckdev_colombia: 582 crops, 0.09 GB
+58.1s 8 loaded usk_coffee: 8000 crops, 1.20 GB
+58.2s 9 v2 split for ws_green_beans 18223 rows
+115.1s 10 loaded ws_green_beans: 18223 crops, 2.74 GB
+115.1s 11 data in RAM after 93 s
+115.6s 12 pool lodo-usk_coffee: 2244 crops from ['gope', 'j4ckdev_colombia']
+117.2s 13 Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+125.6s 14 /kaggle/src/script.py:318: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+125.6s 15 sched.step()
+146.7s 16 binary__lodo-usk_coffee__dinov2_b14__s2 ep1 loss 0.263 val F1 0.8764 (26 s)
+168.2s 17 binary__lodo-usk_coffee__dinov2_b14__s2 ep2 loss 0.219 val F1 0.9190 (47 s)
+190.4s 18 binary__lodo-usk_coffee__dinov2_b14__s2 ep3 loss 0.107 val F1 0.8967 (69 s)
+213.2s 19 binary__lodo-usk_coffee__dinov2_b14__s2 ep4 loss 0.063 val F1 0.9370 (92 s)
+237.5s 20 binary__lodo-usk_coffee__dinov2_b14__s2 ep5 loss 0.197 val F1 0.9363 (117 s)
+261.4s 21 binary__lodo-usk_coffee__dinov2_b14__s2 ep6 loss 0.036 val F1 0.9441 (140 s)
+284.7s 22 binary__lodo-usk_coffee__dinov2_b14__s2 ep7 loss 0.056 val F1 0.8520 (164 s)
+308.5s 23 binary__lodo-usk_coffee__dinov2_b14__s2 ep8 loss 0.038 val F1 0.9383 (188 s)
+332.1s 24 binary__lodo-usk_coffee__dinov2_b14__s2 ep9 loss 0.059 val F1 0.9510 (211 s)
+355.4s 25 binary__lodo-usk_coffee__dinov2_b14__s2 ep10 loss 0.078 val F1 0.9478 (235 s)
+378.3s 26 binary__lodo-usk_coffee__dinov2_b14__s2 ep11 loss 0.107 val F1 0.9613 (257 s)
+401.5s 27 binary__lodo-usk_coffee__dinov2_b14__s2 ep12 loss 0.006 val F1 0.9659 (281 s)
+424.7s 28 binary__lodo-usk_coffee__dinov2_b14__s2 ep13 loss 0.024 val F1 0.9663 (304 s)
+447.6s 29 binary__lodo-usk_coffee__dinov2_b14__s2 ep14 loss 0.007 val F1 0.9659 (327 s)
+470.6s 30 binary__lodo-usk_coffee__dinov2_b14__s2 ep15 loss 0.016 val F1 0.9659 (350 s)
+573.8s 31 done binary__lodo-usk_coffee__dinov2_b14__s2 {"usk_coffee": [0.598, 0.7295], "gope": [0.8525, 0.8895], "ws_green_beans": [0.2804, 0.5211], "j4ckdev_colombia": [0.9732, 0.9732]}
+575.3s 32 pool lodo-gope: 7355 crops from ['usk_coffee', 'j4ckdev_colombia']
+656.2s 33 binary__lodo-gope__dinov2_b14__s2 ep1 loss 0.206 val F1 0.8463 (80 s)
+734.6s 34 binary__lodo-gope__dinov2_b14__s2 ep2 loss 0.200 val F1 0.9252 (158 s)
+813.1s 35 binary__lodo-gope__dinov2_b14__s2 ep3 loss 0.083 val F1 0.9454 (237 s)
+891.5s 36 binary__lodo-gope__dinov2_b14__s2 ep4 loss 0.390 val F1 0.9497 (315 s)
+969.8s 37 binary__lodo-gope__dinov2_b14__s2 ep5 loss 0.247 val F1 0.9383 (393 s)
+1048.0s 38 binary__lodo-gope__dinov2_b14__s2 ep6 loss 0.008 val F1 0.9575 (471 s)
+1126.0s 39 binary__lodo-gope__dinov2_b14__s2 ep7 loss 0.072 val F1 0.9543 (549 s)
+1204.0s 40 binary__lodo-gope__dinov2_b14__s2 ep8 loss 0.117 val F1 0.9494 (627 s)
+1281.7s 41 binary__lodo-gope__dinov2_b14__s2 ep9 loss 0.076 val F1 0.9694 (705 s)
+1358.3s 42 binary__lodo-gope__dinov2_b14__s2 ep10 loss 0.004 val F1 0.9715 (782 s)
+1434.7s 43 binary__lodo-gope__dinov2_b14__s2 ep11 loss 0.007 val F1 0.9687 (858 s)
+1510.4s 44 binary__lodo-gope__dinov2_b14__s2 ep12 loss 0.041 val F1 0.9735 (934 s)
+1585.8s 45 binary__lodo-gope__dinov2_b14__s2 ep13 loss 0.001 val F1 0.9736 (1009 s)
+1661.1s 46 binary__lodo-gope__dinov2_b14__s2 ep14 loss 0.001 val F1 0.9777 (1084 s)
+1736.6s 47 binary__lodo-gope__dinov2_b14__s2 ep15 loss 0.002 val F1 0.9777 (1160 s)
+1820.7s 48 done binary__lodo-gope__dinov2_b14__s2 {"usk_coffee": [0.9698, 0.972], "gope": [0.6861, 0.8581], "ws_green_beans": [0.4755, 0.5873], "j4ckdev_colombia": [0.9867, 0.9911]}
+1822.5s 49 pool lodo-ws_green_beans: 9101 crops from ['usk_coffee', 'gope', 'j4ckdev_colombia']
+1922.3s 50 binary__lodo-ws_green_beans__dinov2_b14__s2 ep1 loss 0.126 val F1 0.9369 (98 s)
+2019.4s 51 binary__lodo-ws_green_beans__dinov2_b14__s2 ep2 loss 0.161 val F1 0.9479 (195 s)
+2116.6s 52 binary__lodo-ws_green_beans__dinov2_b14__s2 ep3 loss 0.197 val F1 0.9388 (293 s)
+2213.7s 53 binary__lodo-ws_green_beans__dinov2_b14__s2 ep4 loss 0.060 val F1 0.9586 (390 s)
+2310.7s 54 binary__lodo-ws_green_beans__dinov2_b14__s2 ep5 loss 0.084 val F1 0.9454 (487 s)
+2407.7s 55 binary__lodo-ws_green_beans__dinov2_b14__s2 ep6 loss 0.059 val F1 0.9343 (584 s)
+2504.7s 56 binary__lodo-ws_green_beans__dinov2_b14__s2 ep7 loss 0.107 val F1 0.9469 (681 s)
+2581.2s 57 done binary__lodo-ws_green_beans__dinov2_b14__s2 {"usk_coffee": [0.9431, 0.9556], "gope": [0.8728, 0.8858], "ws_green_beans": [0.4385, 0.5791], "j4ckdev_colombia": [0.9732, 0.9732]}
+2583.0s 58 pool lodo-j4ckdev_colombia: 8603 crops from ['usk_coffee', 'gope']
+2677.2s 59 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep1 loss 0.148 val F1 0.9304 (93 s)
+2768.9s 60 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep2 loss 0.122 val F1 0.9483 (185 s)
+2860.8s 61 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep3 loss 0.055 val F1 0.9430 (276 s)
+2952.5s 62 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep4 loss 0.124 val F1 0.9496 (368 s)
+3044.2s 63 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep5 loss 0.029 val F1 0.9600 (460 s)
+3136.0s 64 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep6 loss 0.015 val F1 0.9480 (552 s)
+3227.7s 65 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep7 loss 0.136 val F1 0.9609 (643 s)
+3319.4s 66 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep8 loss 0.007 val F1 0.9588 (735 s)
+3410.8s 67 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep9 loss 0.038 val F1 0.9320 (826 s)
+3502.3s 68 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep10 loss 0.009 val F1 0.9645 (918 s)
+3593.3s 69 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep11 loss 0.129 val F1 0.9712 (1009 s)
+3683.2s 70 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep12 loss 0.003 val F1 0.9696 (1099 s)
+3773.1s 71 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep13 loss 0.001 val F1 0.9732 (1189 s)
+3862.1s 72 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep14 loss 0.005 val F1 0.9740 (1278 s)
+3951.5s 73 binary__lodo-j4ckdev_colombia__dinov2_b14__s2 ep15 loss 0.000 val F1 0.9747 (1367 s)
+4031.2s 74 done binary__lodo-j4ckdev_colombia__dinov2_b14__s2 {"usk_coffee": [0.9713, 0.9614], "gope": [0.8513, 0.8472], "ws_green_beans": [0.5374, 0.6188], "j4ckdev_colombia": [0.709, 0.712]}
+4031.3s 75 ALL DONE
+4039.4s 76 /usr/local/lib/python3.13/dist-packages/mistune.py:435: SyntaxWarning: invalid escape sequence '\|'
+4039.4s 77 cells[i][c] = re.sub('\\\\\|', '|', cell)
+4039.7s 78 /usr/local/lib/python3.13/dist-packages/nbconvert/filters/filter_links.py:36: SyntaxWarning: invalid escape sequence '\_'
+4039.7s 79 text = re.sub(r'_', '\_', text) # Escape underscores in display text
+4040.6s 80 [NbConvertApp] Converting notebook __script__.ipynb to html
+4041.8s 81 [NbConvertApp] Writing 389746 bytes to __results__.html
