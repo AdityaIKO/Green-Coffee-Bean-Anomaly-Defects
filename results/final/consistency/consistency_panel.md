@@ -9,7 +9,7 @@ interval over test beans, mean of 3 seeds.] Seeds are not resampled.
 |---|---|---|---|---|---|---|---|---|
 | A: one view | pending | pending | pending | pending | pending | pending | pending | pending |
 | C: three views | pending | pending | pending | pending | pending | pending | pending | pending |
-| D: three views + consistency | pending | pending | pending | pending | pending | pending | pending | pending |
+| D: three views + consistency | 95.9 [94.5, 97.1] | 72.3 [69.4, 76.5] | 87.3 [82.4, 92.3] | 57.4 [53.0, 63.9] | 21.7 [20.9, 22.5] | 17.9 [16.6, 19.2] | 21.8 [20.8, 22.9] | final, 3 seeds |
 | B: AugMix + consistency | pending | pending | pending | pending | pending | pending | pending | pending (runs only if 2.5 h of quota stay) |
 
 ## Paired differences (points)

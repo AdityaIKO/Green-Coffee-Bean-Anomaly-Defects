@@ -1,0 +1,142 @@
+{
+ "run": "consistency_D__resnet50__s2",
+ "backbone": "resnet50",
+ "condition": "D",
+ "lambda": 1.0,
+ "lr": 0.0002,
+ "views": "light_noise",
+ "seed": 2,
+ "task": "binary",
+ "source": "usk_coffee",
+ "variant": "consistency_D",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 9,
+ "best_val_macro_f1": 0.9631,
+ "train_s": 513,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.9148,
+   "val_bal_acc": 0.926,
+   "loss": 0.5091,
+   "jsd": 0.01085
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9231,
+   "val_bal_acc": 0.9434,
+   "loss": 0.2073,
+   "jsd": 0.01796
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9386,
+   "val_bal_acc": 0.9586,
+   "loss": 0.1718,
+   "jsd": 0.01655
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9533,
+   "val_bal_acc": 0.9411,
+   "loss": 0.1324,
+   "jsd": 0.01411
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9581,
+   "val_bal_acc": 0.9592,
+   "loss": 0.1147,
+   "jsd": 0.01289
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9631,
+   "val_bal_acc": 0.9685,
+   "loss": 0.0918,
+   "jsd": 0.01195
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9601,
+   "val_bal_acc": 0.9569,
+   "loss": 0.0849,
+   "jsd": 0.01159
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9573,
+   "val_bal_acc": 0.9499,
+   "loss": 0.0656,
+   "jsd": 0.01086
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9571,
+   "val_bal_acc": 0.9475,
+   "loss": 0.0638,
+   "jsd": 0.01084
+  }
+ ],
+ "timm_id": "resnet50.a1_in1k",
+ "smoke": false,
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9515,
+   "bal_acc": 0.9568,
+   "acc": 0.9633
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 2038,
+   "macro_f1": 0.7762,
+   "bal_acc": 0.8788,
+   "acc": 0.8719,
+   "test_split": {
+    "n": 292,
+    "macro_f1": 0.8025,
+    "bal_acc": 0.9006
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.3911,
+   "bal_acc": 0.4946,
+   "acc": 0.3912,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.5003,
+    "bal_acc": 0.5091
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.8776,
+   "bal_acc": 0.8944,
+   "acc": 0.8866,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8824,
+    "bal_acc": 0.8929
+   }
+  }
+ },
+ "perturb_flip": {
+  "dark_0.8": 0.0201,
+  "dark_0.6": 0.0971,
+  "dark_0.4": 0.7419,
+  "bright_1.2": 0.0157,
+  "bright_1.4": 0.1435,
+  "bright_1.6": 0.4138,
+  "noise_0.02": 0.0254,
+  "noise_0.05": 0.3176,
+  "noise_0.10": 0.7323
+ }
+}
