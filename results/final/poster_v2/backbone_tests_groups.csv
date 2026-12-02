@@ -1,0 +1,5 @@
+cells,ws,n,median_diff_points,mean_diff_points,probes_better_in,p
+9,main,9,6.43,7.54,7,0.05469
+27,main,27,6.13,7.54,21,0.00013
+9,all,9,3.12,7.01,7,0.07422
+27,all,27,4.1,7.01,20,0.00092

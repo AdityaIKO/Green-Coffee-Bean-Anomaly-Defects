@@ -1,6 +1,6 @@
 # Poster fallback, v2
 
-Built 2026-12-01 06:09 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
+Built 2026-12-02 08:31 WIB by `src/eval/poster_v2.py`. Use this if the runs are not finished.
 
 Balanced accuracy in %, [95% CI from 2,000 group bootstraps of the test beans]. 9 pairs: train on USK, Gope or j4ckdev; test on the other two and on WS
 (v2 scene test split, 1,661 crops in only 12 scenes, so WS intervals are wide). j4ckdev is a same-photo test.

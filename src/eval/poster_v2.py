@@ -323,7 +323,7 @@ def k95(runs):
 
 # ------------------------------------------------------------------ 4. options ladder
 NB = 10
-GB = []  # per-bean scores of every Gope-target row: (method, model, source, seed, ids, y, [(scores, threshold)])
+GB = []  # per-bean scores of every test-split row: (method, model, source, seed, ids, y, [(scores, threshold)], target)
 
 
 def pool_normals(t):
@@ -343,8 +343,8 @@ def ladder(runs):
     def put(option, method, model, src, t, seed, te, thr=None, scored="test"):
         y, sc = te.y.to_numpy(), te.score.to_numpy()
         ms = [sf.metrics(y, sc, th) for th in (thr if thr is not None else [0.0])]
-        if t == "gope":
-            GB.append((method, model, src, seed, te.crop_id.to_numpy(), y, [(sc, th) for th in (thr if thr is not None else [0.0])]))
+        if scored == "test":
+            GB.append((method, model, src, seed, te.crop_id.to_numpy(), y, [(sc, th) for th in (thr if thr is not None else [0.0])], t))
         R.append({"option": option, "method": method, "model": model, "source": src, "target": t, "seed": seed, "scored_on": scored, "n": len(te),
                   **{k: float(np.mean([m[k] for m in ms])) for k in ("bal_acc", "normal_recall", "defect_recall", "auroc")}})
 
@@ -388,8 +388,7 @@ def ladder(runs):
             for draw, h in gt[gt.n_bank == n].groupby("draw"):
                 th = np.quantile(h[h.role == "held_normal"].score, 0.9)
                 te = h[h.role == "test"].assign(split="test")
-                if t == "gope":
-                    GB.append(("PatchCore", f"patchcore_{feat}", "none", int(draw), te.crop_id.to_numpy(), te.y.to_numpy(), [(te.score.to_numpy(), th)]))
+                GB.append(("PatchCore", f"patchcore_{feat}", "none", int(draw), te.crop_id.to_numpy(), te.y.to_numpy(), [(te.score.to_numpy(), th)], t))
                 R.append({"option": "good beans only", "method": "PatchCore", "model": f"patchcore_{feat}", "source": "none", "target": t, "seed": int(draw), "scored_on": "test", "n": len(te),
                           **{k: v for k, v in sf.metrics(te.y.to_numpy(), te.score.to_numpy(), th).items() if k in ("bal_acc", "normal_recall", "defect_recall", "auroc")}})
     # labelled beans
@@ -491,49 +490,6 @@ def ladder_table(R):
     return T
 
 
-# ------------------------------------------------------------------ figure
-FIGROWS = [("Nothing", "No fix, DINOv2-B fine-tuned"), ("Good beans only", "Pooled DINOv2-B + cut-off on 100 good beans"), ("25 + 25 labelled", "Few-shot, DINOv2-B")]
-
-
-def figure(T):
-    import matplotlib
-    matplotlib.use("Agg")
-    import matplotlib.pyplot as plt
-    plt.rcParams.update({"font.family": "DejaVu Sans", "text.color": "black", "axes.labelcolor": "black", "xtick.color": "black", "ytick.color": "black"})
-    C = {"normal_recall": ("#2a78d6", "o", "Good beans kept"), "defect_recall": ("#eb6834", "s", "Defects found")}
-    fig, axs = plt.subplots(1, 4, figsize=(13.2, 4.9), sharey=True)
-    for ax, t in zip(axs, TGT):
-        ax.axhline(90, color="#8a897f", lw=1, ls="--", zorder=1)
-        for k, (xl, row) in enumerate(FIGROWS):
-            r = T[(T.row == row) & (T.scope == NAME[t])].iloc[0]
-            if r.status != "final":
-                ax.text(k, 50, "not run" if r.status.startswith("not") else "pending", rotation=90, ha="center", va="center", fontsize=13, color="#6b6a63")
-                continue
-            v = [100 * r.normal_recall, 100 * r.defect_recall]
-            ax.plot([k, k], v, color="#c9c8c1", lw=3, zorder=2)
-            for c, y, other in (("normal_recall", v[0], v[1]), ("defect_recall", v[1], v[0])):
-                ax.scatter(k, y, s=110, marker=C[c][1], color=C[c][0], edgecolor="white", linewidth=1.3, zorder=3)
-                up = y >= other
-                ax.text(k, y + (3.4 if up else -3.4), f"{y:.0f}", ha="center", va="bottom" if up else "top", fontsize=13)
-        ax.set_xlim(-0.6, 2.6)
-        ax.set_ylim(0, 113)
-        ax.set_xticks(range(3), ["Nothing", "Good\nbeans only", "25 + 25\nlabelled"], fontsize=12)
-        ax.tick_params(axis="y", labelsize=12)
-        ax.grid(axis="y", color="#e6e5e0", lw=0.7)
-        ax.set_axisbelow(True)
-        ax.spines[["top", "right"]].set_visible(False)
-        ax.set_title(NAME[t] + (" (test scenes)" if t == WS else ""), fontsize=14, loc="left")
-    axs[0].set_ylabel("Share of target test beans (%)", fontsize=13)
-    from matplotlib.lines import Line2D
-    h = [Line2D([], [], marker=m, color="none", markerfacecolor=c, markeredgecolor="white", markersize=11, label=l) for c, m, l in C.values()]
-    h.append(Line2D([], [], color="#8a897f", lw=1, ls="--", label="10% of good beans rejected"))
-    fig.legend(handles=h, loc="lower center", ncol=3, frameon=False, fontsize=13)
-    fig.tight_layout(rect=(0, 0.08, 1, 1))
-    for e in ("pdf", "png"):
-        fig.savefig(OUT / f"fig_options_by_target.{e}", dpi=300, facecolor="white")
-    plt.close(fig)
-
-
 # ------------------------------------------------------------------ 6. intervals and the fallback page
 BOOT = 2000
 
@@ -600,22 +556,29 @@ def intervals(runs, L):
                 add(f"{NAME[src]} to Gope, all 2,038 beans", np.mean([cellrec[(bb, s, src, "gope")] for s in use], 0), 250, 1788)
     D = pd.DataFrame(drops)
     D.round(4).to_csv(OUT / "drop_ci.csv", index=False)
-    # options ladder on the Gope test split
-    lad = []
-    wt = [W[("gope", "test")]]
+    # options ladder, every scope scored on test splits; each target is resampled on its own, pairs weigh equally
+    cache, lad = {}, []
     for opt, lab, meth, mod, _ in LADDER:
-        r0 = L[(L.row == lab) & (L.scope == "Gope")].iloc[0]
-        ent = [e for e in GB if e[0] == meth and (mod is None or e[1] == mod)]
-        if r0.status != "final" or not ent:
-            lad.append({"option": opt, "row": lab, "status": r0.status})
-            continue
-        A = np.mean([np.mean([boot_rec(e[4], e[5], (sc > th).astype(int), wt) for sc, th in e[6]], 0) for e in ent], 0)
-        r = {"option": opt, "row": lab, "status": "final", "n_good": 37, "n_defect": 255}
-        for k, a in (("normal_recall", A[0]), ("defect_recall", A[1]), ("bal_acc", A.mean(0))):
-            r[k], r[k + "_lo"], r[k + "_hi"] = ci(a)
-            assert abs(r[k] - r0[k]) < 1e-3, (lab, k, r[k], r0[k])
-        lad.append(r)
-    G, LG = pd.DataFrame(rows), pd.DataFrame(lad)
+        for scope, tg in [("all targets", TGT), ("without WS", SRC)] + [(NAME[t], [t]) for t in TGT]:
+            r0 = L[(L.row == lab) & (L.scope == scope)].iloc[0]
+            ent = [e for e in GB if e[0] == meth and (mod is None or e[1] == mod) and e[7] in tg]
+            r = {"option": opt, "row": lab, "scope": scope, "status": r0.status}
+            if r0.status == "final" and ent:
+                per = []
+                for e in ent:
+                    key = (id(e),)
+                    if key not in cache:
+                        cache[key] = np.mean([boot_rec(e[4], e[5], (sc > th).astype(int), [W[(e[7], "test")]]) for sc, th in e[6]], 0)
+                    per.append(cache[key])
+                A = np.mean(per, 0)
+                for k, a in (("normal_recall", A[0]), ("defect_recall", A[1]), ("bal_acc", A.mean(0))):
+                    r[k], r[k + "_lo"], r[k + "_hi"] = ci(a)
+                    assert abs(r[k] - r0[k]) < 1e-3, (lab, scope, k, r[k], r0[k])
+            lad.append(r)
+    LA = pd.DataFrame(lad)
+    LA.round(4).to_csv(OUT / "ladder_ci.csv", index=False)
+    LG = LA[LA.scope == "Gope"].drop(columns="scope").reset_index(drop=True)
+    G = pd.DataFrame(rows)
     G.round(4).to_csv(OUT / "gope_ci.csv", index=False)
     LG.round(4).to_csv(OUT / "gope_ladder_ci.csv", index=False)
     return D, G, LG
@@ -754,23 +717,36 @@ def texts(T, K, L, LG):
         lab = "done" if s.get("check") == "passed" else "failed check" if s.get("check") else "failed (error)" if s.get("status") == "error" else "queued or running" if s.get("status") in ("queued", "running") else "not pushed yet"
         count[lab] = count.get(lab, 0) + 1
     Hs = H.groupby("account").hours.agg(["sum", "count"])
-    B = ["# Morning report, v2 rerun", "", f"Built {dt.datetime.now():%Y-%m-%d %H:%M} WIB. Numbers: `poster_numbers.md`. Kernel list: `../resplit/OVERNIGHT.md`.", "",
-         "## Kernels", "", "- Account A, 16 kernels: " + ", ".join(f"{v} {a}" for a, v in count.items()) + (f". Pushing stopped: {st['stop']}" if st.get("stop") else "."),
-         "- Run time from the logs: " + ("; ".join(f"{a} {r['sum']:.2f} h in {int(r['count'])} kernels" for a, r in Hs.iterrows()) or "none yet") + ".",
-         f"- Teammates: pooled files {len(team('binary__lodo-*__dinov2_b14__s*.csv.gz'))} of 12, PatchCore {'in' if team('patchcore_scores.csv.gz') else 'pending'}. Their GPU hours are known only after their logs arrive.", "",
-         "## Old against new", "", "| Number | Old | v2 |", "|---|---|---|",
-         f"| Drop range, 8 models | {rng(T, 'old, 12 pairs (paper)')} (12 pairs); {rng(T, 'old, 9 pairs (no WS source)')} (9 pairs) | {rng(T, 'v2, 9 pairs, WS main')} |"]
+    (OUT / "FINDINGS.md").write_text((ROOT / "_private/overnight/findings.md").read_text() if (ROOT / "_private/overnight/findings.md").exists() else "Not written yet.\n")
+    fz = T[(T.table == "v2, 9 pairs, WS main") & T.backbone.str.endswith("_linear")]
+    fo = T[(T.table == "old, 9 pairs (no WS source)") & T.backbone.str.endswith("_linear")]
+    ftn = T[(T.table == "v2, 9 pairs, WS main") & ~T.backbone.str.endswith("_linear")]
+    fto = T[(T.table == "old, 9 pairs (no WS source)") & ~T.backbone.str.endswith("_linear")]
+    r2 = lambda X: f"{100 * X['drop'].min():.1f} to {100 * X['drop'].max():.1f}"  # noqa: E731
+    lad = lambda row: " / ".join(pc(g(row, "without WS", c)) for c in MET[:2])  # noqa: E731
+    lado = lambda row: " / ".join(pc(old(row, "without WS", c)) for c in MET[:2])  # noqa: E731
+    B = ["# Morning report, v2 rerun (one page)", "",
+         f"Built {dt.datetime.now():%Y-%m-%d %H:%M} WIB. Account A: " + ", ".join(f"{v} kernels {a}" for a, v in count.items())
+         + "; run time " + ("; ".join(f"{r['sum']:.1f} h" for _, r in Hs.iterrows()) or "0 h")
+         + ". Teammate runs: not fetched. Details: `FINDINGS.md`, `FALLBACK.md`, `backbone_tests.md`, `poster_numbers.md`.", "",
+         "## Old against new", "", "| Number | Old (same 9 pairs) | v2 |", "|---|---|---|",
+         f"| Drop, 8 models (points) | {r2(T[T.table == 'old, 9 pairs (no WS source)'])} (paper, 12 pairs: {r2(T[T.table == 'old, 12 pairs (paper)'])}) | {rng(T, 'v2, 9 pairs, WS main')} |",
+         f"| Drop, frozen probes / fine-tuned | {r2(fo)} / {r2(fto)} | {r2(fz)} / {r2(ftn)} |"]
     for t in ("gope", "usk_coffee"):
-        B.append(f"| k95 {NAME[t]}, fine-tuned / frozen | {kk(k('fine-tuned', t, 'k95_old_same_sources'))} / {kk(k('frozen', t, 'k95_old_same_sources'))} | {kk(k('fine-tuned', t))} / {kk(k('frozen', t))} |")
-    for row in ("No fix, all 8 models", "Pooled DINOv2-B + cut-off on 100 good beans", "PatchCore DINOv2-B, 100 + 50 good beans", "Few-shot, 3 fine-tuned models", "Few-shot DINOv2-B + cut-off on 100 more good beans (A2)"):
-        o = [old(row, "without WS", c) for c in MET]
-        B.append(f"| {row}, without WS (good kept / defects found / bal. acc.) | {' / '.join(pc(x) for x in o) if pd.notna(o[0]) else '-'} | {' / '.join(pc(g(row, 'without WS', c)) for c in MET)} |")
-    f = ROOT / "_private/overnight/findings.md"
-    B += ["", f.read_text().strip() if f.exists() else "## Findings\n\nNot written yet.", "", "## Poster headlines", "",
-          f"1. **Models trained on one dataset lose {rng(T, 'v2, 9 pairs, WS main')} points of balanced accuracy on beans from another.** (9 pairs, 8 models, WS scored on leak-free scenes.)",
-          f"2. **To get back to 95% of in-dataset accuracy, fine-tuned models need {kk(k('fine-tuned', 'gope'))} labelled beans per class on Gope and {kk(k('fine-tuned', 'usk_coffee'))} on USK-Coffee.** (Frozen probes: {kk(k('frozen', 'gope'))} and {kk(k('frozen', 'usk_coffee'))}.)",
-          f"3. **Good beans alone keep {pc(g('Pooled DINOv2-B + cut-off on 100 good beans', 'without WS', 'normal_recall'), 0)}% of good beans and find {pc(g('Pooled DINOv2-B + cut-off on 100 good beans', 'without WS', 'defect_recall'), 0)}% of defects; 25 + 25 labelled beans keep {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'normal_recall'), 0)}% and find {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'defect_recall'), 0)}%.** (USK, Gope, j4ckdev; j4ckdev is a same-photo test.)", "",
-          "`pending` means that the number waits on a kernel. No paper text was changed."]
+        B.append(f"| k95 {NAME[t]}, fine-tuned / frozen (beans per class) | {kk(k('fine-tuned', t, 'k95_old_same_sources'))} / {kk(k('frozen', t, 'k95_old_same_sources'))} | "
+                 f"{kk(k('fine-tuned', t))} [{kk(k('fine-tuned', t, 'k95_lo'))}, {kk(k('fine-tuned', t, 'k95_hi'))}] / {kk(k('frozen', t))} [{kk(k('frozen', t, 'k95_lo'))}, {kk(k('frozen', t, 'k95_hi'))}] |")
+    for row, lab in (("No fix, all 8 models", "Nothing"), ("Cut-off on 100 good beans, all 8 models", "Cut-off on 100 good beans"),
+                     ("Pooled DINOv2-B + cut-off on 100 good beans", "Pooled + cut-off"), ("PatchCore DINOv2-B, 100 + 50 good beans", "PatchCore"),
+                     ("Few-shot, 3 fine-tuned models", "25 + 25 labelled")):
+        B.append(f"| {lab}, without WS (good kept / defects found, %) | {lado(row)} | {lad(row) if pd.notna(g(row, 'without WS', 'bal_acc')) else 'pending (teammate run)'} |")
+    B += ["", "Old pooled models trained on WS; the new ones do not. Gope v2 test: 37 good and 255 defect beans.", ""]
+    f = ROOT / "_private/overnight/changed.md"
+    B += [f.read_text().strip() if f.exists() else "## Conclusions that changed\n\nNot written yet.", "", "## Poster headlines", "",
+          f"1. **Models trained on one dataset lose {rng(T, 'v2, 9 pairs, WS main')} points of balanced accuracy on beans from another.** (9 pairs, 8 models; frozen probes {r2(fz)}.)",
+          f"2. **To reach 95% of in-dataset accuracy, fine-tuned models need {kk(k('fine-tuned', 'gope'))} labelled beans per class on Gope and {kk(k('fine-tuned', 'usk_coffee'))} on USK.**",
+          f"3. **Labelling 25 + 25 beans keeps {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'normal_recall'), 0)}% of good beans and finds {pc(g('Few-shot, 3 fine-tuned models', 'without WS', 'defect_recall'), 0)}% of defects; "
+          f"a cut-off on 100 good beans alone keeps {pc(g('Cut-off on 100 good beans, all 8 models', 'without WS', 'normal_recall'), 0)}% but finds only {pc(g('Cut-off on 100 good beans, all 8 models', 'without WS', 'defect_recall'), 0)}%.** "
+          "(USK, Gope, j4ckdev; pooled and PatchCore pending.)", "", "No paper text was changed."]
     (OUT / "REPORT.md").write_text("\n".join(B) + "\n")
 
 
@@ -785,8 +761,9 @@ def main():
     R = ladder(runs)
     L = ladder_table(R)
     print("ladder done", flush=True)
-    figure(L)
     D, G, LG = intervals(runs, L)
+    import poster_figs
+    poster_figs.main()
     with open(OUT / "ladder.md", "a") as fh:
         fh.write("## Gope with 95% intervals (group bootstrap, test split)\n\n" + "\n".join(ladder_gope_lines(LG)) + "\n")
     fallback(T, K, L, D, G, LG)
