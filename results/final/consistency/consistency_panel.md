@@ -8,7 +8,7 @@ interval over test beans, mean of 3 seeds.] Seeds are not resampled.
 | Condition | In-dataset USK | Unseen bal. acc. | Unseen good kept | Unseen defects found | Flips, dark | Flips, bright | Flips, noise | Status |
 |---|---|---|---|---|---|---|---|---|
 | A: one view | 94.3 [92.8, 95.6] | 63.5 [61.8, 66.4] | 91.7 [89.5, 95.4] | 35.4 [32.3, 39.1] | 16.8 [15.2, 18.5] | 22.3 [21.0, 23.6] | 14.9 [13.9, 15.9] | final, 3 seeds |
-| C: three views | pending | pending | pending | pending | pending | pending | pending | pending |
+| C: three views | 95.7 [94.3, 97.0] | 68.8 [66.7, 72.4] | 82.9 [80.6, 86.8] | 54.7 [50.5, 60.7] | 19.2 [18.3, 20.1] | 17.0 [15.7, 18.2] | 23.2 [22.2, 24.2] | final, 3 seeds |
 | D: three views + consistency | 95.9 [94.5, 97.1] | 72.3 [69.4, 76.5] | 87.3 [82.4, 92.3] | 57.4 [53.0, 63.9] | 21.7 [20.9, 22.5] | 17.9 [16.6, 19.2] | 21.8 [20.8, 22.9] | final, 3 seeds |
 | B: AugMix + consistency | pending | pending | pending | pending | pending | pending | pending | pending (runs only if 2.5 h of quota stay) |
 
@@ -16,7 +16,7 @@ interval over test beans, mean of 3 seeds.] Seeds are not resampled.
 
 | Difference | In-dataset | Unseen bal. acc. | Unseen good kept | Unseen defects found | Flips, dark | Flips, bright | Flips, noise | Flips, all |
 |---|---|---|---|---|---|---|---|---|
-| D - C | pending | pending | pending | pending | pending | pending | pending | pending |
-| C - A | pending | pending | pending | pending | pending | pending | pending | pending |
+| D - C | +0.1 [-0.4, +0.7] | +3.5 [+2.1, +4.8] | +4.3 [+1.4, +6.5] | +2.7 [+1.3, +4.1] | +2.5 [+1.8, +3.1] | +0.9 [+0.3, +1.5] | -1.4 [-2.1, -0.7] | +0.7 [+0.3, +1.0] |
+| C - A | +1.4 [+0.6, +2.3] | +5.3 [+3.1, +7.2] | -8.8 [-13.5, -4.9] | +19.3 [+17.1, +22.5] | +2.4 [+1.4, +3.4] | -5.3 [-6.1, -4.4] | +8.3 [+7.2, +9.3] | +1.8 [+1.2, +2.4] |
 | B - C | pending | pending | pending | pending | pending | pending | pending | pending |
 | D - A | +1.6 [+0.8, +2.4] | +8.8 [+5.7, +11.6] | -4.4 [-11.5, +0.8] | +22.0 [+19.5, +25.5] | +4.9 [+3.7, +6.1] | -4.3 [-5.2, -3.5] | +6.9 [+5.8, +7.9] | +2.5 [+1.8, +3.1] |
