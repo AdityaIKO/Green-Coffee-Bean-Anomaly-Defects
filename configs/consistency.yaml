@@ -1,10 +1,17 @@
 owner: adityawahyuwijanarko
+# T1/T2 authoritative configuration (fixed pilot decision; pilot grid NOT repeated).
+# T1 views: light_noise_bgcrop | T2 views: light_noise
 condition: D
 backbone: resnet50
-sources: [gope, ws_green_beans]
-seeds: [1]
+# Phase 6: valid training sources are usk_coffee | gope | j4ckdev_colombia.
+# T1/T2/T5: [usk_coffee] ONLY. T4: pooled [usk_coffee, gope, j4ckdev_colombia].
+# ws_green_beans is NEVER a training source (evaluation-only) and is rejected by the loader.
+sources: [usk_coffee]
+seeds: [1, 2, 3]
 smoke: false
-lambda: [1, 6, 12]
+lambda: 1            # selected by pilot on USK validation with light_noise_bgcrop; reused for T2 (light_noise)
 lr: 2e-4
-views: [light_noise, light_noise_bgcrop]
-perturb: true
+views: [light_noise_bgcrop]   # T1; switch to light_noise for T2
+perturb: true       # enabled for every final T1/T2 run
+early_stop_metric: source_validation_macro_f1
+early_stop_patience: 3

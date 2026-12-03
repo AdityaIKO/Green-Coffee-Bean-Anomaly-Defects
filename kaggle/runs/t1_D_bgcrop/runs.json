@@ -1,0 +1,29 @@
+[
+ {
+  "backbone": "resnet50",
+  "condition": "D",
+  "lambda": 1.0,
+  "lr": 0.0002,
+  "views": "light_noise_bgcrop",
+  "seed": 1,
+  "source": "usk_coffee"
+ },
+ {
+  "backbone": "resnet50",
+  "condition": "D",
+  "lambda": 1.0,
+  "lr": 0.0002,
+  "views": "light_noise_bgcrop",
+  "seed": 2,
+  "source": "usk_coffee"
+ },
+ {
+  "backbone": "resnet50",
+  "condition": "D",
+  "lambda": 1.0,
+  "lr": 0.0002,
+  "views": "light_noise_bgcrop",
+  "seed": 3,
+  "source": "usk_coffee"
+ }
+]

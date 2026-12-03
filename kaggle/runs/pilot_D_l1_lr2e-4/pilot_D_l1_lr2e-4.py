@@ -30,7 +30,7 @@ LAMBDA = 1.0      # float, used only for condition D
 LR = 0.0002              # float, base learning rate
 VIEWS = "light_noise_bgcrop"        # "light_noise" | "light_noise_bgcrop"
 SEED = 1          # int
-PERTURB = false    # bool, run perturbation evaluation after training
+PERTURB = True    # bool, run perturbation evaluation after training
 OWNER = "adityawahyuwijanarko"        # kaggle username for kernel id
 
 # ---- inlined from src/prep/bean_mask.py ----
@@ -88,7 +88,7 @@ torch.backends.cudnn.benchmark = True
 # Two dataset sources:
 #   coffee-shift-crops: usk_coffee.csv, j4ckdev_colombia.csv, jpgs
 #   coffee-shift-splits-v2: gope_v2.csv, ws_green_beans_v2.csv, jpgs
-root_crops = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-crops/**/gope.csv", recursive=True))[0])
+root_crops = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-crops/**/usk_coffee.csv", recursive=True))[0])
 root_splits = os.path.dirname(sorted(glob.glob("/kaggle/input/coffee-shift-splits-v2/**/gope_v2.csv", recursive=True))[0])
 
 jpgs_crops = {os.path.splitext(os.path.basename(p))[0]: p
@@ -343,7 +343,7 @@ def run_perturbation(m, mean, std):
     for sigma in [0.02, 0.05, 0.10]:
         name = f"noise_{sigma}"
         preds = []
-        g = torch.Generator().manual_seed(SEED + 1000)
+        g = torch.Generator(device=dev).manual_seed(SEED + 1000)
         with torch.no_grad():
             for _, x in batches(usk["X"], test_idx, mean, std, False, VIEWS):
                 noise = torch.randn_like(x, generator=g) * sigma
@@ -412,7 +412,7 @@ def run(spec):
     scaler = torch.amp.GradScaler("cuda")
     best, best_state, bad, hist = -1.0, None, 0, []
     t_start = time.time()
-    g = torch.Generator().manual_seed(seed)
+    g = torch.Generator(device=dev).manual_seed(seed)
     ymap = dict(zip(tr.tolist(), ytr.tolist()))
 
     for ep in range(epochs):

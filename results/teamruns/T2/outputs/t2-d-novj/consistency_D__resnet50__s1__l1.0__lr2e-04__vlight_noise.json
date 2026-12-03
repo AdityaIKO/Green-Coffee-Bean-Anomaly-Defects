@@ -1,0 +1,200 @@
+{
+ "run": "consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise",
+ "backbone": "resnet50",
+ "condition": "D",
+ "lambda": 1.0,
+ "lr": 0.0002,
+ "views": "light_noise",
+ "seed": 1,
+ "source": "usk_coffee",
+ "classes": [
+  "normal",
+  "defect"
+ ],
+ "epochs_run": 15,
+ "best_val_macro_f1": 0.9746,
+ "best_val_balanced_accuracy": 0.979,
+ "early_stop_metric": "source validation Macro F1 (patience 3)",
+ "train_s": 789,
+ "history": [
+  {
+   "epoch": 1,
+   "val_macro_f1": 0.8512,
+   "val_balanced_accuracy": 0.9003,
+   "ce_loss": 0.5001,
+   "jsd_loss": 0.010473,
+   "total_loss": 0.5106
+  },
+  {
+   "epoch": 2,
+   "val_macro_f1": 0.9233,
+   "val_balanced_accuracy": 0.9446,
+   "ce_loss": 0.1978,
+   "jsd_loss": 0.019323,
+   "total_loss": 0.2171
+  },
+  {
+   "epoch": 3,
+   "val_macro_f1": 0.9548,
+   "val_balanced_accuracy": 0.9464,
+   "ce_loss": 0.1388,
+   "jsd_loss": 0.016269,
+   "total_loss": 0.155
+  },
+  {
+   "epoch": 4,
+   "val_macro_f1": 0.9345,
+   "val_balanced_accuracy": 0.9574,
+   "ce_loss": 0.1134,
+   "jsd_loss": 0.013957,
+   "total_loss": 0.1274
+  },
+  {
+   "epoch": 5,
+   "val_macro_f1": 0.9565,
+   "val_balanced_accuracy": 0.965,
+   "ce_loss": 0.0945,
+   "jsd_loss": 0.014004,
+   "total_loss": 0.1085
+  },
+  {
+   "epoch": 6,
+   "val_macro_f1": 0.9573,
+   "val_balanced_accuracy": 0.9621,
+   "ce_loss": 0.0829,
+   "jsd_loss": 0.013026,
+   "total_loss": 0.0959
+  },
+  {
+   "epoch": 7,
+   "val_macro_f1": 0.9581,
+   "val_balanced_accuracy": 0.9714,
+   "ce_loss": 0.067,
+   "jsd_loss": 0.011725,
+   "total_loss": 0.0787
+  },
+  {
+   "epoch": 8,
+   "val_macro_f1": 0.9657,
+   "val_balanced_accuracy": 0.9743,
+   "ce_loss": 0.0621,
+   "jsd_loss": 0.010637,
+   "total_loss": 0.0728
+  },
+  {
+   "epoch": 9,
+   "val_macro_f1": 0.9664,
+   "val_balanced_accuracy": 0.9691,
+   "ce_loss": 0.0533,
+   "jsd_loss": 0.009661,
+   "total_loss": 0.0629
+  },
+  {
+   "epoch": 10,
+   "val_macro_f1": 0.9699,
+   "val_balanced_accuracy": 0.9732,
+   "ce_loss": 0.0468,
+   "jsd_loss": 0.009931,
+   "total_loss": 0.0567
+  },
+  {
+   "epoch": 11,
+   "val_macro_f1": 0.9686,
+   "val_balanced_accuracy": 0.9703,
+   "ce_loss": 0.0402,
+   "jsd_loss": 0.00825,
+   "total_loss": 0.0484
+  },
+  {
+   "epoch": 12,
+   "val_macro_f1": 0.9746,
+   "val_balanced_accuracy": 0.979,
+   "ce_loss": 0.0351,
+   "jsd_loss": 0.008528,
+   "total_loss": 0.0436
+  },
+  {
+   "epoch": 13,
+   "val_macro_f1": 0.9689,
+   "val_balanced_accuracy": 0.9749,
+   "ce_loss": 0.0401,
+   "jsd_loss": 0.008851,
+   "total_loss": 0.049
+  },
+  {
+   "epoch": 14,
+   "val_macro_f1": 0.9722,
+   "val_balanced_accuracy": 0.9755,
+   "ce_loss": 0.0328,
+   "jsd_loss": 0.007844,
+   "total_loss": 0.0407
+  },
+  {
+   "epoch": 15,
+   "val_macro_f1": 0.9713,
+   "val_balanced_accuracy": 0.9784,
+   "ce_loss": 0.0369,
+   "jsd_loss": 0.008354,
+   "total_loss": 0.0453
+  }
+ ],
+ "timm_id": "resnet50.a1_in1k",
+ "eval": {
+  "usk_coffee": {
+   "role": "in_dataset_test",
+   "n": 1143,
+   "macro_f1": 0.9596,
+   "bal_acc": 0.9655,
+   "acc": 0.9694
+  },
+  "gope": {
+   "role": "cross_all",
+   "n": 2038,
+   "macro_f1": 0.7899,
+   "bal_acc": 0.9031,
+   "acc": 0.8783,
+   "test_split": {
+    "n": 292,
+    "macro_f1": 0.8128,
+    "bal_acc": 0.9257
+   }
+  },
+  "ws_green_beans": {
+   "role": "cross_all",
+   "n": 18223,
+   "macro_f1": 0.5439,
+   "bal_acc": 0.5708,
+   "acc": 0.581,
+   "test_split": {
+    "n": 1661,
+    "macro_f1": 0.6574,
+    "bal_acc": 0.657
+   }
+  },
+  "j4ckdev_colombia": {
+   "role": "cross_all",
+   "n": 582,
+   "macro_f1": 0.8417,
+   "bal_acc": 0.8825,
+   "acc": 0.8471,
+   "test_split": {
+    "n": 84,
+    "macro_f1": 0.8518,
+    "bal_acc": 0.8929
+   }
+  }
+ },
+ "perturb_levels": [
+  "original",
+  "dark_0.8",
+  "dark_0.6",
+  "dark_0.4",
+  "bright_1.2",
+  "bright_1.4",
+  "bright_1.6",
+  "noise_0.02",
+  "noise_0.05",
+  "noise_0.1"
+ ],
+ "perturb_path": "/kaggle/working/preds/consistency_D__resnet50__s1__l1.0__lr2e-04__vlight_noise_perturb.csv.gz"
+}

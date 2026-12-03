@@ -1,0 +1,17 @@
+{
+  "id": "timelesspursuer/smoke_t2_C",
+  "title": "smoke_t2_C",
+  "code_file": "smoke_t2_C.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
