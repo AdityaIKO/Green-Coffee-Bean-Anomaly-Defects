@@ -1,0 +1,31 @@
+% v2 report. Numbers: results/final/poster_v2, results/final/thesis_v2, results/final/consistency, results/final/resplit.
+\title{Green coffee bean defect models under dataset shift: a leak-free cross-dataset benchmark, label budgets and adaptation options}
+
+\begin{abstract}
+Published green coffee defect models report accuracies close to 100\%, but they are almost always tested on
+beans from their training dataset.
+We tested them on beans from other datasets.
+Public datasets were mapped to one label scheme based on SNI 01-2907-2008.
+A rotation-aware duplicate audit found that the published splits of two datasets leak: 533 of 721 Gope test
+defects have a copy in training, and 2,211 of 2,606 WS green\_beans test crops match a training crop, because
+WS is cut from video.
+We rebuilt both splits (one crop per Gope bean; WS split by scene and used only as an unseen target) and
+re-ran the benchmark.
+Eight backbone settings, from ResNet-50 to DINOv2 and CLIP, were trained on USK-Coffee, Gope and j4ckdev and
+tested on the other datasets (9 pairs).
+For normal versus defect beans, balanced accuracy fell from 91.8 to 95.4\% in-dataset to 55.8 to 69.2\% on
+unseen datasets, a drop of 23.1 to 37.0 points.
+Frozen foundation features with a linear head lost 23.1 to 24.3 points and fine-tuned models 26.8 to 37.0, but
+with 9 cells no pairwise backbone difference survived Holm correction.
+Fine-tuning on 25 labelled target beans per class (median over cells, 95\% CI 17.5 to 25) reached 95\% of
+in-dataset accuracy on Gope and j4ckdev; USK-Coffee needed 150.
+With 25 + 25 labelled beans, models kept 93.4\% of good beans and found 87.1\% of defects.
+Without defect labels, pooled training plus a cut-off on 100 good beans kept 89.6\% and found 75.2\%.
+A consistency loss raised unseen accuracy of ResNet-50 on average, but only AugMix gave stable results across
+seeds.
+Batch grading with conformal intervals, the defect-type task and the Grad-CAM analysis are reported on the
+earlier, published splits.
+Public defect models need adapting and checking on labelled local beans.
+\end{abstract}
+
+\keywords{green coffee, defect detection, dataset shift, data leakage, foundation models, few-shot adaptation, conformal prediction, SNI grading}

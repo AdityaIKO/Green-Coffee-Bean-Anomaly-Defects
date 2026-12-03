@@ -1,0 +1,281 @@
+% v2 report. Numbers trace to results/ and splits/ (sources in comments).
+\label{sec:methods}
+
+\section{Datasets}
+\label{sec:methods-data}
+
+We used six public green coffee bean datasets (Table~\ref{tab:v2-datasets}).
+USK-Coffee, Gope, WS green\_beans and j4ckdev contain normal and defective beans and form the binary task
+(normal versus defect).
+Gope, the Thai SCA set (GCB), Himawan and j4ckdev separate defect types and form the fine-grained task.
+The Amadea grade sets carry a lot grade for each photograph and were used only for batch grading (RQ4).
+We downloaded the least augmented version of each Roboflow project and kept one copy of every source photo.
+The Gope defect project (\texttt{coffeebean}) has no normal class, so we added the normal and peaberry beans of
+the second Gope project (\texttt{g\_p\_bean}), which uses the same capture setup.
+Raw files were never modified.
+Table~\ref{tab:v2-datasets} gives the leak-free (v2) splits used for every new result in this report.
+Gope v2 keeps one crop per defect bean (2,038 crops instead of 5,295), and WS green\_beans v2 is split by scene and
+serves only as an unseen target.
+% splits/gope_v2.csv 2,038 rows; splits/gope.csv 5,295 rows; splits/ws_green_beans_v2.csv
+The other four datasets keep the splits of the earlier runs.
+
+%%V2{tab_v2_datasets}
+
+\FloatBarrier
+\section{Bean crops}
+\label{sec:methods-crops}
+
+Every bean became one square crop of $224\times224$ pixels.
+For box-annotated photographs we took the box, added 10\% on each side and padded the result to a square with
+the border colour.
+For single-bean photographs (USK-Coffee, GCB, j4ckdev) we segmented the bean by its distance from the border
+colour with an Otsu threshold and kept the largest component.
+USK-Coffee frames are loose (the bean fills 61\% of the side), so we re-framed them in the same way, giving every
+dataset the same framing (bean about 83\% of the side).
+WS boxes that touch the photo edge were skipped.
+This gave 37{,}766 crops before the audit.
+% results/data/dataset_counts.csv total crops 37766
+The WS beans are much smaller in the source photographs than in the other datasets (median 39 pixels across,
+against 143 to 415 pixels), so WS is also a low-resolution domain.
+
+\section{Shared label map}
+\label{sec:methods-labels}
+
+Each original class was mapped to one of seven shared classes: normal, peaberry, black, cherry, sour or brown,
+broken, and other defect (labelmap/label\_map.yaml).
+Peaberry counts as normal in the binary task.
+Gope beans can carry several defect labels.
+Following the SNI 01-2907-2008 grading convention, which values a bean with several defects once at its most
+serious defect, a multi-label bean takes the class with the highest priority (black, then cherry, then sour or
+brown, then broken).
+A split restricted to the 2{,}502 single-label Gope beans is released for this purpose; we did not re-run the
+experiments on it.
+
+\section{Leakage audit and leak-free splits}
+\label{sec:methods-leakage}
+\label{sec:methods-splits}
+
+\emph{Earlier audit.}
+The first audit, used for the earlier splits, found duplicates in two stages.
+Perceptual hashes (distance at most 8) proposed candidate pairs.
+A pair was kept only when its greyscale shape correlation ($\ge 0.90$) and its high-pass texture correlation
+($\ge 0.85$), taken as the best of the eight rotations and flips of $64\times64$ thumbnails, were both high.
+Duplicates were joined into clusters, and every dataset was split with stratified group k-fold (7 folds,
+seed 0; one fold test, one fold validation, five folds training), grouping all beans from one source photo and
+every duplicate cluster.
+The hash stage is the weak point of this design.
+A bean photographed again at another angle changes its hash, so the pair is never proposed.
+
+\emph{Rotation-aware audit.}
+The second audit drops the hash filter.
+It compares every pair of crops inside each dataset, 224 million pairs in all, at every 3.75 degrees of rotation,
+with and without mirroring, and scores each pair by the correlation of the bean surface after alignment.
+% results/final/resplit/GATE_A_REPORT.md "224 million pairs, every 3.75 degrees ... with and without mirroring"
+No file name, hash or embedding preselects the pairs.
+Pairs across datasets were not scanned.
+As a check of the method, the 4,577 Gope pairs whose file names mark them as copies of one bean were scored: all
+but 22 scored 0.81 or more, and the 22 involve crops that share a file name only.
+We viewed 252 pairs near the cut-offs, and further samples from Gope and WS, to set the cut-offs by eye.
+% GATE_A_REPORT.md: 4,577 pairs; 22 below 0.81; 252 pairs judged by eye (audit/by_eye.csv)
+
+\emph{Gope v2.}
+In Gope the same bean was exported several times as separate crops.
+Gope v2 joins every pair that scores 0.735 or more into one bean and keeps one crop per defect bean.
+% results/final/resplit/gope_v2_facts.csv cut 0.735
+The cut is clean: of the 56 pairs between 0.70 and 0.76 that we viewed, the 7 from 0.74 up show the same bean and
+the other 49 do not, and the number of beans moves only from 1,786 to 1,794 for any cut between 0.70 and 0.90.
+The result has 1,788 defect beans and 250 normal or peaberry crops, 2,038 crops in all.
+Of the defect beans, 1,263 stayed in their old split and 525 were placed anew, so that no bean is in two splits.
+% gope_v2_facts.csv: defect beans 1788; normal crops in v2 250; crops in v2 2038; stayed 1263; placed anew 525
+Normal train and test crops are unchanged; two validation peaberries with a copy in training were dropped.
+After the rebuild the highest score of any pair across splits is 0.73.
+% GATE_A_REPORT.md "no bean in two splits; highest score across splits 0.73"
+
+\emph{WS green\_beans v2.}
+394 of the 406 WS photos are numbered video frames, and the export notes state mirroring and rotation of up to
+15 degrees.
+We joined photos into scenes with three links: matched beans that fit one motion of their annotated boxes (6 beans
+or more), whole-photo keypoint matches in both mirror states (7 or more), and weak bean matches that agree on angle,
+mirror and layout (5 beans or more).
+% results/final/resplit/WS_V2_REPORT.md
+The cut-offs are loose on purpose, because joining too little leaks and joining too much only costs balance.
+This gave 31 scenes.
+One scene holds 11,748 crops (64\%) and 99.2\% of the training normals, so it must go to training.
+The split keeps all 18,223 crops: 13,524 in training (6 scenes), 3,038 in validation (13 scenes) and 1,661 in test
+(12 scenes).
+Look-alike bean pairs across splits (surface score 0.80 or more) fell from 6,681 to 18.
+% results/final/resplit/ws_v2_counts.csv; ws_v2_checks.csv
+Because the test split holds only 12 scenes and several scenes are almost all defect, WS v2 is a weak in-dataset
+benchmark: a model can learn paper and light in place of the bean.
+We therefore use WS green\_beans only as an unseen target.
+No model is trained on it, and its numbers are scored on its 1,661 test crops (``WS main'').
+As a sensitivity check, WS was also scored on all 18,223 crops.
+
+\section{Models and training}
+\label{sec:methods-models}
+
+Five backbones were fine-tuned in full: ResNet-50 and EfficientNet-B0 (ImageNet), Swin-T (ImageNet), and
+DINOv2 ViT-S/14 and ViT-B/14.
+Swin-T stands for the supervised transformers; it was 27\% faster than ViT-B/16 per step.
+Three frozen backbones (DINOv2-S, DINOv2-B and CLIP ViT-B/16) were used with a linear head: logistic regression
+with balanced class weights on L2-normalised embeddings, with the inverse regularisation strength chosen on the
+source validation split.
+As a control for the training mode, ResNet-50 with its ImageNet weights (the starting point of the fine-tuned
+ResNet-50) was also used frozen with the same linear head (earlier splits only); it is reported separately and is
+not one of the backbones in the paired tests.
+Fine-tuning used AdamW (weight decay 0.05), a ten times larger learning rate for the head, a cosine schedule
+with one warm-up epoch, class-weighted cross-entropy, batch 32, mixed precision, at most 15 epochs and early
+stopping on source validation macro F1 (patience 3).
+Base learning rates were fixed before any run: $2\times10^{-4}$ (ResNet-50), $3\times10^{-4}$
+(EfficientNet-B0), $10^{-4}$ (Swin-T), $5\times10^{-5}$ (DINOv2-S) and $2\times10^{-5}$ (DINOv2-B).
+No hyperparameter was tuned on a target dataset.
+Augmentation ran on the GPU: rotation by any angle, scale 0.85 to 1.15, shift up to 5\%, horizontal flip and
+brightness and contrast changes of up to 10\%; hue was not changed because colour marks several defects.
+Every setting was run with three seeds.
+Validation and test predictions were computed in 32-bit precision for the CNNs, after half-precision inference
+overflowed on some unfamiliar images.
+
+\emph{What was re-run.}
+The USK-Coffee and j4ckdev splits did not change, so their models are the earlier runs, rescored on the v2 target
+splits from their saved per-bean scores.
+Every Gope model was retrained on Gope v2 with the same recipe and seeds, and the frozen probes were refitted on the
+Gope v2 training split.
+% src/eval/poster_v2.py grid(): USK and j4ckdev rescored, Gope retrained (results/v2/runs/cs2-bin-s*), probes refitted
+The few-shot runs, the factor tests with a Gope source, AdaBN, pooled training, PatchCore and the consistency study
+were run anew on the v2 splits.
+The fine-grained grid, the batch grading and the Grad-CAM analysis were not re-analysed on the v2 splits; we report
+them as results on the earlier splits.
+
+\section{Protocols}
+\label{sec:methods-protocols}
+
+\emph{In-dataset}: train on the training split of one dataset, test on its test split.
+\emph{Cross-dataset (RQ1, RQ3)}: train on dataset A, test on every crop of dataset B, for every ordered pair.
+On the v2 splits the sources are USK-Coffee, Gope and j4ckdev and the targets are the other two of these and WS
+green\_beans, which gives 9 pairs; the earlier runs used 12 pairs with WS as a fourth source.
+Unseen targets are scored on all their beans, except WS, which is scored on its test scenes.
+\emph{Few-shot adaptation (RQ2)}: start from the model trained on A and fine-tune on $k=10$, 25, 50, 100 or 200
+labelled beans per class from the training and validation splits of B, then test on the test split of B.
+On the v2 splits the targets are USK-Coffee, Gope and j4ckdev (6 cells per backbone), with three fine-tuned
+backbones (ResNet-50, Swin-T, DINOv2-B) and the three frozen probes.
+The labelled beans are nested (the first $k$ of one random order per class and seed), and identical across
+backbones.
+Fine-tuning used a fixed budget of $\max(100, 30\lceil n/32\rceil)$ steps for $n$ labelled beans, without a
+target validation set.
+For frozen probes, the $k$-shot head was trained on the labelled target beans only, with its regularisation
+chosen by threefold cross-validation inside the $k$-shot sample.
+We summarise each curve by $k_{95}$, the smallest $k$ at which the mean score over seeds reaches 95\% of the
+in-dataset score of the same backbone on the same target, scored on the same test beans (and, for defect
+types, the same shared classes).
+Its 95\% confidence interval comes from 1{,}000 paired bootstrap resamples of the target test beans, applied
+to every $k$, seed and the reference at once.
+Medians over cells leave out cells that never reach the mark; we report the share of cells that reach it, and
+the median when unreached cells count as more than 200.
+On the earlier splits, medians used cells with at least 30 test beans; on the v2 splits every cell has at least
+84 test beans.
+We report one interval per backbone, never a single interval pooled across backbones.
+RQ2 and RQ4 results are descriptive and carry no multiple-comparison correction.
+In the fine-grained task, a cross-dataset cell is scored only on the classes shared by the source model and the
+target, with prediction restricted to those classes, and we report chance-corrected balanced accuracy
+$(\mathrm{BA}-1/k)/(1-1/k)$ for $k$ shared classes.
+
+\section{Factor tests}
+\label{sec:methods-factors}
+
+Four input variants separate the bean from its surroundings (ResNet-50 and DINOv2-B, three seeds; variants are
+applied to training and test images alike).
+\emph{Bean only}: background replaced by mid-grey using a bean mask (same segmentation rule as the crops, keeping
+the component at the crop centre).
+\emph{Background and outline}: the bean region, dilated by 3 pixels, replaced by mid-grey.
+On the v2 splits this variant is called background-only images.
+\emph{Outer frame only}: everything inside the outer 7\% frame (16 pixels) replaced by mid-grey.
+The bean enters a 7\% frame in at most 1\% of crops, against 96 to 100\% for a 10\% frame, so this variant
+carries no shape.
+For resolution, test images of the non-WS datasets were shrunk so the bean spans 27, 39 or 56 pixels (the 10th,
+50th and 90th percentile of WS bean size) and scaled back with bicubic interpolation, and models were also
+trained with a random bean size in that range and tested on WS.
+\emph{Strong augmentation}: on top of the standard augmentation, saturation 0.7 to 1.3, a per-channel gain of
+0.9 to 1.1, brightness 0.7 to 1.3, Gaussian blur ($\sigma$ 0 to 1.5) on half of each batch, and shrinking to a 27
+to 56 pixel bean in 30\% of the batches (fine-tuned DINOv2-B).
+% src/train/make_shift_kernels.py strong_aug()
+On the earlier splits the factor tests used every binary source; on the v2 splits they use the Gope source,
+because only the Gope split changed among the sources.
+Grad-CAM maps were computed for USK-trained models on original and outer-frame-only images (earlier splits).
+
+\section{Adaptation options}
+\label{sec:methods-options}
+
+We compare what a user can do with three kinds of target data: none, good beans only, and a few labelled beans of
+each class.
+All options are scored on the target test split (WS: test scenes) for the sources and targets of the 9 pairs.
+\emph{No fix}: the source model as it is.
+\emph{AdaBN} \citep{li2018adabn} (CNNs): the batch-norm statistics are re-estimated on the unlabelled training-split images of the
+target; ResNet-50 and EfficientNet-B0, three seeds.
+\emph{Pooled training}: DINOv2-B fine-tuned on all binary datasets except the target (leave one dataset out); WS is
+never in the pool.
+\emph{Cut-off on good beans}: the decision threshold is moved so that 10\% of 100 good target training beans are
+rejected (10 random draws of the 100 beans); this needs good beans only and no defect labels.
+\emph{PatchCore} \citep{roth2022patchcore}: an anomaly detector on frozen DINOv2-B patch features, with a memory bank of good target training
+beans (the largest bank the target allows) and a cut-off at the 95th percentile of the scores of 50 held-out good
+beans.
+\emph{25 + 25 labelled}: few-shot fine-tuning on 25 labelled beans per class (Section~\ref{sec:methods-protocols});
+\emph{A2} adds a cut-off on 100 further good beans.
+\emph{Consistency study} (ResNet-50 trained on USK-Coffee, lr $2\times10^{-4}$, three seeds per condition).
+Condition A uses one augmented view per image.
+Condition C uses three views per image, each with a random light gain (0.9 or 1.1) and Gaussian noise ($\sigma$
+0.01 or 0.02), and the mean cross-entropy over the views.
+Condition D adds the Jensen--Shannon divergence between the three predictions, with weight 1.
+Condition B uses AugMix \citep{hendrycks2020augmix} (nine operations, severity 3, width 3, depth 1 to 3,
+$\alpha=1$), cross-entropy on the clean view and the Jensen--Shannon term with weight 12.
+Training and early stopping follow Section~\ref{sec:methods-models}.
+Robustness is measured on the USK-Coffee test split under nine perturbations applied to the [0, 1] image before
+normalisation: dark (gain 0.8, 0.6, 0.4), bright (1.2, 1.4, 1.6) and noise ($\sigma$ 0.02, 0.05, 0.10, fixed noise
+seed).
+A flip is a test bean whose predicted class changes under the perturbation.
+
+\section{Batch grading with conformal intervals (RQ4)}
+\label{sec:methods-conformal}
+
+Each bean has a true SNI defect weight from its original labels (Table 7 of SNI 01-2907-2008; for example a black
+bean counts 1, a brown bean 1/4 and a broken bean 1/5).
+A model's predicted weight is the expected weight under its softmax over the shared classes.
+Because the public datasets contain no full lots, we simulated lots of 1{,}800 beans (about 300\,g) with a defect
+share drawn uniformly between 0 and 30\%, and computed the lot defect value as the sum of the weights.
+We used bias-corrected split conformal prediction ($\alpha=0.1$): the median calibration residual is added to
+the prediction, and the interval half-width is the conformal quantile of the absolute residual around it over
+1{,}000 calibration lots.
+Intervals were mapped to SNI grades.
+Three settings were compared: in-domain, calibration on the source with evaluation on another dataset, and
+recalibration on $k=10$, 25 or 50 labelled beans per class of the new dataset.
+The Amadea photographs, which carry real lot grades, were used as a field check (Section~\ref{sec:results-rq4}).
+These experiments were run on the earlier splits.
+
+\section{Metrics and statistics}
+\label{sec:methods-stats}
+
+We report balanced accuracy and macro F1, the drop from in-dataset to cross-dataset, and AUROC as a
+threshold-free score.
+A cell where AUROC is at least 0.80 while balanced accuracy is at most 0.60 is marked as a threshold failure.
+All headline percentages are balanced accuracy.
+For the error analysis, defect recall is the share of defective beans called defective (``defects found''),
+normal recall the share of normal beans called normal (``good kept''), defect precision the share of beans called
+defective that are defective, defect F1 the harmonic mean of defect precision and recall, and expected calibration
+error (ECE) the gap between the confidence of the predicted class and its accuracy, averaged over 15 equal-width
+confidence bins weighted by their size.
+Confidence intervals (95\%) on the v2 splits come from 2{,}000 bootstrap resamples of the test beans, with the
+statistic averaged over seeds (earlier splits: 1{,}000 resamples).
+The resampling unit is a group: a source photo together with every bean that has a duplicate in it, and for WS
+green\_beans v2 a whole scene, because beans from one photo or scene are not independent.
+Differences between methods are paired: both sides use the same resamples.
+These intervals cover the test beans, not the training seeds; we report seed-to-seed spread separately.
+Backbones were compared with the Wilcoxon signed-rank test (two-sided, exact) on the 9 source--target cells,
+with the seeds averaged in each cell, and Holm correction over all 28 pairs; we report the median paired
+difference and the rank-biserial correlation.
+With 9 cells the smallest possible two-sided $p$ is $2/512 = 0.0039$, so the smallest possible Holm $p$ over 28
+pairs is 0.11 whatever the data.
+% results/final/poster_v2/backbone_tests.md
+As a sensitivity check we repeated the tests on the 27 cells matched by source, target and seed, which treats
+seeds as independent, and with WS scored on all its crops.
+One planned group test compares the mean of the three frozen probes with the mean of the five fine-tuned models per
+cell, without correction.
+On the earlier splits the same tests used 12 cells (36 with seeds).

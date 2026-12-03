@@ -1,6 +1,11 @@
-"""Build one thesis-format document (paper and supplement together) with the UGM MKA thesis template.
+"""Build the thesis-format report with the UGM MKA thesis template.
 
-Usage: python src/tools/paper_thesis.py [path/to/MKA--Template_Tesis_MKA]
+Usage: python src/tools/paper_thesis.py [--v1] [path/to/MKA--Template_Tesis_MKA]
+Default (v2): the full report on the leak-free v2 splits. Chapters are written in paper/thesis/v2/chapters/; tables and
+figures come from src/tools/thesis_v2_assets.py (run it first). Markers in the chapter files:
+  %%V2{name}   inline paper/thesis/v2/tables/<name>.tex
+  %%OLD{label} insert a table or figure of the journal paper (earlier, published splits) with its caption tagged as such
+--v1: the earlier build, generated from the paper's own section files (earlier splits).
 Writes paper/thesis/thesis.tex and the PDF (Tectonic), saved as paper/thesis/<PDF_NAME>.
 The chapters are generated from the paper's own section files, so every number stays the one that
 check_numbers.py traces to results/. Section levels move up one step (paper section -> chapter).
@@ -18,7 +23,9 @@ ROOT = Path(__file__).resolve().parents[2]
 PAPER = ROOT / "paper"
 OUT = PAPER / "thesis"
 GEN = OUT / "generated"
-TEMPLATE = Path(sys.argv[1]) if len(sys.argv) > 1 else Path.home() / "Downloads/MKA--Template_Tesis_MKA (1)"
+ARGS = [a for a in sys.argv[1:] if not a.startswith("--")]
+TEMPLATE = Path(ARGS[0]) if ARGS else Path.home() / "Downloads/MKA--Template_Tesis_MKA (1)"
+V2 = OUT / "v2"
 TECTONIC = ROOT / ".tools/bin/tectonic"
 PDF_NAME = "Final Project PMML Coffee Bean.pdf"
 
@@ -283,14 +290,15 @@ YOGYAKARTA\\[0.5cm]
 """
 
 
-def build():
+def build(v2=False):
     OUT.mkdir(exist_ok=True)
     GEN.mkdir(exist_ok=True)
     for f in ("logougm.png", "natbib.bst"):
-        shutil.copy2(TEMPLATE / f, OUT / f)
+        if TEMPLATE.exists() or not (OUT / f).exists():
+            shutil.copy2(TEMPLATE / f, OUT / f)
     # the class fixes apalike, which drops URLs and DOIs; use the template's own natbib.bst (author-year with URL
     # and DOI) instead. One bibliography style only, or natbib stops.
-    cls = (TEMPLATE / "ugmtesis.cls").read_text()
+    cls = (TEMPLATE / "ugmtesis.cls").read_text() if TEMPLATE.exists() else (OUT / "ugmtesis.cls").read_text()
     (OUT / "ugmtesis.cls").write_text(cls.replace("\\bibliographystyle{apalike}", "\\bibliographystyle{natbib}"))
     # dataset entries have no publication year: author-year citations need one
     bib = (PAPER / "extra.bib").read_text()
@@ -300,21 +308,36 @@ def build():
     # natbib.bst lowercases titles ("DINOv2" -> "Dinov2"): keep them exactly as written
     (GEN / "extra_thesis.bib").write_text(protect_titles(bib))
     (GEN / "references_thesis.bib").write_text(protect_titles((ROOT / "refs/references.bib").read_text()))
-    title, abs_text, kw = abstract()
-    fl = floats()
-    chapters = [(t, chapter_text(fs)) for t, fs in CHAPTERS]
-    chapters[2] = (chapters[2][0], chapters[2][1] + "\n" + data_availability())
-    chapters, placed = place_floats(chapters, fl)
-    left = [k for k in fl if k not in placed]
-    if left:  # floats never referred to: end of the results chapter
-        i = [t for t, _ in chapters].index("Results")
-        chapters[i] = (chapters[i][0], chapters[i][1] + "".join("\n" + fl[k] + "\n" for k in left) + "\\FloatBarrier\n")
+    if v2:
+        (GEN / "v2_thesis.bib").write_text(protect_titles((V2 / "v2.bib").read_text()))
+    if v2:
+        title, abs_text, kw, chapters, app = v2_parts()
+        placed, left = set(), []
+    else:
+        title, abs_text, kw = abstract()
+        fl = floats()
+        chapters = [(t, chapter_text(fs)) for t, fs in CHAPTERS]
+        chapters[2] = (chapters[2][0], chapters[2][1] + "\n" + data_availability())
+        chapters, placed = place_floats(chapters, fl)
+        left = [k for k in fl if k not in placed]
+        if left:  # floats never referred to: end of the results chapter
+            i = [t for t, _ in chapters].index("Results")
+            chapters[i] = (chapters[i][0], chapters[i][1] + "".join("\n" + fl[k] + "\n" for k in left) + "\\FloatBarrier\n")
+        app = appendix()
+    for f in GEN.glob("chapter*.tex"):
+        f.unlink()
     body = ""
     for n, (t, text) in enumerate(chapters, 1):
         (GEN / f"chapter{n}.tex").write_text(f"\\chapter{{{t}}}\n{text}\n")
         body += f"\\input{{generated/chapter{n}}}\n"
-    (GEN / "appendix.tex").write_text(appendix())
-    tex = (PREAMBLE + "\\begin{document}\n\\pagenumbering{roman}\n"
+    (GEN / "appendix.tex").write_text(app)
+    if v2:
+        bad = [f"{f.name}: {ln.strip()[:80]}" for f in GEN.glob("*.tex") if not f.name.startswith("._") for ln in f.read_text().splitlines()
+               if ("\u2014" in ln or "---" in ln) and not ln.lstrip().startswith("%")]
+        if bad:
+            raise SystemExit("em-dash found:\n" + "\n".join(bad))
+    tex = ((PREAMBLE.replace("\\graphicspath{{../figures/}}", "\\graphicspath{{../figures/}{v2/figures/}}") if v2 else PREAMBLE)
+           + "\\begin{document}\n\\pagenumbering{roman}\n"
            + COVER % dict(label=LABEL, title=title, name=NAME, nim=NIM, year=YEAR)
            + "\\setcounter{page}{2}\\thispagestyle{chapterheading}\n"
            "\\phantomsection\\addcontentsline{toc}{chapter}{ABSTRACT}\n"
@@ -328,7 +351,7 @@ def build():
            "\\clearpage\\pagenumbering{arabic}\\setcounter{page}{1}\n"
            + body
            + "\\clearpage\\phantomsection\\addcontentsline{toc}{chapter}{\\bibname}\n"
-           "\\bibliography{generated/references_thesis,generated/extra_thesis}\n"
+           "\\bibliography{generated/references_thesis,generated/extra_thesis" + (",generated/v2_thesis" if v2 else "") + "}\n"
            "\\input{generated/appendix}\n\\end{document}\n")
     (OUT / "thesis.tex").write_text(tex)
     env = dict(os.environ, TECTONIC_CACHE_DIR=str(ROOT / ".cache/tectonic"), XDG_CACHE_HOME=str(ROOT / ".cache"))
@@ -338,9 +361,55 @@ def build():
     print("\n".join(errs) or "no errors")
     if (OUT / "thesis.pdf").exists():
         (OUT / "thesis.pdf").replace(OUT / PDF_NAME)
-    print("wrote", (OUT / PDF_NAME).relative_to(ROOT), "floats placed:", len(placed), "unreferenced:", left)
+    m = re.search(r"Output written on thesis\.\w+ \((\d+) pages", (OUT / "thesis.log").read_text(errors="ignore")) if (OUT / "thesis.log").exists() else None
+    print("wrote", (OUT / PDF_NAME).relative_to(ROOT), "pages:", m.group(1) if m else "?", "floats placed:", len(placed), "unreferenced:", left)
     return r.returncode
 
 
+EARLIER = "Earlier (published) splits. "
+
+
+def tag_earlier(t):
+    """Mark a float of the journal paper as a result on the earlier, published splits."""
+    t = re.sub(r"\\caption\[", lambda m: "\\caption[" + EARLIER, t)
+    return re.sub(r"(\\caption(?:\[[^\]]*\])?\{)", lambda m: m.group(1) + EARLIER, t, count=1)
+
+
+def expand(t, old):
+    def v2tab(m):
+        return short_captions((V2 / "tables" / (m.group(1) + ".tex")).read_text()).replace("[t]", "[htbp]")
+    t = re.sub(r"^%%V2\{([^}]*)\}\s*$", v2tab, t, flags=re.M)
+    return re.sub(r"^%%OLD\{([^}]*)\}\s*$", lambda m: tag_earlier(old[m.group(1)]), t, flags=re.M)
+
+
+def v2_parts():
+    """Title, abstract, keywords, chapters and appendix of the v2 report."""
+    old = floats()
+    old["tab:s2"] = short_captions(reword((PAPER / "tables/tab_S2.tex").read_text()))
+    old["tab:s2"] = re.sub(r"Columns as in Table[~ ]\\?(ref\{tab:s1\}|S1)\.",
+                           lambda m: "Test: test beans in the cell. n.r.: not reached by $k=200$. Reached: share of bootstrap draws in which "
+                           "the cell reached the mark (\\%). In median: the cell has at least 30 test beans.", old["tab:s2"])
+    old["tab:s5"] = short_captions(reword((PAPER / "tables/tab_S5.tex").read_text()))
+    a = (V2 / "abstract.tex").read_text()
+    title = re.search(r"\\title\{(.*?)\}\s*$", a, re.M).group(1)
+    abs_text = re.search(r"\\begin\{abstract\}(.*?)\\end\{abstract\}", a, re.S).group(1).strip()
+    kw = re.search(r"\\keywords\{(.*?)\}\s*$", a, re.M).group(1)
+    lit = chapter_text(["related_work"])
+    lit = lit.replace("We follow this line: we use no domain-generalisation method, keep model selection on the source, and\nmeasure the drop directly.",
+                      "We follow this line for the benchmark: we keep model selection on the source and measure the drop directly.\n"
+                      "Chapter~5 then tests a few simple fixes (pooled training, stronger augmentation and a consistency loss).")
+    lit, _ = place_floats([("Literature Review", lit)], {k: old[k] for k in ("tab:prior", "tab:s3")})
+    chapters = []
+    for t, f in (("Introduction", "ch1_introduction"), ("Literature Review", None), ("Research Methodology", "ch3_methods"),
+                 ("Results", "ch4_results"), ("Adaptation Options", "ch5_adaptation"), ("Discussion", "ch6_discussion"),
+                 ("Conclusion", "ch7_conclusion")):
+        text = lit[0][1] if f is None else expand((V2 / "chapters" / (f + ".tex")).read_text(), old)
+        if f == "ch3_methods":
+            text += "\n" + data_availability()
+        chapters.append((t, text))
+    app = expand((V2 / "chapters" / "appendix.tex").read_text(), old)
+    return title, abs_text, kw, chapters, app
+
+
 if __name__ == "__main__":
-    sys.exit(build())
+    sys.exit(build(v2="--v1" not in sys.argv))

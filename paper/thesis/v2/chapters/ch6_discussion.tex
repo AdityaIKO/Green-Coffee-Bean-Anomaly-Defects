@@ -1,0 +1,177 @@
+% v2 report. Numbers trace to results/ (sources in comments); earlier-split numbers are marked as such.
+\label{sec:discussion}
+
+\section{A practical rule}
+\label{sec:discussion-rule}
+
+A public defect model should not be trusted on a new lot, camera or origin until it has been checked on labelled
+beans from that setting.
+On the leak-free splits the eight models lost 23.1 to 37.0 points of balanced accuracy on datasets they had not seen,
+the lower ends of their 95\% intervals were all at least 19.6 points, and the best unseen mean was 69.2\%
+(Section~\ref{sec:results-rq1}).
+% results/final/thesis_v2/drop_summary.csv; results/final/poster_v2/drop_ci.csv
+
+How many labelled beans are needed depends on how far the new setting is from the training data.
+Fine-tuned on the target, the models reached 95\% of in-dataset accuracy with a median of 25 labelled beans per class
+[17.5, 25], and every fine-tuned cell reached the mark within 200.
+By target, Gope needed 17.5 [10, 37.5] and j4ckdev 25 [25, 25], while USK-Coffee needed 150 [100, 200] and two of
+its 12 cells did not reach the mark within 200 (Section~\ref{sec:results-rq2}).
+% results/final/thesis_v2 tab_v2_k95: fine-tuned pooled 25 [17.5, 25] 100% of 18; by target
+A user cannot know in advance which case applies, so the rule is a check, not a fixed number.
+Label about 25 beans per class from your own beans and camera, fine-tune the public model on them, and test it on a
+further set of labelled beans.
+Trust the model only if it reaches 95\% of the accuracy it is expected to have; in our benchmark that reference was a
+model trained on the full target dataset, and in practice it can be the accuracy the model reached on its own test
+data.
+If it falls short, label more beans: on USK-Coffee 150 per class were needed.
+For a two-class sorter the first round is 50 labelled beans.
+% fixed: 50 (2 classes x 25)
+
+The same 50 beans also gave the best point on the options ladder: 93.4\% of good beans kept and 87.1\% of defects
+found (Chapter~\ref{sec:options}).
+Where no defect labels can be had, pooled training plus a cut-off on 100 good beans is the best fallback (89.6\% kept,
+75.2\% found), and it should be presented to the user as a screen that misses about one defect in four.
+% results/final/poster_v2/ladder_ci.csv without WS
+
+Three further cautions apply.
+First, the labelled beans should be used to fine-tune, not only to move the decision threshold.
+On the leak-free splits 13 unseen cells had an AUROC of 0.80 or more and still a balanced accuracy of 0.60 or less,
+which a threshold can fix, but on WS the mean AUROC was 0.55, which no threshold can fix; on the earlier splits
+re-tuning the threshold on 25 beans per class recovered a median of 14\% of the drop.
+% results/final/thesis_v2/threshold_failures.csv; results/cross/binary_recal.csv (earlier splits)
+Second, a frozen probe is a cheaper starting point but gains less from few labels: at 10 beans per class the probes
+reached 75.9 to 80.1\% and the fine-tuned models 83.9 to 86.4\%.
+Third, the same labelled beans are not enough to certify a lot grade.
+On the earlier splits, interval coverage after recalibration stayed below the nominal 90\% for every backbone (at
+most 80.7\% with 50 beans per class; Section~\ref{sec:results-rq4}).
+A cooperative or laboratory that wants a grade with a stated error rate needs a graded calibration set of whole lots
+from its own process, or must accept wide intervals.
+
+\section{What this means for published coffee results}
+\label{sec:discussion-published}
+
+Most published green coffee models report 95 to 100\% accuracy, precision or mAP, measured inside one dataset
+\citep{chang2021applsci,ji2024jfpp,hong2026crfs,deepcofenet2026,gope2025aims}.
+Our in-dataset scores were in the same range (91.8 to 95.4\%), and they fell by 23.1 to 37.0 points as soon as the
+test beans came from another dataset.
+% tab_v2_drop
+Three findings explain why in-dataset numbers overstate what a buyer of such a model would get.
+
+\emph{Leaking splits.}
+The rotation-aware audit showed that the leak in two public datasets is much larger than a hash-based check finds.
+In the Gope split, 533 of 721 test defects had a copy in training, because the same bean had been exported several
+times as separate, often rotated, crops.
+In WS green\_beans the images are frames of video, and 2,211 of 2,606 test crops matched a training crop.
+% results/final/resplit/GATE_A_REPORT.md
+A score on such a split partly rewards memorisation.
+The effect on a single score can be small (Gope binary balanced accuracy changed by $+0.2$ to $-2.6$ points without
+the copied beans), but the defect-type scores fell by 0.10 to 0.19, and conclusions that depend on small differences
+change (Section~\ref{sec:results-changed}).
+WS also carries label noise that no split can remove: 18\% of same-bean pairs are normal in one frame and defect in
+another.
+We recommend that coffee datasets publish a bean identity with every crop, and that splits keep each bean, photo and
+video on one side.
+Duplicate checks should compare rotated and mirrored copies, not only file hashes.
+
+\emph{Shortcuts in the capture setup.}
+On USK-Coffee, models that saw only the background and bean outline still predicted the label (90.7\% for DINOv2-B on
+the earlier splits), and a model that saw only the outer 7\% frame scored 73.4\%.
+% earlier splits: results/factor/background_summary.csv
+The defect and normal beans of this set differ in their surroundings, and the cue is worthless elsewhere.
+On Gope v2 the outer frame carries no such cue (51.3 and 50.0\% in-dataset), and the label sits mainly in the bean:
+background-only images cost 36.6 points in-dataset for DINOv2-B.
+% results/final/poster_v2/factor_b2.csv; factor_v2_summary.csv
+The same kind of shortcut is known from medical imaging, where models recognised the hospital from the image
+\citep{zech2018plosmed}.
+A capture cue cannot be found from in-dataset scores; it shows up only when parts of the image are removed or the
+model is tested elsewhere.
+
+\emph{Label definitions.}
+On the earlier splits Gope models failed on every other dataset even with the background removed, and the eight beans
+that appear in both Gope projects are labelled good or peaberry in one and sour or fade in the other.
+On the leak-free Gope split some Gope models now transfer (Swin-T keeps 82.3\% on USK-Coffee and 85.8\% on j4ckdev),
+so part of the earlier failure was the leak, and the fine-tuned ResNet-50 and DINOv2-B still stay near chance.
+% tab_v2_grid
+Label definitions differ between datasets in any case: ``sour'' or ``fade'' in one dataset is not the same category
+as in another, and no model can transfer a label that the annotators did not apply in the same way.
+The error analysis points the same way: under shift, models called 58.6 to 81.0\% of unseen beans defective, against a
+true share of 53.8\%, so they apply a broader notion of defect than the target annotators.
+% results/final/thesis_v2/error_summary.csv
+A shared, documented label map (here following the SNI 01-2907-2008 defect list) is a precondition for comparing
+defect models across sources.
+
+\section{Backbones}
+\label{sec:discussion-backbones}
+
+Backbone choice mattered less than these factors.
+The three frozen probes lost 23.1 to 24.3 points and the fine-tuned models 26.8 to 37.0, and the frozen probes beat
+the fine-tuned models in 7 of 9 cells (median 6.4 points, $p=0.055$).
+No pairwise difference survived Holm correction, and with 9 cells none could.
+% tab_v2_tests; backbone_tests_groups.csv
+On the earlier splits one pair (Swin-T over EfficientNet-B0) survived correction and the CNNs lost most; neither
+statement holds on the leak-free splits, where fine-tuned DINOv2-S lost more than EfficientNet-B0.
+We therefore write that frozen probes tended to lose less, and we do not recommend a backbone as a fix for shift.
+Frozen DINOv2 or CLIP features with a linear head are a cheap default: they need no GPU training and transferred at
+least as well as fine-tuned models.
+Fine-tuning DINOv2 on the source raised in-dataset accuracy by about 3 points and lowered unseen accuracy by 5.8 to
+9.8.
+Resolution matters more for CNNs: at the WS bean size of 39 pixels ResNet-50 lost 24.1 points in-dataset, DINOv2-B
+4.5 and Swin-T none.
+Once labelled target beans exist, fine-tuning gave more accuracy per label than a new linear head
+(Section~\ref{sec:results-rq2}).
+
+\section{Training for robustness}
+\label{sec:discussion-robustness}
+
+The consistency study asked whether a model can be trained to transfer better without target data.
+For ResNet-50 trained on USK-Coffee, AugMix with a consistency loss raised unseen balanced accuracy from 63.5 to
+74.2\%, cut flips under light and noise from 18.0 to 7.9\%, and gave nearly the same result in every seed (73.2 to
+75.2\%).
+% results/final/consistency; tab_v2_cons, tab_v2_cons_seeds
+The simpler light-and-noise views raised the pooled score too, but their gains were within the spread between seeds
+(17.0 points for one view, 15.3 for views with the consistency loss).
+Two lessons follow for how such methods are reported.
+A pooled bootstrap over test beans can show a clear difference between two training recipes that a second seed
+reverses; results of training-time methods should be reported per seed.
+And robustness to the perturbations used in training does not carry over to stronger ones: models trained on noise of
+$\sigma$ 0.02 or less lost more under $\sigma$ 0.10 than the model trained without noise.
+Strong augmentation also helped the Gope DINOv2-B model on unseen data (4.2 points) at a small in-dataset cost.
+Even so, the best training-time recipe stayed well below the 25 + 25 option, so it complements target labels.
+
+\section{Limitations}
+\label{sec:discussion-limitations}
+
+All data are public.
+We did not photograph and grade our own beans, so the practical rule was derived on public datasets that differ from
+each other in origin, camera, background and labels at the same time; we cannot say which of these a new user will
+face.
+
+The leak-free splits are small in places.
+The Gope v2 test split holds 37 good beans and 255 defects, so normal recall on Gope rests on few beans.
+The WS v2 test split holds 1,661 crops from only 12 scenes, so its intervals are wide, and WS is used only as a target.
+The j4ckdev test split holds 84 beans, and in j4ckdev each source photo holds one class, so a photo-level cue cannot
+be told apart from the label.
+% results/final/resplit/gope_v2_facts.csv; WS v2 split; results/data/dataset_counts.csv
+WS green\_beans is both low-resolution and the only Robusta source, so these two causes cannot be separated.
+
+Not everything was re-run on the leak-free splits.
+The fine-grained task, the batch grading (simulated lots and the Amadea field check), the Grad-CAM maps, the
+frozen ResNet-50 control and the threshold recalibration are results on the earlier splits.
+For the fine-grained and lot results this matters, because the earlier Gope test split contains copies of training
+beans; the in-domain lot coverage on Gope may be optimistic.
+The USK-Coffee and j4ckdev models are the earlier runs, rescored on the same test splits, because their splits did not
+change.
+
+The statistics have limits too.
+Group-bootstrap intervals cover test beans, not training runs.
+Three seeds per setting give a stable mean for most settings but, as the consistency study showed, they can hide
+large seed-to-seed swings.
+With 9 source--target cells the paired tests cannot reach $p_{\mathrm{Holm}}<0.05$ for any single pair.
+The consistency study covers one backbone and one source.
+
+Gope beans with several defect labels were mapped to their most serious defect, and we did not repeat the
+experiments on the single-label subset.
+The lot experiments are simulated from single beans and cover one pair of datasets.
+Lots of 1,800 beans were drawn with replacement from small test splits, so lot-to-lot variation is underestimated.
+The Amadea field check uses lot grades without per-bean labels.
+Grade 4b (Robusta only) and the fade and fungus classes have no SNI weight in our mapping.

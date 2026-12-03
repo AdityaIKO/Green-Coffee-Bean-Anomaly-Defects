@@ -1,0 +1,41 @@
+\chapter{Conclusion}
+% v2 report. Numbers trace to results/final (sources in comments).
+\label{sec:conclusion}
+
+Green coffee defect models that score 91.8 to 95.4\% balanced accuracy inside their own dataset fell to 55.8 to
+69.2\% on datasets they had not seen, a drop of 23.1 to 37.0 points.
+% results/final/thesis_v2/drop_summary.csv
+These numbers come from leak-free splits.
+A rotation-aware duplicate audit showed that the published splits of two public datasets leak: 533 of 721 Gope test
+defects had a copy in training, and 2,211 of 2,606 WS green\_beans test crops matched a training crop because WS is
+cut from video.
+% results/final/resplit/GATE_A_REPORT.md
+After rebuilding these splits the size of the drop, the label budget and the options ladder held, but the backbone
+ranking did not: no pairwise backbone difference survives correction with 9 cells, and the CNNs no longer lose most.
+Frozen foundation features with a linear head tended to lose less (23.1 to 24.3 points against 26.8 to 37.0 for
+fine-tuned models).
+
+About 25 labelled beans per class from the new setting, used to fine-tune the model, recovered 95\% of the in-dataset
+accuracy on Gope and j4ckdev; USK-Coffee needed 150.
+% tab_v2_k95
+With 25 + 25 labelled beans, models kept 93.4\% of good beans and found 87.1\% of defects.
+Without defect labels, pooled training plus a cut-off on 100 good beans kept 89.6\% and found 75.2\%; PatchCore kept
+96.2\% and found 61.5\%; and no label-free option worked on WS green\_beans.
+% results/final/poster_v2/ladder_ci.csv
+Training with AugMix and a consistency loss made a ResNet-50 more stable under light and noise and raised its unseen
+accuracy in every seed, while simpler light-and-noise views gave gains that did not hold across seeds.
+% results/final/consistency
+On the earlier splits, batch grades with conformal intervals were valid inside a dataset but not after the shift,
+even after recalibration on labelled beans.
+
+Before a public model is used to sort or grade beans, it should be checked and adapted on labelled beans from the
+place where it will be used, and a lot grade should only be reported with an interval calibrated on that place's own
+lots.
+Coffee datasets should publish bean identities with their crops, so that future splits can keep each bean on one side.
+
+\section*{Future work}
+The fine-grained task and the batch grading should be repeated on the leak-free splits.
+A dataset of whole graded lots with per-bean labels, photographed with more than one camera, would allow the practical
+rule and the conformal intervals to be tested where they are meant to be used.
+The consistency study should be extended to other backbones and sources, with more seeds.
+

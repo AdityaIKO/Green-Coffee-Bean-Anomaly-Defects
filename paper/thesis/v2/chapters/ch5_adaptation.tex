@@ -1,0 +1,259 @@
+% v2 report. Numbers: results/final/poster_v2 (ladder_ci.csv, REPORT.md), results/final/thesis_v2 (adabn_v2_*.csv,
+% consistency_drift.csv), results/final/consistency (panel CSVs). All on the leak-free splits.
+\label{sec:options}
+
+Chapter~4 showed that a public defect model loses 23 to 37 points of balanced accuracy on a dataset it has not seen.
+This chapter asks what a user can do about it.
+The answer depends on what the user has from the new setting: no labels at all, good beans only, or a few labelled
+beans of each class.
+We compare the options on the leak-free splits, with the same targets, test splits and group bootstrap as in
+Chapter~4 (Section~\ref{sec:methods-options}).
+Unless stated, numbers are means over the targets USK-Coffee, Gope and j4ckdev; WS green\_beans is reported on its
+own, because no option works there.
+
+\section{The options ladder}
+\label{sec:options-ladder}
+
+Table~\ref{tab:v2-ladder} orders the options by the target data they need.
+We report two numbers that a sorter or a grader cares about: the share of good beans kept (normal recall) and the
+share of defects found (defect recall), with balanced accuracy as their mean.
+Fig.~\ref{fig:v2-options} shows the same rows for each target.
+% results/final/poster_v2/ladder_ci.csv scope "without WS"
+
+%%V2{tab_v2_ladder}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_v2_options.pdf}
+\caption[Adaptation options by target, leak-free splits]{Adaptation options by target, leak-free splits: good beans
+kept and defects found (\%) for each option on USK-Coffee, Gope, j4ckdev and the WS green\_beans test scenes. Points
+are means over models, sources and seeds.}
+\label{fig:v2-options}
+\end{figure}
+
+Three steps stand out.
+Without target labels the models keep too few good beans: on average they keep 57.5\% and find 82.4\% of defects,
+so they reject almost half of a clean lot.
+A cut-off set on 100 good target beans fixes the good beans (88.6\% kept) but loses defects (62.9\% found).
+Labelling 25 beans of each class and fine-tuning on them is the only option that gets both above 85\%: 93.4\% of
+good beans kept and 87.1\% of defects found, a balanced accuracy of 90.3\% [88.7, 91.5].
+% ladder_ci.csv without WS
+The interval of the best label-free option (82.4\% [79.5, 85.2]) does not overlap with those of the 25 + 25 rows, so
+the ranking of the steps is clear on these targets.
+
+\FloatBarrier
+\section{Options without target labels}
+\label{sec:options-labelfree}
+
+\emph{No fix.}
+Applied as they are, the eight models keep 57.5\% [56.0, 59.0] of good beans and find 82.4\% [80.2, 84.5] of
+defects (balanced accuracy 69.9\%).
+Fine-tuned DINOv2-B alone keeps fewer good beans (50.1\%) and finds more defects (85.4\%).
+The failure is not the same on every target.
+On USK-Coffee the eight models keep only 31.4\% of good beans and on WS 23.3\%, while on j4ckdev they keep 78.0\%
+(Table~\ref{tab:v2-ladder-targets}).
+% tab_v2_ladder_targets: no fix, all 8 models
+A model trained elsewhere therefore tends to call good beans of a new dataset defective, which matches the error
+analysis in Section~\ref{sec:results-perclass}.
+
+\emph{AdaBN.}
+Re-estimating the batch-norm statistics of the two CNNs on unlabelled target images raised balanced accuracy over
+all four targets from 58.3 to 60.8\% and AUROC from 64.5 to 70.5\%.
+It did so by trading defects for good beans: good beans kept rose from 34.3 to 48.1\%, defects found fell from 82.2
+to 73.5\%.
+% results/final/thesis_v2/adabn_v2_summary.csv all targets
+Without WS the gain was 61.6 to 64.5\%.
+The largest gain was on USK-Coffee (50.2 to 57.1\%), where the source models kept only 4.7\% of good beans; AdaBN
+raised this to 19.3\%.
+On Gope AUROC fell slightly (79.6 to 77.3\%), and on WS the gain was 1.9 points (51.5 to 53.5\%).
+% adabn_v2_summary.csv per target
+On the earlier splits AdaBN lowered balanced accuracy on average (59.6 to 59.0\%), so this is one of the
+conclusions that changed (Section~\ref{sec:results-changed}).
+We report AdaBN without intervals; it is a small, label-free step, not a fix.
+% adabn_v2_cells.csv per cell; no bootstrap for AdaBN
+
+\emph{Pooled training, leave one dataset out.}
+A DINOv2-B model fine-tuned on all binary datasets except the target kept 64.8\% [59.1, 70.5] of good beans and
+found 84.7\% [81.0, 88.1] of defects, a balanced accuracy of 74.7\% [71.3, 78.1].
+This is 7.0 points above fine-tuned DINOv2-B trained on one source (67.7\%), and it needs no data from the target.
+% ladder_ci.csv: pooled 74.7, no fix DINOv2-B 67.7
+The gain came mainly from Gope (85.0\%, against 74.0\% for single-source DINOv2-B) and USK-Coffee (72.2 against
+58.7\%).
+On j4ckdev pooling did not help (67.0 against 70.5\%), and on WS it stayed at chance (52.9\%).
+% tab_v2_ladder_targets: pooled training rows
+More sources make a model less tied to one capture setup, but they do not teach it a label definition it has never
+seen.
+
+\FloatBarrier
+\section{Options with good beans only}
+\label{sec:options-good}
+
+Good beans are easy to collect: a user can pick them from a lot that was graded as clean.
+Two options use only such beans.
+
+\emph{Cut-off on 100 good beans.}
+Moving the decision threshold so that 10\% of 100 good target beans are rejected kept 88.6\% [86.7, 90.5] of good
+beans for the eight models, close to the 90\% the cut-off aims at.
+Defects found fell from 82.4 to 62.9\% [60.8, 65.0], so balanced accuracy rose only from 69.9 to 75.8\%.
+For fine-tuned DINOv2-B the cut-off gave 89.2\% kept and 72.1\% found (80.7\%).
+% ladder_ci.csv
+The cut-off cannot make a model separate the classes better; it only chooses where on the score scale to cut.
+Where the model ranks beans well, as on Gope and j4ckdev (AUROC of at least 0.80 in 83\% and 85\% of the unseen
+cells, mean 0.85 and 0.87), this is enough; where it does not, as on USK-Coffee (63\%, mean 0.77), the defects are lost.
+% results/final/thesis_v2/cells_metrics.csv role unseen
+
+\emph{Pooled training plus a cut-off.}
+Combining the two label-free steps gave the best result without defect labels: 89.6\% [85.4, 93.3] of good beans
+kept and 75.2\% [70.9, 79.2] of defects found, a balanced accuracy of 82.4\% [79.5, 85.2].
+On USK-Coffee it kept 89.3\% and found 74.1\%, on Gope 90.8 and 83.5\%, and on j4ckdev 88.8 and 67.9\%.
+% tab_v2_ladder_targets: pooled DINOv2-B + cut-off
+This is the option we recommend when a user has good beans but no labelled defects.
+
+\emph{PatchCore.}
+An anomaly detector that only learns what good beans look like kept the most good beans of any option, 96.2\%
+[92.9, 98.6], but found only 61.5\% [57.5, 65.1] of defects (balanced accuracy 78.8\%).
+It worked well on j4ckdev (94.0\% kept, 80.4\% found) and Gope (98.2 and 69.8\%), and poorly on USK-Coffee, where it
+found 34.3\% of defects.
+% tab_v2_ladder_targets: PatchCore rows
+PatchCore needs no source model at all, which makes it attractive as a first screen, but it misses many defects
+that look close to good beans.
+
+\emph{WS green\_beans.}
+No label-free option worked on the WS test scenes.
+The cut-off kept 85.8\% of good beans and found 21.9\% of defects, PatchCore 89.6 and 29.7\%, and pooled training
+with a cut-off 94.9 and 31.2\%.
+% tab_v2_ladder_targets WS rows
+On WS the source models do not rank defects above good beans (mean AUROC 0.55), so no threshold can rescue them.
+% results/final/thesis_v2/threshold_failures.csv mean_auroc_ws 0.5505
+The same-bean label disagreement in WS (Section~\ref{sec:results-leakage}) also caps any method there.
+The 25 + 25 option was not run on WS.
+
+\FloatBarrier
+\section{Options with a few labelled beans}
+\label{sec:options-fewshot}
+
+Fine-tuning on 25 labelled target beans per class kept 93.4\% [91.6, 94.7] of good beans and found 87.1\% [84.7,
+89.2] of defects, mean over ResNet-50, Swin-T and DINOv2-B.
+DINOv2-B alone gave 93.2 and 85.1\%.
+% ladder_ci.csv 25 + 25 rows
+By target, the three models kept 86.8\% and found 79.4\% on USK-Coffee, 93.8 and 89.1\% on Gope, and 99.6 and 92.9\%
+on j4ckdev.
+USK-Coffee is again the hardest target, as in the label budget of Section~\ref{sec:results-rq2}, where it needed
+150 beans per class.
+
+\emph{A2: few-shot plus a cut-off.}
+Adding a cut-off set on 100 further good beans to the few-shot DINOv2-B model moved the balance toward defects (88.6\%
+kept, 87.3\% found) and did not raise balanced accuracy (88.0 against 89.2\%).
+% ladder_ci.csv A2 row
+Once a model is fine-tuned on labelled target beans, its own threshold is already well placed, and extra good beans
+are better used as further training data.
+
+Labelling 50 beans is a small cost next to the gain.
+Compared with the best label-free option, 25 + 25 labelled beans raised defects found by about 12 points (75.2 to
+87.1\%) while keeping more good beans (89.6 to 93.4\%).
+% ladder_ci.csv
+These beans also give the user a check of the model on their own setting, which no label-free option provides.
+
+\FloatBarrier
+\section{Consistency study}
+\label{sec:options-consistency}
+
+The options above adapt a model to one target.
+A different approach is to train the source model so that it depends less on light and noise, in the hope that it
+transfers better to any target.
+We tested this with ResNet-50 trained on USK-Coffee, the source whose models lost most, in four conditions with
+three seeds each (Section~\ref{sec:methods-options}): one augmented view (A), three views with light and noise
+changes (C), three views with a consistency loss between their predictions (D), and AugMix with the consistency
+loss (B).
+Table~\ref{tab:v2-cons} gives the results pooled over seeds, and Fig.~\ref{fig:v2-consistency} shows them per seed.
+% results/final/consistency/panel*.csv
+
+%%V2{tab_v2_cons}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_v2_consistency.pdf}
+\caption[Consistency study, ResNet-50 trained on USK-Coffee]{Consistency study, ResNet-50 trained on USK-Coffee:
+unseen balanced accuracy and flip rate under light and noise perturbations for conditions A, C, D and B. Bars are
+pooled over three seeds with 95\% group-bootstrap intervals over test beans; dots are single seeds.}
+\label{fig:v2-consistency}
+\end{figure}
+
+\emph{Pooled over seeds.}
+All four conditions reached 94.3 to 95.9\% in-dataset.
+On unseen datasets, A scored 63.5\%, C 68.8\%, D 72.3\% and B 74.2\%.
+The paired differences in Table~\ref{tab:v2-cons-diff} all exclude zero: the consistency loss added 3.5 points [2.1,
+4.8] over three views alone (D $-$ C), the extra views added 5.3 points over one view (C $-$ A), and AugMix added 5.4
+over C (B $-$ C).
+D over A was the largest, 8.8 points [5.7, 11.6].
+% tab_v2_cons_diff
+The conditions changed the balance of errors as much as the score.
+A kept 91.7\% of good beans on unseen datasets but found only 35.4\% of defects.
+B found 77.5\% of defects and kept 70.9\% of good beans; against C it found 22.9 more points of defects and kept
+12.1 fewer points of good beans.
+% tab_v2_cons; tab_v2_cons_diff B - C
+
+%%V2{tab_v2_cons_diff}
+
+\emph{Per seed.}
+The pooled intervals resample test beans, not training runs, and the seeds tell a less tidy story
+(Table~\ref{tab:v2-cons-seeds}).
+The unseen score of A ranged from 55.2 to 72.3\% over its three seeds (a range of 17.0 points), C from 63.1 to
+75.6\% (12.5), and D from 62.8 to 78.1\% (15.3).
+B ranged from 73.2 to 75.2\% (2.0).
+% tab_v2_cons_seeds; panel per-seed CSV
+Compared seed by seed, D $-$ C was $-12.8$, $+13.0$ and $+10.4$ points, C $-$ A $+20.4$, $-0.0$ and $-4.6$, and B $-$ C
+$-1.4$, $+12.1$ and $+5.5$.
+Only D $-$ A kept the same sign in all three seeds ($+7.6$, $+13.0$ and $+5.8$).
+The pooled differences between A, C and D are therefore within the spread between seeds, and three seeds cannot
+tell them apart.
+What the seeds do show is that AugMix made the result stable: every B seed landed within one point of 74.2\%.
+
+%%V2{tab_v2_cons_seeds}
+
+\emph{Flips under perturbation.}
+We counted how many USK-Coffee test beans change their predicted class when the image is darkened, brightened or
+given noise.
+B flipped 7.9\% [7.3, 8.6] of predictions on average over the nine perturbations, against 18.0\% for A, 19.8\% for C
+and 20.5\% for D.
+Per seed, B flipped 6.8 to 9.1\% and every other seed 15.4 to 27.9\%.
+% tab_v2_cons; tab_v2_cons_seeds "All"
+The light and noise views of C and D did not make the model more stable under the same kind of change; the
+consistency loss even added 0.7 points of flips over C [0.3, 1.0].
+
+\emph{Drift under perturbation.}
+Table~\ref{tab:v2-cons-drift} gives the change of USK-Coffee test balanced accuracy under each perturbation.
+At the strongest darkening (gain 0.4) A lost 44.1 points, C 45.7, D 46.3 and B 31.2.
+At gain 0.6 the losses were 33.7, 22.1, 24.3 and 4.2, and at the strongest brightening (1.6) 24.9, 21.5, 22.5 and
+11.6.
+% results/final/thesis_v2/consistency_drift.csv
+Under noise with $\sigma$ 0.10, C lost 36.1 points and D 29.9, more than A (17.7).
+C and D were trained with noise of $\sigma$ 0.02 or less, so training on weak noise did not protect against strong
+noise and appears to have made it worse; B lost 17.0.
+
+%%V2{tab_v2_cons_drift}
+
+\emph{What the study shows.}
+For a ResNet-50 trained on USK-Coffee, AugMix with a consistency loss gave the best unseen score (74.2\%), the fewest
+flips and the smallest drift, and it did so in every seed.
+The light-and-noise views with or without the consistency loss raised the pooled unseen score but not reliably across
+seeds, and they did not reduce flips.
+Even the best condition stays far below the 25 + 25 option (90.3\% on the three targets of the ladder), so
+training-time robustness is a complement to target labels, not a substitute.
+The study covers one backbone and one source; we did not test whether the same ordering holds for other backbones.
+
+\FloatBarrier
+\section{Summary}
+\label{sec:options-summary}
+
+\begin{itemize}
+\item Without any target data, pooled training on several datasets is the most useful step (74.7\% balanced
+  accuracy for DINOv2-B against 67.7\% for one source); AdaBN adds a little for CNNs.
+\item With good beans only, pooled training plus a cut-off on 100 good beans keeps 89.6\% of good beans and finds
+  75.2\% of defects. PatchCore keeps more good beans (96.2\%) but finds fewer defects (61.5\%).
+\item With 25 labelled beans per class, fine-tuning keeps 93.4\% of good beans and finds 87.1\% of defects.
+  This is the only option that gets both above 85\%.
+\item Training with AugMix and a consistency loss makes a model more stable under light and noise and gives the same
+  unseen score in every seed, but it does not replace target labels.
+\item No option without labels works on WS green\_beans.
+\end{itemize}

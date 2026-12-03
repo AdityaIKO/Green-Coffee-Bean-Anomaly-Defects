@@ -5,7 +5,7 @@
 \usepackage[dvipsnames]{xcolor}
 \usepackage[hidelinks]{hyperref}
 \def\UrlBreaks{\do\/\do-\do\_}
-\graphicspath{{../figures/}}
+\graphicspath{{../figures/}{v2/figures/}}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \setlength{\emergencystretch}{3em}
@@ -32,7 +32,7 @@
 \begin{center}
 \begin{singlespace}
 {\bfseries\MakeUppercase{Final Project Report}}\\[1.5cm]
-{\bfseries\MakeUppercase{Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and conformal batch grading}}\par
+{\bfseries\MakeUppercase{Green coffee bean defect models under dataset shift: a leak-free cross-dataset benchmark, label budgets and adaptation options}}\par
 \vfill
 \includegraphics{logougm}
 \vfill
@@ -48,36 +48,35 @@ YOGYAKARTA\\[0.5cm]
 \end{titlepage}
 \setcounter{page}{2}\thispagestyle{chapterheading}
 \phantomsection\addcontentsline{toc}{chapter}{ABSTRACT}
-\begin{center}{\large\bfseries ABSTRACT}\\[0.8cm]{\large\bfseries Green coffee bean defect models under dataset shift: a cross-dataset benchmark, label budgets and conformal batch grading}\\[0.5cm]By\\[0.3cm]Aditya Wahyu Wijanarko\\ NIM 25/574566/PPA/07251\end{center}
+\begin{center}{\large\bfseries ABSTRACT}\\[0.8cm]{\large\bfseries Green coffee bean defect models under dataset shift: a leak-free cross-dataset benchmark, label budgets and adaptation options}\\[0.5cm]By\\[0.3cm]Aditya Wahyu Wijanarko\\ NIM 25/574566/PPA/07251\end{center}
 \vspace{0.5cm}
 \begin{singlespace}
 Published green coffee defect models report accuracies close to 100\%, but they are almost always tested on
 beans from their training dataset.
 We tested them on beans from other datasets.
-Six public datasets (37{,}766 bean crops) were mapped to one label scheme based on SNI 01-2907-2008 and
-re-split after a duplicate audit, which found leaking published splits in two of them.
-Eight backbone settings, from ResNet-50 to DINOv2 and CLIP, were trained on each dataset and tested on the
-others.
-For normal versus defect beans, balanced accuracy fell from 88 to 92\% in-dataset to 58 to 69\% on unseen
-datasets.
-Frozen foundation features with a linear head transferred as well as a fine-tuned Swin-T and lost fewer
-points than the CNNs, but no backbone removed the drop.
-Factor tests traced part of it to a background cue in one dataset and to label definitions in another.
-Fine-tuning on about 25 labelled target beans per class (per-backbone 95\% CIs between 10 and 50) reached 95\%
-of in-dataset accuracy on two of four binary targets; the others needed 150 or more.
-Conformal intervals on the SNI defect value of simulated 300\,g lots held 90\% coverage in-domain but 0 to
-22\% on a new dataset, and at most 81\% after recalibration.
-On 900 photos with real lot grades, a frozen DINOv2 probe ranked lots by grade (Spearman 0.87) but
-overestimated defects.
-Public defect models need adapting and checking on labelled local beans, and lot grades need locally
-calibrated intervals.
-% results/data/dataset_counts.csv 37766; results/leakage/summary.csv; results/cross/binary_drop_all.csv
-% in 0.877-0.920, cross 0.580-0.686; results/fewshot/k95_ci_binary_summary.csv 25, level=target usk_coffee 150;
-% results/conformal/batch_grading_summary.csv in_domain 0.896-0.907, cross 0.000-0.216, recal max 0.807;
-% results/conformal/amadea_probe.csv 0.8724; results/conformal/amadea_photos.csv 900 photos
-% fixed: 300 (g per lot), 01-2907-2008 (standard number)
+Public datasets were mapped to one label scheme based on SNI 01-2907-2008.
+A rotation-aware duplicate audit found that the published splits of two datasets leak: 533 of 721 Gope test
+defects have a copy in training, and 2,211 of 2,606 WS green\_beans test crops match a training crop, because
+WS is cut from video.
+We rebuilt both splits (one crop per Gope bean; WS split by scene and used only as an unseen target) and
+re-ran the benchmark.
+Eight backbone settings, from ResNet-50 to DINOv2 and CLIP, were trained on USK-Coffee, Gope and j4ckdev and
+tested on the other datasets (9 pairs).
+For normal versus defect beans, balanced accuracy fell from 91.8 to 95.4\% in-dataset to 55.8 to 69.2\% on
+unseen datasets, a drop of 23.1 to 37.0 points.
+Frozen foundation features with a linear head lost 23.1 to 24.3 points and fine-tuned models 26.8 to 37.0, but
+with 9 cells no pairwise backbone difference survived Holm correction.
+Fine-tuning on 25 labelled target beans per class (median over cells, 95\% CI 17.5 to 25) reached 95\% of
+in-dataset accuracy on Gope and j4ckdev; USK-Coffee needed 150.
+With 25 + 25 labelled beans, models kept 93.4\% of good beans and found 87.1\% of defects.
+Without defect labels, pooled training plus a cut-off on 100 good beans kept 89.6\% and found 75.2\%.
+A consistency loss raised unseen accuracy of ResNet-50 on average, but only AugMix gave stable results across
+seeds.
+Batch grading with conformal intervals, the defect-type task and the Grad-CAM analysis are reported on the
+earlier, published splits.
+Public defect models need adapting and checking on labelled local beans.
 
-\vspace{0.5\baselineskip}\noindent\textbf{Keywords}: green coffee, defect detection, dataset shift, foundation models, few-shot adaptation, conformal prediction, SNI grading
+\vspace{0.5\baselineskip}\noindent\textbf{Keywords}: green coffee, defect detection, dataset shift, data leakage, foundation models, few-shot adaptation, conformal prediction, SNI grading
 \end{singlespace}
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{\contentsname}\tableofcontents
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{\listtablename}\listoftables
@@ -89,7 +88,8 @@ calibrated intervals.
 \input{generated/chapter4}
 \input{generated/chapter5}
 \input{generated/chapter6}
+\input{generated/chapter7}
 \clearpage\phantomsection\addcontentsline{toc}{chapter}{\bibname}
-\bibliography{generated/references_thesis,generated/extra_thesis}
+\bibliography{generated/references_thesis,generated/extra_thesis,generated/v2_thesis}
 \input{generated/appendix}
 \end{document}

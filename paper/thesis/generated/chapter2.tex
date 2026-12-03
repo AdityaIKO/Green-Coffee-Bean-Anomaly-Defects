@@ -30,8 +30,8 @@ In plant disease, models trained on laboratory images lose accuracy on field ima
 datasets found that removing the background improved generalisation \citep{ahmad2023access}.
 DomainBed showed that plain empirical risk minimisation is hard to beat when model selection is done fairly
 \citep{gulrajani2020domainbed}, and WILDS collected real shifts across many domains \citep{koh2021wilds}.
-We follow this line: we use no domain-generalisation method, keep model selection on the source, and
-measure the drop directly.
+We follow this line for the benchmark: we keep model selection on the source and measure the drop directly.
+Chapter~5 then tests a few simple fixes (pooled training, stronger augmentation and a consistency loss).
 
 \emph{Foundation backbones.}
 DINOv2 learns general visual features without labels \citep{oquab2023dinov2}.
