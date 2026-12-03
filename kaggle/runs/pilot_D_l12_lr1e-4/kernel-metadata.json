@@ -1,0 +1,17 @@
+{
+  "id": "adityawahyuwijanarko/pilot_D_l12_lr1e-4",
+  "title": "pilot_D_l12_lr1e-4",
+  "code_file": "pilot_D_l12_lr1e-4.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "adityawahyuwijanarko/coffee-shift-crops",
+    "adityawahyuwijanarko/coffee-shift-splits-v2"
+  ],
+  "competition_sources": [],
+  "kernel_sources": []
+}
