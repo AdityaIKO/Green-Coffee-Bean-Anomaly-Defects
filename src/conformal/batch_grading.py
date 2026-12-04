@@ -11,7 +11,7 @@ Bias-corrected split conformal (alpha = 0.1): V_hat + median calibration residua
 Settings: in-domain (calibration and evaluation lots drawn independently from the source test split), cross (calibrated on the
 source, evaluated on the target), recalibrated (calibrated on k = 10, 25, 50 labelled target beans per class,
 nested draws seeded as in RQ2, evaluated on the target test split).
-Grade sets: every SNI grade (1, 2, 3, 4a, 5, 6) whose value range meets the interval. Writes results/conformal/.
+Grade sets: every SNI grade (1, 2, 3, 4, 5, 6; Arabica scale) whose value range meets the interval. Writes results/conformal/.
 """
 import csv
 import glob
@@ -27,9 +27,11 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 OUT = ROOT / "results/conformal"
 FINE = ["normal", "peaberry", "black", "cherry", "sour_brown", "broken", "other_defect"]
 N, ALPHA, N_CAL, N_EVAL, F_MAX = 1800, 0.1, 1000, 2000, 0.3
-GRADES = [("1", 0, 11), ("2", 12, 25), ("3", 26, 44), ("4a", 45, 60), ("5", 81, 150), ("6", 151, 225)]
-# 4b (61-80) is Robusta only; Arabica values 61-80 fall between grades and count as grade 5's lower neighbour.
-GRADES_FULL = [("1", -1e9, 11.5), ("2", 11.5, 25.5), ("3", 25.5, 44.5), ("4a", 44.5, 80.5), ("5", 80.5, 150.5),
+# SNI 01-2907-2008 Table 6 (defect value per 300 g): 1 <= 11, 2: 12-25, 3: 26-44, 4: 45-80, 5: 81-150, 6: 151-225.
+# Arabica scale: the note under Table 6 says Arabica grade 4 is not split; 4a (45-60) and 4b (61-80) apply to
+# Robusta only. Gope and j4ckdev (the grading sources) are graded on the Arabica scale. Bins are widened by 0.5 so
+# fractional lot values fall into exactly one grade.
+GRADES_FULL = [("1", -1e9, 11.5), ("2", 11.5, 25.5), ("3", 25.5, 44.5), ("4", 44.5, 80.5), ("5", 80.5, 150.5),
                ("6", 150.5, 1e9)]
 SOURCES = ["gope", "j4ckdev_colombia"]
 

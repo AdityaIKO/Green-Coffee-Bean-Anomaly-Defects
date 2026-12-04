@@ -132,5 +132,5 @@ sni_truth:
     Normales: 0
   himawan_sni: {kopi-gelondong: 1, biji cokelat: 0.25}
 
-# Grade thresholds (SNI 01-2907-2008 Table 2, per 300 g): Mutu 1 <= 11; 2: 12-25; 3: 26-44;
-# 4a: 45-60; 4b: 61-80 (Robusta only); 5: 81-150; 6: 151-225.
+# Grade thresholds (SNI 01-2907-2008 Table 6, per 300 g): Mutu 1 <= 11; 2: 12-25; 3: 26-44; 4: 45-80;
+# 5: 81-150; 6: 151-225. Robusta only: Mutu 4 is split into 4a (45-60) and 4b (61-80); Arabica Mutu 4 is not split.
