@@ -45,7 +45,8 @@ better under such shifts in agricultural imagery \citep{benito2026dinov2drift,ag
 raises the question whether they also help for coffee beans.
 
 This study measures the problem on public green coffee datasets with a shared label map and leak-free
-splits.
+splits, in two separately trained tasks: a binary (normal versus defect) benchmark as the main task, and a
+defect-type benchmark as a secondary task that also feeds lot grading.
 We ask four questions.
 RQ1: how much accuracy does a defect model lose on a dataset it has not seen?
 RQ2: how many labelled beans from the new dataset recover it?
@@ -56,8 +57,9 @@ and compare the options a user has when only good beans, or no target labels at 
 
 The contributions are:
 \begin{itemize}
-\item a cross-dataset benchmark of public green coffee datasets with a shared label map based on the SNI defect
-  list, and a rotation-aware duplicate audit that compares every pair of beans inside each dataset at every
+\item a cross-dataset benchmark of public green coffee datasets with a shared label map whose classes are named
+  after SNI 01-2907-2008 defect types (the creators' labels mapped by a fixed table, with merged categories and no
+  relabelling), and a rotation-aware duplicate audit that compares every pair of beans inside each dataset at every
   3.75 degrees, with and without mirroring;
 \item leak-free splits for Gope (one crop per bean) and WS green\_beans (one scene on one side), and a
   statement of which earlier conclusions survive them;

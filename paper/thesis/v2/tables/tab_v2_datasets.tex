@@ -2,21 +2,21 @@
 \begin{table}[htbp]
 \centering
 \small
-\caption{Bean crops per dataset in the leak-free (v2) splits. B: binary task, F: fine-grained task. Groups: units that a split never divides (a source photo or single-bean image joined with its duplicate cluster; for WS green\_beans v2, a scene). Gope v2 keeps one crop per defect bean; WS green\_beans v2 is used only as an unseen target, scored on its test scenes.}
+\caption{Bean crops per dataset in the leak-free (v2) splits. B: binary task, F: fine-grained task; the creators' labels decide the task (Why). Groups: units that a split never divides (a source photo or single-bean image joined with its duplicate cluster; for j4ckdev, one segmented bean; for WS green\_beans v2, a scene). Gope v2 keeps one crop per defect bean; WS green\_beans v2 is used only as an unseen target, scored on its test scenes.}
 \label{tab:v2-datasets}
 \resizebox{\linewidth}{!}{%
-\begin{tabular}{llrrrrrrr}
+\begin{tabular}{lllrrrrrrr}
 \toprule
-Dataset & Task & Crops & Groups & Normal & Defect & Train & Val & Test \\
+Dataset & Task & Why & Crops & Groups & Normal & Defect & Train & Val & Test \\
 \midrule
-USK-Coffee & B & 8,000 & 7,935 & 6,000 & 2,000 & 5,714 & 1,143 & 1,143 \\
-Gope (v2) & B, F & 2,038 & 2,022 & 250 & 1,788 & 1,457 & 289 & 292 \\
-WS green\_beans (v2) & B (target only) & 18,223 & 31 & 13,314 & 4,909 & 13,524 & 3,038 & 1,661 \\
-j4ckdev & B, F & 582 & 582 & 195 & 387 & 415 & 83 & 84 \\
-GCB (Thai SCA) & F & 966 & 962 & 0 & 966 & 689 & 138 & 139 \\
-Himawan & F & 4,700 & 550 & 0 & 4,700 & 3,352 & 671 & 677 \\
+USK-Coffee & B & defects not typed & 8,000 & 7,935 & 6,000 & 2,000 & 5,714 & 1,143 & 1,143 \\
+Gope (v2) & B, F & normal + defect types & 2,038 & 2,022 & 250 & 1,788 & 1,457 & 289 & 292 \\
+WS green\_beans (v2) & B (target only) & defects not typed & 18,223 & 31 & 13,314 & 4,909 & 13,524 & 3,038 & 1,661 \\
+j4ckdev & B, F & normal + defect types & 582 & 582 & 195 & 387 & 415 & 83 & 84 \\
+GCB (Thai SCA) & F & no normal class & 966 & 962 & 0 & 966 & 689 & 138 & 139 \\
+Himawan & F & no normal class & 4,700 & 550 & 0 & 4,700 & 3,352 & 671 & 677 \\
 \midrule
-Total & & 34,509 & 12,082 & 19,759 & 14,750 & 25,151 & 5,362 & 3,996 \\
+Total & & & 34,509 & 12,082 & 19,759 & 14,750 & 25,151 & 5,362 & 3,996 \\
 \bottomrule
 \end{tabular}}
 \end{table}

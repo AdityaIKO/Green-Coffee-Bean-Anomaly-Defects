@@ -97,7 +97,7 @@ as in another, and no model can transfer a label that the annotators did not app
 The error analysis points the same way: under shift, models called 58.6 to 81.0\% of unseen beans defective, against a
 true share of 53.8\%, so they apply a broader notion of defect than the target annotators.
 % results/final/thesis_v2/error_summary.csv
-A shared, documented label map (here following the SNI 01-2907-2008 defect list) is a precondition for comparing
+A shared, documented label map (here with classes named after the SNI 01-2907-2008 defect types) is a precondition for comparing
 defect models across sources.
 
 \section{Backbones}
@@ -174,4 +174,17 @@ experiments on the single-label subset.
 The lot experiments are simulated from single beans and cover one pair of datasets.
 Lots of 1,800 beans were drawn with replacement from small test splits, so lot-to-lot variation is underestimated.
 The Amadea field check uses lot grades without per-bean labels.
-Grade 4b (Robusta only) and the fade and fungus classes have no SNI weight in our mapping.
+
+The label map has limits of its own.
+The seven shared classes cover a subset of the 20 defect types of SNI 01-2907-2008 and merge some of them; the
+public datasets do not annotate the others (for example husk size or foreign matter), and two datasets do not name
+defect types at all.
+Merging raises lot values.
+In the published Gope crops, beans labelled exactly sour and broken (1,452 crops), fade alone (409), broken and fade
+(280), and every bean whose labels include both black and broken (165) are trained as a class whose SNI value is
+higher than their true value (for example black and broken: class value 1, true value 1/2), which pushes predicted lot
+values upward; the bias-corrected intervals absorb this in-domain but not under shift.
+% data/crops/index_gope.csv orig_label: broken|sour 1452, fade 409, broken|fade 280; labels containing black and broken 165
+Fade, fungus, floater, shell and withered beans have no Table 7 row and count 0.
+The mapping was written by us and not validated by a grader, and lot grading is an SNI-referenced estimate on
+simulated lots, not a certified grading.

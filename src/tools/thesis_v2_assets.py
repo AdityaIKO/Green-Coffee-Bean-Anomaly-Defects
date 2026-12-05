@@ -541,17 +541,20 @@ def consistency():
 
 def dataset_table():
     rows, tot = [], np.zeros(7, dtype=int)
-    for f, name, task in (("usk_coffee", "USK-Coffee", "B"), ("gope_v2", "Gope (v2)", "B, F"), ("ws_green_beans_v2", "WS green\\_beans (v2)", "B (target only)"),
-                          ("j4ckdev_colombia", "j4ckdev", "B, F"), ("gcb_sca", "GCB (Thai SCA)", "F"), ("himawan_sni", "Himawan", "F")):
+    for f, name, task, why in (("usk_coffee", "USK-Coffee", "B", "defects not typed"), ("gope_v2", "Gope (v2)", "B, F", "normal + defect types"),
+                               ("ws_green_beans_v2", "WS green\\_beans (v2)", "B (target only)", "defects not typed"),
+                               ("j4ckdev_colombia", "j4ckdev", "B, F", "normal + defect types"), ("gcb_sca", "GCB (Thai SCA)", "F", "no normal class"),
+                               ("himawan_sni", "Himawan", "F", "no normal class")):
         d = pd.read_csv(ROOT / f"splits/{f}.csv")
         v = np.array([len(d), d.group.nunique(), (d.binary == 0).sum(), (d.binary == 1).sum()] + [(d.split == s).sum() for s in ("train", "val", "test")])
         tot += v
-        rows.append(f"{name} & {task} & " + " & ".join(f"{x:,}" for x in v))
-    rows += ["\\midrule", "Total & & " + " & ".join(f"{x:,}" for x in tot)]
-    table("tab_v2_datasets", "Bean crops per dataset in the leak-free (v2) splits. B: binary task, F: fine-grained task. Groups: units that a "
-          "split never divides (a source photo or single-bean image joined with its duplicate cluster; for WS green\\_beans v2, a scene). "
+        rows.append(f"{name} & {task} & {why} & " + " & ".join(f"{x:,}" for x in v))
+    rows += ["\\midrule", "Total & & & " + " & ".join(f"{x:,}" for x in tot)]
+    table("tab_v2_datasets", "Bean crops per dataset in the leak-free (v2) splits. B: binary task, F: fine-grained task; the creators' labels "
+          "decide the task (Why). Groups: units that a split never divides (a source photo or single-bean image joined with its "
+          "duplicate cluster; for j4ckdev, one segmented bean; for WS green\\_beans v2, a scene). "
           "Gope v2 keeps one crop per defect bean; WS green\\_beans v2 is used only as an unseen target, scored on its test scenes.",
-          "tab:v2-datasets", "llrrrrrrr", "Dataset & Task & Crops & Groups & Normal & Defect & Train & Val & Test", rows)
+          "tab:v2-datasets", "lllrrrrrrr", "Dataset & Task & Why & Crops & Groups & Normal & Defect & Train & Val & Test", rows)
 
 
 def main():

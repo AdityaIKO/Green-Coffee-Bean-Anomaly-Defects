@@ -1,14 +1,33 @@
 % v2 report. Numbers trace to results/ and splits/ (sources in comments).
 \label{sec:methods}
 
+Figure~\ref{fig:m-overview} summarises the data preparation and the analyses: the public datasets are cropped to
+single beans, the creators' labels are mapped to shared classes, a duplicate audit fixes the splits, and two
+separately trained tasks answer the research questions.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_study_overview_tasks.pdf}
+\caption[Study overview]{Study overview. Six public datasets are cropped to single beans (steps 1--2), their
+original labels are mapped to shared classes (step 3), and a duplicate audit fixes the splits (step 4). The
+creators' labels decide which task each dataset serves (3b). The binary task (v2 splits) answers RQ1 to RQ3 and the
+adaptation questions; the defect-type task and lot grading (earlier splits) answer RQ4. SNI 01-2907-2008 is used only
+for class names and for defect values and grade bands (yellow tags); no image comes from SNI.}
+\label{fig:m-overview}
+\end{figure}
+
 \section{Datasets}
 \label{sec:methods-data}
 
-We used six public green coffee bean datasets (Table~\ref{tab:v2-datasets}).
+We used six public green coffee bean datasets (Table~\ref{tab:v2-datasets}, Figure~\ref{fig:m-gallery}).
 USK-Coffee, Gope, WS green\_beans and j4ckdev contain normal and defective beans and form the binary task
 (normal versus defect).
 Gope, the Thai SCA set (GCB), Himawan and j4ckdev separate defect types and form the fine-grained task.
 The Amadea grade sets carry a lot grade for each photograph and were used only for batch grading (RQ4).
+The datasets differ in format (Figure~\ref{fig:m-gallery}): USK-Coffee, Gope and GCB store one bean per image,
+Himawan and WS green\_beans store photographs of many beans with a box per bean (WS frames are cut from video, and in
+Himawan only the defect beans are boxed), and j4ckdev stores one photograph per class without boxes.
+They also differ in camera, background, lighting and bean size, which is the dataset shift this study measures.
 We downloaded the least augmented version of each Roboflow project and kept one copy of every source photo.
 The Gope defect project (\texttt{coffeebean}) has no normal class, so we added the normal and peaberry beans of
 the second Gope project (\texttt{g\_p\_bean}), which uses the same capture setup.
@@ -21,6 +40,39 @@ The other four datasets keep the splits of the earlier runs.
 
 %%V2{tab_v2_datasets}
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_dataset_gallery.pdf}
+\caption[The six public datasets before and after cropping]{The six public datasets before and after cropping.
+Top: one image as stored (the creators' boxes in yellow). Middle and bottom: two $224\times224$ crops with the
+creators' labels. Bottom box: format, size and median bean size (longer box side). WS beans are enlarged about six
+times by the crop, Gope beans shrunk about two times.}
+\label{fig:m-gallery}
+\end{figure}
+
+\section{Two classification tasks}
+\label{sec:methods-tasks}
+
+We ran two tasks with separately trained models.
+In the \emph{binary task} (normal versus defect) the model has two outputs.
+It uses the four datasets with both normal and defective beans: USK-Coffee, Gope, j4ckdev and WS green\_beans (WS
+only as a target on the v2 splits).
+In the \emph{fine-grained task} the model predicts the shared classes present in its source's training split, so
+its number of outputs depends on the source (for example five for GCB and two for Himawan).
+It uses the four datasets that name defect types: Gope, GCB, Himawan and j4ckdev.
+% src/train/train_template.py: fine classes = shared classes present in the source training split
+Which task a dataset can enter is decided by its creators' labels, not by us.
+USK-Coffee and WS label defects only as ``defect'' and cannot enter the fine-grained task; GCB and Himawan contain
+no normal beans and cannot enter the binary task; Gope and j4ckdev enter both (Figure~\ref{fig:m-overview}, 3b).
+Each task reads its own label column, and no model is tested across tasks (for example, no binary USK-Coffee model
+is tested on Himawan).
+Cross-dataset cells of the fine-grained task are scored only on the classes shared by source and target, with
+chance-corrected balanced accuracy (Section~\ref{sec:methods-protocols}), so binary and fine-grained scores are not
+compared directly.
+The binary task carries the main results (RQ1 to RQ3 and the adaptation options).
+The fine-grained task is a secondary benchmark on the earlier splits and supplies the per-class probabilities used
+for lot grading (RQ4).
+
 \FloatBarrier
 \section{Bean crops}
 \label{sec:methods-crops}
@@ -28,8 +80,11 @@ The other four datasets keep the splits of the earlier runs.
 Every bean became one square crop of $224\times224$ pixels.
 For box-annotated photographs we took the box, added 10\% on each side and padded the result to a square with
 the border colour.
-For single-bean photographs (USK-Coffee, GCB, j4ckdev) we segmented the bean by its distance from the border
-colour with an Otsu threshold and kept the largest component.
+For photographs without boxes we segmented the bean by its distance from the border colour with an Otsu threshold:
+in the single-bean images of USK-Coffee and GCB we kept the largest component, and in the eleven one-class
+photographs of j4ckdev we cut out every bean, which gave 582 crops (the counts listed by its creators).
+Because each j4ckdev photograph holds a single class, every j4ckdev bean is its own split group.
+% data/raw/j4ckdev_colombia/README.md (bean counts sum to 582); splits/j4ckdev_colombia.csv 582 groups
 USK-Coffee frames are loose (the bean fills 61\% of the side), so we re-framed them in the same way, giving every
 dataset the same framing (bean about 83\% of the side).
 WS boxes that touch the photo edge were skipped.
@@ -37,19 +92,64 @@ This gave 37{,}766 crops before the audit.
 % results/data/dataset_counts.csv total crops 37766
 The WS beans are much smaller in the source photographs than in the other datasets (median 39 pixels across,
 against 143 to 415 pixels), so WS is also a low-resolution domain.
+Figure~\ref{fig:m-preprocessing} shows the crop step on one Himawan photograph and one Gope bean with several labels.
 
-\section{Shared label map}
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_preprocessing_pipeline.pdf}
+\caption[From photograph to labelled crops]{From photograph to labelled crops. Top: a Himawan photograph with the
+creators' boxes, the $224\times224$ crops cut from it and their labels. Bottom: a Gope bean with several defect
+labels takes its most serious defect (priority rule, Section~\ref{sec:methods-labels}).}
+\label{fig:m-preprocessing}
+\end{figure}
+
+\section{Label harmonisation}
 \label{sec:methods-labels}
 
-Each original class was mapped to one of seven shared classes: normal, peaberry, black, cherry, sour or brown,
-broken, and other defect (labelmap/label\_map.yaml).
-Peaberry counts as normal in the binary task.
+Every crop keeps the label given by the dataset's creators (its \emph{original label}).
+The datasets use different conventions: SCA terms in GCB (for example Full Black, Partial Sour), Spanish terms in
+j4ckdev (Negros, MarronAVinagre), SNI terms in Himawan (biji cokelat, kopi-gelondong) and coarse classes in
+USK-Coffee and WS (premium, defect).
+We mapped original labels to seven shared classes (normal, peaberry, black, cherry, sour or brown, broken, and other
+defect) with a fixed table written by us (labelmap/label\_map.yaml).
+No image was relabelled, and the mapping was not validated by a grader.
+Defects that a dataset does not specify (``defect'' in USK-Coffee and WS) are kept as \emph{defect, type not given}
+and used only in the binary task.
 Gope beans can carry several defect labels.
-Following the SNI 01-2907-2008 grading convention, which values a bean with several defects once at its most
-serious defect, a multi-label bean takes the class with the highest priority (black, then cherry, then sour or
-brown, then broken).
+Such a bean takes its most serious defect (black, then cherry, then sour or brown, then broken), following the SNI
+01-2907-2008 rule that a bean with several defects is counted once at its largest value.
 A split restricted to the 2{,}502 single-label Gope beans is released for this purpose; we did not re-run the
 experiments on it.
+Each crop therefore stores three labels: the original label, the shared class, and a binary label derived from the
+shared class (normal and peaberry are normal; every other class is a defect).
+Figure~\ref{fig:m-labels} shows real crops for each shared class.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth,height=0.82\textheight,keepaspectratio]{fig_m_label_harmonisation.pdf}
+\caption[How dataset labels become training labels]{How dataset labels become training labels. Each row is one
+shared class, with real crops from the public datasets and their creators' original labels, the binary label, and
+the SNI 01-2907-2008 Table 7 defect name and value used for lot grading. SNI supplies names and values; it contains no
+images.}
+\label{fig:m-labels}
+\end{figure}
+
+\section{Use of SNI 01-2907-2008}
+\label{sec:methods-sni}
+
+We used the Indonesian green coffee standard SNI 01-2907-2008 \citep{sni2008} as a common reference in two places
+only.
+First, the seven shared classes are named after its defect types, and its rule that a multi-defect bean is counted
+once at its largest value gives the priority order above (Section~\ref{sec:methods-labels}).
+Second, for RQ4 only, each bean's defect value follows Table 7 of the standard, and lot values are mapped to the
+grade ranges of its Table 6 per 300\,g on the Arabica scale: grade 1 up to 11, grade 2 from 12 to 25, grade 3 from 26
+to 44, grade 4 from 45 to 80, grade 5 from 81 to 150 and grade 6 from 151 to 225; the split of grade 4 into 4a and 4b
+applies to Robusta only (Section~\ref{sec:methods-conformal}).
+% refs/standards/sni_2907_2008_cctcid.txt Table 6 (l. 420-427) and its note; src/conformal/batch_grading.py GRADES_FULL
+The standard is a written document with definitions, values and grade ranges; it contains no images, and no image in
+this study was labelled by an SNI grader.
+The seven classes cover a subset of its 20 defect types and merge some of them (Section~\ref{sec:discussion-limitations}).
+The binary experiments (RQ1 to RQ3 and the adaptation options) depend on SNI only through the class names.
 
 \section{Leakage audit and leak-free splits}
 \label{sec:methods-leakage}
@@ -67,6 +167,7 @@ The hash stage is the weak point of this design.
 A bean photographed again at another angle changes its hash, so the pair is never proposed.
 
 \emph{Rotation-aware audit.}
+Figure~\ref{fig:m-audit} shows what the first audit missed.
 The second audit drops the hash filter.
 It compares every pair of crops inside each dataset, 224 million pairs in all, at every 3.75 degrees of rotation,
 with and without mirroring, and scores each pair by the correlation of the bean surface after alignment.
@@ -111,6 +212,17 @@ We therefore use WS green\_beans only as an unseen target.
 No model is trained on it, and its numbers are scored on its 1,661 test crops (``WS main'').
 As a sensitivity check, WS was also scored on all 18,223 crops.
 
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_audit_example.pdf}
+\caption[Copies of the same bean across the published splits]{Copies of the same bean across the published splits
+(frame colour = published split). (a) The eight rotated and flipped copies of one Gope bean fell in train, val and
+test; 533 of 721 Gope test defects had a copy in training. (b) Consecutive WS green\_beans video frames show the same
+beans in train, val and test; 2,211 of 2,606 test crops match a training crop. The v2 splits keep one crop per Gope
+bean and split WS by scene.}
+\label{fig:m-audit}
+\end{figure}
+
 \section{Models and training}
 \label{sec:methods-models}
 
@@ -119,7 +231,15 @@ DINOv2 ViT-S/14 and ViT-B/14.
 Swin-T stands for the supervised transformers; it was 27\% faster than ViT-B/16 per step.
 Three frozen backbones (DINOv2-S, DINOv2-B and CLIP ViT-B/16) were used with a linear head: logistic regression
 with balanced class weights on L2-normalised embeddings, with the inverse regularisation strength chosen on the
-source validation split.
+source validation split (Figure~\ref{fig:m-backbones}).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_backbone_setup.pdf}
+\caption[Fine-tuned and frozen backbones]{The two ways a pretrained backbone is used: fine-tuned in full (five
+backbones) or frozen, with a logistic-regression head on L2-normalised embeddings (three backbones).}
+\label{fig:m-backbones}
+\end{figure}
 As a control for the training mode, ResNet-50 with its ImageNet weights (the starting point of the fine-tuned
 ResNet-50) was also used frozen with the same linear head (earlier splits only); it is reported separately and is
 not one of the backbones in the paired tests.
@@ -154,6 +274,8 @@ them as results on the earlier splits.
 On the v2 splits the sources are USK-Coffee, Gope and j4ckdev and the targets are the other two of these and WS
 green\_beans, which gives 9 pairs; the earlier runs used 12 pairs with WS as a fourth source.
 Unseen targets are scored on all their beans, except WS, which is scored on its test scenes.
+In the fine-grained task (earlier splits) every ordered pair of Gope, GCB, Himawan and j4ckdev is a cell, 12 pairs,
+scored on the classes the source model and the target share.
 \emph{Few-shot adaptation (RQ2)}: start from the model trained on A and fine-tune on $k=10$, 25, 50, 100 or 200
 labelled beans per class from the training and validation splits of B, then test on the test split of B.
 On the v2 splits the targets are USK-Coffee, Gope and j4ckdev (6 cells per backbone), with three fine-tuned
@@ -178,12 +300,16 @@ RQ2 and RQ4 results are descriptive and carry no multiple-comparison correction.
 In the fine-grained task, a cross-dataset cell is scored only on the classes shared by the source model and the
 target, with prediction restricted to those classes, and we report chance-corrected balanced accuracy
 $(\mathrm{BA}-1/k)/(1-1/k)$ for $k$ shared classes.
+Table~\ref{tab:experiments} lists every experiment with its question, task, split version, data, backbones and
+seeds.
+
+%%V2{tab_v2_experiments}
 
 \section{Factor tests}
 \label{sec:methods-factors}
 
 Four input variants separate the bean from its surroundings (ResNet-50 and DINOv2-B, three seeds; variants are
-applied to training and test images alike).
+applied to training and test images alike; Figure~\ref{fig:m-factors}).
 \emph{Bean only}: background replaced by mid-grey using a bean mask (same segmentation rule as the crops, keeping
 the component at the crop centre).
 \emph{Background and outline}: the bean region, dilated by 3 pixels, replaced by mid-grey.
@@ -201,6 +327,16 @@ to 56 pixel bean in 30\% of the batches (fine-tuned DINOv2-B).
 On the earlier splits the factor tests used every binary source; on the v2 splits they use the Gope source,
 because only the Gope split changed among the sources.
 Grad-CAM maps were computed for USK-trained models on original and outer-frame-only images (earlier splits).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_factor_inputs.pdf}
+\caption[Factor-test inputs]{Factor-test inputs for a Gope bean (v2 factor tests) and a USK-Coffee bean (earlier
+splits): bean only, background and outline, and outer frame only (training and test); beans shrunk to 56, 39 and 27
+pixels, the 90th, 50th and 10th percentile of WS bean size (test); and two draws of the strong augmentation
+(training). A real WS crop is shown for comparison. The images were made with the training code.}
+\label{fig:m-factors}
+\end{figure}
 
 \section{Adaptation options}
 \label{sec:methods-options}
@@ -232,6 +368,17 @@ Robustness is measured on the USK-Coffee test split under nine perturbations app
 normalisation: dark (gain 0.8, 0.6, 0.4), bright (1.2, 1.4, 1.6) and noise ($\sigma$ 0.02, 0.05, 0.10, fixed noise
 seed).
 A flip is a test bean whose predicted class changes under the perturbation.
+Figure~\ref{fig:m-consistency} shows the training views of each condition and the nine perturbations.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_consistency_views.pdf}
+\caption[Consistency study: training views and test perturbations]{Consistency study on USK-Coffee (ResNet-50).
+Top: training views of condition A (one view), C and D (base, light gain, noise; D adds a Jensen--Shannon term) and
+B (a clean view and two AugMix views). Bottom: the nine fixed test perturbations used to count prediction flips. The
+images were made with the training code.}
+\label{fig:m-consistency}
+\end{figure}
 
 \section{Batch grading with conformal intervals (RQ4)}
 \label{sec:methods-conformal}
@@ -244,11 +391,23 @@ share drawn uniformly between 0 and 30\%, and computed the lot defect value as t
 We used bias-corrected split conformal prediction ($\alpha=0.1$): the median calibration residual is added to
 the prediction, and the interval half-width is the conformal quantile of the absolute residual around it over
 1{,}000 calibration lots.
-Intervals were mapped to SNI grades.
+Each interval was mapped to the set of SNI grades whose Table 6 ranges it overlaps (Arabica scale,
+Section~\ref{sec:methods-sni}); Figure~\ref{fig:m-grading} shows the steps.
 Three settings were compared: in-domain, calibration on the source with evaluation on another dataset, and
 recalibration on $k=10$, 25 or 50 labelled beans per class of the new dataset.
 The Amadea photographs, which carry real lot grades, were used as a field check (Section~\ref{sec:results-rq4}).
 These experiments were run on the earlier splits.
+The result is an SNI-referenced estimate on simulated lots, not a certified grading.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_m_grading_pipeline.pdf}
+\caption[From per-bean predictions to an SNI lot grade]{From per-bean predictions to an SNI lot grade (RQ4). Each
+bean's softmax gives an expected SNI Table 7 value; values are summed over simulated 1,800-bean (about 300\,g) lots;
+bias-corrected split conformal prediction gives a 90\% interval, mapped to the set of Table 6 grades it overlaps.
+Numbers in panels 2 to 6 are illustrative.}
+\label{fig:m-grading}
+\end{figure}
 
 \section{Metrics and statistics}
 \label{sec:methods-stats}
